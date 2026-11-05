@@ -624,8 +624,6 @@ async function setDrumKit(name: string | null) {
   } catch (error) {
     showStatus(`Could not pick the drum kit: ${error}`);
   }
-  // A kit makes the track a drums track, so the letters hit drums.
-  await askForLayout();
 }
 
 // Picks track `track`, counted from 1, or makes the next one

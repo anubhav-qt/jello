@@ -442,16 +442,17 @@ impl Tracks {
         changed.volume = engine.set_track_volume(track, percent);
     }
 
-    // Makes the picked track's drums play instrument `name`, on `engine`
-    // too. A kit makes it a drums track; no kit makes it an instrument track.
-    pub fn set_drum_kit(&mut self, engine: &mut Engine, name: Option<&str>) {
+    // Makes the picked track's drums play instrument `name`, or nothing for
+    // None, on `engine` too. Only a drums track has drums: an instrument
+    // track is refused, so a kit never takes the place of its sound.
+    pub fn set_drum_kit(&mut self, engine: &mut Engine, name: Option<&str>) -> Result<(), String> {
         let track = &mut self.list[self.picked];
-        track.drums.kit = name.map(String::from);
-        track.is_drums = name.is_some();
-        engine.set_drum_kit(name);
-        if track.is_drums {
-            self.last_drums = Some(self.picked);
+        if !track.is_drums {
+            return Err(format!("track {} plays notes, not drums", self.picked + 1));
         }
+        track.drums.kit = name.map(String::from);
+        engine.set_drum_kit(name);
+        Ok(())
     }
 
     // Sets how the picked track's pad `pad`, from 0, sounds, on `engine`
@@ -636,14 +637,21 @@ mod tests {
     }
 
     #[test]
-    fn a_kit_makes_a_drums_track_and_no_kit_an_instrument_track() {
+    fn only_a_drums_track_takes_a_kit_and_keeps_being_one_without() {
         let mut engine = Engine::new().unwrap();
         let mut tracks = Tracks::new();
-        tracks.set_drum_kit(&mut engine, Some("Kit"));
-        assert!(tracks.picked_track().is_drums());
-        assert_eq!(tracks.picked_track().name(1), "Kit");
-        tracks.set_drum_kit(&mut engine, None);
+        let refused = tracks.set_drum_kit(&mut engine, Some("Kit"));
+        assert_eq!(refused, Err(String::from("track 1 plays notes, not drums")));
         assert!(!tracks.picked_track().is_drums());
+        assert_eq!(tracks.picked_track().drums().kit, None);
+
+        tracks.add(&mut engine, Track::new_drums());
+        tracks.pick(&mut engine, 1);
+        assert_eq!(tracks.set_drum_kit(&mut engine, Some("Kit")), Ok(()));
+        assert_eq!(tracks.picked_track().name(2), "Kit");
+        assert_eq!(tracks.set_drum_kit(&mut engine, None), Ok(()));
+        assert!(tracks.picked_track().is_drums());
+        assert_eq!(tracks.picked_track().name(2), "Track 2");
     }
 
     #[test]

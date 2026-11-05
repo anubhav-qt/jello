@@ -135,16 +135,18 @@ fn title_of(name: &str) -> String {
 }
 
 // Takes the changes from `before` to `after` into the song on `engine`,
-// each through the same call the Drums page makes.
-pub fn take_changes(composer: &mut Composer, engine: &mut Engine, before: &Drums, after: &Drums) {
+// each through the same call the Drums page makes. Fails, changing
+// nothing, on an instrument track.
+pub fn take_changes(composer: &mut Composer, engine: &mut Engine, before: &Drums, after: &Drums) -> Result<(), String> {
     if after.kit != before.kit {
-        composer.set_drum_kit(engine, after.kit.as_deref());
+        composer.set_drum_kit(engine, after.kit.as_deref())?;
     }
     for pad in 0..PAD_NAMES.len() {
         if after.pads[pad] != before.pads[pad] {
             composer.set_drum_pad(engine, pad, after.pads[pad]);
         }
     }
+    Ok(())
 }
 
 #[cfg(test)]
@@ -198,5 +200,19 @@ mod tests {
         with_kit.kit = Some(String::from(KIT));
         let after = changed(&with_kit, &json!({"kit": null})).unwrap();
         assert_eq!(after.kit, None);
+    }
+
+    #[test]
+    fn an_instrument_track_takes_no_kit() {
+        use_test_folder();
+        let mut engine = Engine::new().unwrap();
+        let mut composer = Composer::new();
+        let before = composer.drums().clone();
+        let mut after = before.clone();
+        after.kit = Some(String::from(KIT));
+        let refused = take_changes(&mut composer, &mut engine, &before, &after);
+        assert_eq!(refused, Err(String::from("track 1 plays notes, not drums")));
+        assert!(!composer.tracks().picked_track().is_drums());
+        assert_eq!(composer.drums().kit, None);
     }
 }

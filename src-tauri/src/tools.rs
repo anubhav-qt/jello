@@ -191,8 +191,8 @@ pub fn list() -> Value {
                 right), half_steps -12 to 12, group 0 (none) to 4: a hit cuts off the pads ringing \
                 in its group, as a closed hat cuts an open one. Hits are one-shots, written with \
                 jello_notes by pad name, like {\"note\": \"kick\", \"start\": 0, \"hold\": 0.25}. \
-                A kit makes the track a drums track, and null an instrument track again. track: \
-                the track whose drums change, from 1, by default the picked one. Refused with \
+                Only a drums track has drums: an instrument track is refused. track: the drums \
+                track whose drums change, from 1, by default the picked one. Refused with \
                 what is allowed if Jello doesn't know a name or a value is outside its range, and \
                 then nothing changes. Answers with what changed and the drums.",
             "inputSchema": {
@@ -802,9 +802,16 @@ fn change_drums(studio: &Studio, arguments: &Value) -> Result<ToolAnswer, String
 
 // The same, on the picked track.
 fn change_drums_on(composer: &mut Composer, engine: &mut Engine, arguments: &Value) -> Result<ToolAnswer, String> {
+    let tracks = composer.tracks();
+    if !tracks.picked_track().is_drums() {
+        let number = tracks.picked() + 1;
+        return Err(format!(
+            "track {number} plays notes, not drums: jello_tracks makes a drums track with drums: true"
+        ));
+    }
     let before = composer.drums().clone();
     let wanted = drum_changes::changed(&before, arguments)?;
-    drum_changes::take_changes(composer, engine, &before, &wanted);
+    drum_changes::take_changes(composer, engine, &before, &wanted)?;
 
     let after = composer.drums().clone();
     let lines = drum_changes::change_lines(&before, &after);
@@ -1627,6 +1634,18 @@ mod tests {
     #[test]
     fn the_drums_change_by_pad_name_and_a_refusal_changes_nothing() {
         let test = TestStudio::new();
+        // An instrument track has no drums, so its sound stays.
+        let before = test.composer.lock().unwrap().sound_profile().sound();
+        let refused = test.call("jello_drums", json!({"kit": "AVL Black Pearl"}));
+        assert!(refused.failed);
+        assert_eq!(
+            refused.text,
+            "track 1 plays notes, not drums: jello_tracks makes a drums track with drums: true"
+        );
+        assert!(!test.composer.lock().unwrap().tracks().picked_track().is_drums());
+        assert_eq!(test.composer.lock().unwrap().sound_profile().sound(), before);
+
+        test.call("jello_tracks", json!({"action": "make", "drums": true}));
         let answer = test.call("jello_drums", json!({"pads": [{"pad": "snare", "level": 80, "pan": -30}]}));
         assert!(!answer.failed, "{}", answer.text);
         assert_eq!(

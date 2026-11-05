@@ -50,7 +50,7 @@ only, no MIDI, so step 3 is dropped (0027). Later: vocals, learning, AI music.
   (`engine/src/plucked_string.*`), amp per track (`engine/src/amp.*`, Amp page),
   `guitar.rs`. U I O P [ ] are strings, 1QAZ to 5TGB hold shapes per scale,
   songs can change them. J strums down, K up, by the song's gap (`strums.rs`,
-  0 to 100 ms). Acoustic approved by ear; electrics and strums not yet heard.
+  0 to 100 ms). Acoustic, electrics and strums approved by ear.
   [Design](docs/design.md#guitar).
 - Song key mappings (0047): built, replacing the fixed layout. A key plays any
   note set; no scale means keys play nothing. `scales.rs`, `key_mapping.rs`,

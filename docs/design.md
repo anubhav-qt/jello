@@ -937,13 +937,16 @@ sixth kind, and a drum kit beside the synth.
   whatever the key does. They are notes 130 to 145, after the vibrato and
   glide keys, so the looper records and snaps them, and song files write
   them by pad name, with the kit and pads under `[drums]`.
-- **Drum mode.** Right Option (right Ctrl on Windows) switches the letters
-  and Space to drums and back; DRUMS shows in the top bar and each key
-  shows its drum. Kicks: Space, V, N. Snares: F, J. Closed hats: D, K.
-  Open hats: S, L. Pedal hats: A, ;. Rims: G, H. Claps: T, Y. Toms: E high,
-  R and U mid, I low. Q crash, P crash 2, W and O ride, [ ride bell, Z
-  china, / tambourine. The other keys (vibrato, glide, looper, arrows)
-  keep working.
+- **Drum mode.** Right Option (right Ctrl on Windows) switches the number
+  row, the letters and Space to drums and back; DRUMS shows in the top bar
+  and each key shows its drum. Each drum played fast has two keys under each
+  hand, side by side, so four fingers can roll it: index and middle play
+  the ride (3 4, 7 8), closed hat (E R, U I), snare (D F, J K) and kick
+  (C V, M comma, and Space for the thumbs); ring and little fingers play the
+  toms, high to low down the rows (Q W, O P; A S, L ;; Z X, . /). The inner
+  index keys hit one drum each per hand: open hat T Y, rim G H, clap B N,
+  ride bell 5 6. Crash 1, china 2, tambourine 9, crash 2 0, pedal hat '.
+  The other keys (vibrato, glide, looper, arrows) keep working.
 - **Starters.** Nothing comes with Jello. The sound panel offers two free
   starters, each fetched only by its own Download button, which says its
   size: Salamander Grand Piano (748 MB from GitHub, CC BY 3.0, Alexander Holm) on a

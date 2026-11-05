@@ -96,12 +96,32 @@
     },
   ];
 
-  // The page shown. It opens on the oscillators.
+  // The page picked. It opens on the oscillators.
   let page: Page = $state("oscillators");
+
+  // Only a drums track has drums, so only its panel has the Drums page
+  // (docs/design.md#sampler). A kit never takes an instrument's place.
+  let drumsTrack = $derived(sound.tracks[sound.picked_track - 1]?.drums ?? false);
+
+  let pages = $derived.by(() => {
+    if (drumsTrack) {
+      return PAGES;
+    }
+    return PAGES.filter((each) => each.page !== "drums");
+  });
+
+  // The page shown: the picked one, or the oscillators when an instrument
+  // track is picked with the Drums page open.
+  let shown: Page = $derived.by(() => {
+    if (page === "drums" && !drumsTrack) {
+      return "oscillators";
+    }
+    return page;
+  });
 
   let note = $derived.by(() => {
     for (const each of PAGES) {
-      if (each.page === page) {
+      if (each.page === shown) {
         return each.note;
       }
     }
@@ -135,11 +155,11 @@
     <span class="sound-panel-title">
       Sound: {sound.picked_track}. {sound.tracks[sound.picked_track - 1]?.name ?? ""}
     </span>
-    {#each PAGES as each (each.page)}
+    {#each pages as each (each.page)}
       <button
         type="button"
         class="sound-page-tab"
-        class:is-open={page === each.page}
+        class:is-open={shown === each.page}
         onclick={(event) => clickThenLetGo(event, () => showPage(each.page))}
       >
         {each.name}
@@ -154,19 +174,19 @@
   </div>
 
   <div class="sound-panel-content">
-    {#if page === "oscillators"}
+    {#if shown === "oscillators"}
       <SoundOscillators {sound} {picked} {onPick} {send} />
-    {:else if page === "notes"}
+    {:else if shown === "notes"}
       <SoundNotes {sound} {picked} {onPick} {send} />
-    {:else if page === "filter"}
+    {:else if shown === "filter"}
       <SoundFilter {sound} {picked} {onPick} {send} />
-    {:else if page === "lfos"}
+    {:else if shown === "lfos"}
       <SoundLfos {sound} {picked} {onPick} {onLetGo} {send} />
-    {:else if page === "connections"}
+    {:else if shown === "connections"}
       <SoundConnections {sound} {picked} {onPick} {onLetGo} {send} />
-    {:else if page === "amp"}
+    {:else if shown === "amp"}
       <SoundAmp {sound} {picked} {onPick} {send} />
-    {:else if page === "drums"}
+    {:else if shown === "drums"}
       <SoundDrums {sound} {picked} {onPick} {onLetGo} {send} />
     {:else}
       <SoundPresets {sound} {send} />

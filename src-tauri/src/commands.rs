@@ -809,8 +809,9 @@ pub fn set_instrument(
     Ok(sound_view_of(&mut engine, &composer, now))
 }
 
-// Makes the song's drums play instrument `name`, or nothing for None. The
-// Drums page sends it. Returns what the screen shows about the sound.
+// Makes the picked drums track's kit instrument `name`, or nothing for
+// None. The Drums page sends it, and fails on an instrument track. Returns
+// what the screen shows about the sound.
 #[tauri::command]
 pub fn set_drum_kit(
     composer: State<'_, Mutex<Composer>>,
@@ -821,7 +822,7 @@ pub fn set_drum_kit(
     let mut composer = composer.lock().unwrap();
     let mut engine = engine.lock().unwrap();
     engine.start_audio()?;
-    composer.set_drum_kit(&mut engine, name.as_deref());
+    composer.set_drum_kit(&mut engine, name.as_deref())?;
     Ok(sound_view_of(&mut engine, &composer, now))
 }
 
@@ -3531,14 +3532,19 @@ mod track_tests {
     #[test]
     fn the_ui_reads_the_tracks_by_these_names() {
         let (open, _, mut composer, mut engine) = starting("tracks-names");
-        composer.set_drum_kit(&mut engine, Some("Black Pearl"));
+        // Track 2 is made on the starting sound, and right Option's jump
+        // makes a drums track after it.
+        pick_track_on(&open, &mut composer, &mut engine, 2).unwrap();
+        assert!(composer.tracks_mut().jump(&mut engine));
+        composer.set_drum_kit(&mut engine, Some("Black Pearl")).unwrap();
         pick_track_on(&open, &mut composer, &mut engine, 2).unwrap();
         composer.tracks_mut().set_volume(&mut engine, 1, 40);
         let json = serde_json::to_value(sound_view_of(&mut engine, &composer, Instant::now())).unwrap();
         assert_eq!(json["picked_track"], 2);
-        assert_eq!(json["tracks"][0]["name"], "Black Pearl");
-        assert_eq!(json["tracks"][0]["drums"], true);
-        assert_eq!(json["tracks"][0]["kit"], "Black Pearl");
+        assert_eq!(json["tracks"][2]["name"], "Black Pearl");
+        assert_eq!(json["tracks"][2]["drums"], true);
+        assert_eq!(json["tracks"][2]["kit"], "Black Pearl");
+        assert_eq!(json["tracks"][0]["drums"], false);
         assert_eq!(json["tracks"][1]["name"], "Low saw");
         assert_eq!(json["tracks"][1]["drums"], false);
         assert_eq!(json["tracks"][1]["kit"], serde_json::Value::Null);

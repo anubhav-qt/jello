@@ -147,38 +147,61 @@ pub(crate) const DRUM_MODE_KEY: &str = "AltRight";
 #[cfg(target_os = "windows")]
 pub(crate) const DRUM_MODE_KEY: &str = "ControlRight";
 
-// In drum mode the letter keys and Space hit drums, by pad name, laid out
-// for two hands: kicks under the thumbs and the index fingers' lower
-// keys, snares under the index fingers, hats under the middle, ring and
-// little fingers, rims and claps in the middle, toms and cymbals on the top
-// row. The keys that run the beat, the looper and the sound keep working.
-const DRUM_KEYS: [(&str, &str); 26] = [
-    ("Space", "kick"),
-    ("KeyV", "kick"),
-    ("KeyN", "kick"),
+// In drum mode the number row, the letters and Space hit drums, by pad
+// name. Each drum played fast has two keys under each hand, so four fingers
+// can roll it: the index and middle fingers play the ride, closed hat,
+// snare and kick (and the thumbs Space), and the ring and little fingers
+// the toms, high to low down the rows. The index fingers' inner keys hit
+// one drum each per hand next to the fast one in their row, and the outer
+// number keys and ' the cymbals and pedal hat. The keys that run the beat,
+// the looper and the sound keep working.
+const DRUM_KEYS: [(&str, &str); 42] = [
+    // The number row.
+    ("Digit1", "crash"),
+    ("Digit2", "china"),
+    ("Digit3", "ride"),
+    ("Digit4", "ride"),
+    ("Digit5", "ride bell"),
+    ("Digit6", "ride bell"),
+    ("Digit7", "ride"),
+    ("Digit8", "ride"),
+    ("Digit9", "tambourine"),
+    ("Digit0", "crash 2"),
+    // The top row.
+    ("KeyQ", "high tom"),
+    ("KeyW", "high tom"),
+    ("KeyE", "closed hat"),
+    ("KeyR", "closed hat"),
+    ("KeyT", "open hat"),
+    ("KeyY", "open hat"),
+    ("KeyU", "closed hat"),
+    ("KeyI", "closed hat"),
+    ("KeyO", "high tom"),
+    ("KeyP", "high tom"),
+    // The home row.
+    ("KeyA", "mid tom"),
+    ("KeyS", "mid tom"),
+    ("KeyD", "snare"),
     ("KeyF", "snare"),
-    ("KeyJ", "snare"),
-    ("KeyD", "closed hat"),
-    ("KeyK", "closed hat"),
-    ("KeyS", "open hat"),
-    ("KeyL", "open hat"),
-    ("KeyA", "pedal hat"),
-    ("Semicolon", "pedal hat"),
     ("KeyG", "rim"),
     ("KeyH", "rim"),
-    ("KeyT", "clap"),
-    ("KeyY", "clap"),
-    ("KeyE", "high tom"),
-    ("KeyR", "mid tom"),
-    ("KeyU", "mid tom"),
-    ("KeyI", "low tom"),
-    ("KeyQ", "crash"),
-    ("KeyP", "crash 2"),
-    ("KeyW", "ride"),
-    ("KeyO", "ride"),
-    ("BracketLeft", "ride bell"),
-    ("KeyZ", "china"),
-    ("Slash", "tambourine"),
+    ("KeyJ", "snare"),
+    ("KeyK", "snare"),
+    ("KeyL", "mid tom"),
+    ("Semicolon", "mid tom"),
+    ("Quote", "pedal hat"),
+    // The bottom row and Space.
+    ("KeyZ", "low tom"),
+    ("KeyX", "low tom"),
+    ("KeyC", "kick"),
+    ("KeyV", "kick"),
+    ("KeyB", "clap"),
+    ("KeyN", "clap"),
+    ("KeyM", "kick"),
+    ("Comma", "kick"),
+    ("Period", "low tom"),
+    ("Slash", "low tom"),
+    ("Space", "kick"),
 ];
 
 // The keys that run the beat and the looper
@@ -1499,27 +1522,30 @@ mod tests {
         key_map.set_drum_mode(true);
         assert!(key_map.drum_mode());
 
-        // Space and the index fingers' keys hit drums, held with the pad's
-        // note so letting go ends it.
+        // Space, the letters and the number row hit drums, held with the
+        // pad's note so letting go ends it.
         assert_eq!(key_map.press("Space"), Some(KeyAction::HitDrum(0)));
         assert_eq!(key_map.release("Space"), vec![DRUM_FIRST_NOTE]);
         assert_eq!(key_map.press("KeyF"), Some(KeyAction::HitDrum(1)));
-        assert_eq!(key_map.press("KeyD"), Some(KeyAction::HitDrum(4)));
-        assert_eq!(key_map.press("KeyS"), Some(KeyAction::HitDrum(6)));
+        assert_eq!(key_map.press("KeyE"), Some(KeyAction::HitDrum(4)));
+        assert_eq!(key_map.press("KeyS"), Some(KeyAction::HitDrum(8)));
+        assert_eq!(key_map.press("Digit1"), Some(KeyAction::HitDrum(10)));
+        assert_eq!(key_map.press("Digit7"), Some(KeyAction::HitDrum(12)));
+        assert_eq!(key_map.press("Quote"), Some(KeyAction::HitDrum(5)));
 
-        // The beat, looper and sound keys still work; the number row's
-        // chords and notes don't.
+        // The beat, looper and sound keys still work, and the keys past the
+        // little fingers hit nothing.
         assert_eq!(key_map.press("ShiftRight"), Some(KeyAction::PressLooper));
         assert_eq!(key_map.press("Minus"), Some(KeyAction::SlowDown));
         assert_eq!(key_map.press("ShiftLeft"), Some(KeyAction::HoldVibratoKey));
-        assert_eq!(key_map.press("Digit1"), None);
-        assert_eq!(key_map.press("Digit7"), None);
+        assert_eq!(key_map.press("BracketLeft"), None);
+        assert_eq!(key_map.press("Backquote"), None);
 
         // The keys show each drum's name.
         let layout = key_map.layout_for_ui();
         assert!(layout.drum_mode);
         assert_eq!(layout.drums.get("KeyJ"), Some(&"snare"));
-        assert_eq!(layout.drums.get("Slash"), Some(&"tambourine"));
+        assert_eq!(layout.drums.get("Digit9"), Some(&"tambourine"));
         assert!(layout.notes.is_empty());
         assert!(layout.chords.is_empty());
 
@@ -1534,6 +1560,64 @@ mod tests {
         key_map.set_drum_mode(false);
         assert_eq!(key_map.press("KeyM"), Some(KeyAction::PlayNote(60)));
         assert!(key_map.layout_for_ui().drums.is_empty());
+    }
+
+    // The keys a touch typist's left hand plays, from the number row down.
+    const LEFT_HAND: [&str; 20] = [
+        "Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "KeyQ", "KeyW", "KeyE", "KeyR", "KeyT", "KeyA",
+        "KeyS", "KeyD", "KeyF", "KeyG", "KeyZ", "KeyX", "KeyC", "KeyV", "KeyB",
+    ];
+
+    // How many of the left hand's keys and of the right hand's hit `drum`.
+    fn keys_per_hand(drums: &HashMap<String, &str>, drum: &str) -> (usize, usize) {
+        let mut left = 0;
+        let mut right = 0;
+        for (key, name) in drums {
+            if *name != drum || key == "Space" {
+                continue;
+            }
+            if LEFT_HAND.contains(&key.as_str()) {
+                left += 1;
+            } else {
+                right += 1;
+            }
+        }
+        (left, right)
+    }
+
+    #[test]
+    fn each_fast_drum_has_two_keys_under_each_hand() {
+        let mut key_map = KeyMap::with_test_layout();
+        key_map.set_drum_mode(true);
+        let drums = key_map.layout_for_ui().drums;
+
+        let fast = ["kick", "snare", "closed hat", "ride", "high tom", "mid tom", "low tom"];
+        for drum in fast {
+            assert_eq!(keys_per_hand(&drums, drum), (2, 2), "{drum}");
+        }
+        let one_each = ["open hat", "rim", "clap", "ride bell"];
+        for drum in one_each {
+            assert_eq!(keys_per_hand(&drums, drum), (1, 1), "{drum}");
+        }
+
+        // Each hand's two keys sit side by side in a row, under two fingers.
+        let rolls = [
+            ["KeyC", "KeyV", "KeyM", "Comma"],
+            ["KeyD", "KeyF", "KeyJ", "KeyK"],
+            ["KeyE", "KeyR", "KeyU", "KeyI"],
+            ["Digit3", "Digit4", "Digit7", "Digit8"],
+            ["KeyQ", "KeyW", "KeyO", "KeyP"],
+            ["KeyA", "KeyS", "KeyL", "Semicolon"],
+            ["KeyZ", "KeyX", "Period", "Slash"],
+        ];
+        for (keys, drum) in rolls.iter().zip(fast.iter()) {
+            for key in keys {
+                assert_eq!(drums.get(*key), Some(drum), "{key}");
+            }
+        }
+
+        // The thumbs kick too.
+        assert_eq!(drums.get("Space"), Some(&"kick"));
     }
 
     #[test]

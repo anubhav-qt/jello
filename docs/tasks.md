@@ -54,8 +54,9 @@
 3. **Later:** Produce (after everything else is final), Windows checks, and the
    finish line song.
 
-Heard and approved by ear: guitar presets, grand piano, song key mappings
-while playing, and the Mix (Racing Riff, 2026-11-04).
+Heard and approved by ear: guitar presets (electrics too), guitar strums,
+grand piano, song key mappings while playing, the Mix (Racing Riff,
+2026-11-04) and the drum keys (2026-11-06).
 
 ## Learning: later
 
@@ -84,7 +85,7 @@ Built ([ADR 0049](adr/0049-the-keyboard-guitar.md), [design](design.md#guitar)).
   the new values.
 - J strums down and K strums up the held shape (`strums.rs`), each string
   one strum gap after the last: 0 to 100 ms, 25 to start, the song's own
-  (Keys page, Guitar side, or `jello_keys`). Not heard by ear yet.
+  (Keys page, Guitar side, or `jello_keys`). Heard and approved 2026-11-06.
 
 ## Grand piano: later
 
@@ -92,9 +93,14 @@ Built ([ADR 0048](adr/0048-the-grand-piano.md), [design](design.md#sampler)).
 
 - A room reverb belongs to Mix; `jello_mix` can add one now.
 
-## Drums: later
+## Drums
 
-- Either find a better drum kit, or design this kit's key maps ourselves.
+- Key layout redesigned (2026-11-05): each fast drum has two keys under each
+  hand ([design](design.md#sampler)). Played and approved 2026-11-06.
+- Next: mix Black Pearl by ear in Racing Rebuild (EQ, compression, room)
+  before looking for another kit.
+- Fixed 2026-11-06: only a drums track shows the Drums page and takes a
+  kit; an instrument track refuses one, so its sound is never dropped.
 
 ## Song key mappings: known limits
 

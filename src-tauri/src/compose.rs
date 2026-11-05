@@ -532,9 +532,9 @@ impl Composer {
     }
 
     // Makes the picked track's drums play instrument `name`, or nothing for
-    // None, on `engine` too. A kit makes it a drums track.
-    pub fn set_drum_kit(&mut self, engine: &mut Engine, name: Option<&str>) {
-        self.tracks.set_drum_kit(engine, name);
+    // None, on `engine` too. Refused on an instrument track.
+    pub fn set_drum_kit(&mut self, engine: &mut Engine, name: Option<&str>) -> Result<(), String> {
+        self.tracks.set_drum_kit(engine, name)
     }
 
     // Sets how the picked track's pad `pad`, from 0, sounds, on `engine`
