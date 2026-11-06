@@ -3002,7 +3002,11 @@ Picked from four mockups on 2026-10-25 (layout D,
   Speak and Hum, the open one lit lavender. Under them the files waiting
   to go, a row each with an x, then what the tab shows, then the message.
 - Under the box: Attach, the model (its list opens upward) and Send, which
-  turns into Stop (Escape) while the agent works. The header keeps only
+  turns into Stop (Escape) while the agent works. The model list starts with
+  a Thinking row of the levels that model has (Off to Max); the pick is kept
+  in `jello-agent.json` with the model, and the button shows it in short
+  words (GPT-6.1 Sol · Med). The instructions (`instructions.mjs`) carry the
+  player's working style; facts about the player stay in Memory, on the Mac. The header keeps only
   Chats, Memory and New.
 - **Type** is the message field. Return sends, Shift+Return starts a line.
 - **Speak** opens with the mic off; only its Start button turns the mic

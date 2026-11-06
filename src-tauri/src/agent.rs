@@ -292,6 +292,13 @@ pub fn agent_pick_model(app: AppHandle, provider: String, model: String) -> Resu
     send(&app, json!({"type": "pick", "provider": provider, "model": model}))
 }
 
+// How hard the picked model thinks: one of the levels it has, which the
+// host checks ("off", "low", "medium", "high", "xhigh", "max" and on).
+#[tauri::command]
+pub fn agent_pick_thinking(app: AppHandle, level: String) -> Result<(), String> {
+    send(&app, json!({"type": "thinking", "level": level}))
+}
+
 // Signs in to `provider` by "oauth" (in the browser) or "api_key".
 #[tauri::command]
 pub fn agent_sign_in(app: AppHandle, provider: String, method: String) -> Result<(), String> {

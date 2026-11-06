@@ -173,6 +173,7 @@ pub fn run() {
             agent::agent_chats,
             agent::agent_open_chat,
             agent::agent_pick_model,
+            agent::agent_pick_thinking,
             agent::agent_sign_in,
             agent::agent_sign_in_answer,
             agent::agent_cancel_sign_in,

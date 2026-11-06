@@ -27,10 +27,13 @@
     cachedPercent,
     changedSomething,
     chatsByDay,
+    canThink,
     chatsMatching,
     hostEndedWhy,
     newTurn,
     replayedTurn,
+    shortThinkingWord,
+    thinkingWord,
     thoughtSeconds,
     toolDetail,
     toolTitle,
@@ -76,6 +79,8 @@
   interface Status {
     models: ModelView[];
     model: ModelView | null;
+    // How hard the picked model thinks, or null with no model.
+    thinking: string | null;
     providers: ProviderView[];
   }
   // What signing in to one provider asks and says, as it goes.
@@ -1161,6 +1166,33 @@
     }
   }
 
+  // The list stays open, so the player sees the level light up.
+  async function pickThinking(level: string) {
+    try {
+      await invoke("agent_pick_thinking", { level });
+    } catch (error) {
+      problem = String(error);
+    }
+  }
+
+  // How hard the model thinks, in short words for the model button, or
+  // null when it can't think.
+  function buttonThinking(model: ModelView, thinking: string | null): string | null {
+    if (thinking === null || !canThink(model)) {
+      return null;
+    }
+    return shortThinkingWord(thinking);
+  }
+
+  // The model button's hover words: the model's whole name, and how hard it
+  // thinks in full words.
+  function modelTitle(model: ModelView, thinking: string | null): string {
+    if (thinking === null || !canThink(model)) {
+      return model.name;
+    }
+    return `${model.name}, thinking ${thinkingWord(thinking)}`;
+  }
+
   async function switchChats() {
     modelsOpen = false;
     if (chatsOpen) {
@@ -1933,10 +1965,13 @@
           type="button"
           class="agent-button-plain agent-model-button"
           class:is-open={modelsOpen}
-          title="The model the agent uses"
+          title={modelTitle(status.model, status.thinking)}
           onclick={() => (modelsOpen = !modelsOpen)}
         >
-          {status.model.name}
+          <span class="agent-model-name">{status.model.name}</span>
+          {#if buttonThinking(status.model, status.thinking) !== null}
+            <span class="agent-model-level">· {buttonThinking(status.model, status.thinking)}</span>
+          {/if}
         </button>
       {/if}
       <span class="agent-grow"></span>
@@ -1952,6 +1987,20 @@
     </div>
     {#if modelsOpen && status !== null}
       <div class="agent-models">
+        {#if status.model !== null && canThink(status.model)}
+          <div class="agent-thinking" role="group" aria-label="How hard it thinks">
+            <span class="agent-quiet">Thinking</span>
+            <div class="agent-thinking-levels">
+              {#each status.model.thinking as level (level)}
+                <button
+                  type="button"
+                  class:is-picked={status.thinking === level}
+                  onclick={() => pickThinking(level)}>{thinkingWord(level)}</button
+                >
+              {/each}
+            </div>
+          </div>
+        {/if}
         {#each status.models as model (model.provider + model.id)}
           <button
             type="button"

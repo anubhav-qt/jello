@@ -29,6 +29,7 @@ import {
   SessionManager,
   SettingsManager,
 } from "@earendil-works/pi-coding-agent";
+import { clampThinkingLevel, getSupportedThinkingLevels } from "@earendil-works/pi-ai";
 import {
   JAM_PICK_INSTRUCTIONS,
   PARTNER_INSTRUCTIONS,
@@ -38,6 +39,10 @@ import {
   placeLine,
   systemPromptWith,
 } from "./instructions.mjs";
+
+// How hard the model thinks until the player picks: one of pi's levels
+// (off, minimal, low, medium, high, xhigh, max).
+const FIRST_THINKING = "medium";
 
 // How much of a tool's answer the panel is told. A look at the whole song
 // can be long; the model still gets all of it.
@@ -501,6 +506,10 @@ export class Host {
     // The chat's saved file, kept by pi's session manager.
     this.chat = null;
     this.model = null;
+    // The thinking level the player picked last. A model that can't think
+    // at it uses its nearest level (usedThinking), and the pick is kept for
+    // the next model that can.
+    this.thinking = FIRST_THINKING;
     // What the chat was told is open last, so a change gets its line.
     this.place = null;
     // Whether the chat was told last that Learn is on, or null before it
@@ -513,7 +522,7 @@ export class Host {
     this.waitingPrompt = null;
   }
 
-  // The file keeping the model picked last.
+  // The file keeping the model and thinking level picked last.
   choiceFile() {
     return join(this.agentDir, "jello-agent.json");
   }
@@ -526,9 +535,19 @@ export class Host {
     }
   }
 
-  saveChoice(model) {
-    const choice = { provider: model.provider, model: model.id };
+  saveChoice() {
+    const choice = { provider: this.model.provider, model: this.model.id, thinking: this.thinking };
     writeFileSync(this.choiceFile(), JSON.stringify(choice));
+  }
+
+  // The level the picked model thinks at: the player's pick, or the
+  // model's nearest level when it can't think at that one. With no model
+  // picked yet it is the player's pick.
+  usedThinking() {
+    if (this.model === null) {
+      return this.thinking;
+    }
+    return clampThinkingLevel(this.model, this.thinking);
   }
 
   // Picks the model picked last if it can still be used, or the first
@@ -537,6 +556,10 @@ export class Host {
     const available = await this.runtime.getAvailable();
     this.model = null;
     const saved = this.savedChoice();
+    this.thinking = FIRST_THINKING;
+    if (saved !== null && typeof saved.thinking === "string") {
+      this.thinking = saved.thinking;
+    }
     if (saved !== null) {
       for (const model of available) {
         if (model.provider === saved.provider && model.id === saved.model) {
@@ -556,10 +579,12 @@ export class Host {
       models.push(this.modelView(model));
     }
     let model = null;
+    let thinking = null;
     if (this.model !== null) {
       model = this.modelView(this.model);
+      thinking = this.usedThinking();
     }
-    this.tell({ type: "status", models, model, providers: this.providers() });
+    this.tell({ type: "status", models, model, thinking, providers: this.providers() });
   }
 
   modelView(model) {
@@ -567,7 +592,8 @@ export class Host {
     if (typeof model.name === "string") {
       name = model.name;
     }
-    return { provider: model.provider, id: model.id, name };
+    const thinking = getSupportedThinkingLevels(model);
+    return { provider: model.provider, id: model.id, name, thinking };
   }
 
   // The providers the player can sign in to, by browser or with an API key.
@@ -641,6 +667,10 @@ export class Host {
     }
     if (message.type === "pick") {
       await this.pick(message.provider, message.model);
+      return;
+    }
+    if (message.type === "thinking") {
+      await this.pickThinking(message.level);
       return;
     }
     if (message.type === "sign_in") {
@@ -726,7 +756,7 @@ export class Host {
       agentDir: this.agentDir,
       modelRuntime: this.runtime,
       model: this.model,
-      thinkingLevel: "medium",
+      thinkingLevel: this.usedThinking(),
       noTools: "builtin",
       customTools: this.tools,
       resourceLoader: jelloResources(systemPromptWith(memory)),
@@ -982,10 +1012,32 @@ export class Host {
       return;
     }
     this.model = picked;
-    this.saveChoice(picked);
+    this.saveChoice();
     if (this.session !== null) {
       await this.session.setModel(picked);
+      this.session.setThinkingLevel(this.usedThinking());
     }
+    this.tellStatus(available);
+  }
+
+  // Picks how hard the model thinks, one of the levels the picked model
+  // has, for this chat and the next ones.
+  async pickThinking(level) {
+    if (this.model === null) {
+      this.tell({ type: "error", message: "Pick a model before picking how hard it thinks." });
+      return;
+    }
+    const levels = getSupportedThinkingLevels(this.model);
+    if (!levels.includes(level)) {
+      this.tell({ type: "error", message: `${this.modelView(this.model).name} can't think at "${level}".` });
+      return;
+    }
+    this.thinking = level;
+    this.saveChoice();
+    if (this.session !== null) {
+      this.session.setThinkingLevel(level);
+    }
+    const available = await this.runtime.getAvailable();
     this.tellStatus(available);
   }
 

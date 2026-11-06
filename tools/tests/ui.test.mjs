@@ -6,6 +6,7 @@ import test from "node:test";
 
 import { keysByNotes, keysPressedNow, layerPresses } from "../../ui/loop-keys.ts";
 import { beatWords } from "../../ui/mix.ts";
+import { canThink, shortThinkingWord, thinkingWord } from "../../ui/agent.ts";
 
 // A layout with a melody key, two keys for one chord and a drum key.
 function layout() {
@@ -119,4 +120,26 @@ test("every beat step, as Rust sends it back, reads as its fraction", () => {
   }
   assert.equal(beatWords(0.55), "11/20");
   assert.equal(beatWords(0.123456), "0.123");
+});
+
+test("each thinking level reads as words, and a new one as itself", () => {
+  assert.equal(thinkingWord("off"), "Off");
+  assert.equal(thinkingWord("medium"), "Medium");
+  assert.equal(thinkingWord("xhigh"), "Extra high");
+  assert.equal(thinkingWord("max"), "Max");
+  assert.equal(thinkingWord("ultra"), "ultra");
+  assert.equal(shortThinkingWord("minimal"), "Min");
+  assert.equal(shortThinkingWord("medium"), "Med");
+  assert.equal(shortThinkingWord("xhigh"), "XHigh");
+  assert.equal(shortThinkingWord("high"), "High");
+  assert.equal(shortThinkingWord("ultra"), "ultra");
+});
+
+test("only a model with a level besides off can think", () => {
+  const model = (thinking) => ({ provider: "p", id: "m", name: "M", thinking });
+  assert.equal(canThink(model(["off"])), false);
+  assert.equal(canThink(model([])), false);
+  assert.equal(canThink(model(["low", "medium", "high"])), true);
+  assert.equal(canThink(model(["off", "low"])), true);
+  assert.equal(canThink(model(["high"])), true);
 });

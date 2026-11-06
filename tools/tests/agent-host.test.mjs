@@ -257,6 +257,111 @@ test("one run at a time, a model that can't be used is refused, and a new chat f
   }
 });
 
+// A host on a fake provider with a thinking model, "deep", and one that
+// can't think, "plain", with "deep" picked.
+async function thinkingHost() {
+  const agentDir = mkdtempSync(join(tmpdir(), "jello-agent-host-"));
+  const runtime = await ModelRuntime.create({
+    authPath: join(agentDir, "auth.json"),
+    modelsPath: null,
+    refreshOnCreate: false,
+  });
+  const faux = fauxProvider({
+    tokensPerSecond: 1000,
+    models: [
+      { id: "deep", name: "Deep", reasoning: true },
+      { id: "plain", name: "Plain", reasoning: false },
+    ],
+  });
+  runtime.registerNativeProvider(faux.provider);
+  await runtime.refresh({ allowNetwork: false });
+  const deep = faux.getModel("deep");
+  writeFileSync(join(agentDir, "jello-agent.json"), JSON.stringify({ provider: deep.provider, model: "deep" }));
+  const events = [];
+  const made = { faux, events, agentDir, runtime, provider: deep.provider };
+  made.newHost = async () => {
+    const host = new Host({ tell: (event) => events.push(event), agentDir, chatsDir: join(agentDir, "Chats"), runtime, tools: [] });
+    await host.refresh();
+    return host;
+  };
+  made.host = await made.newHost();
+  return made;
+}
+
+function lastStatus(events) {
+  const statuses = events.filter((event) => event.type === "status");
+  return statuses[statuses.length - 1];
+}
+
+test("the player picks how hard the model thinks, and the pick is kept", async () => {
+  const made = await thinkingHost();
+  try {
+    const heard = [];
+    const answer = (context, options) => {
+      heard.push(options.reasoning);
+      return fauxAssistantMessage([fauxText("ok")]);
+    };
+    made.faux.setResponses([answer, answer, answer, answer]);
+
+    // Each model says the levels it has; medium comes first.
+    let status = lastStatus(made.events);
+    assert.equal(status.thinking, "medium");
+    const deep = status.models.find((model) => model.id === "deep");
+    const plain = status.models.find((model) => model.id === "plain");
+    assert.ok(deep.thinking.includes("high"));
+    assert.ok(deep.thinking.includes("off"));
+    assert.ok(!deep.thinking.includes("max"));
+    assert.deepEqual(plain.thinking, ["off"]);
+
+    await made.host.send("One", "Play tab");
+    await made.host.pickThinking("high");
+    assert.equal(lastStatus(made.events).thinking, "high");
+    // The open chat thinks harder from its next message on.
+    await made.host.send("Two", "Play tab");
+    assert.equal(heard[0], "medium");
+    assert.equal(heard[1], "high");
+
+    // A level the model lacks is refused and changes nothing.
+    await made.host.pickThinking("max");
+    assert.match(made.events[made.events.length - 1].message, /Deep can't think at "max"/);
+    assert.equal(made.host.thinking, "high");
+
+    // A model that can't think shows off, and the pick comes back with the
+    // next model that can.
+    await made.host.pick(made.provider, "plain");
+    assert.equal(lastStatus(made.events).thinking, "off");
+    await made.host.pick(made.provider, "deep");
+    assert.equal(lastStatus(made.events).thinking, "high");
+    await made.host.send("Back", "Play tab");
+    assert.equal(heard[2], "high");
+
+    // The next start remembers it.
+    const again = await made.newHost();
+    assert.equal(again.thinking, "high");
+    assert.equal(lastStatus(made.events).thinking, "high");
+    await again.send("Three", "Play tab");
+    assert.equal(heard[3], "high");
+  } finally {
+    rmSync(made.agentDir, { recursive: true, force: true });
+  }
+});
+
+test("picking how hard it thinks needs a model first", async () => {
+  const agentDir = mkdtempSync(join(tmpdir(), "jello-agent-host-"));
+  try {
+    const runtime = await ModelRuntime.create({ authPath: join(agentDir, "auth.json"), modelsPath: null, refreshOnCreate: false });
+    await runtime.refresh({ allowNetwork: false });
+    const events = [];
+    const host = new Host({ tell: (event) => events.push(event), agentDir, chatsDir: join(agentDir, "Chats"), runtime, tools: [] });
+    await host.refresh();
+    assert.equal(lastStatus(events).thinking, null);
+    await host.pickThinking("high");
+    assert.equal(events[events.length - 1].message, "Pick a model before picking how hard it thinks.");
+  } finally {
+    rmSync(agentDir, { recursive: true, force: true });
+  }
+});
+
 test("signing in asks through the panel and opens only web pages", async () => {
   const made = await fakeHost([]);
   try {

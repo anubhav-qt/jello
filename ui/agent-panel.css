@@ -154,10 +154,23 @@
   border-color: rgba(var(--accent), 0.75);
   background: rgba(var(--accent), 0.12);
 }
+/* The model's name trims when the row is short; how hard it thinks never
+   does. */
 .agent-model-button {
+  display: flex;
+  gap: 5px;
+  min-width: 0;
   max-width: 190px;
+}
+.agent-model-name {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.agent-model-level {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .agent-models {
@@ -193,6 +206,23 @@
 }
 .agent-models button.is-picked {
   background: rgba(var(--accent), 0.12);
+}
+/* How hard the picked model thinks: a row of levels above the models. */
+.agent-thinking {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(var(--ink), 0.1);
+}
+.agent-thinking-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.agent-models .agent-thinking-levels button {
+  padding: 4px 7px;
 }
 .agent-models .agent-models-more {
   margin-top: 4px;

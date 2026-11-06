@@ -10,6 +10,56 @@ export interface ModelView {
   provider: string;
   id: string;
   name: string;
+  // The thinking levels it has, in pi's names, least first. A model that
+  // can't think has only "off".
+  thinking: string[];
+}
+
+// The words for each of pi's thinking levels.
+const THINKING_WORDS: Record<string, string> = {
+  off: "Off",
+  minimal: "Minimal",
+  low: "Low",
+  medium: "Medium",
+  high: "High",
+  xhigh: "Extra high",
+  max: "Max",
+};
+
+// The words for thinking level `level`, or the level itself when it is new.
+export function thinkingWord(level: string): string {
+  const word = THINKING_WORDS[level];
+  if (word === undefined) {
+    return level;
+  }
+  return word;
+}
+
+// Short words for the model button, which has little room.
+const SHORT_THINKING_WORDS: Record<string, string> = {
+  minimal: "Min",
+  medium: "Med",
+  xhigh: "XHigh",
+};
+
+// The short words for thinking level `level`, for the model button.
+export function shortThinkingWord(level: string): string {
+  const word = SHORT_THINKING_WORDS[level];
+  if (word === undefined) {
+    return thinkingWord(level);
+  }
+  return word;
+}
+
+// Whether `model` can think at all, so there is a level to pick.
+export function canThink(model: ModelView): boolean {
+  if (model.thinking.length > 1) {
+    return true;
+  }
+  if (model.thinking.length === 1 && model.thinking[0] !== "off") {
+    return true;
+  }
+  return false;
 }
 
 // A provider the player can sign in to: in the browser (with the button's

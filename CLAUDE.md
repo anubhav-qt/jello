@@ -23,7 +23,8 @@ only, no MIDI, so step 3 is dropped (0027). Later: vocals, learning, AI music.
   Alt Windows); Shift vibrato, Option glide (right Alt Windows), Space sustain
   pedal; F12 steps the wave in Sound. Left Cmd+1..9 picks or makes a track, +Return saves a
   section, +Delete removes the last; right Option jumps to the drums track.
-- Agent (0041, 0050): one agent, no jobs, in the rail (`ui/AgentPanel.svelte`);
+- Agent (0041, 0050): one agent, no jobs, in the rail (`ui/AgentPanel.svelte`),
+  model list with a thinking row (host `src-tauri/agent-host/host.mjs`);
   MCP tools in Rust (`tool_server.rs`, `tools.rs`, `listening.rs`); takes
   (`takes.rs`, right Cmd flips, Return keeps, Esc drops; `talk_key.rs` puts
   the app menu away while it is down), jam card (`jam.rs`),
