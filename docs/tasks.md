@@ -45,7 +45,7 @@
      chord, interval, sound), the jam partner's call and answer
      (`jam_partner.rs`, `RailPartner.svelte`).
    - Built 2026-11-06: the jam partner loops every call and answer so far
-     while the AI works, once past 8 bars. Driven in the app; not yet heard.
+     while the AI works, once past 8 bars. Driven in the app and heard (2026-11-06).
    - Next: the jam partner's groove that follows; the EQ and reference drills; the
      keyboard marking the next key in song practice. Lyrics and the
      reference card get mockups first.
