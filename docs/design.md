@@ -2671,7 +2671,9 @@ attachments stay underneath.
   answer (a note per line) plays on the live voices. Turns until 8 bars,
   then the click keeps going and answers come in on the next phrase
   line. Two silent calls, a missing agent or 30 s without an answer stop
-  it. Looping everything so far while it waits, and the groove, come next.
+  it. While it waits after 8 bars, every call and answer so far loops on
+  the phrase lines, picking up where the last wait left off (2026-11-06).
+  The groove comes next.
 - **Next:** lyrics and references (mockups first). The test pass is done
   (2026-11-04); the sound of drills and the partner is not yet heard.
   The Windows talk key is still open.

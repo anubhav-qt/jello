@@ -4,9 +4,10 @@
 // its answer, a note per line, plays on the picked track's live voices.
 // A model takes seconds, so at first the jam takes turns: the click stops
 // while the AI works, then counts in a bar and the answer plays. After 8
-// bars of call and answer the click keeps going instead, and the answer
-// comes in on the next phrase line. Looping everything so far while the AI
-// works, and the groove that follows, come next (docs/tasks.md).
+// bars of call and answer the click keeps going instead: every phrase so
+// far, calls and answers, loops while the AI works, and the answer comes
+// in on the next phrase line. The groove that follows comes next
+// (docs/tasks.md).
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
@@ -40,10 +41,18 @@ const EARLY_BEATS: f64 = 0.25;
 const LINE_MARGIN: Duration = Duration::from_millis(100);
 const TICK: Duration = Duration::from_millis(5);
 
-// A note of the answer, in beats from its start.
+// A note of a call or an answer, in beats from the phrase's start.
 #[derive(Clone, Debug, PartialEq)]
-pub struct AnswerNote {
+pub struct PhraseNote {
     pub note: u8,
+    pub start: f64,
+    pub hold: f64,
+}
+
+// A press of the call, in beats from the call's start.
+#[derive(Clone, Debug, PartialEq)]
+pub struct CallPress {
+    pub notes: Vec<u8>,
     pub start: f64,
     pub hold: f64,
 }
@@ -53,15 +62,14 @@ pub struct Partner {
     running: Arc<AtomicBool>,
     round: u64,
     // The round the answer is for, and its notes or why there are none.
-    answer: Option<(u64, Result<Vec<AnswerNote>, String>)>,
+    answer: Option<(u64, Result<Vec<PhraseNote>, String>)>,
 }
 
-// The call's presses in words, one per line, like "C4 E4 G4 at 0.5 for 1
-// beats", timed in beats from `first_beat_ms` on the composer's clock.
-// Presses outside the call's `beats` are left out; one still held is held
-// to the call's end.
-pub fn call_lines(presses: &[HeardPress], first_beat_ms: f64, ms_per_beat: f64, beats: f64) -> Vec<String> {
-    let mut lines = Vec::new();
+// The call's presses, timed in beats from `first_beat_ms` on the
+// composer's clock. Presses outside the call's `beats` are left out; one
+// still held is held to the call's end.
+pub fn call_presses(presses: &[HeardPress], first_beat_ms: f64, ms_per_beat: f64, beats: f64) -> Vec<CallPress> {
+    let mut call = Vec::new();
     for press in presses {
         if press.notes.is_empty() {
             continue;
@@ -75,13 +83,42 @@ pub fn call_lines(presses: &[HeardPress], first_beat_ms: f64, ms_per_beat: f64, 
         if let Some(held_ms) = press.held_ms {
             hold = hold.min(held_ms as f64 / ms_per_beat);
         }
+        call.push(CallPress { notes: press.notes.clone(), start, hold });
+    }
+    call
+}
+
+// The call in words, a press per line, like "C4 E4 G4 at 0.5 for 1 beats".
+pub fn call_lines(call: &[CallPress]) -> Vec<String> {
+    let mut lines = Vec::new();
+    for press in call {
         let mut names = Vec::new();
         for note in &press.notes {
             names.push(note_name(*note));
         }
-        lines.push(format!("{} at {} for {} beats", names.join(" "), quarter(start), quarter(hold)));
+        lines.push(format!("{} at {} for {} beats", names.join(" "), quarter(press.start), quarter(press.hold)));
     }
     lines
+}
+
+// The call as a phrase to loop, a note per note of each press.
+pub fn call_phrase(call: &[CallPress]) -> Vec<PhraseNote> {
+    let mut phrase = Vec::new();
+    for press in call {
+        for note in &press.notes {
+            phrase.push(PhraseNote { note: *note, start: press.start, hold: press.hold });
+        }
+    }
+    phrase
+}
+
+// The phrase the loop plays at its place `place`, counted on from the
+// first phrase and around again, or None with no phrase yet.
+pub fn looped_phrase(phrases: &[Vec<PhraseNote>], place: usize) -> Option<&Vec<PhraseNote>> {
+    if phrases.is_empty() {
+        return None;
+    }
+    Some(&phrases[place % phrases.len()])
 }
 
 // `beats` to the nearest quarter beat, without a trailing ".0".
@@ -107,7 +144,7 @@ pub fn call_message(lines: &[String], tempo: u32, key: &str) -> String {
 // start beat, beats held). Lines that aren't notes are left out, notes
 // starting outside `beats` too, and holds end by `beats`. Fails when no
 // note is left.
-pub fn answer_notes(text: &str, beats: f64) -> Result<Vec<AnswerNote>, String> {
+pub fn answer_notes(text: &str, beats: f64) -> Result<Vec<PhraseNote>, String> {
     let mut notes = Vec::new();
     for line in text.lines() {
         if notes.len() == MOST_ANSWER_NOTES {
@@ -133,7 +170,7 @@ pub fn answer_notes(text: &str, beats: f64) -> Result<Vec<AnswerNote>, String> {
             continue;
         }
         let hold = hold.min(beats - start);
-        notes.push(AnswerNote { note, start, hold });
+        notes.push(PhraseNote { note, start, hold });
     }
     if notes.is_empty() {
         return Err(String::from("the answer had no notes to play"));
@@ -182,7 +219,7 @@ fn wait_until(due: Instant, running: &AtomicBool) -> bool {
 
 // Plays `notes` from `at`, `ms_per_beat` a beat. False if stopped first;
 // every note still sounding is let go either way.
-fn play_answer(app: &AppHandle, notes: &[AnswerNote], at: Instant, ms_per_beat: f64, running: &AtomicBool) -> bool {
+fn play_phrase(app: &AppHandle, notes: &[PhraseNote], at: Instant, ms_per_beat: f64, running: &AtomicBool) -> bool {
     let mut events: Vec<(f64, bool, u8)> = Vec::new();
     for note in notes {
         events.push((note.start * ms_per_beat, true, note.note));
@@ -225,24 +262,31 @@ fn stop_click(app: &AppHandle) {
     app.state::<Mutex<Engine>>().lock().unwrap().stop_click();
 }
 
-// Waits for round `round`'s answer. Err says why there is none.
-fn wait_for_answer(app: &AppHandle, round: u64, running: &AtomicBool) -> Result<Vec<AnswerNote>, String> {
+// Round `round`'s answer if it has come, taken so it is used once.
+fn take_answer(app: &AppHandle, round: u64) -> Option<Result<Vec<PhraseNote>, String>> {
+    let partner = app.state::<Mutex<Partner>>();
+    let mut partner = partner.lock().unwrap();
+    let ready = match &partner.answer {
+        Some((answered, _)) => *answered == round,
+        None => false,
+    };
+    if !ready {
+        return None;
+    }
+    let (_, answer) = partner.answer.take().unwrap();
+    Some(answer)
+}
+
+// Waits for round `round`'s answer. Err says why there is none, or is
+// empty for Stop.
+fn wait_for_answer(app: &AppHandle, round: u64, running: &AtomicBool) -> Result<Vec<PhraseNote>, String> {
     let asked = Instant::now();
     loop {
         if !running.load(Ordering::SeqCst) {
             return Err(String::new());
         }
-        {
-            let partner = app.state::<Mutex<Partner>>();
-            let mut partner = partner.lock().unwrap();
-            let ready = match &partner.answer {
-                Some((answered, _)) => *answered == round,
-                None => false,
-            };
-            if ready {
-                let (_, answer) = partner.answer.take().unwrap();
-                return answer;
-            }
+        if let Some(answer) = take_answer(app, round) {
+            return answer;
         }
         if asked.elapsed() >= ANSWER_WAIT {
             return Err(String::from("the AI took too long to answer"));
@@ -251,14 +295,42 @@ fn wait_for_answer(app: &AppHandle, round: u64, running: &AtomicBool) -> Result<
     }
 }
 
-// The first phrase line, `length` apart from `from`, at least LINE_MARGIN
-// after `now`, so an answer ready just before a line waits for the next.
-fn next_line(from: Instant, length: Duration, now: Instant) -> Instant {
-    let mut line = from;
-    while line < now + LINE_MARGIN {
+// Loops `phrases` from loop place `place` on, a phrase per phrase line
+// from `first_line`, until round `round`'s answer comes. Each line looks
+// for it LINE_MARGIN early, and the answer comes in on that line; `place`
+// moves on with each phrase, so the next wait carries on from there.
+// Returns the answer and its line, or why there is none (empty for Stop).
+fn loop_until_answer(
+    app: &AppHandle,
+    phrases: &[Vec<PhraseNote>],
+    place: &mut usize,
+    first_line: Instant,
+    timing: (Duration, f64),
+    round: u64,
+    running: &AtomicBool,
+) -> Result<(Vec<PhraseNote>, Instant), String> {
+    let (length, ms_per_beat) = timing;
+    let asked = Instant::now();
+    let mut line = first_line;
+    loop {
+        if !wait_until(line - LINE_MARGIN, running) {
+            return Err(String::new());
+        }
+        if let Some(answer) = take_answer(app, round) {
+            let notes = answer?;
+            return Ok((notes, line));
+        }
+        if asked.elapsed() >= ANSWER_WAIT {
+            return Err(String::from("the AI took too long to answer"));
+        }
+        if let Some(phrase) = looped_phrase(phrases, *place) {
+            if !play_phrase(app, phrase, line, ms_per_beat, running) {
+                return Err(String::new());
+            }
+            *place += 1;
+        }
         line += length;
     }
-    line
 }
 
 // Rounds of call and answer until Stop or a problem. Returns what ended it,
@@ -272,6 +344,9 @@ fn run(app: &AppHandle, running: &AtomicBool) -> String {
     let mut bars_played = 0.0;
     let mut silent = 0;
     let mut looping = false;
+    // Every call and answer so far, in order, and where the loop is in them.
+    let mut phrases: Vec<Vec<PhraseNote>> = Vec::new();
+    let mut loop_place = 0;
 
     say(app, "count_in", "", looping);
     let mut call_at = start_click(app) + bar;
@@ -285,19 +360,19 @@ fn run(app: &AppHandle, running: &AtomicBool) -> String {
         if !wait_until(call_end, running) {
             return String::new();
         }
-        let (lines, key) = {
+        let (call, key) = {
             let composer = app.state::<Mutex<Composer>>();
             let composer = composer.lock().unwrap();
             let first_beat_ms = composer.session_ms(call_at) as f64;
             let presses = composer.presses_from(first_press);
-            let lines = call_lines(&presses, first_beat_ms, ms_per_beat, call_beats);
+            let call = call_presses(&presses, first_beat_ms, ms_per_beat, call_beats);
             let key = match composer.key() {
                 Some(key) => key_name(key),
                 None => String::from("no set key"),
             };
-            (lines, key)
+            (call, key)
         };
-        if lines.is_empty() {
+        if call.is_empty() {
             silent += 1;
             if silent >= MOST_SILENT_CALLS {
                 return String::from("No call heard, so the partner stopped.");
@@ -306,6 +381,8 @@ fn run(app: &AppHandle, running: &AtomicBool) -> String {
             continue;
         }
         silent = 0;
+        let lines = call_lines(&call);
+        phrases.push(call_phrase(&call));
 
         if !looping {
             stop_click(app);
@@ -322,24 +399,33 @@ fn run(app: &AppHandle, running: &AtomicBool) -> String {
         if !agent::tell_host_if_running(app, message) {
             return String::from("The agent isn't running: open the rail and sign in.");
         }
-        let notes = match wait_for_answer(app, round, running) {
-            Ok(notes) => notes,
-            Err(why) => return why,
-        };
-
-        let answer_at = if looping {
-            next_line(call_end, call_length, Instant::now())
+        let notes;
+        let answer_at;
+        if looping {
+            let timing = (call_length, ms_per_beat);
+            match loop_until_answer(app, &phrases, &mut loop_place, call_end, timing, round, running) {
+                Ok((answer, line)) => {
+                    notes = answer;
+                    answer_at = line;
+                }
+                Err(why) => return why,
+            }
         } else {
+            match wait_for_answer(app, round, running) {
+                Ok(answer) => notes = answer,
+                Err(why) => return why,
+            }
             say(app, "count_in", "", looping);
-            start_click(app) + bar
-        };
+            answer_at = start_click(app) + bar;
+        }
         if !wait_until(answer_at, running) {
             return String::new();
         }
         say(app, "answer", "", looping);
-        if !play_answer(app, &notes, answer_at, ms_per_beat, running) {
+        if !play_phrase(app, &notes, answer_at, ms_per_beat, running) {
             return String::new();
         }
+        phrases.push(notes);
         bars_played += CALL_BARS * 2.0;
         if bars_played >= BARS_UNTIL_LOOPING {
             looping = true;
@@ -395,12 +481,14 @@ mod tests {
             press(&[74], 14_000, Some(100)),
             press(&[50], 9_000, Some(100)),
         ];
-        let lines = call_lines(&presses, 10_000.0, 500.0, 8.0);
+        let lines = call_lines(&call_presses(&presses, 10_000.0, 500.0, 8.0));
         assert_eq!(lines, vec!["C4 at 0 for 1 beats", "C4 E4 G4 at 1.5 for 2 beats", "C5 at 7 for 1 beats"]);
         let off_the_beat = [press(&[60], 10_125, Some(375))];
-        assert_eq!(call_lines(&off_the_beat, 10_000.0, 500.0, 8.0), vec!["C4 at 0.25 for 0.75 beats"]);
+        let lines = call_lines(&call_presses(&off_the_beat, 10_000.0, 500.0, 8.0));
+        assert_eq!(lines, vec!["C4 at 0.25 for 0.75 beats"]);
         let past_the_end = [press(&[72], 13_000, Some(3000))];
-        assert_eq!(call_lines(&past_the_end, 10_000.0, 500.0, 8.0), vec!["C5 at 6 for 2 beats"]);
+        let lines = call_lines(&call_presses(&past_the_end, 10_000.0, 500.0, 8.0));
+        assert_eq!(lines, vec!["C5 at 6 for 2 beats"]);
     }
 
     #[test]
@@ -416,25 +504,40 @@ mod tests {
         assert_eq!(
             notes,
             vec![
-                AnswerNote { note: 64, start: 0.0, hold: 1.0 },
-                AnswerNote { note: 67, start: 1.0, hold: 0.5 },
-                AnswerNote { note: 72, start: 6.0, hold: 2.0 },
+                PhraseNote { note: 64, start: 0.0, hold: 1.0 },
+                PhraseNote { note: 67, start: 1.0, hold: 0.5 },
+                PhraseNote { note: 72, start: 6.0, hold: 2.0 },
             ]
         );
         assert!(answer_notes("I can't play that.", 8.0).is_err());
     }
 
     #[test]
-    fn a_looping_answer_comes_in_on_the_next_phrase_line() {
-        let start = Instant::now();
-        let length = Duration::from_secs(4);
-        // Ready 1 s after the call ended: the next line.
-        assert_eq!(next_line(start, length, start + Duration::from_secs(1)), start + length);
-        // Ready just before a line: too close, so the next.
-        let close = start + length - Duration::from_millis(50);
-        assert_eq!(next_line(start, length, close), start + length * 2);
-        // Ready before the call even ended: the call's end.
-        assert_eq!(next_line(start, length, start - Duration::from_secs(1)), start);
+    fn a_call_loops_as_a_note_per_note_of_each_press() {
+        let call = [
+            CallPress { notes: vec![60, 64], start: 0.0, hold: 1.0 },
+            CallPress { notes: vec![67], start: 1.5, hold: 0.5 },
+        ];
+        assert_eq!(
+            call_phrase(&call),
+            vec![
+                PhraseNote { note: 60, start: 0.0, hold: 1.0 },
+                PhraseNote { note: 64, start: 0.0, hold: 1.0 },
+                PhraseNote { note: 67, start: 1.5, hold: 0.5 },
+            ]
+        );
+    }
+
+    #[test]
+    fn the_loop_goes_through_every_phrase_and_around_again() {
+        let phrase = |note: u8| vec![PhraseNote { note, start: 0.0, hold: 1.0 }];
+        let phrases = vec![phrase(60), phrase(62), phrase(64)];
+        let mut heard = Vec::new();
+        for place in 0..7 {
+            heard.push(looped_phrase(&phrases, place).unwrap()[0].note);
+        }
+        assert_eq!(heard, vec![60, 62, 64, 60, 62, 64, 60]);
+        assert_eq!(looped_phrase(&[], 3), None);
     }
 
     #[test]

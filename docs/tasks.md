@@ -44,8 +44,9 @@
      taste drills (`drills.rs`, `RailDrill.svelte`, while Learn is on:
      chord, interval, sound), the jam partner's call and answer
      (`jam_partner.rs`, `RailPartner.svelte`).
-   - Next: the jam partner looping everything so far while the AI works,
-     and the groove that follows; the EQ and reference drills; the
+   - Built 2026-11-06: the jam partner loops every call and answer so far
+     while the AI works, once past 8 bars. Driven in the app; not yet heard.
+   - Next: the jam partner's groove that follows; the EQ and reference drills; the
      keyboard marking the next key in song practice. Lyrics and the
      reference card get mockups first.
    - Right Cmd puts the app menu away while down (`talk_key.rs`), so

@@ -1,8 +1,8 @@
 <!-- The jam partner in the rail (docs/design.md#ai-and-learning-rethought-2026-11-03):
      Start counts in a bar, then the player plays a 2 bar call and the AI
-     answers it (src-tauri/src/jam_partner.rs). One line says whose turn it
-     is; Stop ends it at once. When the card goes away (Chats, Memory, the
-     rail closing) the partner stops too, so its Stop is never out of reach. -->
+     answers it (src-tauri/src/jam_partner.rs). After 8 bars the jam so far
+     loops while the AI thinks. One line says whose turn it is; Stop ends
+     it at once. When the card goes away (Chats, Memory, the rail closing) the partner stops too, so its Stop is never out of reach. -->
 <script lang="ts">
   import { onDestroy, onMount } from "svelte";
   import { invoke } from "@tauri-apps/api/core";
@@ -57,11 +57,10 @@
   });
 
   function stateWords(): string {
-    const words = STATE_WORDS[phase] ?? "";
     if (phase === "thinking" && looping) {
-      return `${words}, the beat goes on`;
+      return "Looping the jam while it thinks";
     }
-    return words;
+    return STATE_WORDS[phase] ?? "";
   }
 
   async function start() {
