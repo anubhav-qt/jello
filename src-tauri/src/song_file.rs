@@ -50,6 +50,7 @@ use crate::sound_file::{
 };
 use crate::scales::Scale;
 use crate::sound_profile::SoundProfile;
+use crate::vocal_track::{SongVocal, read_vocal, write_vocal};
 
 // The most notes a loop holds, in all its layers (`JELLO_LOOP_MAX_NOTES` in
 // engine/include/jello_engine.h).
@@ -115,6 +116,8 @@ pub struct Song {
     pub mix: Mix,
     // Whether Learn is on and which stages are done (src/path.rs).
     pub path: SongPath,
+    // The vocal track and its takes (src/vocal_track.rs), if there is one.
+    pub vocal: Option<SongVocal>,
 }
 
 // A chord of the song and how long it was held.
@@ -227,6 +230,7 @@ impl Song {
             arrangement: Vec::new(),
             mix: Mix::new(1),
             path: SongPath::default(),
+            vocal: None,
         }
     }
 
@@ -412,6 +416,9 @@ pub fn text_of(song: &Song) -> String {
     if let Some(looped) = &song.looped {
         start_group(&mut text, "[loop]");
         write_number(&mut text, "bars", looped.bars);
+    }
+    if let Some(vocal) = &song.vocal {
+        write_vocal(&mut text, vocal);
     }
 
     for (number, track) in song.tracks.iter().enumerate() {
@@ -812,6 +819,12 @@ pub fn song_of(text: &str, new_song: &SoundProfile) -> Result<Song, String> {
         }
     }
     song.arrangement = read_arrangement(&table, &song.sections);
+    let is_instrument = |track: usize| match song.tracks.get(track) {
+        Some(found) => found.drums.is_none(),
+        None => false,
+    };
+    let has_section = |name: &str| song.sections.iter().any(|section| section.name == name);
+    song.vocal = read_vocal(&table, is_instrument, has_section);
     Ok(song)
 }
 
@@ -1297,7 +1310,22 @@ mod tests {
                 learn: true,
                 done: vec![String::from("idea"), String::from("chords")],
             },
+            vocal: Some(full_vocal()),
         }
+    }
+
+    // The lead sings: a kept take and a raw one on the verse.
+    fn full_vocal() -> SongVocal {
+        let mut vocal = SongVocal::new(0);
+        vocal.add_take(1, "Verse \"one\"").unwrap();
+        vocal.add_take(2, "Verse \"one\"").unwrap();
+        let raw = crate::engine::TakeSound {
+            strength: 0.0,
+            speed_ms: 0.0,
+            raw: true,
+        };
+        vocal.set_take_sound(2, Some(raw)).unwrap();
+        vocal
     }
 
     // Two tracks' mix: the lead panned left, sending to a reverb bus, with
@@ -1489,6 +1517,7 @@ pads = [
             arrangement: Vec::new(),
             mix: Mix::new(1),
             path: SongPath::default(),
+            vocal: None,
         };
         assert_eq!(song, new_song);
         assert_eq!(song, Song::new(&SoundProfile::new()));

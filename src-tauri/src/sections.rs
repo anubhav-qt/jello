@@ -7,6 +7,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::arrange;
+use crate::vocal_session;
 use crate::automation::part_at;
 use crate::compose::Composer;
 use crate::harmony::{Key, key_name};
@@ -501,6 +502,10 @@ pub fn catch_up(composer: &mut Composer, engine: &mut Engine) {
 // Makes `edit` to the song's sections in `composer`, and on `engine` for
 // the ones that play. A failed edit changes nothing.
 pub fn edit(composer: &mut Composer, engine: &mut Engine, edit: SectionEdit) -> Result<(), String> {
+    // The section sung might change, so its takes so far are kept first.
+    if let Err(problem) = vocal_session::finish(composer, engine) {
+        composer.set_vocal_problem(Some(problem));
+    }
     catch_up(composer, engine);
     match edit {
         SectionEdit::Save => {
@@ -523,7 +528,13 @@ pub fn edit(composer: &mut Composer, engine: &mut Engine, edit: SectionEdit) -> 
             open(composer, engine, section)?;
         }
         SectionEdit::Rename { section, name } => {
+            let index = index_of(section, composer.sections().len(), "section")?;
+            let before = composer.sections()[index].name.clone();
             composer.sections_mut().rename(section, &name)?;
+            let after = composer.sections()[index].name.clone();
+            if let Some(vocal) = composer.vocal_mut() {
+                vocal.rename_section(&before, &after);
+            }
         }
         SectionEdit::Bars { section, bars } => {
             composer.sections_mut().set_bars(section, bars)?;
@@ -577,7 +588,30 @@ pub fn edit(composer: &mut Composer, engine: &mut Engine, edit: SectionEdit) -> 
             arrange::stop(composer, engine);
         }
     }
+    forget_takes_of_gone_sections(composer, engine);
     Ok(())
+}
+
+// A section no longer in the song takes its vocal takes with it. Their
+// files stay in the song's Vocals folder.
+fn forget_takes_of_gone_sections(composer: &mut Composer, engine: &mut Engine) {
+    let mut names = Vec::new();
+    for section in composer.sections() {
+        names.push(section.name.clone());
+    }
+    let Some(vocal) = composer.vocal_mut() else {
+        return;
+    };
+    let mut gone = Vec::new();
+    for take in &vocal.takes {
+        if !names.contains(&take.section) && !gone.contains(&take.section) {
+            gone.push(take.section.clone());
+        }
+    }
+    for section in gone {
+        vocal.forget_section(&section);
+    }
+    vocal_session::forget_unkept(composer, engine, None);
 }
 
 // Turns section `number`'s layers on in the looper and every other layer
@@ -1107,6 +1141,48 @@ mod tests {
         open_song_loop(&mut engine, 120, Some(&looped)).unwrap();
         engine.render(512);
         (composer, engine)
+    }
+
+    #[test]
+    fn vocal_takes_follow_a_renamed_section_and_go_with_a_removed_one() {
+        let (mut composer, mut engine) = playing();
+        edit(&mut composer, &mut engine, SectionEdit::Save).unwrap();
+        edit(&mut composer, &mut engine, SectionEdit::Save).unwrap();
+        let mut vocal = crate::vocal_track::SongVocal::new(0);
+        vocal.add_take(1, "Section 1").unwrap();
+        vocal.add_take(2, "Section 2").unwrap();
+        composer.set_vocal(Some(vocal));
+
+        let rename = SectionEdit::Rename {
+            section: 1,
+            name: String::from(" Verse "),
+        };
+        edit(&mut composer, &mut engine, rename).unwrap();
+        let vocal = composer.vocal().unwrap();
+        assert_eq!(vocal.kept_take("Verse").unwrap().number, 1);
+
+        // A refused rename changes nothing.
+        let refused = SectionEdit::Rename {
+            section: 2,
+            name: String::from("Verse"),
+        };
+        assert!(edit(&mut composer, &mut engine, refused).is_err());
+        assert_eq!(composer.vocal().unwrap().takes.len(), 2);
+
+        edit(&mut composer, &mut engine, SectionEdit::RemoveLast).unwrap();
+        let vocal = composer.vocal().unwrap();
+        assert_eq!(vocal.takes.len(), 1);
+        assert_eq!(vocal.takes[0].section, "Verse");
+    }
+
+    #[test]
+    fn removing_the_vocal_track_leaves_none_and_a_later_one_moves_down() {
+        let (mut composer, mut engine) = playing();
+        composer.set_vocal(Some(crate::vocal_track::SongVocal::new(2)));
+        composer.forget_track(&mut engine, 0);
+        assert_eq!(composer.vocal().unwrap().track, 1);
+        composer.forget_track(&mut engine, 1);
+        assert_eq!(composer.vocal(), None);
     }
 
     #[test]

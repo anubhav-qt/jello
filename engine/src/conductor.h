@@ -15,6 +15,7 @@
 #include "song_player.h"
 #include "synth.h"
 #include "tracks.h"
+#include "vocal_lane.h"
 
 // What the looper is doing, for the screen.
 struct LooperStatus {
@@ -262,6 +263,54 @@ public:
     // thread that sends the messages may ask.
     std::uint64_t song_position() const;
 
+    // The vocal track (docs/design.md#vocals-in-the-engine-approved-and-built-2026-11-06).
+    // How many takes can be kept at once.
+    static constexpr int most_takes = 64;
+
+    // What the mic hears for the vocal lane, and the raw voice it records.
+    CaptureRing& live_ring();
+    CaptureRing& sung_ring();
+
+    // These only put a message in the mailbox, like the others. Track -1
+    // means no vocal track. Recording and takes are timed.
+    void set_vocal_track(int track);
+    void set_vocal_listening(bool listening);
+    void set_live_autotune(float strength, float speed_ms);
+    void set_vocal_hear_raw(bool raw);
+    void set_vocal_heard(bool heard);
+    void set_vocal_scale(int notes);
+    void set_guide_level(float level);
+    void start_vocal_recording();  // timed
+    void stop_vocal_recording();   // timed
+    void play_take(int take, std::int64_t from, const TakeSound& sound);  // timed
+    void stop_take();              // timed
+    void start_line_up();
+
+    // Puts take number `take`, from 0 to most_takes - 1, where the audio
+    // thread finds it, or takes it away with nullptr. Only the sending
+    // thread may call it.
+    void put_take(int take, const Take* stored);
+
+    // How many chunks the audio thread has rendered. A take taken away
+    // with put_take is free to go once this has moved on by two and the
+    // lane no longer plays it.
+    std::uint64_t chunks_rendered() const;
+
+    // The engine's sample count as of the last chunk.
+    std::uint64_t samples_played() const;
+
+    // What the vocal lane published (VocalLane).
+    std::int64_t vocal_recording_from() const;
+    float vocal_heard_hz() const;
+    float vocal_tuned_hz() const;
+    int take_in_use() const;
+    // Whether the newest line-up has kept all it listens for, what it kept
+    // (0 samples until then) and the sweep it plays, copied into `out`.
+    bool line_up_done() const;
+    int read_line_up(float* out, int most) const;
+    int line_up_sound(float* out, int most) const;
+    int vocal_latency() const;
+
     // Fills `frames` frames of stereo (left, right, left, ...), every sample
     // between -1.0 and 1.0, and acts on every waiting message on the first
     // of them. Runs on the audio thread, so it never locks, allocates or
@@ -274,6 +323,8 @@ private:
     void send(const Event& event);
     // Sends now, counting the message as lost if the mailbox is full.
     bool send_counted(const Event& event);
+    // Copies up to `most` of `from` into `out` and says how many.
+    static int copy_out(const std::vector<float>& from, float* out, int most);
 
     // Acts on every message waiting in the mailbox, oldest first.
     void take_messages();
@@ -409,4 +460,18 @@ private:
     std::atomic<float> shown_true_peak_{0.0f};
     std::atomic<float> shown_most_limiter_reduction_{0.0f};
     std::atomic<float> shown_short_term_lufs_{OutputMeter::lowest_lufs};
+
+    // The vocal lane and its rings, and the takes it can find by number.
+    CaptureRing live_ring_;
+    CaptureRing sung_ring_;
+    VocalLane vocal_lane_;
+    int vocal_track_ = -1;
+    std::array<std::atomic<const Take*>, most_takes> take_table_{};
+    std::atomic<std::uint64_t> chunks_rendered_{0};
+    std::atomic<std::uint64_t> samples_played_{0};
+
+    // Line-ups asked for (only the sending thread uses it) and started by
+    // the audio thread, so a new one reads as waiting until it starts.
+    std::uint64_t line_ups_sent_ = 0;
+    std::atomic<std::uint64_t> line_ups_started_{0};
 };

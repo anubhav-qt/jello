@@ -179,7 +179,30 @@ public:
     // How many notes can sound at once.
     static constexpr int voice_count = 64;
 
+    // The newest note still held, in Hz at the song's tuning, or 0 when
+    // none is: the melody the vocal lane bends a voice toward
+    // (vocal_lane.h). Drum pads and the vibrato, glide and pedal keys are
+    // not notes here.
+    float melody_hz() const;
+
+    // A4's pitch in Hz, as set_tuning last set it.
+    float tuning() const;
+
 private:
+    // Every note held now, oldest first, for melody_hz. More than this many
+    // and the oldest is forgotten.
+    struct HeldNote {
+        int note = 0;
+        Source source = Source::live;
+        int layer = 0;
+    };
+    static constexpr int most_held = 16;
+    std::array<HeldNote, most_held> held_{};
+    int held_count_ = 0;
+    void remember_held(int note, Source source, int layer);
+    void forget_held(int note, Source source, int layer);
+    void forget_held_of(Source source);
+
     Amp amp_;
 
     // How many notes a bent voice remembers it took over, still held.

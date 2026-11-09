@@ -1,7 +1,12 @@
 // A safe Rust wrapper around the C++ engine's C API
 // (engine/include/jello_engine.h). The rest of the Rust core only uses this.
 
+mod vocals;
+
+pub use vocals::{AUTOTUNE_SLOWEST_MS, LineUp, TakeSound};
+
 use std::ffi::{CStr, c_char, c_int};
+
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 

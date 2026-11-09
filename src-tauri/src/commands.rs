@@ -1896,8 +1896,9 @@ pub fn pick_key(
     let now = Instant::now();
     let mut key_map = key_map.lock().unwrap();
     let mut composer = composer.lock().unwrap();
-    let engine = engine.lock().unwrap();
+    let mut engine = engine.lock().unwrap();
     composer.pick_key(Key { tonic, mode });
+    composer.send_vocal_scale(&mut engine);
     key_map.follow(composer.keys_now());
     Ok(composer.view(&key_map, engine.song_place(), now))
 }
@@ -2020,7 +2021,13 @@ pub fn stop_song(
 // The top bar's Render WAV: renders the song to Music/Jello/Renders and
 // returns where it went (docs/design.md#tracks-and-sections).
 #[tauri::command]
-pub fn render_wav(app: AppHandle, composer: State<'_, Mutex<Composer>>, engine: State<'_, Mutex<Engine>>) -> Result<String, String> {
+pub fn render_wav(
+    app: AppHandle,
+    open: State<'_, Mutex<OpenSong>>,
+    composer: State<'_, Mutex<Composer>>,
+    engine: State<'_, Mutex<Engine>>,
+) -> Result<String, String> {
+    let takes_folder = open.lock().unwrap().vocals_folder();
     let song = {
         let composer = composer.lock().unwrap();
         let mut engine = engine.lock().unwrap();
@@ -2029,15 +2036,20 @@ pub fn render_wav(app: AppHandle, composer: State<'_, Mutex<Composer>>, engine: 
     let folder = renders_folder(&app)?;
     let since_1970 = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH);
     let stamp = since_1970.map_err(|error| error.to_string())?.as_millis();
-    let path = render_song(&song, &folder, stamp)?;
+    let path = render_song(&song, takes_folder.as_deref(), &folder, stamp)?;
     Ok(path.display().to_string())
 }
 
 // Renders `song` into `folder`, stamped with `stamp`: its sections in order
 // when it has some, otherwise one cycle of its loop. Returns the file.
-fn render_song(song: &crate::song_file::Song, folder: &Path, stamp: u128) -> Result<PathBuf, String> {
+fn render_song(
+    song: &crate::song_file::Song,
+    takes_folder: Option<&Path>,
+    folder: &Path,
+    stamp: u128,
+) -> Result<PathBuf, String> {
     if !song.arrangement.is_empty() {
-        let (samples, sample_rate) = arrange::render(song)?;
+        let (samples, sample_rate) = arrange::render(song, takes_folder)?;
         fs::create_dir_all(folder).map_err(|error| error.to_string())?;
         let path = folder.join(format!("Jello-song-{stamp}.wav"));
         write_wav(&path, &samples, sample_rate)?;
@@ -3047,7 +3059,7 @@ mod tests {
         let folder = presets::test_folder("render-nothing");
         let mut engine = Engine::new().unwrap();
         let song = crate::song_session::song_now(&Composer::new(), &mut engine);
-        let rendered = render_song(&song, &folder, 7);
+        let rendered = render_song(&song, None, &folder, 7);
         assert_eq!(rendered, Err(String::from("record a loop or save a section first")));
         assert!(files_in(&folder).is_empty());
     }
@@ -3057,7 +3069,7 @@ mod tests {
         let folder = presets::test_folder("render-loop");
         let mut engine = engine_with_layers(2);
         let song = crate::song_session::song_now(&Composer::new(), &mut engine);
-        let path = render_song(&song, &folder, 7).unwrap();
+        let path = render_song(&song, None, &folder, 7).unwrap();
         assert_eq!(files_in(&folder), vec![String::from("Jello-loop-7.wav")]);
         let reader = hound::WavReader::open(&path).unwrap();
         // One bar at 120 BPM is 2 seconds.
@@ -3073,7 +3085,7 @@ mod tests {
         sections::edit(&mut composer, &mut engine, SectionEdit::Save).unwrap();
         sections::edit(&mut composer, &mut engine, SectionEdit::UseAgain { place: 1 }).unwrap();
         let song = crate::song_session::song_now(&composer, &mut engine);
-        let path = render_song(&song, &folder, 7).unwrap();
+        let path = render_song(&song, None, &folder, 7).unwrap();
         assert_eq!(files_in(&folder), vec![String::from("Jello-song-7.wav")]);
         let reader = hound::WavReader::open(&path).unwrap();
         // Two uses of a one-bar section, then the sound's tail.

@@ -29,7 +29,12 @@ Conductor::Conductor(int sample_rate)
       clock_(sample_rate),
       click_(sample_rate),
       looper_(loop_changes_),
-      sequencer_(timed_events_) {
+      sequencer_(timed_events_),
+      vocal_lane_(sample_rate, live_ring_, sung_ring_) {
+    for (std::atomic<const Take*>& slot : take_table_) {
+        slot.store(nullptr);
+    }
+    mixer_.set_vocal_lane(&vocal_lane_);
     count_beats_while_stopped();
 }
 
@@ -312,6 +317,150 @@ void Conductor::set_drum_pad(int track, int pad, const DrumPad& settings) {
     event.index = pad;
     event.pad = settings;
     send(event);
+}
+
+CaptureRing& Conductor::live_ring() {
+    return live_ring_;
+}
+
+CaptureRing& Conductor::sung_ring() {
+    return sung_ring_;
+}
+
+void Conductor::set_vocal_track(int track) {
+    Event event{EventType::set_vocal_track, 0, 0};
+    event.value = track;
+    send_counted(event);
+}
+
+void Conductor::set_vocal_listening(bool listening) {
+    Event event{EventType::set_vocal_listening, 0, 0};
+    event.on = listening;
+    send_counted(event);
+}
+
+void Conductor::set_live_autotune(float strength, float speed_ms) {
+    Event event{EventType::set_live_autotune, 0, 0};
+    event.strength = strength;
+    event.speed_ms = speed_ms;
+    send_counted(event);
+}
+
+void Conductor::set_vocal_hear_raw(bool raw) {
+    Event event{EventType::set_vocal_hear_raw, 0, 0};
+    event.on = raw;
+    send_counted(event);
+}
+
+void Conductor::set_vocal_heard(bool heard) {
+    Event event{EventType::set_vocal_heard, 0, 0};
+    event.on = heard;
+    send_counted(event);
+}
+
+void Conductor::set_vocal_scale(int notes) {
+    Event event{EventType::set_vocal_scale, 0, 0};
+    event.value = notes;
+    send_counted(event);
+}
+
+void Conductor::set_guide_level(float level) {
+    Event event{EventType::set_guide_level, 0, 0};
+    event.number = level;
+    send(event);
+}
+
+void Conductor::start_vocal_recording() {
+    send(Event{EventType::start_vocal_recording, 0, 0});
+}
+
+void Conductor::stop_vocal_recording() {
+    send(Event{EventType::stop_vocal_recording, 0, 0});
+}
+
+void Conductor::play_take(int take, std::int64_t from, const TakeSound& sound) {
+    Event event{EventType::play_take, 0, 0};
+    event.take = take;
+    event.from = from;
+    event.strength = sound.strength;
+    event.speed_ms = sound.speed_ms;
+    event.on = sound.raw;
+    send(event);
+}
+
+void Conductor::stop_take() {
+    send(Event{EventType::stop_take, 0, 0});
+}
+
+void Conductor::start_line_up() {
+    bool sent = send_counted(Event{EventType::start_line_up, 0, 0});
+    if (sent) {
+        line_ups_sent_ += 1;
+    }
+}
+
+void Conductor::put_take(int take, const Take* stored) {
+    take_table_[static_cast<std::size_t>(take)].store(stored);
+}
+
+std::uint64_t Conductor::chunks_rendered() const {
+    return chunks_rendered_.load();
+}
+
+std::uint64_t Conductor::samples_played() const {
+    return samples_played_.load();
+}
+
+std::int64_t Conductor::vocal_recording_from() const {
+    return vocal_lane_.recording_from();
+}
+
+float Conductor::vocal_heard_hz() const {
+    return vocal_lane_.heard_hz();
+}
+
+float Conductor::vocal_tuned_hz() const {
+    return vocal_lane_.tuned_hz();
+}
+
+int Conductor::take_in_use() const {
+    return vocal_lane_.take_in_use();
+}
+
+bool Conductor::line_up_done() const {
+    // The audio thread counts a line-up after starting it, so reading the
+    // count first means the state read after it is at least as new.
+    std::uint64_t started = line_ups_started_.load();
+    if (started != line_ups_sent_) {
+        return false;
+    }
+    return vocal_lane_.line_up_done();
+}
+
+int Conductor::read_line_up(float* out, int most) const {
+    if (!line_up_done()) {
+        return 0;
+    }
+    return copy_out(vocal_lane_.line_up_heard(), out, most);
+}
+
+int Conductor::line_up_sound(float* out, int most) const {
+    return copy_out(vocal_lane_.line_up_sound(), out, most);
+}
+
+int Conductor::copy_out(const std::vector<float>& from, float* out, int most) {
+    int count = static_cast<int>(from.size());
+    if (most < count) {
+        count = most;
+    }
+    for (int i = 0; i < count; i++) {
+        out[i] = from[static_cast<std::size_t>(i)];
+    }
+    return count;
+}
+
+int Conductor::vocal_latency() const {
+    return vocal_lane_.latency();
 }
 
 void Conductor::set_track_volume(int track, float volume) {
@@ -707,6 +856,8 @@ void Conductor::render(float* out, int frames) {
     publish_song_position();
     publish_sequence_position();
     publish_sets_in_use();
+    samples_played_.store(clock_.now());
+    chunks_rendered_.store(chunks_rendered_.load() + 1);
 }
 
 void Conductor::take_messages() {
@@ -804,6 +955,9 @@ void Conductor::handle(const Event& event) {
         synth.set_key_tracking(event.key_tracking);
     } else if (event.type == EventType::set_tuning) {
         synth.set_tuning(event.a4_hz);
+        if (event.track == vocal_track_) {
+            vocal_lane_.set_tuning(event.a4_hz);
+        }
     } else if (event.type == EventType::set_lfo) {
         synth.set_lfo(event.index, event.lfo);
     } else if (event.type == EventType::set_connection) {
@@ -897,6 +1051,45 @@ void Conductor::handle(const Event& event) {
     } else if (event.type == EventType::add_song_chord) {
         song_player_.add(event.chord);
         song_messages_handled_ += 1;
+    } else if (event.type == EventType::set_vocal_track) {
+        vocal_track_ = event.value;
+        mixer_.set_vocal_track(event.value);
+        if (event.value >= 0) {
+            vocal_lane_.set_tuning(tracks_.synth(event.value).tuning());
+        }
+    } else if (event.type == EventType::set_vocal_listening) {
+        vocal_lane_.set_listening(event.on);
+    } else if (event.type == EventType::set_live_autotune) {
+        vocal_lane_.set_autotune(event.strength, event.speed_ms);
+    } else if (event.type == EventType::set_vocal_hear_raw) {
+        vocal_lane_.set_hear_raw(event.on);
+    } else if (event.type == EventType::set_vocal_heard) {
+        vocal_lane_.set_heard(event.on);
+    } else if (event.type == EventType::set_vocal_scale) {
+        vocal_lane_.set_scale(static_cast<std::uint16_t>(event.value));
+    } else if (event.type == EventType::set_guide_level) {
+        vocal_lane_.set_guide_level(event.number);
+    } else if (event.type == EventType::start_vocal_recording) {
+        vocal_lane_.start_recording(now);
+    } else if (event.type == EventType::stop_vocal_recording) {
+        vocal_lane_.stop_recording();
+    } else if (event.type == EventType::play_take) {
+        // A take taken away before its message came plays nothing.
+        const Take* take = take_table_[static_cast<std::size_t>(event.take)].load();
+        if (take != nullptr) {
+            TakeSound sound;
+            sound.strength = event.strength;
+            sound.speed_ms = event.speed_ms;
+            sound.raw = event.on;
+            vocal_lane_.play_take(take, event.from, sound);
+        } else {
+            vocal_lane_.stop_take();
+        }
+    } else if (event.type == EventType::stop_take) {
+        vocal_lane_.stop_take();
+    } else if (event.type == EventType::start_line_up) {
+        vocal_lane_.start_line_up(now);
+        line_ups_started_.fetch_add(1);
     } else if (event.type == EventType::play_song) {
         // play_song always sends a stop first, so nothing is playing here.
         // Its presses count from 0 again, so it moves the same each time.

@@ -3,6 +3,7 @@
 #include "loop_plan.h"
 
 #include <algorithm>
+#include <cmath>
 
 // Every layer slot is a player of its own, after live play and the song.
 static_assert(player_count == first_layer_player + Synth::layer_count, "every layer slot has a player");
@@ -47,6 +48,8 @@ void Synth::note_off(int note, Source source) {
 }
 
 void Synth::all_notes_off(Source source) {
+    forget_held_of(source);
+
     for (Voice& voice : voices_) {
         if (voice.source() == source) {
             voice.release();
@@ -228,6 +231,8 @@ bool Synth::plays_a_string() const {
 }
 
 void Synth::start_note(int note, int velocity, Source source, int layer) {
+    remember_held(note, source, layer);
+
     // While its player holds the glide key, a note waits until every note
     // of its moment has come, so settle can tell a melody note from a
     // chord. It keeps how notes sound now. Once every voice's worth of
@@ -442,6 +447,8 @@ void Synth::remember_melody(int player, const Voice& voice) {
 }
 
 void Synth::let_go(int note, Source source, int layer) {
+    forget_held(note, source, layer);
+
     // A note still waiting is let go as soon as it starts: its newest
     // press, if it was pressed more than once this moment.
     for (int w = waiting_count_ - 1; w >= 0; w--) {
@@ -757,4 +764,56 @@ Voice* Synth::find_oldest_voice() {
         }
     }
     return oldest;
+}
+
+float Synth::melody_hz() const {
+    if (held_count_ == 0) {
+        return 0.0f;
+    }
+    int note = held_[static_cast<std::size_t>(held_count_ - 1)].note;
+    return note_sound_.a4_hz * std::exp2((static_cast<float>(note) - 69.0f) / 12.0f);
+}
+
+float Synth::tuning() const {
+    return note_sound_.a4_hz;
+}
+
+void Synth::remember_held(int note, Source source, int layer) {
+    if (held_count_ == most_held) {
+        for (int i = 1; i < most_held; i++) {
+            held_[static_cast<std::size_t>(i - 1)] = held_[static_cast<std::size_t>(i)];
+        }
+        held_count_--;
+    }
+    HeldNote& held = held_[static_cast<std::size_t>(held_count_)];
+    held.note = note;
+    held.source = source;
+    held.layer = layer;
+    held_count_++;
+}
+
+void Synth::forget_held(int note, Source source, int layer) {
+    // The newest press of that note by that player.
+    for (int i = held_count_ - 1; i >= 0; i--) {
+        const HeldNote& held = held_[static_cast<std::size_t>(i)];
+        if (held.note != note || held.source != source || held.layer != layer) {
+            continue;
+        }
+        for (int after = i + 1; after < held_count_; after++) {
+            held_[static_cast<std::size_t>(after - 1)] = held_[static_cast<std::size_t>(after)];
+        }
+        held_count_--;
+        return;
+    }
+}
+
+void Synth::forget_held_of(Source source) {
+    int kept = 0;
+    for (int i = 0; i < held_count_; i++) {
+        if (held_[static_cast<std::size_t>(i)].source != source) {
+            held_[static_cast<std::size_t>(kept)] = held_[static_cast<std::size_t>(i)];
+            kept++;
+        }
+    }
+    held_count_ = kept;
 }

@@ -2466,6 +2466,130 @@ Later: note-by-note editing like Melodyne (v2, one of the hardest problems in
 the project) and AI voice conversion on the GPU (v3, only with voice models
 we have rights to).
 
+### Vocal decisions (2026-11-06)
+
+Settled one topic at a time; each replaces what it covers above.
+
+- **The player's own voice first.** Sung into the mic, recorded on a vocal
+  track, corrected by autotune, with lyrics shown to sing from. A computer
+  voice singing typed lyrics is later and reuses the same lyrics.
+- **Autotune live, changeable later.** The player hears the corrected voice
+  while singing. The raw voice is always recorded too, so afterwards the
+  correction can be changed, turned back to raw, or changed for only some
+  sections.
+- **Autotune follows the song's melody.** The voice is pulled to the written
+  melody notes; where there is no melody, to the nearest note of the scale.
+- **The melody is played on the vocal track.** The player types the tune on
+  the keys first; the vocal track keeps those notes as a quiet guide, the
+  autotune's target and the notes the lyrics sit on. One track holds the
+  tune, the words and the voice.
+- **Lyrics are typed as lines; Jello splits them.** Jello breaks each line
+  into syllables (CMU pronouncing dictionary) and puts one on each melody
+  note, stressed syllables on strong beats; the player fixes any wrong spot.
+- **Recording loops a section.** The player picks a section; it plays round
+  and round and each pass is a new take. The best take is kept per section.
+- **The screen: sing-along** (board C of
+  [the mockups](https://claude.ai/artifact/D1XTWkQWMwo9EFAX7zojuB)). Picking
+  a vocal track puts it in the tape's place: the current lyric line big,
+  lit syllable by syllable as the loop plays, the next line smaller below,
+  and the voice as a thin line against the melody's notes. The pass number,
+  the mic level and the autotune strength with Tuned or Raw sit on top; the
+  sections with their takes run along the bottom. Clicking a word edits the
+  lyric. The keyboard stays below and types the melody.
+
+### Vocals in the engine (approved and built 2026-11-06)
+
+The engine half is built and tested through the C API from Rust
+(`src-tauri/src/engine/vocals.rs`). Nothing is heard on a real mic yet. The
+Rust side is in [Vocals in Rust](#vocals-in-rust-built-2026-11-10).
+
+1. **The vocal track.** One of the nine tracks, set by
+   `jello_engine_set_vocal_track`; one per song. Its synth plays the typed
+   melody as the guide, turned down to the guide level (0 to 1, 0.3 to
+   start). `VocalLane` (`engine/src/vocal_lane.*`) adds the voice into that
+   track before its chain, so volume, pan, effects and sends work on it. The
+   melody note is the synth's newest held note (`Synth::melody_hz`).
+2. **The mic reaches the speakers.** The mic callback also writes a second
+   ring (`live`) that the lane reads each chunk. It keeps a 256 sample
+   cushion (about 5 ms); when the clocks drift it plays one sample twice or
+   blends one away, and far behind it skips to fresh sound.
+   `jello_engine_set_chunk_frames` asks both devices for small chunks.
+3. **Pitch finding** (`engine/src/pitch_tracker.*`): YIN at half the rate,
+   80 to 1000 Hz, a look every 128 samples, quiet under -45 dB is no note.
+4. **The target** (`engine/src/autotune.*`): the melody note in the octave
+   nearest the voice; with none, the nearest note of the scale (12 bits, C
+   first); with neither, no bend. Strength 0 to 1, speed 0 to 500 ms.
+5. **Pitch shifting** (`engine/src/pitch_shifter.*`): PSOLA, pieces two
+   cycles long on the voice's pulses, an octave either way, notes under 100
+   Hz and unpitched sounds pass through. It holds everything back a fixed
+   976 samples (two cycles of 100 Hz and 16), 20.3 ms at 48 kHz. Hearing
+   raw skips that delay.
+6. **Recording.** While recording, the raw live voice, silence included,
+   goes into a `sung` ring on the song's own samples;
+   `jello_engine_vocal_recording_from` says the sample it started on. Rust
+   reads it with `jello_engine_read_sung`.
+7. **Takes.** Rust hands in a take's samples (`jello_engine_add_take`, 64 at
+   most); the audio thread finds it by number and it is freed only two
+   chunks after being forgotten (`jello_engine_tidy_takes`). A take plays
+   from any sample, bent again each time by its own strength and speed, or
+   raw; the recording is never changed.
+8. **Line-up.** `jello_engine_start_line_up` plays a 50 ms sweep (500 Hz to
+   8 kHz) 50 ms later on the vocal track and keeps what the mic hears for
+   half a second; `src-tauri/src/line_up.rs` finds the sweep in it by its
+   shape. `jello_engine_set_vocal_heard(false)` keeps the voice out of the
+   speakers (still recorded and tracked), so a line-up on speakers can't howl.
+9. **Delay, measured on the Mac's own speakers and mic (2026-11-10).** The
+   by-hand test howled (speakers feed the mic), so the sweep's first
+   arrival was found in what it kept: 63 ms with 128 sample chunks, 85 ms
+   with the devices' own chunks, raw; autotune adds 20.3 ms. The Mac
+   reports 16.6 ms fixed for its speakers and 31.5 ms for its mic, so
+   about 48 ms is hardware and 15 ms ours. The built-in mic alone is over
+   the 20 ms aim. Not measured: wired headphones, an outside mic.
+   **Decided 2026-11-10: tune on playback.** When the devices are too slow,
+   the player sings to the guide without hearing the voice through Jello,
+   and autotune is applied when the take plays back. Live autotune stays
+   for fast mics.
+10. **Bluetooth.** `jello_engine_output_device` and `_input_device` name the
+   open speakers and mic and say whether either is Bluetooth (CoreAudio
+   transport type; Windows always says no for now).
+
+### Vocals in Rust (built 2026-11-10)
+
+Built and tested, with no screen yet (board C comes next).
+
+- **Song file** (`vocal_track.rs`): `[vocal]` names the track (never
+  drums), guide level, strength, speed, raw, and each take: number,
+  section, kept, its own bend if any. 256 takes a song at most. A renamed
+  section's takes follow it; a removed section's leave the song (their files
+  stay). Removing the vocal track removes the vocal.
+- **Takes on disk** (`vocal_takes.rs`): `Songs/<song> Vocals/<number>.wav`,
+  mono 32-bit float, the raw voice only. The folder follows a song rename.
+  A new number is past both the song's and the folder's, so no file is
+  written over.
+- **Singing** (`vocal_session.rs`): the section loops (as many passes as the
+  song has room for), recording starts on its first sample, and every whole
+  pass is cut a round trip late into a take. A pass quieter than -50 dB
+  makes none; a half pass at the stop is let go. A section's first take is
+  kept and loaded into the engine. Stopping the arrangement, opening or
+  making a song and editing sections all finish the singing first.
+- **Line-up memory** (`line_ups.rs`): `Line-ups.toml` in the settings
+  folder keeps the round trip for each speakers and mic pair (32 pairs).
+  Singing is refused until the pair in use is lined up.
+- **Hearing while singing**: round trip plus autotune's 20.3 ms under 20 ms
+  is heard tuned; round trip alone under 20 ms is heard raw; else unheard
+  and tuned on playback. Autotune alone is over 20 ms, so tuned live needs
+  a lower latency shifter first.
+- **Playback and Render WAV**: each section plays its kept take, bent by its
+  own or the track's settings; opening a song loads its kept takes. Render
+  WAV reads them from the Vocals folder. The engine reads a take ahead by
+  the shifter's delay, so it plays on time (tested within 2 samples).
+- **Commands** (`vocal_commands.rs`): `vocal_view`, `set_vocal_track`,
+  `set_vocal_sound`, `set_vocal_take_sound`, `keep_vocal_take`,
+  `drop_vocal_take` (deletes the file), `play_vocal_take`, `start_singing`,
+  `stop_singing`, `line_up_vocals` (answers with a `vocal-line-up` event).
+  The tick sends `vocal-takes` and `vocal-problem`.
+- Not checked yet: a real Bluetooth device, singing on a real mic.
+
 ## AI and learning, rethought (2026-11-03)
 
 Task 2 in [tasks](tasks.md): the AI and learning are redesigned one topic at

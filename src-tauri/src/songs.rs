@@ -15,6 +15,7 @@ use serde::Serialize;
 use crate::presets::{name_problem, set_setting, setting};
 use crate::song_file::{Song, song_of};
 use crate::sound_profile::SoundProfile;
+use crate::vocal_takes;
 
 // What every song file's name ends with.
 const EXTENSION: &str = "song";
@@ -153,7 +154,7 @@ pub fn rename_problem(folder: &Path, from: &str, to: &str) -> Option<String> {
     if is_taken(folder, to) {
         return Some(format!("A song is already called {to}"));
     }
-    None
+    vocal_takes::rename_problem(folder, from, to)
 }
 
 // Renames song `from` in `folder` to `to`, with the spaces at its ends left
@@ -165,8 +166,13 @@ pub fn rename(folder: &Path, from: &str, to: &str) -> Result<String, String> {
     let to = to.trim();
     let from_path = path_of(folder, from)?;
     let to_path = path_of(folder, to)?;
-    if let Err(error) = fs::rename(from_path, to_path) {
+    if let Err(error) = fs::rename(&from_path, &to_path) {
         return Err(error.to_string());
+    }
+    // The takes follow the song; if they can't, the song goes back too.
+    if let Err(error) = vocal_takes::rename_folder(folder, from, to) {
+        let _ = fs::rename(&to_path, &from_path);
+        return Err(error);
     }
     Ok(String::from(to))
 }
@@ -294,6 +300,30 @@ mod tests {
         assert_eq!(files_in(&folder), vec!["Night drive.song"]);
         let song = read(&folder, "Night drive", &SoundProfile::new()).unwrap();
         assert_eq!(song.tempo, 97);
+    }
+
+    #[test]
+    fn a_renamed_song_takes_its_vocal_takes_along() {
+        let folder = test_folder("song-rename-vocals");
+        save_text(&folder, "Untitled 1", &song_text(97)).unwrap();
+        let takes = vocal_takes::folder_of(&folder, "Untitled 1");
+        vocal_takes::write_take(&takes, 1, &[0.25], 48_000).unwrap();
+        // The Vocals folder is not a song.
+        assert_eq!(names_in(&list(&folder)), vec!["Untitled 1"]);
+
+        rename(&folder, "Untitled 1", "Night drive").unwrap();
+        let moved = vocal_takes::folder_of(&folder, "Night drive");
+        assert_eq!(vocal_takes::read_take(&moved, 1, 48_000).unwrap(), vec![0.25]);
+
+        // A folder left in the way stops the rename, and nothing moves.
+        save_text(&folder, "Untitled 2", &song_text(120)).unwrap();
+        vocal_takes::write_take(&vocal_takes::folder_of(&folder, "Untitled 2"), 1, &[0.5], 48_000).unwrap();
+        fs::remove_file(folder.join("Untitled 2.song")).unwrap();
+        let problem = rename_problem(&folder, "Night drive", "Untitled 2");
+        assert_eq!(problem, Some(String::from("A folder called Untitled 2 Vocals is already in the Songs folder")));
+        assert!(rename(&folder, "Night drive", "Untitled 2").is_err());
+        assert!(read(&folder, "Night drive", &SoundProfile::new()).is_ok());
+        assert_eq!(vocal_takes::read_take(&moved, 1, 48_000).unwrap(), vec![0.25]);
     }
 
     #[test]

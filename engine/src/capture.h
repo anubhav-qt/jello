@@ -29,6 +29,9 @@ public:
     // The loudest sample, from 0, since the last time anyone asked.
     float take_peak();
 
+    // The reading thread only: how many samples wait to be read.
+    std::uint64_t waiting() const;
+
     // How many samples were dropped for want of room, ever.
     std::uint64_t dropped() const;
 

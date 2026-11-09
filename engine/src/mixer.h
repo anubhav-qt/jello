@@ -8,6 +8,7 @@
 #include "chain.h"
 #include "ease.h"
 #include "tracks.h"
+#include "vocal_lane.h"
 
 // How loud a pan puts a sound in each speaker.
 struct PanGains {
@@ -92,6 +93,12 @@ public:
     // the start of each, so they move the same however the sound is split.
     void render(Tracks& tracks, float* out, int frames);
 
+    // The vocal lane, and which track is the vocal track, from 0, or -1
+    // for none. That track's guide melody and voice go through the lane
+    // before its effects.
+    void set_vocal_lane(VocalLane* lane);
+    void set_vocal_track(int track);
+
     // The loudest sample chain `number`'s sound reached, after its volume
     // and pan, since the last take, then starts again from silence. Tracks
     // and buses only: from 0 to master_chain - 1, which the caller makes
@@ -99,6 +106,9 @@ public:
     float take_peak(int number);
 
 private:
+    VocalLane* vocal_lane_ = nullptr;
+    int vocal_track_ = -1;
+
     // How many frames each track renders into its own buffer at a time.
     static constexpr int buffer_frames = Chain::most_frames;
 

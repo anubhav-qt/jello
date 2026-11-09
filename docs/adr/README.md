@@ -59,6 +59,7 @@ To change a decision, write a new ADR and mark the old one as
 | [0048](0048-the-grand-piano.md) | The grand piano | Accepted |
 | [0049](0049-the-keyboard-guitar.md) | The keyboard guitar | Accepted |
 | [0050](0050-ai-and-learning-rethought.md) | AI and learning, rethought | Accepted |
+| [0051](0051-vocals.md) | Vocals | Accepted |
 
 ## Template
 

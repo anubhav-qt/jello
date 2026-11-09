@@ -264,6 +264,7 @@ pub fn answer(studio: &Studio, arguments: &Value) -> Result<ToolAnswer, String> 
                 return Err(format!("{name} is not a scale, like \"A minor\" or \"D dorian\""));
             };
             composer.pick_scale(scale);
+            composer.send_vocal_scale(&mut engine);
             Some(format!("scale {}", scale.name()))
         }
         "set" => {
@@ -616,8 +617,9 @@ pub fn pick_song_scale(
     let now = Instant::now();
     let mut key_map = key_map.lock().unwrap();
     let mut composer = composer.lock().unwrap();
-    let engine = engine.lock().unwrap();
+    let mut engine = engine.lock().unwrap();
     composer.pick_scale(scale);
+    composer.send_vocal_scale(&mut engine);
     follow_picked_track(&mut key_map, &composer);
     Ok(composer.view(&key_map, engine.song_place(), now))
 }

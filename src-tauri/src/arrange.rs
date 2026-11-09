@@ -6,16 +6,19 @@
 // loop is put away, since the looper plays on the same layer slots, and it
 // comes back paused once the arrangement stops.
 use std::collections::VecDeque;
+use std::path::Path;
 use std::time::Instant;
 
 use crate::automation::{Part, own_part, part_at, send_part};
 use crate::compose::Composer;
-use crate::engine::{Engine, FASTEST_TEMPO, LooperState, SLOWEST_TEMPO, VIBRATO_KEY_NOTE};
+use crate::engine::{Engine, FASTEST_TEMPO, LooperState, SLOWEST_TEMPO, TakeSound, VIBRATO_KEY_NOTE};
 use crate::key_map::LAPTOP_VELOCITY;
 use crate::mix::Mix;
 use crate::mix_automation::{MixPart, is_track_mix_value, mix_part_at, own_mix_part, send_mix_part};
 use crate::song_file::{Automation, Song, SongLayer, SongLoop, SongSection, TEMPO_WORD};
 use crate::sound_file::Sound;
+use crate::vocal_session;
+use crate::vocal_takes;
 use crate::song_session::{give_back_practice_loop, loop_now, open_song_loop};
 
 // How far ahead of the sound the sequencer is kept, in seconds.
@@ -46,6 +49,17 @@ pub enum Message {
     Part { track: usize, part: Part },
     // A value of the mix, as automation moves it.
     Mix(MixPart),
+    // A section's kept vocal take, by its number in the engine, from the
+    // section's start, and the end of whatever take played before.
+    PlayTake { take: usize, sound: TakeSound },
+    StopTake,
+}
+
+// The vocal take a section plays: its number in the engine and its bend.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct SectionTake {
+    pub take: usize,
+    pub sound: TakeSound,
 }
 
 // A track as the arrangement plays it: drums never shift key, and each
@@ -139,6 +153,9 @@ pub struct Player {
     waiting: VecDeque<Timed>,
     // When the last section ends, in samples.
     end: u64,
+    // The kept vocal take of each section, by its place among them. Empty
+    // for a song with no vocal track.
+    takes: Vec<Option<SectionTake>>,
 }
 
 impl Player {
@@ -193,7 +210,15 @@ impl Player {
             next_use: 0,
             waiting: VecDeque::new(),
             end: start,
+            takes: Vec::new(),
         })
+    }
+
+    // The same player, each section also playing its kept vocal take,
+    // `takes` holding one or none for each section by its place.
+    pub fn with_takes(mut self, takes: Vec<Option<SectionTake>>) -> Player {
+        self.takes = takes;
+        self
     }
 
     // The loop put away while the arrangement plays.
@@ -204,6 +229,13 @@ impl Player {
     // When the last section ends, in samples.
     pub fn end(&self) -> u64 {
         self.end
+    }
+
+    // Where the section at `place` in the arrangement starts, and how long
+    // it lasts, in samples.
+    pub fn use_span(&self, place: usize) -> Option<(u64, u64)> {
+        let used = self.uses.get(place)?;
+        Some((used.start, used.length))
     }
 
     // The place in the arrangement of the section playing at `position`, in
@@ -294,6 +326,21 @@ impl Player {
         self.next_use += 1;
         let section = &self.sections[used.section];
         let messages = section_messages(section, used.start, &self.looped, &self.tracks, &self.mix, self.sample_rate);
+        // The voice comes first: a take plays from the section's very first
+        // sample, and a section with none silences the one before.
+        if !self.takes.is_empty() {
+            let mut voice = Message::StopTake;
+            if let Some(Some(kept)) = self.takes.get(used.section) {
+                voice = Message::PlayTake {
+                    take: kept.take,
+                    sound: kept.sound,
+                };
+            }
+            self.waiting.push_back(Timed {
+                sample: used.start,
+                message: voice,
+            });
+        }
         self.waiting.extend(messages);
     }
 }
@@ -308,6 +355,10 @@ fn send(engine: &mut Engine, timed: Timed) {
         Message::Tempo(tempo) => engine.send_tempo(tempo),
         Message::Part { track, part } => send_part(engine, track, part),
         Message::Mix(part) => send_mix_part(engine, part),
+        Message::PlayTake { take, sound } => {
+            engine.play_take(take, 0, sound);
+        }
+        Message::StopTake => engine.stop_take(),
     }
     engine.send_now();
 }
@@ -520,6 +571,8 @@ fn order_of(message: &Message) -> u8 {
         Message::SlotVolume { .. } => 1,
         Message::Part { .. } => 1,
         Message::Mix(_) => 1,
+        Message::PlayTake { .. } => 1,
+        Message::StopTake => 1,
         Message::NoteOn { .. } => 2,
     }
 }
@@ -604,6 +657,21 @@ fn samples_of_seconds(seconds: f64, sample_rate: u32) -> u64 {
 // changing nothing, while the looper records, or with no loop or no
 // sections to play.
 pub fn play(composer: &mut Composer, engine: &mut Engine) -> Result<(), String> {
+    let arrangement = composer.arrangement().to_vec();
+    let takes = section_takes(composer);
+    play_these(composer, engine, &arrangement, takes, false)
+}
+
+// Plays `arrangement`, places among the song's sections, from its start,
+// each section with its take in `takes`. With `record_voice`, the vocal
+// recording starts on its first sample too (src/vocal_session.rs).
+pub fn play_these(
+    composer: &mut Composer,
+    engine: &mut Engine,
+    arrangement: &[usize],
+    takes: Vec<Option<SectionTake>>,
+    record_voice: bool,
+) -> Result<(), String> {
     stop(composer, engine);
     let state = engine.looper_status().state;
     let recording = match state {
@@ -620,20 +688,48 @@ pub fn play(composer: &mut Composer, engine: &mut Engine) -> Result<(), String> 
     };
     let mut player = Player::new(
         composer.sections(),
-        composer.arrangement(),
+        arrangement,
         looped,
         track_sounds(composer),
         composer.mix_now(),
         engine.sample_rate(),
-    )?;
+    )?
+    .with_takes(takes);
 
     engine.stop_song();
     engine.stop_sequence();
     engine.open_loop(composer.tempo(), 0, &[], LAPTOP_VELOCITY)?;
+    if record_voice {
+        engine.time_next(0);
+        engine.start_vocal_recording();
+        engine.send_now();
+    }
     player.feed(engine, 0);
     engine.play_sequence();
     composer.set_arranging(Some(player));
     Ok(())
+}
+
+// The kept vocal take of each of the song's sections, by place, as loaded
+// in the engine. Empty with no vocal track.
+pub fn section_takes(composer: &Composer) -> Vec<Option<SectionTake>> {
+    let mut takes = Vec::new();
+    let Some(vocal) = composer.vocal() else {
+        return takes;
+    };
+    for section in composer.sections() {
+        let mut found = None;
+        if let Some(kept) = vocal.kept_take(&section.name) {
+            if let Some(take) = composer.loaded_take(kept.number) {
+                found = Some(SectionTake {
+                    take,
+                    sound: vocal.sound_of(kept),
+                });
+            }
+        }
+        takes.push(found);
+    }
+    takes
 }
 
 // The song's tracks as the arrangement plays them.
@@ -653,11 +749,15 @@ pub fn track_sounds(composer: &Composer) -> Vec<TrackSound> {
 // section's practice puts the loop away too, so its loop comes back here
 // as well: whatever calls this needs the loop.
 pub fn stop(composer: &mut Composer, engine: &mut Engine) {
+    if let Err(problem) = vocal_session::finish(composer, engine) {
+        composer.set_vocal_problem(Some(problem));
+    }
     give_back_practice_loop(composer, engine);
     let Some(player) = composer.set_arranging(None) else {
         return;
     };
     engine.stop_sequence();
+    engine.stop_take();
     let tracks = track_sounds(composer);
     player.put_back_moved(engine, &tracks, &composer.mix_now());
     let _ = open_song_loop(engine, composer.tempo(), Some(player.looped()));
@@ -689,8 +789,9 @@ const RENDER_LONGEST_SECONDS: u64 = 600;
 // `song`'s sections in order, rendered on a new engine with no speakers, as
 // left, right, left, right, and the sample rate. The sequencer is fed between
 // chunks just as it is live, so the same song always gives the same sound.
-// Fails with no loop or sections, or sections longer than 10 minutes.
-pub fn render(song: &Song) -> Result<(Vec<f32>, u32), String> {
+// Kept vocal takes are read from `takes_folder`, the song's Vocals folder. Fails with no loop or sections, or
+// sections longer than 10 minutes.
+pub fn render(song: &Song, takes_folder: Option<&Path>) -> Result<(Vec<f32>, u32), String> {
     let Some(looped) = &song.looped else {
         return Err(String::from("there is no loop: sections play its layers"));
     };
@@ -701,6 +802,7 @@ pub fn render(song: &Song) -> Result<(Vec<f32>, u32), String> {
         return Err(String::from("the engine could not take all of the song"));
     }
     engine.settle_volumes();
+    let takes = render_takes(&mut engine, song, takes_folder)?;
     let mut player = Player::new(
         &song.sections,
         &song.arrangement,
@@ -708,7 +810,8 @@ pub fn render(song: &Song) -> Result<(Vec<f32>, u32), String> {
         track_sounds(&composer),
         composer.mix_now(),
         sample_rate,
-    )?;
+    )?
+    .with_takes(takes);
     let longest = RENDER_LONGEST_SECONDS * sample_rate as u64;
     if player.end() > longest {
         return Err(format!(
@@ -732,6 +835,34 @@ pub fn render(song: &Song) -> Result<(Vec<f32>, u32), String> {
         player.feed(&mut engine, rendered);
     }
     Ok((samples, sample_rate))
+}
+
+// Reads each section's kept take from `takes_folder` into `engine`, bent as
+// `song`'s vocal track says. Empty with no vocal track; None for a section
+// with no kept take, which plays no voice.
+fn render_takes(engine: &mut Engine, song: &Song, takes_folder: Option<&Path>) -> Result<Vec<Option<SectionTake>>, String> {
+    let mut takes = Vec::new();
+    let Some(vocal) = &song.vocal else {
+        return Ok(takes);
+    };
+    for section in &song.sections {
+        let Some(kept) = vocal.kept_take(&section.name) else {
+            takes.push(None);
+            continue;
+        };
+        let Some(folder) = takes_folder else {
+            return Err(String::from("the Vocals folder couldn't be found"));
+        };
+        let voice = vocal_takes::read_take(folder, kept.number, engine.sample_rate())?;
+        let Some(take) = engine.add_take(&voice) else {
+            return Err(format!("{}'s vocal take couldn't be loaded", section.name));
+        };
+        takes.push(Some(SectionTake {
+            take,
+            sound: vocal.sound_of(kept),
+        }));
+    }
+    Ok(takes)
 }
 
 // The place in the arrangement of the section playing now, or None while
@@ -1305,8 +1436,8 @@ mod tests {
         let looped = one_layer_loop(1, &[(60, 0.0, 1.0), (64, 2.0, 3.0)]);
         let sections = vec![section("Verse", 1, 120, &[(0, 0)]), section("Chorus", 1, 90, &[(0, 0)])];
         let song = song_of(Some(looped), sections, vec![0, 1, 0]);
-        let (first, rate) = render(&song).unwrap();
-        let (second, _) = render(&song).unwrap();
+        let (first, rate) = render(&song, None).unwrap();
+        let (second, _) = render(&song, None).unwrap();
         assert_eq!(rate, RATE);
         // 2 + 8/3 + 2 seconds, then the tail, in two channels.
         let seconds = 2.0 + 4.0 * 60.0 / 90.0 + 2.0 + TAIL_SECONDS as f64;
@@ -1367,12 +1498,12 @@ mod tests {
             song.tracks.push(copy);
         }
         song.mix = Mix::new(TRACK_COUNT);
-        let (open, _) = render(&song).unwrap();
+        let (open, _) = render(&song, None).unwrap();
 
         let mut engine = Engine::for_render().unwrap();
         song.mix.place_effect(&mut engine, Place::Master, 0, EffectKind::Eq).unwrap();
         song.mix.set_effect_value(&mut engine, Place::Master, 0, "output_db", &Written::Number(-24.0)).unwrap();
-        let (quieter, _) = render(&song).unwrap();
+        let (quieter, _) = render(&song, None).unwrap();
         assert!(loudest(&quieter) < loudest(&open) * 0.1);
     }
 
@@ -1383,7 +1514,7 @@ mod tests {
         let looped = one_layer_loop(1, &[(60, 0.0, 1.0)]);
         let sections = vec![section("Verse", 1, 120, &[(0, 0)])];
         let song = song_of(Some(looped), sections, vec![0]);
-        let (samples, rate) = render(&song).unwrap();
+        let (samples, rate) = render(&song, None).unwrap();
         let lookahead = 2 * rate as usize / 1000;
         assert!(loudest(&samples[..lookahead]) > 0.0);
     }
@@ -1394,7 +1525,7 @@ mod tests {
         let sections = vec![section("Verse", 1, 120, &[(0, 0)])];
         let mut song = song_of(Some(looped), sections, vec![0]);
         song.tracks[0].volume = 0;
-        let (samples, _) = render(&song).unwrap();
+        let (samples, _) = render(&song, None).unwrap();
         assert_eq!(loudest(&samples), 0.0);
     }
 
@@ -1402,7 +1533,7 @@ mod tests {
     fn a_render_with_no_loop_or_too_long_is_refused() {
         let section = section("Verse", 1, 120, &[(0, 0)]);
         let none = song_of(None, vec![section.clone()], vec![0]);
-        assert_eq!(render(&none), Err(String::from("there is no loop: sections play its layers")));
+        assert_eq!(render(&none, None), Err(String::from("there is no loop: sections play its layers")));
 
         let looped = one_layer_loop(1, &[(60, 0.0, 1.0)]);
         let mut long = section;
@@ -1410,7 +1541,7 @@ mod tests {
         long.tempo = 30;
         let arrangement = vec![0; 3];
         let too_long = song_of(Some(looped), vec![long], arrangement);
-        let refused = render(&too_long).unwrap_err();
+        let refused = render(&too_long, None).unwrap_err();
         assert!(refused.contains("a render is at most 10"), "{refused}");
     }
 }

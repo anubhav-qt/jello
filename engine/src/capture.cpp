@@ -59,6 +59,12 @@ int CaptureRing::read(float* out, int most) {
     return static_cast<int>(taken);
 }
 
+std::uint64_t CaptureRing::waiting() const {
+    std::uint64_t read = read_.load();
+    std::uint64_t written = written_.load();
+    return written - read;
+}
+
 float CaptureRing::take_peak() {
     return peak_.exchange(0.0f);
 }

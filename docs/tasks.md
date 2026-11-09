@@ -52,7 +52,21 @@
    - Right Cmd puts the app menu away while down (`talk_key.rs`), so
      Cmd Q, W, H and M do nothing while talking. A take on a song you
      leave is kept, and follows the song if the AI renames it.
-3. **Later:** Produce (after everything else is final), Windows checks, and the
+3. **Vocals (v1.5).** [ADR 0051](adr/0051-vocals.md): own voice first, a vocal
+   track with a typed melody, lyrics typed as lines and split onto it, loop
+   recording per section, live autotune to the melody with the raw voice kept.
+   Engine built and tested (2026-11-06,
+   [notes](design.md#vocals-in-the-engine-approved-and-built-2026-11-06)).
+   Delay measured on the Mac's own speakers and mic (2026-11-10): 63 ms raw,
+   83 ms with autotune; the built-in mic alone reports 31.5 ms, over the 20
+   ms aim ([notes](design.md#vocals-in-the-engine-approved-and-built-2026-11-06)).
+   Decided: tune on playback when the devices are too slow, live autotune
+   only for fast mics. Rust side built and tested (2026-11-10,
+   [notes](design.md#vocals-in-rust-built-2026-11-10)): song file, takes as
+   WAVs, singing a looping section, line-up memory, Render WAV with takes,
+   Bluetooth check, commands. Next: lyrics split onto the melody; the
+   sing-along screen (board C); then sing on a real mic.
+4. **Later:** Produce (after everything else is final), Windows checks, and the
    finish line song.
 
 Heard and approved by ear: guitar presets (electrics too), guitar strums,

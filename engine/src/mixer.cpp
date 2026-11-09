@@ -122,6 +122,14 @@ Ease& Mixer::send(int track, int bus) {
     return sends_[track * bus_count + bus];
 }
 
+void Mixer::set_vocal_lane(VocalLane* lane) {
+    vocal_lane_ = lane;
+}
+
+void Mixer::set_vocal_track(int track) {
+    vocal_track_ = track;
+}
+
 void Mixer::render(Tracks& tracks, float* out, int frames) {
     // A piece at a time, up to the end of each block of control_samples.
     int done = 0;
@@ -183,6 +191,9 @@ void Mixer::run_track(Tracks& tracks, int track, int frames, const EffectContext
     std::fill(sound, sound + 2 * frames, 0.0f);
     Synth& synth = tracks.synth(track);
     synth.render(sound, frames);
+    if (track == vocal_track_ && vocal_lane_ != nullptr) {
+        vocal_lane_->render(sound, frames, now_, synth.melody_hz());
+    }
     Chain& effects = chain(track);
     if (now_ % control_samples == 0) {
         effects.move_values(synth.routing());

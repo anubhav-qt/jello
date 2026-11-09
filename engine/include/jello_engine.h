@@ -1235,6 +1235,13 @@ int jello_engine_list_inputs(JelloEngine* engine);
 // a 0 byte. Returns false and copies nothing if there is no such mic.
 bool jello_engine_input_name(JelloEngine* engine, int index, char* name, int length);
 
+// The open speakers' or mic's name, copied into `name` (`length` bytes, cut
+// short if it must, ending in a 0 byte), and whether it is reached over
+// Bluetooth, which is too slow to sing along with. Only macOS says yes so
+// far. Returns false, copying nothing, while that device is not open.
+bool jello_engine_output_device(JelloEngine* engine, char* name, int length, bool* bluetooth);
+bool jello_engine_input_device(JelloEngine* engine, char* name, int length, bool* bluetooth);
+
 // The mic number for whichever mic the system picks.
 #define JELLO_DEFAULT_INPUT -1
 
@@ -1262,6 +1269,111 @@ uint64_t jello_engine_capture_dropped(JelloEngine* engine);
 // For tests, with no mic: puts `frames` samples in as if the mic heard them.
 // Does nothing while listening.
 void jello_engine_feed_capture(JelloEngine* engine, const float* samples, int frames);
+
+// The vocal track (docs/design.md#vocals-in-the-engine-approved-and-built-2026-11-06).
+// One track can be the vocal track: its synth plays the typed melody as a
+// quiet guide, and the mic's voice, or a kept take, plays on it too, bent
+// toward the melody by autotune. Out of range values are ignored and the
+// ones that return bool return false. Call these from the same thread as
+// the functions above, except jello_engine_read_sung and
+// jello_engine_sung_dropped, which one other thread may call.
+
+// How many takes can be kept at once, and autotune's slowest speed in ms.
+enum {
+    JELLO_MOST_TAKES = 64,
+    JELLO_AUTOTUNE_SLOWEST_MS = 500,
+};
+
+// Makes track `track` the vocal track, or -1 for none. A new engine has none.
+bool jello_engine_set_vocal_track(JelloEngine* engine, int track);
+
+// Whether the mic's voice plays on the vocal track now. The mic must be
+// listening too (jello_engine_start_capture).
+void jello_engine_set_vocal_listening(JelloEngine* engine, bool listening);
+
+// Autotune for the live voice: `strength` from 0 (raw) to 1, `speed_ms`
+// from 0 (at once, the robotic sound) to JELLO_AUTOTUNE_SLOWEST_MS. A new
+// engine has strength 0.
+bool jello_engine_set_live_autotune(JelloEngine* engine, float strength, float speed_ms);
+
+// Hear the live voice raw instead of bent. It is always recorded raw.
+void jello_engine_set_vocal_hear_raw(JelloEngine* engine, bool raw);
+
+// Whether the live voice reaches the speakers. Off, it is still taken from
+// the mic, read for its pitch and recorded, only not played: for devices
+// too slow to sing along with. A new engine plays it.
+void jello_engine_set_vocal_heard(JelloEngine* engine, bool heard);
+
+// The song's scale for autotune when no melody note sounds: 12 bits, bit 0
+// for C to bit 11 for B, 0 for none.
+bool jello_engine_set_vocal_scale(JelloEngine* engine, int notes);
+
+// How loud the guide melody plays, from 0 to 1. It starts at 0.3. Timed.
+bool jello_engine_set_guide_level(JelloEngine* engine, float level);
+
+// Starts keeping the raw live voice, silence included, from the sample the
+// message is heard on, and stops. Timed, so a pass can start on its
+// section's first sample.
+void jello_engine_start_vocal_recording(JelloEngine* engine);
+void jello_engine_stop_vocal_recording(JelloEngine* engine);
+
+// The sample recording started on, counted like
+// jello_engine_sequence_position's chunks from the engine's first sample,
+// or -1 while not recording.
+int64_t jello_engine_vocal_recording_from(JelloEngine* engine);
+
+// The sample count the engine has played, for lining a recording up with
+// jello_engine_vocal_recording_from.
+uint64_t jello_engine_samples_played(JelloEngine* engine);
+
+// Takes up to `most` of the oldest raw samples recorded into `out` and
+// returns how many. About 21 seconds wait before the newest are dropped.
+int jello_engine_read_sung(JelloEngine* engine, float* out, int most);
+uint64_t jello_engine_sung_dropped(JelloEngine* engine);
+
+// Keeps a copy of `frames` mono samples as a take and returns its number,
+// or -1 if JELLO_MOST_TAKES are kept or `frames` is below 1.
+int jello_engine_add_take(JelloEngine* engine, const float* samples, int frames);
+
+// Lets go of take `take`. Its memory goes once the audio thread is done
+// with it, at the next tidy.
+void jello_engine_forget_take(JelloEngine* engine, int take);
+void jello_engine_tidy_takes(JelloEngine* engine);
+int jello_engine_takes_kept(JelloEngine* engine);
+
+// Plays take `take` on the vocal track from its sample `from`, bent by
+// `strength` and `speed_ms` (as above) or `raw`, until its end or
+// jello_engine_stop_take. Timed. Returns false for a take not kept.
+bool jello_engine_play_take(JelloEngine* engine, int take, int64_t from, float strength, float speed_ms, bool raw);
+void jello_engine_stop_take(JelloEngine* engine);
+
+// The take playing, or -1, as of the last chunk.
+int jello_engine_take_in_use(JelloEngine* engine);
+
+// The live voice's pitch, and its pitch after autotune, in Hz, 0 for none.
+float jello_engine_vocal_heard_hz(JelloEngine* engine);
+float jello_engine_vocal_tuned_hz(JelloEngine* engine);
+
+// How many samples late the bent voice comes out.
+int jello_engine_vocal_latency(JelloEngine* engine);
+
+// Plays a 50 ms sweep on the vocal track 50 ms from now and keeps what the
+// mic hears from the sweep's first sample, for half a second and the
+// sweep. Where the sweep is found in it is the round trip, for lining
+// takes up. Needs the mic listening and the vocal lane listening.
+void jello_engine_start_line_up(JelloEngine* engine);
+// Whether the newest line-up has kept all of it.
+bool jello_engine_line_up_done(JelloEngine* engine);
+// Copies up to `most` samples of what the newest line-up kept into `out`,
+// and says how many: none until it is done.
+int jello_engine_read_line_up(JelloEngine* engine, float* out, int most);
+// Copies up to `most` samples of the sweep into `out`, and says how many.
+int jello_engine_line_up_sound(JelloEngine* engine, float* out, int most);
+
+// How many frames the speakers and the mic ask for at a time, from 32 to
+// 4096, or 0 for the system's choice (the start). Smaller hears yourself
+// sooner and costs more. Takes effect the next time each device starts.
+bool jello_engine_set_chunk_frames(JelloEngine* engine, int frames);
 
 // Sampled instruments and the drum kit (docs/design.md#sampler).
 //

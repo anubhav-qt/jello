@@ -23,41 +23,35 @@ only, no MIDI, so step 3 is dropped (0027). Later: vocals, learning, AI music.
   Alt Windows); Shift vibrato, Option glide (right Alt Windows), Space sustain
   pedal; F12 steps the wave in Sound. Left Cmd+1..9 picks or makes a track, +Return saves a
   section, +Delete removes the last; right Option jumps to the drums track.
-- Agent (0041, 0050): one agent, no jobs, in the rail (`ui/AgentPanel.svelte`),
-  model list with a thinking row (host `src-tauri/agent-host/host.mjs`);
-  MCP tools in Rust (`tool_server.rs`, `tools.rs`, `listening.rs`); takes
-  (`takes.rs`, right Cmd flips, Return keeps, Esc drops; `talk_key.rs` puts
-  the app menu away while it is down), jam card (`jam.rs`),
-  lesson and task cards, the path (`path.rs`, `path_tool.rs`, `TopicMap.svelte`),
-  section practice (`practice_song.rs`, `PracticeLanes.svelte`), song skills
-  (`song_skills.rs`), drills (`drills.rs`), jam partner (`jam_partner.rs`).
+- Agent (0041, 0050): one agent in the rail (`ui/AgentPanel.svelte`, host
+  `src-tauri/agent-host/host.mjs`); MCP tools in Rust (`tool_server.rs`,
+  `tools.rs`, `listening.rs`); takes (`takes.rs`, `talk_key.rs`), jam
+  (`jam.rs`, `jam_partner.rs`), the path (`path.rs`, `TopicMap.svelte`), section
+  practice (`practice_song.rs`), `song_skills.rs`, `drills.rs`.
   [Decisions](docs/design.md#ai-and-learning-rethought-2026-11-03), [tasks](docs/tasks.md).
 - Sampler (0044, 0048): `instruments.rs`, `drums.rs`, `starters.rs` (download
-  only on click), `engine/src/sample_set.*`, `drum_kit.*`, `release_sounds.*`.
-  Piano: 6 velocity layers picked by an oscillator's touch, release and pedal
-  recordings, Grand Piano preset.
+  on click), engine `sample_set.*`, `drum_kit.*`, `release_sounds.*`; Grand Piano.
 - Tracks and sections (0045): built. `tracks.rs`, `sections.rs`,
   `arrange.rs`, `automation.rs`; engine `tracks.*`, `sequencer.*`. Agent:
   `jello_tracks`, `jello_arrange`, `track` on the other tools.
-- Mix (0046, step 6): engine slices 1 to 5 (`mixer.*`, `limiter.*`,
-  `chain.*`, `effect.*`, `listener.*`, nine effects); slice 6's Rust built
-  and tested, sound and Windows unchecked. Files: `effects.rs` (values),
-  `mix.rs`, `mix_file.rs`, `mix_tool.rs` (`jello_mix`), `mix_automation.rs`,
-  `loudness.rs` (LUFS, true peak). Backend gaps and decisions: [tasks](docs/tasks.md).
-  Mix panel built (`ui/MixPanel.svelte`, `Mix*.svelte`, `ui/mix.ts`,
-  `mix_commands.rs`, meters in `engine/src/meter.*`); driven and heard.
-  [Mix design](docs/design.md#mix).
-- Guitar (0049): no recordings; oscillator kind `string`
-  (`engine/src/plucked_string.*`), amp per track (`engine/src/amp.*`, Amp page),
-  `guitar.rs`. U I O P [ ] are strings, 1QAZ to 5TGB hold shapes per scale,
-  songs can change them. J strums down, K up, by the song's gap (`strums.rs`,
-  0 to 100 ms). Acoustic, electrics and strums approved by ear.
-  [Design](docs/design.md#guitar).
+- Mix (0046, step 6): engine `mixer.*`, `limiter.*`, `chain.*`, `effect.*`,
+  `meter.*`, nine effects; Rust `effects.rs`, `mix.rs`, `mix_file.rs`,
+  `mix_tool.rs`, `mix_automation.rs`, `loudness.rs`, `mix_commands.rs`; panel
+  `ui/MixPanel.svelte`. Driven and heard. [Design](docs/design.md#mix).
+- Guitar (0049): oscillator kind `string` (`plucked_string.*`), amp per track
+  (`amp.*`), `guitar.rs`, `strums.rs`. U I O P [ ] are strings, 1QAZ to 5TGB
+  hold shapes, J and K strum. Approved by ear. [Design](docs/design.md#guitar).
 - Song key mappings (0047): built, replacing the fixed layout. A key plays any
   note set; no scale means keys play nothing. `scales.rs`, `key_mapping.rs`,
   `key_stats.rs`, `key_optimizer.rs`, `keys_tool.rs` (`jello_keys`),
   `ui/KeysPage.svelte`, `ui/ScalePicker.svelte`. Tests use
   `KeyMap::with_test_layout()`. [Design](docs/design.md#song-key-mappings).
+- Vocals (0051, v1.5): engine `vocal_lane.*`, `pitch_*`, `autotune.*`
+  (wrappers `engine/vocals.rs`). Rust built and tested: `vocal_track.rs` (song
+  file), `vocal_takes.rs` (WAVs in `Songs/<song> Vocals/`), `vocal_session.rs`
+  (a section loops, each pass a take), `line_up.rs`, `line_ups.rs`,
+  `vocal_commands.rs`. Not built: lyrics, the screen; not heard on a mic yet.
+  [Decisions](docs/design.md#vocal-decisions-2026-11-06).
 - Layers (0042): own lengths on a common cycle (`layer_cycles.rs`), 64 bars
   each, 16,384 notes.
 

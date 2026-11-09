@@ -283,11 +283,22 @@ impl Scale {
 
     // Whether `note`, in any octave, is one of the scale's notes, core or
     // color.
-    #[cfg(test)]
     pub fn holds(self, note: u8) -> bool {
         let shape = self.kind.shape();
         let step = (i16::from(note) - i16::from(self.tonic)).rem_euclid(12);
         shape.core.contains(&step) || shape.color.contains(&step)
+    }
+
+    // The scale's notes, core and color, as 12 bits: bit 0 for C up to bit
+    // 11 for B.
+    pub fn note_bits(self) -> u16 {
+        let mut bits = 0;
+        for pitch_class in 0..12u8 {
+            if self.holds(pitch_class) {
+                bits |= 1 << pitch_class;
+            }
+        }
+        bits
     }
 }
 

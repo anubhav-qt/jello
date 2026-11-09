@@ -53,6 +53,10 @@ fn build_engine() {
         .file("../engine/src/sequencer.cpp")
         .file("../engine/src/conductor.cpp")
         .file("../engine/src/capture.cpp")
+        .file("../engine/src/pitch_tracker.cpp")
+        .file("../engine/src/pitch_shifter.cpp")
+        .file("../engine/src/autotune.cpp")
+        .file("../engine/src/vocal_lane.cpp")
         .file("../engine/src/miniaudio.cpp")
         .compile("jello_engine");
 

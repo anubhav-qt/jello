@@ -26,6 +26,8 @@ use crate::key_map::LAPTOP_VELOCITY;
 use crate::presets;
 use crate::song_file::{BeatNote, Song, SongLayer, SongLoop, SongTrack, beats_of, samples_of, song_of, text_of};
 use crate::songs::{self, SongView};
+use crate::vocal_session;
+use crate::vocal_takes;
 use crate::sound_profile::SoundProfile;
 use crate::takes::Takes;
 
@@ -95,6 +97,16 @@ impl OpenSong {
         }
     }
 
+    // The open song's Vocals folder (src/vocal_takes.rs), or None before a
+    // song is opened or when the folders couldn't be found.
+    pub fn vocals_folder(&self) -> Option<PathBuf> {
+        let folders = self.folders.as_ref()?;
+        if self.name.is_empty() {
+            return None;
+        }
+        Some(crate::vocal_takes::folder_of(&folders.songs, &self.name))
+    }
+
     // True while there is a song file to save to.
     fn can_save(&self) -> bool {
         if self.folders.is_none() {
@@ -139,6 +151,7 @@ pub fn song_now(composer: &Composer, engine: &mut Engine) -> Song {
         arrangement: composer.arrangement().to_vec(),
         mix: composer.mix_now(),
         path: composer.path().clone(),
+        vocal: composer.vocal().cloned(),
     }
 }
 
@@ -348,6 +361,11 @@ fn open_read_song(
 ) -> Result<(), String> {
     let folders = open.folders()?;
     let dropped_before = engine.dropped_messages();
+    // Takes sung so far stay with the song they were sung in.
+    if let Err(problem) = vocal_session::finish(composer, engine) {
+        composer.set_vocal_problem(Some(problem));
+    }
+    vocal_session::forget_loaded(composer, engine);
     engine.make_room();
     engine.stop_song();
     // The arrangement goes with the song it played.
@@ -370,9 +388,13 @@ fn open_read_song(
     open.changed = None;
     open.saves = loop_opened.is_ok();
     let _ = songs::remember_last_song(&folders.settings, name);
+    let takes_loaded = vocal_session::load_kept_takes(composer, engine, &vocal_takes::folder_of(&folders.songs, name));
     loop_opened?;
     if engine.dropped_messages() > dropped_before {
         return Err(String::from("the engine was too busy to take all of the song: open it again"));
+    }
+    if let Err(problem) = takes_loaded {
+        return Err(format!("the song is open, but a vocal take won't play: {problem}"));
     }
     Ok(())
 }
@@ -403,6 +425,10 @@ pub fn new_song(open: &mut OpenSong, composer: &mut Composer, engine: &mut Engin
     save_now(open, composer, engine)?;
     let name = songs::new_name(&folders.songs);
 
+    if let Err(problem) = vocal_session::finish(composer, engine) {
+        composer.set_vocal_problem(Some(problem));
+    }
+    vocal_session::forget_loaded(composer, engine);
     engine.stop_song();
     engine.stop_sequence();
     // Layers removed from the song before were its sections' to forget.
@@ -443,6 +469,9 @@ pub fn rename_open_song(
     engine: &mut Engine,
     to: &str,
 ) -> Result<(), String> {
+    if composer.is_singing() {
+        return Err(String::from("stop singing before renaming the song"));
+    }
     let folders = open.folders()?;
     save_now(open, composer, engine)?;
     let renamed = songs::rename(&folders.songs, &open.name, to)?;
@@ -679,6 +708,7 @@ mod tests {
                 learn: true,
                 done: vec![String::from("idea")],
             },
+            vocal: None,
         }
     }
 

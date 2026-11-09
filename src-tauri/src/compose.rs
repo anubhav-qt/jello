@@ -22,6 +22,8 @@ use crate::sound_profile::SoundProfile;
 use crate::mix::{Mix, Place, check_track_routing, send_track_routing};
 use crate::path::SongPath;
 use crate::tracks::{Track, Tracks};
+use crate::vocal_session::Singing;
+use crate::vocal_track::SongVocal;
 
 // How much slowing down or speeding up changes the song's tempo.
 const TEMPO_STEP: u32 = 5;
@@ -65,6 +67,15 @@ pub struct Composer {
     // The song's sections and the order it plays them in
     // (docs/design.md#tracks-and-sections, src/sections.rs).
     sections: Sections,
+    // The vocal track and its takes (src/vocal_track.rs), if the song has one.
+    vocal: Option<SongVocal>,
+    // The takes put in the engine so far: each take's number and its number
+    // in the engine.
+    loaded_takes: Vec<(u32, usize)>,
+    // A section looping while the mic records it (src/vocal_session.rs).
+    singing: Option<Singing>,
+    // Why the last singing stopped early, until it is read.
+    vocal_problem: Option<String>,
     // The arrangement while it plays (src/arrange.rs), holding the loop it
     // put away. None otherwise.
     arranging: Option<Player>,
@@ -257,6 +268,10 @@ impl Composer {
             tempo: START_TEMPO,
             tracks: Tracks::new(),
             sections: Sections::default(),
+            vocal: None,
+            loaded_takes: Vec::new(),
+            singing: None,
+            vocal_problem: None,
             arranging: None,
             practice_loop: None,
             mix: Mix::new(1),
@@ -324,10 +339,12 @@ impl Composer {
         composer.tracks = Tracks::of_list(tracks, song.picked);
         composer.tracks.send_all_but_sounds(engine);
         composer.sections = Sections::new(song.sections.clone(), song.arrangement.clone());
+        composer.vocal = song.vocal.clone();
         composer.mix = song.mix.clone();
         composer.mix.fit_tracks(song.tracks.len());
         composer.mix.send_all(engine);
         composer.send_track_routings(engine);
+        composer.send_vocal(engine);
         composer
     }
 
@@ -373,6 +390,7 @@ impl Composer {
         self.tracks.send_all(engine);
         self.mix_now().send_all(engine);
         self.send_track_routings(engine);
+        self.send_vocal(engine);
     }
 
     pub fn send_track_routings(&self, engine: &mut Engine) {
@@ -480,6 +498,112 @@ impl Composer {
         self.sections = Sections::new(sections, arrangement);
     }
 
+    // The vocal track and its takes, if the song has one.
+    pub fn vocal(&self) -> Option<&SongVocal> {
+        self.vocal.as_ref()
+    }
+
+    pub fn vocal_mut(&mut self) -> Option<&mut SongVocal> {
+        self.vocal.as_mut()
+    }
+
+    // Take `number`'s number in the engine, if it is loaded.
+    pub fn loaded_take(&self, number: u32) -> Option<usize> {
+        for (loaded, take) in &self.loaded_takes {
+            if *loaded == number {
+                return Some(*take);
+            }
+        }
+        None
+    }
+
+    pub fn loaded_takes(&self) -> &[(u32, usize)] {
+        &self.loaded_takes
+    }
+
+    // Remembers that take `number` is the engine's take `take`.
+    pub fn take_loaded(&mut self, number: u32, take: usize) {
+        self.loaded_takes.push((number, take));
+    }
+
+    // Forgets take `number` is loaded, and gives its engine number.
+    pub fn take_unloaded(&mut self, number: u32) -> Option<usize> {
+        let place = self.loaded_takes.iter().position(|(loaded, _)| *loaded == number)?;
+        let (_, take) = self.loaded_takes.remove(place);
+        Some(take)
+    }
+
+    pub fn singing(&self) -> Option<&Singing> {
+        self.singing.as_ref()
+    }
+
+    pub fn is_singing(&self) -> bool {
+        self.singing.is_some()
+    }
+
+    // Keeps `singing` as the section being sung, and returns the one there
+    // was.
+    pub fn set_singing(&mut self, singing: Option<Singing>) -> Option<Singing> {
+        std::mem::replace(&mut self.singing, singing)
+    }
+
+    pub fn set_vocal_problem(&mut self, problem: Option<String>) {
+        self.vocal_problem = problem;
+    }
+
+    // Why the last singing stopped early, once: reading it lets it go.
+    pub fn take_vocal_problem(&mut self) -> Option<String> {
+        self.vocal_problem.take()
+    }
+
+    // Keeps `vocal` as the song's vocal track, and returns the one there was.
+    pub fn set_vocal(&mut self, vocal: Option<SongVocal>) -> Option<SongVocal> {
+        std::mem::replace(&mut self.vocal, vocal)
+    }
+
+    // Sends the vocal track, its guide level and the song's scale to
+    // `engine`. With no vocal track, no track plays a voice.
+    pub fn send_vocal(&self, engine: &mut Engine) {
+        match &self.vocal {
+            Some(vocal) => {
+                engine.set_vocal_track(Some(vocal.track));
+                engine.set_guide_level(vocal.guide);
+            }
+            None => {
+                engine.set_vocal_track(None);
+            }
+        }
+        self.send_vocal_scale(engine);
+    }
+
+    // Sends the song's scale to `engine`, for autotune where no melody note
+    // sounds. No scale is none: the voice is left where it is there.
+    pub fn send_vocal_scale(&self, engine: &mut Engine) {
+        let mut bits = 0;
+        if let Some(scale) = self.scale {
+            bits = scale.note_bits();
+        }
+        engine.set_vocal_scale(bits);
+    }
+
+    // Track `removed` is going: removing the vocal track leaves none, and a
+    // later one moves down, on `engine` too.
+    fn forget_vocal_track(&mut self, engine: &mut Engine, removed: usize) {
+        let Some(vocal) = &mut self.vocal else {
+            return;
+        };
+        if vocal.forget_track(removed) {
+            engine.set_vocal_track(Some(vocal.track));
+            return;
+        }
+        self.vocal = None;
+        engine.set_vocal_track(None);
+        for (_, take) in self.loaded_takes.drain(..) {
+            engine.forget_take(take);
+        }
+        engine.tidy_takes();
+    }
+
     // The arrangement playing, if it plays.
     pub fn arranging(&self) -> Option<&Player> {
         self.arranging.as_ref()
@@ -511,6 +635,7 @@ impl Composer {
     // move one track down.
     pub fn forget_track(&mut self, engine: &mut Engine, removed: usize) {
         self.sections.forget_track(removed);
+        self.forget_vocal_track(engine, removed);
         self.mix.remove_track(engine, removed);
         self.send_track_routings(engine);
     }
@@ -616,7 +741,8 @@ impl Composer {
         self.pick_scale(Scale::of_key(key));
     }
 
-    // Sets the song's scale and the key it reads as. Chords added already
+    // Sets the song's scale and the key it reads as. Whoever calls it sends
+    // the scale on with `send_vocal_scale`. Chords added already
     // stay, named for the new key. The keys go to the scale's default, but
     // locked keys stay, and sections go back to the main mapping, since their
     // own were made for the old scale.

@@ -74,6 +74,18 @@ enum class EventType {
     set_chain_order,
     set_chain_lfo,
     set_chain_connection,
+    set_vocal_track,
+    set_vocal_listening,
+    set_live_autotune,
+    set_vocal_hear_raw,
+    set_vocal_heard,
+    set_vocal_scale,
+    set_guide_level,
+    start_vocal_recording,
+    stop_vocal_recording,
+    play_take,
+    stop_take,
+    start_line_up,
 };
 
 // One message for the audio thread.
@@ -192,6 +204,12 @@ struct Event {
     // The order the chains before the master run in (Mixer::set_order);
     // only for set_chain_order. The other messages can leave it out.
     std::array<int, most_chains - 1> order{};
+    // For the vocal lane: a take's number and the sample it plays from, and
+    // autotune's strength and speed; `on` says raw for play_take.
+    int take = -1;
+    std::int64_t from = 0;
+    float strength = 0.0f;
+    float speed_ms = 0.0f;
 };
 
 // Carries messages from one thread to another without locks

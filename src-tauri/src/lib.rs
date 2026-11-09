@@ -26,6 +26,8 @@ mod key_stats;
 mod keys_tool;
 mod layer_cycles;
 mod layer_notes;
+mod line_up;
+mod line_ups;
 mod listening;
 mod loudness;
 mod measures;
@@ -61,6 +63,10 @@ mod theory;
 mod tool_server;
 mod tools;
 mod tracks;
+mod vocal_commands;
+mod vocal_session;
+mod vocal_takes;
+mod vocal_track;
 mod strums;
 mod takes;
 mod talk_key;
@@ -293,6 +299,16 @@ pub fn run() {
             commands::edit_sections,
             commands::render_wav,
             commands::stop_song,
+            vocal_commands::vocal_view,
+            vocal_commands::set_vocal_track,
+            vocal_commands::set_vocal_sound,
+            vocal_commands::set_vocal_take_sound,
+            vocal_commands::keep_vocal_take,
+            vocal_commands::drop_vocal_take,
+            vocal_commands::play_vocal_take,
+            vocal_commands::start_singing,
+            vocal_commands::stop_singing,
+            vocal_commands::line_up_vocals,
             mix_commands::mix_view,
             mix_commands::mix_meters,
             mix_commands::set_mix_effect,
@@ -399,6 +415,8 @@ fn keep_arranging(app: AppHandle) {
         let mut key_map = key_map.lock().unwrap();
         let mut composer = composer.lock().unwrap();
         let mut engine = engine.lock().unwrap();
+        // Passes sung are cut before the arrangement can stop at its end.
+        let sung = vocal_session::keep_singing(&mut composer, &mut engine);
         let stopped = arrange::keep_playing(&mut composer, &mut engine);
         let playing = arrange::playing_now(&composer, &engine);
         // The section's keys take over at its boundary. Held notes keep
@@ -412,6 +430,16 @@ fn keep_arranging(app: AppHandle) {
         drop(engine);
         drop(composer);
         drop(key_map);
+        match sung {
+            Ok(made) => {
+                if !made.is_empty() {
+                    let _ = app.emit("vocal-takes", made);
+                }
+            }
+            Err(problem) => {
+                let _ = app.emit("vocal-problem", problem);
+            }
+        }
         if stopped {
             let _ = app.emit("arrangement-stopped", ());
         } else if playing != playing_before && playing.is_some() {

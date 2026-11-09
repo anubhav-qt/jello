@@ -26,6 +26,10 @@
 #include "saturation.h"
 #include "volume_shaper.h"
 
+#ifdef __APPLE__
+#include <CoreAudio/CoreAudio.h>
+#endif
+
 namespace {
 
 constexpr int sample_rate = 48000;
@@ -632,6 +636,19 @@ struct JelloEngine {
     // The kind of effect in every chain's slots, as sent, so values can be
     // checked against it before they go.
     std::array<std::array<EffectKind, Chain::slot_count>, Mixer::chain_count> effect_kinds{};
+
+    // While the vocal lane listens, the mic's sound goes to it too.
+    std::atomic<bool> live_wanted{false};
+
+    // The takes, by number; empty where there is none. A forgotten take
+    // waits until the audio thread has rendered two chunks since it was
+    // taken away (`forgot_at`) and no longer plays it.
+    std::array<std::unique_ptr<Take>, Conductor::most_takes> takes;
+    std::array<bool, Conductor::most_takes> take_forgotten{};
+    std::array<std::uint64_t, Conductor::most_takes> take_forgot_at{};
+
+    // How many frames each device asks for at a time, 0 for the system's.
+    int chunk_frames = 0;
 };
 
 namespace {
@@ -651,7 +668,11 @@ void on_mic(ma_device* device, void* output, const void* input, ma_uint32 frames
     (void)output;  // the mic's device has no speakers
 
     JelloEngine* engine = static_cast<JelloEngine*>(device->pUserData);
-    engine->heard.write(static_cast<const float*>(input), static_cast<int>(frames));
+    const float* heard = static_cast<const float*>(input);
+    engine->heard.write(heard, static_cast<int>(frames));
+    if (engine->live_wanted.load()) {
+        engine->conductor.live_ring().write(heard, static_cast<int>(frames));
+    }
 }
 
 // Set `set`'s number is one the engine keeps and has not forgotten.
@@ -706,6 +727,7 @@ bool jello_engine_start_audio(JelloEngine* engine) {
     config.sampleRate = sample_rate;
     config.dataCallback = on_audio;
     config.pUserData = engine;
+    config.periodSizeInFrames = static_cast<ma_uint32>(engine->chunk_frames);
 
     if (ma_device_init(nullptr, &config, &engine->device) != MA_SUCCESS) {
         return false;
@@ -1655,6 +1677,7 @@ bool jello_engine_start_capture(JelloEngine* engine, int input) {
     config.sampleRate = sample_rate;
     config.dataCallback = on_mic;
     config.pUserData = engine;
+    config.periodSizeInFrames = static_cast<ma_uint32>(engine->chunk_frames);
 
     ma_context* context = nullptr;
     if (input != JELLO_DEFAULT_INPUT) {
@@ -1694,6 +1717,69 @@ uint64_t jello_engine_capture_dropped(JelloEngine* engine) {
     return engine->heard.dropped();
 }
 
+namespace {
+
+// Whether open `device`'s `type` side is reached over Bluetooth. Only
+// macOS is asked so far; elsewhere it says no.
+bool is_bluetooth(ma_device* device, ma_device_type type) {
+#ifdef __APPLE__
+    if (device->pContext->backend != ma_backend_coreaudio) {
+        return false;
+    }
+    AudioObjectID id = device->coreaudio.deviceObjectIDCapture;
+    if (type == ma_device_type_playback) {
+        id = device->coreaudio.deviceObjectIDPlayback;
+    }
+    AudioObjectPropertyAddress address{};
+    address.mSelector = kAudioDevicePropertyTransportType;
+    address.mScope = kAudioObjectPropertyScopeGlobal;
+    address.mElement = 0;
+    UInt32 transport = 0;
+    UInt32 size = sizeof(transport);
+    if (AudioObjectGetPropertyData(id, &address, 0, nullptr, &size, &transport) != noErr) {
+        return false;
+    }
+    if (transport == kAudioDeviceTransportTypeBluetooth) {
+        return true;
+    }
+    return transport == kAudioDeviceTransportTypeBluetoothLE;
+#else
+    (void)device;
+    (void)type;
+    return false;
+#endif
+}
+
+// Copies open `device`'s `type` side's name into `name` and says whether it
+// is Bluetooth.
+bool describe_device(ma_device* device, ma_device_type type, char* name, int length, bool* bluetooth) {
+    if (name == nullptr || length < 1 || bluetooth == nullptr) {
+        return false;
+    }
+    std::size_t written = 0;
+    if (ma_device_get_name(device, type, name, static_cast<std::size_t>(length), &written) != MA_SUCCESS) {
+        name[0] = 0;
+    }
+    *bluetooth = is_bluetooth(device, type);
+    return true;
+}
+
+}  // namespace
+
+bool jello_engine_output_device(JelloEngine* engine, char* name, int length, bool* bluetooth) {
+    if (!engine->audio_running) {
+        return false;
+    }
+    return describe_device(&engine->device, ma_device_type_playback, name, length, bluetooth);
+}
+
+bool jello_engine_input_device(JelloEngine* engine, char* name, int length, bool* bluetooth) {
+    if (!engine->capturing) {
+        return false;
+    }
+    return describe_device(&engine->mic, ma_device_type_capture, name, length, bluetooth);
+}
+
 void jello_engine_feed_capture(JelloEngine* engine, const float* samples, int frames) {
     if (engine->capturing) {
         return;
@@ -1702,6 +1788,236 @@ void jello_engine_feed_capture(JelloEngine* engine, const float* samples, int fr
         return;
     }
     engine->heard.write(samples, frames);
+    if (engine->live_wanted.load()) {
+        engine->conductor.live_ring().write(samples, frames);
+    }
+}
+
+bool jello_engine_set_vocal_track(JelloEngine* engine, int track) {
+    if (track != -1 && !is_valid_track(track)) {
+        return false;
+    }
+    engine->conductor.set_vocal_track(track);
+    return true;
+}
+
+void jello_engine_set_vocal_listening(JelloEngine* engine, bool listening) {
+    engine->live_wanted.store(listening);
+    engine->conductor.set_vocal_listening(listening);
+}
+
+bool jello_engine_set_live_autotune(JelloEngine* engine, float strength, float speed_ms) {
+    if (!is_within(strength, 0.0f, 1.0f)) {
+        return false;
+    }
+    if (!is_within(speed_ms, 0.0f, static_cast<float>(JELLO_AUTOTUNE_SLOWEST_MS))) {
+        return false;
+    }
+    engine->conductor.set_live_autotune(strength, speed_ms);
+    return true;
+}
+
+void jello_engine_set_vocal_hear_raw(JelloEngine* engine, bool raw) {
+    engine->conductor.set_vocal_hear_raw(raw);
+}
+
+void jello_engine_set_vocal_heard(JelloEngine* engine, bool heard) {
+    engine->conductor.set_vocal_heard(heard);
+}
+
+bool jello_engine_set_vocal_scale(JelloEngine* engine, int notes) {
+    if (!is_within_int(notes, 0, 0x0fff)) {
+        return false;
+    }
+    engine->conductor.set_vocal_scale(notes);
+    return true;
+}
+
+bool jello_engine_set_guide_level(JelloEngine* engine, float level) {
+    if (!is_within(level, 0.0f, 1.0f)) {
+        return false;
+    }
+    engine->conductor.set_guide_level(level);
+    return true;
+}
+
+void jello_engine_start_vocal_recording(JelloEngine* engine) {
+    engine->conductor.start_vocal_recording();
+}
+
+void jello_engine_stop_vocal_recording(JelloEngine* engine) {
+    engine->conductor.stop_vocal_recording();
+}
+
+int64_t jello_engine_vocal_recording_from(JelloEngine* engine) {
+    return engine->conductor.vocal_recording_from();
+}
+
+uint64_t jello_engine_samples_played(JelloEngine* engine) {
+    return engine->conductor.samples_played();
+}
+
+int jello_engine_read_sung(JelloEngine* engine, float* out, int most) {
+    return engine->conductor.sung_ring().read(out, most);
+}
+
+uint64_t jello_engine_sung_dropped(JelloEngine* engine) {
+    return engine->conductor.sung_ring().dropped();
+}
+
+int jello_engine_add_take(JelloEngine* engine, const float* samples, int frames) {
+    jello_engine_tidy_takes(engine);
+    if (frames < 1) {
+        return -1;
+    }
+    int id = -1;
+    for (int i = 0; i < Conductor::most_takes; i++) {
+        if (engine->takes[static_cast<std::size_t>(i)] == nullptr) {
+            id = i;
+            break;
+        }
+    }
+    if (id == -1) {
+        return -1;
+    }
+
+    // Made here, on the calling thread, so it may ask for memory.
+    auto take = std::make_unique<Take>();
+    take->id = id;
+    take->samples.assign(samples, samples + frames);
+    engine->conductor.put_take(id, take.get());
+    engine->takes[static_cast<std::size_t>(id)] = std::move(take);
+    engine->take_forgotten[static_cast<std::size_t>(id)] = false;
+    return id;
+}
+
+void jello_engine_forget_take(JelloEngine* engine, int take) {
+    if (!is_within_int(take, 0, Conductor::most_takes - 1)) {
+        return;
+    }
+    std::size_t place = static_cast<std::size_t>(take);
+    if (engine->takes[place] == nullptr) {
+        return;
+    }
+    if (engine->take_forgotten[place]) {
+        return;
+    }
+    engine->conductor.put_take(take, nullptr);
+    engine->take_forgotten[place] = true;
+    engine->take_forgot_at[place] = engine->conductor.chunks_rendered();
+    jello_engine_tidy_takes(engine);
+}
+
+void jello_engine_tidy_takes(JelloEngine* engine) {
+    // A chunk that began before the take was taken away may still have
+    // found it; two chunks later, any that did has told what it plays.
+    std::uint64_t rendered = engine->conductor.chunks_rendered();
+    int in_use = engine->conductor.take_in_use();
+    for (int i = 0; i < Conductor::most_takes; i++) {
+        std::size_t place = static_cast<std::size_t>(i);
+        if (engine->takes[place] == nullptr) {
+            continue;
+        }
+        if (!engine->take_forgotten[place]) {
+            continue;
+        }
+        if (rendered < engine->take_forgot_at[place] + 2) {
+            continue;
+        }
+        if (in_use == i) {
+            continue;
+        }
+        engine->takes[place].reset();
+        engine->take_forgotten[place] = false;
+    }
+}
+
+int jello_engine_takes_kept(JelloEngine* engine) {
+    int kept = 0;
+    for (const auto& take : engine->takes) {
+        if (take != nullptr) {
+            kept += 1;
+        }
+    }
+    return kept;
+}
+
+bool jello_engine_play_take(JelloEngine* engine, int take, int64_t from, float strength, float speed_ms, bool raw) {
+    if (!is_within_int(take, 0, Conductor::most_takes - 1)) {
+        return false;
+    }
+    std::size_t place = static_cast<std::size_t>(take);
+    if (engine->takes[place] == nullptr) {
+        return false;
+    }
+    if (engine->take_forgotten[place]) {
+        return false;
+    }
+    if (from < 0) {
+        return false;
+    }
+    if (!is_within(strength, 0.0f, 1.0f)) {
+        return false;
+    }
+    if (!is_within(speed_ms, 0.0f, static_cast<float>(JELLO_AUTOTUNE_SLOWEST_MS))) {
+        return false;
+    }
+    TakeSound sound;
+    sound.strength = strength;
+    sound.speed_ms = speed_ms;
+    sound.raw = raw;
+    engine->conductor.play_take(take, from, sound);
+    return true;
+}
+
+void jello_engine_stop_take(JelloEngine* engine) {
+    engine->conductor.stop_take();
+}
+
+int jello_engine_take_in_use(JelloEngine* engine) {
+    return engine->conductor.take_in_use();
+}
+
+float jello_engine_vocal_heard_hz(JelloEngine* engine) {
+    return engine->conductor.vocal_heard_hz();
+}
+
+float jello_engine_vocal_tuned_hz(JelloEngine* engine) {
+    return engine->conductor.vocal_tuned_hz();
+}
+
+int jello_engine_vocal_latency(JelloEngine* engine) {
+    return engine->conductor.vocal_latency();
+}
+
+void jello_engine_start_line_up(JelloEngine* engine) {
+    engine->conductor.start_line_up();
+}
+
+bool jello_engine_line_up_done(JelloEngine* engine) {
+    return engine->conductor.line_up_done();
+}
+
+int jello_engine_read_line_up(JelloEngine* engine, float* out, int most) {
+    if (out == nullptr || most <= 0) {
+        return 0;
+    }
+    return engine->conductor.read_line_up(out, most);
+}
+
+int jello_engine_line_up_sound(JelloEngine* engine, float* out, int most) {
+    if (out == nullptr || most <= 0) {
+        return 0;
+    }
+    return engine->conductor.line_up_sound(out, most);
+}
+
+bool jello_engine_set_chunk_frames(JelloEngine* engine, int frames) {
+    if (frames != 0 && !is_within_int(frames, 32, 4096)) {
+        return false;
+    }
+    engine->chunk_frames = frames;
+    return true;
 }
 
 void jello_engine_render(JelloEngine* engine, float* out, int frames) {
