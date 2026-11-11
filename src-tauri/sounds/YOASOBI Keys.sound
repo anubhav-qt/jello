@@ -1,0 +1,68 @@
+# A Jello sound. Any value left out takes a new song's.
+# Bright glassy keys that ring and fade, for fast piano lines.
+
+tuning_hz = 440
+glide_ms = 0
+
+[[oscillators]]
+kind = "triangle"
+level = 100
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[[oscillators]]
+kind = "sine"
+level = 45
+octaves = 1
+half_steps = 0
+cents = 0
+width = 50
+
+[[oscillators]]
+kind = "saw"
+level = 18
+octaves = 0
+half_steps = 0
+cents = 6
+width = 50
+
+[loudness]
+attack_ms = 2
+decay_ms = 1400
+sustain = 18
+release_ms = 320
+
+[filter]
+type = "low-pass"
+cutoff_hz = 5200
+resonance = 8
+key_tracking = 60
+
+[filter_envelope]
+amount = 1.6
+attack_ms = 1
+decay_ms = 500
+sustain = 10
+release_ms = 300
+
+[unison]
+copies = 2
+detune_cents = 6
+spread = 60
+
+[[lfos]]
+shape = "sine"
+per_note = true
+speed = "hz"
+hz = 5.5
+
+[[connections]]
+index = 1
+source = "lfo 1"
+target = "pitch"
+amount = 30
+one_way = false
+snap = false
+scaled_by = "vibrato key"

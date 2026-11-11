@@ -1,0 +1,8 @@
+{
+  "bundle": {
+    "targets": ["app", "nsis"],
+    "resources": {
+      "agent-bundle/": "agent/"
+    }
+  }
+}

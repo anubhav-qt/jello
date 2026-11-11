@@ -236,9 +236,15 @@ void Synth::start_note(int note, int velocity, Source source, int layer) {
     // While its player holds the glide key, a note waits until every note
     // of its moment has come, so settle can tell a melody note from a
     // chord. It keeps how notes sound now. Once every voice's worth of
-    // notes is waiting, any more start right away.
+    // notes is waiting, any more start right away. A string played live
+    // never waits: it slides by its own string's rules (move_string and
+    // pluck_string_after). A loop keeps no strings apart, only notes, so
+    // its strings slide as any melody does.
     int player = player_of(source, layer);
-    bool waits = melodies_[player].glide_key && !plays_a_string();
+    bool waits = melodies_[player].glide_key;
+    if (source == Source::live && plays_a_string()) {
+        waits = false;
+    }
     bool has_room = waiting_count_ < voice_count;
     if (waits && has_room) {
         Waiting& waiting = waiting_[waiting_count_];

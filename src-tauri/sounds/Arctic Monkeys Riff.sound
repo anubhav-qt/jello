@@ -1,0 +1,62 @@
+# A Jello sound. Any value left out takes a new song's.
+# A thick, fuzzy guitar for slow heavy riffs.
+
+tuning_hz = 440
+glide_ms = 100
+
+[[oscillators]]
+kind = "string"
+level = 100
+string_decay_ms = 14000
+string_tone = 80
+string_pick = 14
+string_pickup = 20
+string_pickup_tone = 40
+string_body = 0
+
+[[oscillators]]
+kind = "triangle"
+level = 0
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[[oscillators]]
+kind = "triangle"
+level = 0
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[loudness]
+attack_ms = 1
+decay_ms = 1
+sustain = 100
+release_ms = 90
+
+[amp]
+on = true
+gain = 92
+bass = 66
+middle = 58
+treble = 44
+presence = 40
+speaker = 38
+volume = 70
+
+[[lfos]]
+shape = "sine"
+per_note = true
+speed = "hz"
+hz = 5.5
+
+[[connections]]
+index = 1
+source = "lfo 1"
+target = "pitch"
+amount = 30
+one_way = false
+snap = false
+scaled_by = "vibrato key"

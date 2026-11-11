@@ -3,8 +3,8 @@
      fades out slowly when let go, like a lamp cooling down. The page powers
      on from the top down. Its tabs share the
      keyboard: Play shows the notes held, Compose adds its tape, outlines
-     the chord keys and guides the melody keys, and Produce is a placeholder
-     for now. Compose also has the sound and Mix panels. In every tab, right
+     the chord keys and guides the melody keys. Compose also has the sound
+     and Mix panels. In every tab, right
      Shift and a lane under the keyboard show the looper, messages are
      typed out in the top bar, and the open song's name there opens the
      Songs panel (docs/adr/0038-song-files.md). The agent's panel docks on
@@ -740,9 +740,6 @@
     if (name === "compose") {
       return "Compose";
     }
-    if (name === "produce") {
-      return "Produce";
-    }
     return "Play";
   }
 
@@ -1157,8 +1154,7 @@
           {/if}
 
           <!-- Compose shows its tape where Play shows the notes held, with the
-           sound panel over it while open, and Produce a dev panel until it is
-           designed. -->
+           sound panel over it while open. -->
           {#if tab === "compose" && isSongPractice(practice)}
             <div class="tape" style:--keys-across={keysAcross(platform)}>
               <PracticeLanes view={practice} onTry={onPracticeTry} />
@@ -1182,15 +1178,6 @@
               draft={draftOnTape(take)}
               bind:this={tape}
             />
-          {/if}
-          {#if tab === "produce"}
-            <section class="dev-panel">
-              <p class="dev-panel-title">Dev panel: Produce, not designed yet</p>
-              <p class="dev-row dev-quiet">
-                Tracks, the mixer and effects come here later. The keyboard still
-                plays.
-              </p>
-            </section>
           {/if}
         {/if}
       </div>

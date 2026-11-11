@@ -1,0 +1,68 @@
+# A Jello sound. Any value left out takes a new song's.
+# A short sparkling pluck for quick arpeggios.
+
+tuning_hz = 440
+glide_ms = 0
+
+[[oscillators]]
+kind = "saw"
+level = 100
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[[oscillators]]
+kind = "square"
+level = 50
+octaves = 1
+half_steps = 0
+cents = 0
+width = 40
+
+[[oscillators]]
+kind = "sine"
+level = 30
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[loudness]
+attack_ms = 1
+decay_ms = 260
+sustain = 0
+release_ms = 180
+
+[filter]
+type = "low-pass"
+cutoff_hz = 1400
+resonance = 22
+key_tracking = 70
+
+[filter_envelope]
+amount = 3.4
+attack_ms = 1
+decay_ms = 180
+sustain = 0
+release_ms = 160
+
+[unison]
+copies = 3
+detune_cents = 9
+spread = 90
+
+[[lfos]]
+shape = "sine"
+per_note = true
+speed = "hz"
+hz = 5.5
+
+[[connections]]
+index = 1
+source = "lfo 1"
+target = "pitch"
+amount = 30
+one_way = false
+snap = false
+scaled_by = "vibrato key"

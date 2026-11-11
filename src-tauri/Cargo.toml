@@ -1,6 +1,6 @@
 [package]
 name = "jello"
-version = "0.1.0"
+version = "1.0.0"
 description = "Jello, a synthesizer and music studio"
 authors = ["anubhav-qt"]
 license = "GPL-3.0-only"

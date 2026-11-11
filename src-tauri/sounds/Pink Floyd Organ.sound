@@ -1,0 +1,94 @@
+# A Jello sound. Any value left out takes a new song's.
+# A soft organ that slowly sways from side to side.
+
+tuning_hz = 440
+glide_ms = 0
+
+[[oscillators]]
+kind = "sine"
+level = 100
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[[oscillators]]
+kind = "sine"
+level = 60
+octaves = 1
+half_steps = 0
+cents = 0
+width = 50
+
+[[oscillators]]
+kind = "sine"
+level = 35
+octaves = 1
+half_steps = 7
+cents = 0
+width = 50
+
+[loudness]
+attack_ms = 12
+decay_ms = 1
+sustain = 100
+release_ms = 180
+
+[filter]
+type = "low-pass"
+cutoff_hz = 4200
+resonance = 0
+key_tracking = 40
+
+[filter_envelope]
+amount = 0
+attack_ms = 5
+decay_ms = 300
+sustain = 0
+release_ms = 300
+
+[unison]
+copies = 1
+detune_cents = 0
+spread = 0
+
+[[lfos]]
+shape = "sine"
+per_note = true
+speed = "hz"
+hz = 5.5
+
+[[connections]]
+index = 1
+source = "lfo 1"
+target = "pitch"
+amount = 30
+one_way = false
+snap = false
+scaled_by = "vibrato key"
+
+[[lfos]]
+shape = "sine"
+per_note = false
+speed = "hz"
+hz = 0.9
+delay_ms = 0
+fade_ms = 0
+
+[[connections]]
+index = 2
+source = "lfo 2"
+target = "pan"
+amount = 45
+one_way = false
+snap = false
+scaled_by = "none"
+
+[[connections]]
+index = 3
+source = "lfo 2"
+target = "loudness"
+amount = 12
+one_way = false
+snap = false
+scaled_by = "none"

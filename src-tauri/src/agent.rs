@@ -10,7 +10,7 @@
 // server's password, which only the host is told.
 
 use std::io::{BufRead, BufReader, Read, Write};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::{Child, ChildStdin, Command, Stdio};
 use std::sync::{Arc, Mutex};
 use std::thread;
@@ -54,30 +54,68 @@ impl Drop for Running {
     }
 }
 
-// Where the host's program is. Only development builds have it so far:
-// bundling Node and pi with Jello is a later step.
-fn host_script() -> Result<PathBuf, String> {
-    if cfg!(debug_assertions) {
-        let script = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("agent-host").join("host.mjs");
-        return Ok(script);
-    }
-    Err(String::from("this build of Jello doesn't carry the agent yet"))
+// The Node that runs the host, and the host's program.
+#[derive(Debug, PartialEq)]
+struct HostPlace {
+    node: PathBuf,
+    script: PathBuf,
 }
 
-// The command that starts the host for `app`.
+// Where a development build finds them: the Node on the PATH and the
+// program in the repo.
+fn development_place() -> HostPlace {
+    let script = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("agent-host").join("host.mjs");
+    HostPlace {
+        node: PathBuf::from("node"),
+        script,
+    }
+}
+
+// Where a built Jello finds them: inside the app, in the "agent" folder of
+// its resources at `resources`, put there by tools/bundle-agent.mjs. A
+// built app can't count on Node being installed, so it carries its own.
+fn bundled_place(resources: &Path) -> Result<HostPlace, String> {
+    let folder = resources.join("agent");
+    let mut node_name = "node";
+    if cfg!(windows) {
+        node_name = "node.exe";
+    }
+    let place = HostPlace {
+        node: folder.join(node_name),
+        script: folder.join("host").join("host.mjs"),
+    };
+    if !place.node.is_file() || !place.script.is_file() {
+        return Err(String::from("this copy of Jello was built without the agent: build it with npm run app"));
+    }
+    Ok(place)
+}
+
+fn host_place(app: &AppHandle) -> Result<HostPlace, String> {
+    if cfg!(debug_assertions) {
+        return Ok(development_place());
+    }
+    let resources = match app.path().resource_dir() {
+        Ok(resources) => resources,
+        Err(error) => return Err(format!("Jello can't find its own files: {error}")),
+    };
+    bundled_place(&resources)
+}
+
+// The command that starts the host for `app`. JELLO_NODE picks another Node.
 fn host_command(app: &AppHandle) -> Result<Command, String> {
     let server = app.state::<Option<ToolServer>>();
     let Some(server) = server.inner() else {
         return Err(String::from("the agent's tool server didn't start"));
     };
     let agent_folder = commands::settings_folder(app)?.join("agent");
-    let mut node = String::from("node");
+    let place = host_place(app)?;
+    let mut node = place.node;
     if let Ok(chosen) = std::env::var("JELLO_NODE") {
-        node = chosen;
+        node = PathBuf::from(chosen);
     }
     let mut command = Command::new(node);
     command
-        .arg(host_script()?)
+        .arg(place.script)
         .env("JELLO_TOOLS_URL", &server.url)
         .env("JELLO_TOOLS_PASSWORD", &server.password)
         .env("JELLO_AGENT_DIR", agent_folder)
@@ -337,6 +375,44 @@ mod tests {
         let mut command = Command::new("sh");
         command.arg("-c").arg(script);
         (start_host(command, tell).unwrap(), receiver)
+    }
+
+    #[test]
+    fn a_built_jello_finds_the_host_inside_its_own_files() {
+        let resources = crate::presets::test_folder("agent-bundled");
+        let host = resources.join("agent").join("host");
+        std::fs::create_dir_all(&host).unwrap();
+        let mut node_name = "node";
+        if cfg!(windows) {
+            node_name = "node.exe";
+        }
+        let node = resources.join("agent").join(node_name);
+        std::fs::write(&node, "").unwrap();
+        std::fs::write(host.join("host.mjs"), "").unwrap();
+
+        let place = bundled_place(&resources).unwrap();
+        assert_eq!(place.node, node);
+        assert_eq!(place.script, host.join("host.mjs"));
+    }
+
+    #[test]
+    fn a_jello_built_without_the_agent_says_so() {
+        let resources = crate::presets::test_folder("agent-missing");
+        assert!(bundled_place(&resources).unwrap_err().contains("built without the agent"));
+
+        // Node alone is not enough.
+        let folder = resources.join("agent");
+        std::fs::create_dir_all(&folder).unwrap();
+        std::fs::write(folder.join("node"), "").unwrap();
+        std::fs::write(folder.join("node.exe"), "").unwrap();
+        assert!(bundled_place(&resources).is_err());
+    }
+
+    #[test]
+    fn a_development_build_runs_the_host_in_the_repo() {
+        let place = development_place();
+        assert_eq!(place.node, PathBuf::from("node"));
+        assert!(place.script.is_file(), "{:?}", place.script);
     }
 
     fn next(receiver: &mpsc::Receiver<Value>) -> Value {

@@ -1026,7 +1026,12 @@ Guitars play on laptop keys with no recordings
 - **Glide.** The glide key slides a string's own move, or a pluck leaving another
   note on that string. A string never slides from another string's note.
 - **Loops.** The looper records a move as one note ending and the next starting,
-  so a loop plays it as a fresh pluck for now, and Compose only hears plucks.
+  and Compose only hears plucks. A loop or a section keeps notes, not strings,
+  so its string notes slide by the melody's rule ([Glide](#glide)) while its own
+  glide key is held (2026-11-12): a note started on its own bends the note still
+  held with nothing plucked, or is plucked and slides in from the last one's
+  pitch. So a recorded move plays back as a pluck that slides in, and a song
+  written as text can slide a guitar. Live strings keep their own rule above.
 - **Shapes.** Each scale has a default (`src-tauri/src/guitar.rs`). Its open
   strings tune down to its notes from E2 A2 D3 G3 B3 E4. The number row walks
   every string up the scale, QWERT holds its major chords, ASDFG its minor
@@ -1036,7 +1041,8 @@ Guitars play on laptop keys with no recordings
   `guitar = [ {key, name, strings} ]` and `guitar_strum_ms`. `jello_keys` and
   the Keys page's Guitar side change any shape, open string or the strum gap.
 - Tests check tuning, ringing away, pluck hardness, stopping, glide, every
-  scale's shapes, keys, palm and strums, song files keeping a guitar, every amp knob,
+  scale's shapes, keys, palm and strums, a looped string bending, sliding in and
+  never sliding a chord, song files keeping a guitar, every amp knob,
   and each electric differing from the others at about the acoustic's level.
 
 ## Input
@@ -2291,6 +2297,14 @@ Use our own recordings or licensed sample packs.
   or out-of-range indices are refused. Connections whose source or target
   Jello does not know are left out, and none listed means none. Text that
   is not TOML can't be read.
+- **Sound packs (2026-11-11).** Jello comes with 15 presets, five each in
+  the spirit of YOASOBI (Keys, Lead, Pluck, Bass, Guitar), Pink Floyd
+  (Organ, Strings, Lead, Bass, Guitar) and Arctic Monkeys (Guitar, Riff,
+  Bass, Organ, Keys). Each is a plain `.sound` file in `src-tauri/sounds/`,
+  built into the app by `src-tauri/src/sound_packs.rs` and saved into the
+  Sounds folder at start unless the player has a preset of that name. A
+  preset is one track's sound, so echoes and reverb stay in Mix. Tests
+  check every value is in range and every connection reads. Not heard yet.
 - **Names.** Spaces at the ends are left off. Letters, numbers, spaces, `-`
   and `_`, 1 to 40 of them; never CON, PRN, AUX, NUL, COM1 to 9 or LPT1
   to 9 in any case. Saving under a name that differs only in case replaces
@@ -2990,6 +3004,18 @@ hum. Every board keeps the whole keyboard, the bar above it at the keys'
 width (Record, bars, tempo, Click, octave dots, Vibrato, Glide, a level
 meter, Export WAV) and the looper lane. Text on buttons is white; lavender
 marks only what is selected, open or live.
+
+#### In the built app (2026-11-11)
+
+- A built Jello carries its own Node and the agent host, because an app
+  opened from the Finder can't find the shell's Node. `npm run app` runs
+  `tools/bundle-agent.mjs`, which copies the Node running it, `host.mjs`,
+  `instructions.mjs` and every package pi needs into
+  `src-tauri/agent-bundle/` (not in git), then `tauri build` with
+  `src-tauri/tauri.bundle.conf.json` puts that folder in the app's
+  resources as `agent/`. `agent.rs` uses it in release builds; development
+  builds keep the repo's host and the Node on the PATH. `JELLO_NODE` picks
+  another Node in both. Node is MIT licensed (ADR 0007).
 
 #### Watching it work
 

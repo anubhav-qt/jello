@@ -5044,6 +5044,72 @@ mod tests {
         }
     }
 
+    // A loop of one bar at 120 on a long string, playing `notes` with its
+    // own glide key held throughout if `glide_key`: the left side of its
+    // first `ms`.
+    fn looped_string(notes: &[LoopNote], glide_key: bool, glide_ms: u32, ms: u32) -> Vec<f32> {
+        let mut engine = string_engine(long_string());
+        engine.set_glide_time(glide_ms);
+        let mut played = notes.to_vec();
+        if glide_key {
+            played.push(ended(GLIDE_KEY_NOTE, 0, 90_000));
+        }
+        let layer = loaded_layer(&played, FULL_VOLUME, true);
+        engine.open_loop(START_TEMPO, 1, &[layer], VELOCITY).unwrap();
+        engine.play_loop();
+        render_left(&mut engine, ms)
+    }
+
+    #[test]
+    fn a_looped_string_bends_to_the_next_note_while_the_loop_holds_the_glide_key() {
+        // A4 is still held as the A above starts on its own.
+        let notes = [ended(A4, 4_800, 60_000), ended(A4 + 12, 24_000, 70_000)];
+
+        // With the key, A4's string bends up over 400 ms: halfway through
+        // the cents, about 622 Hz, and nothing is plucked.
+        let bent = looped_string(&notes, true, 400, 1000);
+        let halfway = hz_by_crossings(&bent[32_400..34_800]);
+        assert!(halfway > 500.0 && halfway < 720.0, "{halfway} Hz");
+        let before = rms_of(&bent[21_600..24_000]);
+        let after = rms_of(&bent[24_000..26_400]);
+        assert!(after < before * 1.2, "nothing plucked it: {after} after {before}");
+
+        // Without it, the A above is plucked as a string of its own.
+        let plain = looped_string(&notes, false, 400, 1000);
+        let before = rms_of(&plain[21_600..24_000]);
+        let after = rms_of(&plain[24_000..26_400]);
+        assert!(after > before * 1.2, "a new pluck: {after} after {before}");
+    }
+
+    #[test]
+    fn a_looped_string_plucked_as_the_last_note_ends_slides_in_on_the_loop_s_glide_key() {
+        // What the looper records for a moved string: A4 ends as the A
+        // above starts.
+        let notes = [ended(A4, 4_800, 24_000), ended(A4 + 12, 24_000, 80_000)];
+        let halfway = |glide_key: bool| -> f64 {
+            let wave = looped_string(&notes, glide_key, 800, 1000);
+            // 350 to 450 ms after the pluck: A4 has faded, and a slide of
+            // 800 ms is about halfway.
+            hz_of_lows(&wave[40_800..45_600])
+        };
+        let sliding = halfway(true);
+        assert!(sliding > 500.0 && sliding < 720.0, "{sliding} Hz");
+        let plain = halfway(false);
+        assert!(plain > 840.0, "{plain} Hz");
+    }
+
+    #[test]
+    fn a_looped_string_chord_never_slides() {
+        let notes = [
+            ended(A4, 4_800, 20_000),
+            ended(A4 + 3, 24_000, 80_000),
+            ended(A4 + 7, 24_000, 80_000),
+        ];
+        let with_key = looped_string(&notes, true, 400, 1000);
+        let without = looped_string(&notes, false, 400, 1000);
+        assert_same_samples(&with_key, &without);
+    }
+
     #[test]
     fn stepping_kinds_never_lands_on_a_string() {
         let mut kind = Kind::Sine;

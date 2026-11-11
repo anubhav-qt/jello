@@ -1,0 +1,68 @@
+# A Jello sound. Any value left out takes a new song's.
+# A round, soft bass that sits under everything.
+
+tuning_hz = 440
+glide_ms = 0
+
+[[oscillators]]
+kind = "triangle"
+level = 100
+octaves = -1
+half_steps = 0
+cents = 0
+width = 50
+
+[[oscillators]]
+kind = "sine"
+level = 80
+octaves = -2
+half_steps = 0
+cents = 0
+width = 50
+
+[[oscillators]]
+kind = "saw"
+level = 15
+octaves = -1
+half_steps = 0
+cents = 0
+width = 50
+
+[loudness]
+attack_ms = 6
+decay_ms = 500
+sustain = 75
+release_ms = 220
+
+[filter]
+type = "low-pass"
+cutoff_hz = 520
+resonance = 6
+key_tracking = 25
+
+[filter_envelope]
+amount = 0.9
+attack_ms = 4
+decay_ms = 300
+sustain = 20
+release_ms = 200
+
+[unison]
+copies = 1
+detune_cents = 0
+spread = 0
+
+[[lfos]]
+shape = "sine"
+per_note = true
+speed = "hz"
+hz = 5.5
+
+[[connections]]
+index = 1
+source = "lfo 1"
+target = "pitch"
+amount = 30
+one_way = false
+snap = false
+scaled_by = "vibrato key"

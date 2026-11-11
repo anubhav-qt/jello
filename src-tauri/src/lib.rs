@@ -57,6 +57,7 @@ mod song_session;
 mod songs;
 mod sound_changes;
 mod sound_file;
+mod sound_packs;
 mod sound_profile;
 mod starters;
 mod theory;
@@ -148,9 +149,11 @@ pub fn run() {
             if let Ok(folder) = commands::instruments_folder(app.handle()) {
                 instruments::set_folder(folder);
             }
-            // The guitars need no download, so their presets are always there.
+            // The guitars and the sound packs need no download, so their
+            // presets are always there.
             if let Ok(folder) = commands::sounds_folder(app.handle()) {
                 let _ = guitar::save_presets(&folder);
+                let _ = sound_packs::save_presets(&folder);
             }
             let loaded = app.handle().clone();
             instruments::on_loaded(move || play_loaded_instruments(&loaded));

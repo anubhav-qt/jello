@@ -12,12 +12,13 @@ only, no MIDI, so step 3 is dropped (0027). Later: vocals, learning, AI music.
   GPL-3.0-compatible dependencies (ADR 0007).
 - Run: `nvm use`, `npm install`, `npm run tauri dev` (restart it after
   `engine/` edits). Tests: `npm run check` (agent and UI tests, UI build,
-  `cargo test`; needs cmake for whisper.cpp).
+  `cargo test`; needs cmake for whisper.cpp). Build the app: `npm run app`
+  (carries its own Node and agent host, `tools/bundle-agent.mjs`).
 
 ## Status
 
-- Built through roadmap step 5 ([details](docs/design.md)); Windows sound unheard;
-  Produce is a dev panel. Fullscreen only (0039), panels fixed, no scroll bars;
+- v1.0.0. Built through roadmap step 5 ([details](docs/design.md)); Windows sound unheard;
+  Produce is hidden until designed. Fullscreen only (0039), panels fixed, no scroll bars;
   Sound and Mix hide the track row and record bar while open.
 - Keys: bare arrows shift octaves; left Cmd+arrows edit sound values (left
   Alt Windows); Shift vibrato, Option glide (right Alt Windows), Space sustain
@@ -31,6 +32,7 @@ only, no MIDI, so step 3 is dropped (0027). Later: vocals, learning, AI music.
   [Decisions](docs/design.md#ai-and-learning-rethought-2026-11-03), [tasks](docs/tasks.md).
 - Sampler (0044, 0048): `instruments.rs`, `drums.rs`, `starters.rs` (download
   on click), engine `sample_set.*`, `drum_kit.*`, `release_sounds.*`; Grand Piano.
+- Sound packs: 15 artist presets in `src-tauri/sounds/` (`sound_packs.rs`).
 - Tracks and sections (0045): built. `tracks.rs`, `sections.rs`,
   `arrange.rs`, `automation.rs`; engine `tracks.*`, `sequencer.*`. Agent:
   `jello_tracks`, `jello_arrange`, `track` on the other tools.
@@ -40,7 +42,7 @@ only, no MIDI, so step 3 is dropped (0027). Later: vocals, learning, AI music.
   `ui/MixPanel.svelte`. Driven and heard. [Design](docs/design.md#mix).
 - Guitar (0049): oscillator kind `string` (`plucked_string.*`), amp per track
   (`amp.*`), `guitar.rs`, `strums.rs`. U I O P [ ] are strings, 1QAZ to 5TGB
-  hold shapes, J and K strum. Approved by ear. [Design](docs/design.md#guitar).
+  hold shapes, J and K strum; looped strings slide on the loop's glide key. [Design](docs/design.md#guitar).
 - Song key mappings (0047): built, replacing the fixed layout. A key plays any
   note set; no scale means keys play nothing. `scales.rs`, `key_mapping.rs`,
   `key_stats.rs`, `key_optimizer.rs`, `keys_tool.rs` (`jello_keys`),

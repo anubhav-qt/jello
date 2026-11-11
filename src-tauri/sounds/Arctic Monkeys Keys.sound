@@ -1,0 +1,85 @@
+# A Jello sound. Any value left out takes a new song's.
+# A dark electric piano with a slow pulse in its loudness.
+
+tuning_hz = 440
+glide_ms = 0
+
+[[oscillators]]
+kind = "triangle"
+level = 100
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[[oscillators]]
+kind = "square"
+level = 22
+octaves = 0
+half_steps = 0
+cents = 0
+width = 28
+
+[[oscillators]]
+kind = "sine"
+level = 55
+octaves = -1
+half_steps = 0
+cents = 0
+width = 50
+
+[loudness]
+attack_ms = 2
+decay_ms = 1800
+sustain = 30
+release_ms = 350
+
+[filter]
+type = "low-pass"
+cutoff_hz = 1900
+resonance = 8
+key_tracking = 55
+
+[filter_envelope]
+amount = 1.5
+attack_ms = 1
+decay_ms = 400
+sustain = 15
+release_ms = 300
+
+[unison]
+copies = 1
+detune_cents = 0
+spread = 0
+
+[[lfos]]
+shape = "sine"
+per_note = true
+speed = "hz"
+hz = 5.5
+
+[[connections]]
+index = 1
+source = "lfo 1"
+target = "pitch"
+amount = 30
+one_way = false
+snap = false
+scaled_by = "vibrato key"
+
+[[lfos]]
+shape = "sine"
+per_note = false
+speed = "hz"
+hz = 4.4
+delay_ms = 0
+fade_ms = 0
+
+[[connections]]
+index = 2
+source = "lfo 2"
+target = "loudness"
+amount = 28
+one_way = false
+snap = false
+scaled_by = "none"

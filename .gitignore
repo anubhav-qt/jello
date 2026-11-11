@@ -3,6 +3,7 @@ node_modules/
 dist/
 target/
 tools/build/
+src-tauri/agent-bundle/
 
 # Rendered audio (test renders, exports)
 *.wav

@@ -66,7 +66,16 @@
    WAVs, singing a looping section, line-up memory, Render WAV with takes,
    Bluetooth check, commands. Next: lyrics split onto the melody; the
    sing-along screen (board C); then sing on a real mic.
-4. **Later:** Produce (after everything else is final), Windows checks, and the
+4. **v1 (2026-11-11).** Version 1.0.0, the window opens fullscreen, the
+   built app carries the agent (`npm run app`), and three sound packs
+   (YOASOBI, Pink Floyd, Arctic Monkeys: `src-tauri/sounds/`). Open: the
+   sound packs are not heard yet. The agent rail opens in the built app
+   (driven 2026-11-11). The Produce tab is hidden until it is designed. Icon: the jelly dome of dots
+   (`src-tauri/icons/icon.svg`). The Mac build makes only the `.app`, no DMG.
+   Strings in loops and sections slide on the loop's glide key (2026-11-12,
+   tested, not heard yet). The song "jellybean" (guitar, piano, drums) is
+   written as text in Songs; not heard yet.
+5. **Later:** Produce (after everything else is final), Windows checks, and the
    finish line song.
 
 Heard and approved by ear: guitar presets (electrics too), guitar strums,

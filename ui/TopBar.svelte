@@ -1,7 +1,7 @@
 <!-- The page's top bar, built like GitHub's repository header: a title row
      with the open song's name on the left, which opens the Songs panel
      (docs/adr/0038-song-files.md), and actions on the right, then a row of
-     tabs: Play, Compose and Produce. Messages for the player are typed out
+     tabs: Play and Compose. Messages for the player are typed out
      after the title, wrapping onto a second line when long. The Sound and
      Render WAV buttons sit on the right of the title row, one width, and the
      rail's button, Jello AI, at the right end of the tabs: one agent with no
@@ -164,34 +164,6 @@
         />
       </svg>
       <span class="tab-label">Compose</span>
-    </button>
-
-    <button
-      type="button"
-      class="tab"
-      class:is-active={tab === "produce"}
-      onclick={(event) => clickThenLetGo(event, () => onTabClick("produce"))}
-    >
-      <!-- Three mixer faders. -->
-      <svg
-        class="tab-icon"
-        viewBox="0 0 16 16"
-        width="16"
-        height="16"
-        aria-hidden="true"
-      >
-        <path
-          d="M3.5 1.75v12.5M8 1.75v12.5M12.5 1.75v12.5"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-        />
-        <path
-          d="M1.75 9h3.5v2.5h-3.5zM6.25 4h3.5v2.5h-3.5zM10.75 7h3.5v2.5h-3.5z"
-          fill="currentColor"
-        />
-      </svg>
-      <span class="tab-label">Produce</span>
     </button>
 
     <div class="tabs-end">
