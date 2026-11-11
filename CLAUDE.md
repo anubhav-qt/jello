@@ -35,7 +35,8 @@ only, no MIDI, so step 3 is dropped (0027). Later: vocals, learning, AI music.
 - Sound packs: 15 artist presets in `src-tauri/sounds/` (`sound_packs.rs`).
 - Tracks and sections (0045): built. `tracks.rs`, `sections.rs`,
   `arrange.rs`, `automation.rs`; engine `tracks.*`, `sequencer.*`. Agent:
-  `jello_tracks`, `jello_arrange`, `track` on the other tools.
+  `jello_tracks`, `jello_arrange`, `track` on the other tools. The lane's Keys
+  switch lights the picked track's keys in the loop and while sections play.
 - Mix (0046, step 6): engine `mixer.*`, `limiter.*`, `chain.*`, `effect.*`,
   `meter.*`, nine effects; Rust `effects.rs`, `mix.rs`, `mix_file.rs`,
   `mix_tool.rs`, `mix_automation.rs`, `loudness.rs`, `mix_commands.rs`; panel
