@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { keysByNotes, keysPressedNow, layerPresses } from "../../ui/loop-keys.ts";
+import { keysByNotes, keysOfPresses, keysPressedNow, layerPresses } from "../../ui/loop-keys.ts";
 import { beatWords } from "../../ui/mix.ts";
 import { canThink, shortThinkingWord, thinkingWord } from "../../ui/agent.ts";
 
@@ -58,11 +58,34 @@ test("notes that start and end together are one press", () => {
   ]);
 });
 
-test("a chord's notes that end apart are not that chord", () => {
+test("a chord's notes that end apart are not that chord, but light their own keys", () => {
   const keys = keysByNotes(layout(), PADS);
   const notes = [note(60, 0, 1), note(64, 0, 1), note(67, 0, 2)];
   const [presses] = layerPresses([layer(notes)], keys);
-  assert.deepEqual(presses.presses, []);
+  assert.deepEqual(presses.presses, [{ key: "KeyJ", start: 0, end: 1 }]);
+});
+
+test("a press no key plays whole lights each of its notes' keys once", () => {
+  const keys = keysByNotes(layout(), PADS);
+  const notes = [note(60, 0, 1), note(62, 0, 1), note(70, 0, 1)];
+  const [presses] = layerPresses([layer(notes)], keys);
+  assert.deepEqual(presses.presses, [
+    { key: "KeyJ", start: 0, end: 1 },
+    { key: "KeyK", start: 0, end: 1 },
+  ]);
+});
+
+test("the song's presses light the whole chord's key, else each note's", () => {
+  const keys = keysByNotes(layout(), PADS);
+  assert.deepEqual([...keysOfPresses([], keys)], []);
+  assert.deepEqual([...keysOfPresses([[60, 64, 67]], keys)], ["KeyA"]);
+  assert.deepEqual([...keysOfPresses([[57, 60, 64], [62]], keys)], ["KeyQ", "KeyK"]);
+  assert.deepEqual([...keysOfPresses([[60, 62, 99]], keys)].sort(), ["KeyJ", "KeyK"]);
+  // The same key from two presses lights once; notes no key plays light
+  // nothing; drums light their pad's key.
+  assert.deepEqual([...keysOfPresses([[60], [60]], keys)], ["KeyJ"]);
+  assert.deepEqual([...keysOfPresses([[99], [100, 101]], keys)], []);
+  assert.deepEqual([...keysOfPresses([[131]], keys)], ["KeyF"]);
 });
 
 test("a note still held is left out", () => {

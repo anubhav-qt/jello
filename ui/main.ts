@@ -129,12 +129,17 @@ const LOOPER_LOOK_MS = 50;
 let lookPlanned = false;
 
 function keepWatchingLooper(view: SoundView) {
-  if (!view.looper.busy) {
+  if (view.looper.busy) {
+    if (screen?.isComposing()) {
+      sendInOrder(askForComing);
+    }
+  } else {
     clearComing();
-    return;
-  }
-  if (screen?.isComposing()) {
-    sendInOrder(askForComing);
+    // The song's sections light the picked track's keys as they play, so
+    // they are watched too.
+    if (!view.sections_playing) {
+      return;
+    }
   }
   if (lookPlanned) {
     return;
@@ -1486,8 +1491,11 @@ function hearTheAgent() {
 // The sections tell the page as another starts and once they have played
 // (src-tauri/src/lib.rs).
 function hearTheSections() {
+  // A section starting asks for the sound too, which keeps the page
+  // watching the picked track's keys while the sections play.
   listen("section-playing", () => {
     sendInOrder(askForSections);
+    sendInOrder(askForSound);
   });
   listen("arrangement-stopped", () => {
     sendInOrder(askForSections);

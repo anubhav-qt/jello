@@ -37,7 +37,7 @@
     type Platform,
   } from "./keyboard";
   import { beatsNow, type SoundSender, type SoundView } from "./sound";
-  import { keysByNotes, keysPressedNow, layerPresses } from "./loop-keys";
+  import { keysByNotes, keysOfPresses, keysPressedNow, layerPresses } from "./loop-keys";
   import SoundPanel from "./SoundPanel.svelte";
   import MixPanel from "./MixPanel.svelte";
   import type { MixSender, MixView } from "./mix";
@@ -208,10 +208,30 @@
   // svelte-ignore state_referenced_locally
   let showLoopKeys = $state(loopKeysShown);
 
+  // Whether the looper's lane is drawn for `view`.
+  function lanePlaced(view: SoundView): boolean {
+    if (view.sections_playing) {
+      return true;
+    }
+    return view.looper.state !== "idle";
+  }
+
   function switchLoopKeys() {
     showLoopKeys = !showLoopKeys;
     onLoopKeysChange(showLoopKeys);
   }
+
+  // Each set of notes a key plays now, with its key.
+  let keysNow = $derived.by(() => {
+    if (sound === null) {
+      return new Map<string, string>();
+    }
+    let padNames: string[] = [];
+    for (const pad of sound.drums.pads) {
+      padNames.push(pad.name);
+    }
+    return keysByNotes(layout, padNames);
+  });
 
   // Each layer's presses with the key that plays each one now. Rust sends
   // the picked track's layers, so these are its presses.
@@ -219,14 +239,11 @@
     if (sound === null) {
       return [];
     }
-    let padNames: string[] = [];
-    for (const pad of sound.drums.pads) {
-      padNames.push(pad.name);
-    }
-    return layerPresses(sound.looper.layers, keysByNotes(layout, padNames));
+    return layerPresses(sound.looper.layers, keysNow);
   });
 
-  // The keys the loop presses this frame, none while they are hidden.
+  // The keys the picked track presses this frame, in the loop or in the
+  // song's sections as they play, none while they are hidden.
   let loopPressed = $derived.by(() => {
     if (!showLoopKeys) {
       return new Set<string>();
@@ -234,7 +251,11 @@
     if (sound === null) {
       return new Set<string>();
     }
-    return keysPressedNow(sound.looper, loopPresses, looperBeats);
+    const pressed = keysPressedNow(sound.looper, loopPresses, looperBeats);
+    for (const key of keysOfPresses(sound.song_presses, keysNow)) {
+      pressed.add(key);
+    }
+    return pressed;
   });
 
   // Where the looper's lane sits, just under the keyboard's panel and only
@@ -1233,9 +1254,10 @@
     />
   </main>
 
-  <!-- The lane shows only once the looper starts: until then nothing is
-       drawn under the keyboard. -->
-  {#if sound !== null && sound.looper.state !== "idle" && !keysPageOpen}
+  <!-- The lane shows once the looper starts, and while the song's sections
+       play, so its Keys switch is there: until then nothing is drawn under
+       the keyboard. -->
+  {#if sound !== null && lanePlaced(sound) && !keysPageOpen}
     {#if lanePlace !== null}
       <LooperLane
         {sound}

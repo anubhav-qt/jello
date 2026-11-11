@@ -1,8 +1,9 @@
-// The keys the picked track's loop presses as it plays, so the keyboard can
-// light them (docs/design.md#tracks-and-sections). The lane shows the
-// picked track's layers; each press in them, the notes that start and end
-// together, lights the key that plays exactly those notes now, at the keys'
-// octave. A press no key plays now lights nothing.
+// The keys the picked track presses as its loop or the song's sections
+// play, so the keyboard can light them (docs/design.md#tracks-and-sections).
+// Each press, the notes that start together, lights the key that plays
+// exactly those notes now, at the keys' octave. A press no key plays lights
+// the key of each of its notes that has one; a note no key plays now lights
+// nothing.
 
 import type { KeyLayout } from "./keyboard";
 import type { LayerView, LoopNote, LooperView } from "./sound";
@@ -97,14 +98,42 @@ function pressesOf(notes: LoopNote[]): { notes: number[]; start: number; end: nu
   return [...byTime.values()];
 }
 
-// Each of `layers`' presses that a key plays now, by `keys`.
+// The keys that play `notes`, by `keys`: the one key playing all of them,
+// or else the key of each note that has one.
+function keysOfPress(notes: number[], keys: Map<string, string>): string[] {
+  const whole = keys.get(notesWord(notes));
+  if (whole !== undefined) {
+    return [whole];
+  }
+  const found: string[] = [];
+  for (const note of notes) {
+    const key = keys.get(String(note));
+    if (key !== undefined) {
+      found.push(key);
+    }
+  }
+  return found;
+}
+
+// The keys `presses` light, each press a set of notes sounding now, by
+// `keys`. The song's sections send these (`song_presses`).
+export function keysOfPresses(presses: number[][], keys: Map<string, string>): Set<string> {
+  const lit = new Set<string>();
+  for (const press of presses) {
+    for (const key of keysOfPress(press, keys)) {
+      lit.add(key);
+    }
+  }
+  return lit;
+}
+
+// Each of `layers`' presses that keys play now, by `keys`.
 export function layerPresses(layers: LayerView[], keys: Map<string, string>): LayerPresses[] {
   const all: LayerPresses[] = [];
   for (const layer of layers) {
     const presses: KeyPress[] = [];
     for (const press of pressesOf(layer.notes)) {
-      const key = keys.get(notesWord(press.notes));
-      if (key !== undefined) {
+      for (const key of keysOfPress(press.notes, keys)) {
         presses.push({ key, start: press.start, end: press.end });
       }
     }

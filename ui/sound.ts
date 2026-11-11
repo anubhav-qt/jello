@@ -34,6 +34,11 @@ export interface SoundView {
   // (docs/design.md#tracks-and-sections).
   tracks: TrackView[];
   picked_track: number;
+  // Whether the song's sections play, and while they do, the notes the
+  // picked track sounds now, as presses: the notes that started together,
+  // lowest first (`song_presses` in src-tauri/src/commands.rs).
+  sections_playing: boolean;
+  song_presses: number[][];
 }
 
 // A track, as its tile in the track row shows it (`TrackView` in

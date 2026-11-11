@@ -10,7 +10,8 @@
      paused layer's notes are drawn dim. Before the loop, the lane shows the
      count-in. Until the first press there is no lane at all. Its right end says
      how long the loop is and holds the Keys switch, which shows or hides
-     the keys the loop presses on the keyboard, and once there is a loop, a
+     the keys the picked track presses on the keyboard, in the loop or as
+     the song's sections play (when the lane shows too), and once there is a loop, a
      button that pauses the whole loop or plays it from beat 1. -->
 <script lang="ts">
   import { clickThenLetGo } from "./dom";
@@ -512,7 +513,7 @@
         class="lane-switch"
         class:is-off={!showLoopKeys}
         aria-pressed={showLoopKeys}
-        title="Light the keys the loop presses as it plays"
+        title="Light the keys the picked track plays, in the loop or the song"
         onclick={(event) => clickThenLetGo(event, onLoopKeysClick)}
       >
         <span class="lane-switch-label">Keys</span>

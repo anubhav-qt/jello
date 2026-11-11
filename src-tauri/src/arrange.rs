@@ -5,13 +5,15 @@
 // song of any length never needs all its notes at once. While it plays the
 // loop is put away, since the looper plays on the same layer slots, and it
 // comes back paused once the arrangement stops.
-use std::collections::VecDeque;
+use std::collections::{HashMap, VecDeque};
 use std::path::Path;
 use std::time::Instant;
 
 use crate::automation::{Part, own_part, part_at, send_part};
 use crate::compose::Composer;
-use crate::engine::{Engine, FASTEST_TEMPO, LooperState, SLOWEST_TEMPO, TakeSound, VIBRATO_KEY_NOTE};
+use crate::engine::{
+    Engine, FASTEST_TEMPO, GLIDE_KEY_NOTE, LooperState, PEDAL_KEY_NOTE, SLOWEST_TEMPO, TakeSound, VIBRATO_KEY_NOTE,
+};
 use crate::key_map::LAPTOP_VELOCITY;
 use crate::mix::Mix;
 use crate::mix_automation::{MixPart, is_track_mix_value, mix_part_at, own_mix_part, send_mix_part};
@@ -136,6 +138,16 @@ struct Use {
     length: u64,
 }
 
+// A note the arrangement plays on track `track`, from 0, sounding from
+// sample `start` up to, not at, sample `end`.
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct PlayedNote {
+    track: usize,
+    note: u8,
+    start: u64,
+    end: u64,
+}
+
 // The arrangement as it plays.
 pub struct Player {
     sections: Vec<SongSection>,
@@ -156,6 +168,9 @@ pub struct Player {
     // The kept vocal take of each section, by its place among them. Empty
     // for a song with no vocal track.
     takes: Vec<Option<SectionTake>>,
+    // The notes of the sections planned so far that may still sound, so
+    // the keyboard can light what plays now.
+    played: Vec<PlayedNote>,
 }
 
 impl Player {
@@ -211,6 +226,7 @@ impl Player {
             waiting: VecDeque::new(),
             end: start,
             takes: Vec::new(),
+            played: Vec::new(),
         })
     }
 
@@ -341,8 +357,96 @@ impl Player {
                 message: voice,
             });
         }
+        self.remember_played(&messages, used.start);
         self.waiting.extend(messages);
     }
+
+    // Keeps the notes in `messages`, a section starting at sample `start`,
+    // for presses_at. Sections are planned at most AHEAD_SECONDS before
+    // they start, so notes ended that long before it are let go.
+    fn remember_played(&mut self, messages: &[Timed], start: u64) {
+        let ahead = AHEAD_SECONDS * self.sample_rate as u64;
+        let forget_before = start.saturating_sub(ahead);
+        self.played.retain(|played| played.end > forget_before);
+        self.played.extend(played_notes(messages));
+    }
+
+    // The notes track `track`, from 0, sounds at sample `position`, as
+    // presses: the notes that started together, lowest first, the earliest
+    // press first.
+    pub fn presses_at(&self, track: usize, position: u64) -> Vec<Vec<u8>> {
+        let mut sounding: Vec<PlayedNote> = Vec::new();
+        for played in &self.played {
+            if played.track != track {
+                continue;
+            }
+            if played.start <= position && position < played.end {
+                sounding.push(*played);
+            }
+        }
+        sounding.sort_by_key(|played| (played.start, played.note));
+
+        let mut presses: Vec<Vec<u8>> = Vec::new();
+        let mut last_start = None;
+        for played in sounding {
+            let same_press = last_start == Some(played.start);
+            if same_press {
+                if let Some(press) = presses.last_mut() {
+                    if !press.contains(&played.note) {
+                        press.push(played.note);
+                    }
+                }
+            } else {
+                presses.push(vec![played.note]);
+            }
+            last_start = Some(played.start);
+        }
+        presses
+    }
+}
+
+// The notes in `messages`, each note on paired with the next note off of
+// its track, slot and note. The vibrato and glide keys and the pedal are
+// held, not played, so they are left out.
+fn played_notes(messages: &[Timed]) -> Vec<PlayedNote> {
+    let mut started: HashMap<(usize, usize, u8), u64> = HashMap::new();
+    let mut played = Vec::new();
+    for timed in messages {
+        match timed.message {
+            Message::NoteOn { track, slot, note } => {
+                if is_a_played_note(note) {
+                    started.insert((track, slot, note), timed.sample);
+                }
+            }
+            Message::NoteOff { track, slot, note } => {
+                if let Some(start) = started.remove(&(track, slot, note)) {
+                    played.push(PlayedNote {
+                        track,
+                        note,
+                        start,
+                        end: timed.sample,
+                    });
+                }
+            }
+            _ => {}
+        }
+    }
+    played
+}
+
+// True for a note a key plays: any note or drum pad, but not the vibrato
+// key, the glide key or the pedal.
+fn is_a_played_note(note: u8) -> bool {
+    if note == VIBRATO_KEY_NOTE {
+        return false;
+    }
+    if note == GLIDE_KEY_NOTE {
+        return false;
+    }
+    if note == PEDAL_KEY_NOTE {
+        return false;
+    }
+    true
 }
 
 // Sends `timed` to the engine's sequencer.
@@ -865,6 +969,18 @@ fn render_takes(engine: &mut Engine, song: &Song, takes_folder: Option<&Path>) -
     Ok(takes)
 }
 
+// The presses the picked track sounds now while the arrangement plays, for
+// the keyboard to light (Player::presses_at). Empty while it doesn't play.
+pub fn picked_presses_now(composer: &Composer, engine: &Engine) -> Vec<Vec<u8>> {
+    let Some(player) = composer.arranging() else {
+        return Vec::new();
+    };
+    let Some(position) = engine.sequence_position() else {
+        return Vec::new();
+    };
+    player.presses_at(composer.tracks().picked(), position)
+}
+
 // The place in the arrangement of the section playing now, or None while
 // the arrangement doesn't play.
 pub fn playing_now(composer: &Composer, engine: &Engine) -> Option<usize> {
@@ -985,6 +1101,76 @@ mod tests {
             messages[1].message,
             Message::SlotVolume { track: 0, slot: 0, percent: 80 }
         );
+    }
+
+    // A player for `sections` in order, every section planned.
+    fn planned(sections: Vec<SongSection>, looped: SongLoop, tracks: Vec<TrackSound>) -> Player {
+        let arrangement: Vec<usize> = (0..sections.len()).collect();
+        let mix = Mix::new(tracks.len());
+        let mut player = Player::new(&sections, &arrangement, looped, tracks, mix, RATE).unwrap();
+        player.take_due(u64::MAX, usize::MAX);
+        player
+    }
+
+    #[test]
+    fn the_player_knows_the_presses_each_track_sounds_at_each_sample() {
+        let looped = SongLoop {
+            bars: 1,
+            layers: vec![
+                layer(
+                    0,
+                    0,
+                    &[
+                        (64, 0.0, 2.0),
+                        (60, 0.0, 2.0),
+                        (67, 1.0, 2.0),
+                        (VIBRATO_KEY_NOTE, 0.0, 4.0),
+                        (GLIDE_KEY_NOTE, 0.0, 4.0),
+                        (PEDAL_KEY_NOTE, 0.0, 4.0),
+                    ],
+                ),
+                layer(1, 0, &[(131, 0.0, 0.5)]),
+            ],
+        };
+        let mut lifted = section("Lifted", 1, 120, &[(0, 0), (1, 0)]);
+        lifted.key_shift = 2;
+        let player = planned(vec![lifted], looped, with_drums());
+
+        // Notes sound with the section's key shift, and those started
+        // together are one press. The held keys are not notes.
+        assert_eq!(player.presses_at(0, 0), vec![vec![62, 66]]);
+        assert_eq!(player.presses_at(0, 24_000), vec![vec![62, 66], vec![69]]);
+        // A note sounds up to, not at, its end.
+        assert_eq!(player.presses_at(0, 47_999), vec![vec![62, 66], vec![69]]);
+        assert!(player.presses_at(0, 48_000).is_empty());
+        // Each track has its own, and drums never shift.
+        assert_eq!(player.presses_at(1, 11_999), vec![vec![131]]);
+        assert!(player.presses_at(1, 12_000).is_empty());
+        assert!(player.presses_at(2, 0).is_empty());
+    }
+
+    #[test]
+    fn a_section_not_planned_yet_lights_nothing() {
+        let looped = one_layer_loop(1, &[(60, 0.0, 1.0)]);
+        let verse = section("Verse", 1, 120, &[(0, 0)]);
+        let player = Player::new(&[verse], &[0], looped, one_track(), Mix::new(1), RATE).unwrap();
+        assert!(player.presses_at(0, 0).is_empty());
+    }
+
+    #[test]
+    fn notes_long_past_are_let_go_as_sections_are_planned() {
+        let looped = one_layer_loop(1, &[(60, 0.0, 1.0)]);
+        let sections = vec![
+            section("One", 1, 120, &[(0, 0)]),
+            section("Two", 1, 120, &[(0, 0)]),
+            section("Three", 1, 120, &[(0, 0)]),
+        ];
+        let player = planned(sections, looped, one_track());
+        // Three starts 4 seconds in, so One's note, over by 0.5 seconds, is
+        // more than 2 seconds gone.
+        assert_eq!(player.played.len(), 2);
+        assert_eq!(player.presses_at(0, BAR_AT_120), vec![vec![60]]);
+        assert_eq!(player.presses_at(0, 2 * BAR_AT_120), vec![vec![60]]);
     }
 
     #[test]
@@ -1301,6 +1487,21 @@ mod tests {
         engine.render(512);
         assert_eq!(engine.looper_status().state, LooperState::Paused);
         assert_eq!(song_now(&composer, &mut engine).looped, Some(looped));
+    }
+
+    #[test]
+    fn the_picked_track_s_presses_show_only_while_the_sections_play() {
+        let looped = one_layer_loop(1, &[(60, 0.0, 2.0)]);
+        let (mut composer, mut engine) = arranged(&looped, vec![section("Verse", 1, 120, &[(0, 0)])], vec![0]);
+        assert!(picked_presses_now(&composer, &engine).is_empty());
+
+        play(&mut composer, &mut engine).unwrap();
+        engine.render(4_800);
+        assert_eq!(picked_presses_now(&composer, &engine), vec![vec![60]]);
+
+        stop(&mut composer, &mut engine);
+        engine.render(512);
+        assert!(picked_presses_now(&composer, &engine).is_empty());
     }
 
     #[test]

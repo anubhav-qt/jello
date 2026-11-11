@@ -72,6 +72,11 @@ pub struct SoundView {
     // picked one's sound, and the lane its layers.
     tracks: Vec<TrackView>,
     picked_track: usize,
+    // Whether the song's sections play, and while they do, the notes the
+    // picked track sounds now, as presses: the notes that started together,
+    // lowest first. The keyboard lights their keys.
+    sections_playing: bool,
+    song_presses: Vec<Vec<u8>>,
 }
 
 // A track, as its tile in the track row shows it.
@@ -560,6 +565,8 @@ pub(crate) fn sound_view_of(engine: &mut Engine, composer: &Composer, now: Insta
         drums: drums_view_of(engine, composer),
         tracks: track_views_of(composer),
         picked_track: composer.tracks().picked() + 1,
+        sections_playing: composer.arranging().is_some(),
+        song_presses: arrange::picked_presses_now(composer, engine),
     }
 }
 

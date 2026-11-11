@@ -1660,6 +1660,13 @@ song, and the song built from sections in order. Roadmap step 5.
   automation are heard when it plays as a section. While the arrangement
   plays the loop is put away, since both use the same layer slots, and it
   comes back paused once the arrangement stops.
+- **Keys light as it plays (2026-11-12).** With the lane's Keys switch on,
+  the keyboard lights the picked track's keys as its loop plays, and as the
+  sections play too: the lane stays up while they play so the switch is
+  there, and picking another track lights that one. Notes that start
+  together light the key that plays them all, or else each note's own key;
+  a note no key plays now lights nothing. Rust sends the presses sounding
+  now (`song_presses`, `Player::presses_at` in `arrange.rs`).
 - **Automation.** A section can move any number of values, each from a
   start to an end in a straight line across the section: a track's volume,
   any of its sound settings, or the tempo. The same start and end holds a
