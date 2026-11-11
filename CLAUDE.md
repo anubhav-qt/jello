@@ -64,6 +64,7 @@ only, no MIDI, so step 3 is dropped (0027). Later: vocals, learning, AI music.
 - `src-tauri/`: Rust core (Tauri app, `tauri.conf.json`, capabilities).
 - `engine/`: C++ engine. C API in `include/jello_engine.h`, built by
   `src-tauri/build.rs`. How it works: [docs/design.md](docs/design.md#engine).
+- `docs/media/`: README screenshot and the jellybean song video (icon cover).
 - [docs/design.md](docs/design.md): design and roadmap; [docs/adr/](docs/adr/README.md): ADRs.
 - No GitHub CI (Actions cost money, turned off): `npm run check` runs every
   check locally; run it before each push.
