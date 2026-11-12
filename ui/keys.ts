@@ -61,7 +61,7 @@ export function layoutOfMapping(view: MappingView, layout: KeyLayout): KeyLayout
       chords[key] = { name: view.names[key], notes: played };
     }
   }
-  return { ...layout, notes, chords, drums: {}, drum_mode: false };
+  return { ...layout, notes, chords, drums: {}, next_drums_keys: [], drum_mode: false };
 }
 
 // The keyboard's layout with `view`'s guitar on it: the shape keys' names, and
@@ -83,7 +83,7 @@ export function layoutOfGuitar(view: MappingView, layout: KeyLayout, shape: stri
     const played = found.strings.filter((note): note is number => note !== null);
     chords[key] = { name: found.name, notes: played };
   }
-  return { ...layout, notes, chords, drums: {}, drum_mode: false };
+  return { ...layout, notes, chords, drums: {}, next_drums_keys: [], drum_mode: false };
 }
 
 // `strings` with string `string` moved `steps` half steps. A silent one starts

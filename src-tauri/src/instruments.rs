@@ -206,6 +206,16 @@ pub fn list() -> Vec<String> {
     names
 }
 
+// Where instrument `name`'s folder is, if the Instruments folder is known
+// and the name stays inside it. The folder may not exist.
+pub fn folder_of(name: &str) -> Option<PathBuf> {
+    if !is_plain_name(name) {
+        return None;
+    }
+    let folder = library().lock().unwrap().folder.clone()?;
+    Some(folder.join(name))
+}
+
 // Lets instrument `name` be read again if it failed, say once its files
 // are fixed. Picking an instrument does this.
 pub fn try_again(name: &str) {
@@ -1362,6 +1372,9 @@ pub mod testing {
 
     pub const TONE: &str = "Test tone";
     pub const KIT: &str = "Test kit";
+    // A kit with a kit.toml (src/kit_file.rs): the kick called "deep
+    // taiko" in group 2, the china "gong", and the open hat in no group.
+    pub const FAMILY: &str = "Test family";
     // Middle C alone: a low C for a soft touch and a high C for a hard one,
     // told apart by pitch. "Test piano" has every sound around its notes too,
     // "Test strings" only what a key coming up plays, and "Test notes" none.
@@ -1391,6 +1404,11 @@ pub mod testing {
             write_wav(&kit.join("kick.wav"), &sine(60.0, KICK_FRAMES));
             write_wav(&kit.join("closed hat.wav"), &sine(3000.0, KICK_FRAMES));
             write_wav(&kit.join("open_hat.wav"), &sine(5000.0, OPEN_HAT_FRAMES));
+            let family = folder.join(FAMILY);
+            fs::create_dir_all(&family).unwrap();
+            write_wav(&family.join("kick.wav"), &sine(80.0, KICK_FRAMES));
+            let kit_toml = "[labels]\nkick = \"deep taiko\"\nchina = \"gong\"\n[groups]\nkick = 2\n\"open hat\" = 0\n";
+            fs::write(family.join("kit.toml"), kit_toml).unwrap();
 
             let notes = "<region> sample=soft.wav key=60 lovel=1 hivel=64\n\
                          <region> sample=hard.wav key=60 lovel=65 hivel=127\n";

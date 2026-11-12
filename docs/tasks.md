@@ -123,6 +123,10 @@ Built ([ADR 0048](adr/0048-the-grand-piano.md), [design](design.md#sampler)).
   hand ([design](design.md#sampler)). Played and approved 2026-11-06.
 - Next: mix Black Pearl by ear in Racing Rebuild (EQ, compression, room)
   before looking for another kit.
+- Built 2026-11-12: drum families (Electronic, Big Drums, Taiko, Hand
+  Drums beside Rock), each its own drums track, Tab steps between them,
+  keys show each kit's labels ([design](design.md#drum-families)). Driven
+  in the app; not heard yet: the player hears each family and decides.
 - Fixed 2026-11-06: only a drums track shows the Drums page and takes a
   kit; an instrument track refuses one, so its sound is never dropped.
 

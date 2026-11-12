@@ -174,9 +174,15 @@
   let soundAt = $state(0);
   // The kind new notes' first oscillator plays, shown in the Sound button.
   // F12 steps it.
+  // What the Sound button says: the kind oscillator 1 plays, or on a drums
+  // track its kit, since its letters hit that kit.
   let wave = $derived.by(() => {
     if (sound === null) {
       return "";
+    }
+    const picked = sound.tracks[sound.picked_track - 1];
+    if (picked !== undefined && picked.drums) {
+      return sound.drums.kit.name ?? "no kit";
     }
     return sound.oscillators[0].kind;
   });
@@ -1008,7 +1014,7 @@
   <div class="stage-scan-line" bind:this={scanLine}></div>
 
   <!-- The button for the sound panel: a small wave, "Sound" and the kind
-       oscillator 1 plays, which F12 steps. -->
+       oscillator 1 plays, which F12 steps, or a drums track's kit. -->
   {#snippet endButtons()}
     <button
       type="button"

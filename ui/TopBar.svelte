@@ -6,7 +6,8 @@
      Render WAV buttons sit on the right of the title row, one width, and the
      rail's button, Jello AI, at the right end of the tabs: one agent with no
      jobs (docs/adr/0050-ai-and-learning-rethought.md). While drum mode is on,
-     DRUMS is lit before them (docs/design.md#sampler). -->
+     DRUMS is lit before them (docs/design.md#sampler), and Tab steps to the
+     song's next kit (docs/design.md#drum-families). -->
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { clickThenLetGo } from "./dom";
@@ -79,7 +80,7 @@
 
     <div class="actions">
       {#if drumMode}
-        <span class="topbar-drums" title="The letters hit drums. {drumModeKey} switches them back to notes.">
+        <span class="topbar-drums" title="The letters hit drums. Tab picks the next kit. {drumModeKey} switches them back to notes.">
           <span class="action-name">Drums</span>
           <span class="topbar-drums-key">{drumModeKey}</span>
         </span>

@@ -263,14 +263,16 @@ async function pressKey(key: string) {
   } catch (error) {
     showStatus(`Could not play: ${error}`);
   }
-  if (drumModeKeys.includes(key) || guitarShapeKeys.includes(key)) {
+  if (drumModeKeys.includes(key) || guitarShapeKeys.includes(key) || nextDrumsKeys.includes(key)) {
     await askForLayout();
   }
 }
 
 // The keys that switch drum mode on and off, as Rust said last. Switching
-// changes what the letters do, so the page asks for the keys again.
+// changes what the letters do, so the page asks for the keys again. Tab in
+// drum mode picks another drums track, so it asks too.
 let drumModeKeys: string[] = [];
+let nextDrumsKeys: string[] = [];
 
 // A guitar's shape keys, as Rust said last. Holding one changes what the
 // strings play, so the page asks for the keys again as it goes down and up.
@@ -278,6 +280,7 @@ let guitarShapeKeys: string[] = [];
 
 function showLayout(layout: KeyLayout) {
   drumModeKeys = layout.drum_mode_keys;
+  nextDrumsKeys = layout.next_drums_keys;
   guitarShapeKeys = layout.guitar_shapes;
   screen?.showLayout(layout);
 }
@@ -629,6 +632,18 @@ async function setDrumKit(name: string | null) {
   } catch (error) {
     showStatus(`Could not pick the drum kit: ${error}`);
   }
+}
+
+// ...or adds a drums track playing kit `name` and picks it, one more drum
+// family a Tab away (docs/design.md#drum-families). The keys follow the
+// new track, so the page asks for them again.
+async function addDrumsTrack(name: string) {
+  try {
+    showSound(await invoke<SoundView>("add_drums_track", { kit: name }));
+  } catch (error) {
+    showStatus(`Could not add a track for ${name}: ${error}`);
+  }
+  await askForLayout();
 }
 
 // Picks track `track`, counted from 1, or makes the next one
@@ -1412,6 +1427,7 @@ const soundSender: SoundSender = {
   markStartingPreset: (name) => markStartingPreset(name),
   setInstrument: (index, name) => sendInOrder(() => setInstrument(index, name)),
   setDrumKit: (name) => sendInOrder(() => setDrumKit(name)),
+  addDrumsTrack: (name) => sendInOrder(() => addDrumsTrack(name)),
   setDrumPad: (pad, settings) => sendInOrder(() => setDrumPad(pad, settings)),
   listInstruments: () => listInstruments(),
   openInstrumentsFolder: () => openInstrumentsFolder(),
@@ -1521,6 +1537,7 @@ async function start() {
     return;
   }
   drumModeKeys = layout.drum_mode_keys;
+  nextDrumsKeys = layout.next_drums_keys;
   guitarShapeKeys = layout.guitar_shapes;
   const loopKeysShown = await askLoopKeysShown();
 

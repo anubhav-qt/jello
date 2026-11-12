@@ -30,8 +30,9 @@ only, no MIDI, so step 3 is dropped (0027). Later: vocals, learning, AI music.
   (`jam.rs`, `jam_partner.rs`), the path (`path.rs`, `TopicMap.svelte`), section
   practice (`practice_song.rs`), `song_skills.rs`, `drills.rs`.
   [Decisions](docs/design.md#ai-and-learning-rethought-2026-11-03), [tasks](docs/tasks.md).
-- Sampler (0044, 0048): `instruments.rs`, `drums.rs`, `starters.rs` (download
-  on click), engine `sample_set.*`, `drum_kit.*`, `release_sounds.*`; Grand Piano.
+- Sampler (0044, 0048): `instruments.rs`, `drums.rs`, `starters.rs` (download on click),
+  `kit_file.rs` (kit.toml labels); engine `sample_set.*`, `drum_kit.*`, `release_sounds.*`.
+  [Drum families](docs/design.md#drum-families): one drums track each, Tab steps between them.
 - Sound packs: 15 artist presets in `src-tauri/sounds/` (`sound_packs.rs`).
 - Tracks and sections (0045): built. `tracks.rs`, `sections.rs`,
   `arrange.rs`, `automation.rs`; engine `tracks.*`, `sequencer.*`. Agent:

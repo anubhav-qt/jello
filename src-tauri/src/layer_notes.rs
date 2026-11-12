@@ -13,9 +13,10 @@
 
 use serde_json::{Map, Value};
 
-use crate::engine::{BEATS_PER_BAR, Engine, LooperState, LoopLayer, LoopNote, MAX_LAYERS, FULL_VOLUME};
+use crate::engine::{BEATS_PER_BAR, Engine, FULL_VOLUME, LoopLayer, LoopNote, LooperState, MAX_LAYERS, drum_note};
 use crate::harmony::chord_of_name;
 use crate::key_map::LAPTOP_VELOCITY;
+use crate::kit_file::KitFile;
 use crate::song_file::{note_name, note_of_name, samples_of};
 
 // The most bars a layer lasts, and the most notes it holds.
@@ -33,8 +34,14 @@ pub struct WrittenNote {
 
 // The notes `arguments` list under "notes", each a note like "E4" or a
 // chord like "Am" (its three notes, from C3 up), with a start and a hold in
-// beats.
+// beats. A drum is named by its pad ("china").
 pub fn notes_of(arguments: &Value) -> Result<Vec<WrittenNote>, String> {
+    notes_on_kit(arguments, &KitFile::plain())
+}
+
+// The notes `arguments` list, as notes_of reads them, with a drum named by
+// its pad or by its label in `kit` ("gong").
+pub fn notes_on_kit(arguments: &Value, kit: &KitFile) -> Result<Vec<WrittenNote>, String> {
     let Some(listed) = arguments.get("notes").and_then(Value::as_array) else {
         return Err(String::from("notes is needed: a list like [{\"note\": \"E4\", \"start\": 0, \"hold\": 1}]"));
     };
@@ -52,7 +59,7 @@ pub fn notes_of(arguments: &Value) -> Result<Vec<WrittenNote>, String> {
         if hold <= 0.0 {
             return Err(format!("{place}'s hold is more than 0, not {hold}"));
         }
-        for pitch in pitches_of(fields, &place)? {
+        for pitch in pitches_of(fields, &place, kit)? {
             notes.push(WrittenNote {
                 note: pitch,
                 start,
@@ -66,14 +73,18 @@ pub fn notes_of(arguments: &Value) -> Result<Vec<WrittenNote>, String> {
     Ok(notes)
 }
 
-// The pitches a note or chord field names.
-fn pitches_of(fields: &Map<String, Value>, place: &str) -> Result<Vec<u8>, String> {
+// The pitches a note or chord field names, a drum by its pad or its label
+// in `kit`.
+fn pitches_of(fields: &Map<String, Value>, place: &str, kit: &KitFile) -> Result<Vec<u8>, String> {
     if let Some(name) = fields.get("note") {
         let name = name.as_str().unwrap_or_default();
-        let Some(note) = note_of_name(name) else {
+        if let Some(note) = note_of_name(name) {
+            return Ok(vec![note]);
+        }
+        let Some(pad) = kit.pad_called(name) else {
             return Err(format!("{place}: {name} is not a note, like \"C4\" or \"F#3\", or a drum, like \"kick\""));
         };
-        return Ok(vec![note]);
+        return Ok(vec![drum_note(pad)]);
     }
     if let Some(name) = fields.get("chord") {
         let name = name.as_str().unwrap_or_default();

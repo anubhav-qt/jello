@@ -20,6 +20,7 @@ mod harmony;
 mod hum;
 mod instruments;
 mod key_map;
+mod kit_file;
 mod key_mapping;
 mod key_optimizer;
 mod key_stats;
@@ -231,6 +232,7 @@ pub fn run() {
             commands::set_oscillator,
             commands::set_instrument,
             commands::set_drum_kit,
+            commands::add_drums_track,
             commands::pick_track,
             commands::rename_track,
             commands::set_track_volume,

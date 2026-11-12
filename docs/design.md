@@ -978,6 +978,51 @@ sixth kind, and a drum kit beside the synth.
   takes, touch picking the recording, release recordings fading and waiting for
   the pedal, thinning layers and the piano's preset.
 
+#### Drum families
+
+Built 2026-11-12. Five families play on the same drum keys: Rock (AVL Black
+Pearl), Electronic, Big Drums, Taiko and Hand Drums. Each keeps the finger
+habits: the deepest drum on the kick keys, the main crack on the snare keys,
+the fast tick on the hat keys, tuned drums on the tom keys.
+
+- **A family is a drums track.** Each has its own kit, loops, volume and
+  effects, so no engine change and no new notes. "+ track" beside a fetched
+  kit on the Drums page adds a drums track playing it, with the kit's choke
+  groups, and picks it; at nine tracks it says none can be made. Picking a
+  kit for the open track works as before and keeps its pads.
+- **Tab** (drum mode only, `KeyRole::NextDrums`, `Tracks::next_drums`)
+  picks the song's next drums track, wrapping round. With one drums track it
+  moves nothing and the top bar says how to add one. Right Option still
+  jumps to drums and back. The Sound button shows the drums track's kit.
+- **`kit.toml`** (`kit_file.rs`), optional, beside a kit's files: `credit`,
+  `license`, `[labels]` (pad name to the drum it really is, 24 characters at
+  most) and `[groups]` (pad name to choke group 0 to 4). A missing file,
+  pad or wrong value falls back to the pad's own name and a new song's
+  groups. A player's own kit works the same way.
+- **Labels** show on the keys and the Drums page pads. `jello_look` lists
+  each pad's label, and `jello_drums` and `jello_notes` take a pad's name or
+  its label in the track's kit. `jello_tracks` makes a drums track with a
+  `kit`. Song files still write hits by pad name, so old songs open
+  unchanged and a groove plays on any kit.
+- **File starters** (`starters.rs`): each family downloads as 16 files from
+  its source on GitHub, pinned to a commit, each size checked and saved as
+  `<pad>.<ext>`, then `kit.toml` and `CREDITS.txt` are written and the
+  folder moved in. All or nothing: a short file keeps nothing.
+
+| Family | Source | License | Size |
+| --- | --- | --- | --- |
+| Electronic | FreePats Synthesizer Percussion | CC0 | 1.1 MB |
+| Big Drums | Versilian VCSL (Sam Gossner) | CC0 | 19 MB |
+| Taiko | SCC Taiko Drums (S. Christian Collins, samples by Subaqueous) | CC BY-SA 4.0 | 2.2 MB |
+| Hand Drums | FreePats World Percussion | CC0 | 0.7 MB |
+
+Which file sits on which pad is in `starters.rs`; Taiko's pads were placed
+by measuring each hit, lowest on the kick keys. Not found with a clear free
+license: tabla, dhol, Chinese drums, a real 808 or 909. Limits: one
+recording per pad (no layers, no round robin), 16 voices per kit, so long
+big-drum tails can cut the oldest hit, and each family uses one of the nine
+tracks. Not heard in Jello yet.
+
 ### Guitar
 
 Guitars play on laptop keys with no recordings

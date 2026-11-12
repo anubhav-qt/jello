@@ -68,6 +68,17 @@ impl Track {
         track
     }
 
+    // A drums track playing kit `kit`, its pads in `groups`, choke groups
+    // in pad order: what the kit's kit.toml gives (src/kit_file.rs).
+    pub fn new_drums_playing(kit: &str, groups: &[u32; DRUM_PAD_COUNT]) -> Track {
+        let mut track = Track::new_drums();
+        track.drums.kit = Some(String::from(kit));
+        for (pad, group) in groups.iter().enumerate() {
+            track.drums.pads[pad].group = *group;
+        }
+        track
+    }
+
     // A track as a song file holds it, sent to `engine`'s picked track: an
     // instrument track on `sound`, or with `drums`, a drums track.
     // `preset` is the preset its sound came from, lit only once
@@ -401,6 +412,28 @@ impl Tracks {
         true
     }
 
+    // Tab's step in drum mode (docs/design.md#drum-families): from a drums
+    // track to the next drums track in the song, wrapping round to the
+    // first. Right Option still jumps back to where it jumped from.
+    // Returns false, changing nothing, from an instrument track or when the
+    // picked drums track is the song's only one.
+    pub fn next_drums(&mut self, engine: &mut Engine) -> bool {
+        if !self.list[self.picked].is_drums {
+            return false;
+        }
+        let count = self.list.len();
+        for step in 1..count {
+            let number = (self.picked + step) % count;
+            if self.list[number].is_drums {
+                let jumped_from = self.jumped_from;
+                self.pick(engine, number);
+                self.jumped_from = jumped_from;
+                return true;
+            }
+        }
+        false
+    }
+
     // Removes track `track`, from 0, and sends the tracks after it to
     // `engine` one track down. The picked track stays picked; removing it
     // picks the one that takes its place, or the one before it. Returns
@@ -634,6 +667,66 @@ mod tests {
         }
         assert!(!tracks.jump(&mut engine));
         assert_eq!(tracks.picked(), 0);
+    }
+
+    #[test]
+    fn tab_steps_through_the_drums_tracks_and_wraps_round() {
+        let mut engine = Engine::new().unwrap();
+        let mut tracks = Tracks::new();
+        tracks.add(&mut engine, Track::new_drums());
+        tracks.add(&mut engine, Track::new());
+        tracks.add(&mut engine, Track::new_drums());
+        tracks.add(&mut engine, Track::new_drums());
+
+        // From an instrument track Tab does nothing.
+        assert!(!tracks.next_drums(&mut engine));
+        assert_eq!(tracks.picked(), 0);
+
+        // Right Option jumps to the first drums track, then Tab steps over
+        // the instrument track and wraps round.
+        assert!(tracks.jump(&mut engine));
+        assert_eq!(tracks.picked(), 1);
+        assert!(tracks.next_drums(&mut engine));
+        assert_eq!(tracks.picked(), 3);
+        assert_eq!(engine.track(), 3);
+        assert!(tracks.next_drums(&mut engine));
+        assert_eq!(tracks.picked(), 4);
+        assert!(tracks.next_drums(&mut engine));
+        assert_eq!(tracks.picked(), 1);
+
+        // Right Option still jumps back where it came from...
+        assert!(tracks.next_drums(&mut engine));
+        assert!(tracks.jump(&mut engine));
+        assert_eq!(tracks.picked(), 0);
+        // ...and next time to the drums track Tab picked last.
+        assert!(tracks.jump(&mut engine));
+        assert_eq!(tracks.picked(), 3);
+    }
+
+    #[test]
+    fn with_one_drums_track_tab_does_nothing() {
+        let mut engine = Engine::new().unwrap();
+        let mut tracks = Tracks::new();
+        tracks.add(&mut engine, Track::new());
+        tracks.add(&mut engine, Track::new_drums());
+        tracks.pick(&mut engine, 2);
+        assert!(!tracks.next_drums(&mut engine));
+        assert_eq!(tracks.picked(), 2);
+        assert_eq!(tracks.len(), 3);
+    }
+
+    #[test]
+    fn a_new_drums_track_for_a_kit_plays_it_in_its_groups() {
+        let mut groups = [0; DRUM_PAD_COUNT];
+        groups[3] = 2;
+        let track = Track::new_drums_playing("Taiko", &groups);
+        assert!(track.is_drums());
+        assert_eq!(track.drums().kit.as_deref(), Some("Taiko"));
+        for (pad, settings) in track.drums().pads.iter().enumerate() {
+            assert_eq!(settings.group, groups[pad]);
+            assert_eq!(settings.level, 100);
+        }
+        assert_eq!(track.name(4), "Taiko");
     }
 
     #[test]

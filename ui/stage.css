@@ -199,6 +199,14 @@
   width: 210px;
 }
 
+/* A long value, like a drums track's kit, is cut short to keep the width. */
+.stage .top-button .action-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .stage .agent-button {
   width: 140px;
 }

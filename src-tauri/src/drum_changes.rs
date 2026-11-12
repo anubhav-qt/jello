@@ -9,18 +9,22 @@ use serde_json::{Map, Value, json};
 
 use crate::commands::instrument_view_of;
 use crate::compose::Composer;
-use crate::drums::{DRUM_MOST_GROUP, DRUM_MOST_HALF_STEPS, Drums, PAD_NAMES, pad_named};
+use crate::drums::{DRUM_MOST_GROUP, DRUM_MOST_HALF_STEPS, Drums, PAD_NAMES};
 use crate::engine::{Engine, FULL_PERCENT};
+use crate::kit_file;
 use crate::sound_changes::{count_within, instrument_named, signed_within};
 
 // `drums` as the agent reads them, with whether the kit is ready on
-// `engine`.
+// `engine`. Each pad has its label too, what its kit calls it ("gong" on
+// the china pad); changes still name the pad.
 pub fn json_of(drums: &Drums, engine: &Engine) -> Value {
     let (kit, playing) = engine.drum_kit();
+    let kit_file = kit_file::of_kit(drums.kit.as_deref());
     let mut pads = Vec::new();
     for (pad, settings) in drums.pads.iter().enumerate() {
         pads.push(json!({
             "pad": PAD_NAMES[pad],
+            "label": kit_file.labels[pad],
             "level": settings.level,
             "half_steps": settings.half_steps,
             "pan": settings.pan,
@@ -53,8 +57,11 @@ pub fn changed(drums: &Drums, changes: &Value) -> Result<Drums, String> {
     Ok(drums)
 }
 
+// The pads named in `value`, each by its own name or by its label in the
+// kit, set as it says.
 fn change_pads(drums: &mut Drums, value: &Value) -> Result<(), String> {
     let all = PAD_NAMES.join(", ");
+    let kit = kit_file::of_kit(drums.kit.as_deref());
     let Some(items) = value.as_array() else {
         return Err(String::from("pads is a list, like [{\"pad\": \"snare\", \"level\": 80}]"));
     };
@@ -65,8 +72,8 @@ fn change_pads(drums: &mut Drums, value: &Value) -> Result<(), String> {
         let Some(name) = fields.get("pad").and_then(Value::as_str) else {
             return Err(format!("each of pads names its pad, one of {all}"));
         };
-        let Some(pad) = pad_named(name) else {
-            return Err(format!("pad is one of {all}, not {name}"));
+        let Some(pad) = kit.pad_called(name) else {
+            return Err(format!("pad is one of {all}, or its label in the kit, not {name}"));
         };
         change_pad(drums, pad, fields)?;
     }
@@ -153,7 +160,8 @@ pub fn take_changes(composer: &mut Composer, engine: &mut Engine, before: &Drums
 mod tests {
     use super::*;
 
-    use crate::instruments::testing::{KIT, use_test_folder};
+    use crate::drums::pad_named;
+    use crate::instruments::testing::{FAMILY, KIT, use_test_folder};
 
     #[test]
     fn pads_change_by_name_and_say_what_changed() {
@@ -200,6 +208,29 @@ mod tests {
         with_kit.kit = Some(String::from(KIT));
         let after = changed(&with_kit, &json!({"kit": null})).unwrap();
         assert_eq!(after.kit, None);
+    }
+
+    #[test]
+    fn pads_are_shown_and_changed_by_the_kit_s_labels_too() {
+        use_test_folder();
+        let engine = Engine::new().unwrap();
+        let mut drums = Drums::new();
+        let plain = json_of(&drums, &engine);
+        assert_eq!(plain["pads"][0], json!({"pad": "kick", "label": "kick", "level": 100, "half_steps": 0, "pan": 0, "group": 0}));
+
+        // The kit set in the same changes names the pads.
+        let changes = json!({"kit": FAMILY, "pads": [{"pad": "Gong", "level": 40}, {"pad": "deep taiko", "pan": 10}]});
+        drums = changed(&drums, &changes).unwrap();
+        assert_eq!(drums.pads[pad_named("china").unwrap()].level, 40);
+        assert_eq!(drums.pads[pad_named("kick").unwrap()].pan, 10);
+        let shown = json_of(&drums, &engine);
+        assert_eq!(shown["pads"][0]["label"], "deep taiko");
+        assert_eq!(shown["pads"][pad_named("china").unwrap()]["label"], "gong");
+        assert_eq!(shown["pads"][1]["label"], "snare");
+
+        // A label of another kit names nothing here.
+        let error = changed(&Drums::new(), &json!({"pads": [{"pad": "gong", "level": 1}]})).unwrap_err();
+        assert!(error.ends_with("or its label in the kit, not gong"), "{error}");
     }
 
     #[test]

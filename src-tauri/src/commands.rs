@@ -19,6 +19,7 @@ use crate::engine::{
 use crate::drums::{DRUM_PAD_COUNT, DrumPad, PAD_NAMES};
 use crate::harmony::{Key, Mode};
 use crate::instruments::{self, Status};
+use crate::kit_file;
 use crate::key_map::{KeyAction, KeyMap, LAPTOP_VELOCITY, LayoutForUi, Pluck, StringChanges, layer_number_of};
 use crate::key_stats::KeyStats;
 use crate::modulation::{
@@ -152,6 +153,8 @@ pub struct DrumsView {
 #[derive(Serialize)]
 pub struct PadView {
     name: &'static str,
+    // What the kit calls it (src/kit_file.rs): "gong" on the china pad.
+    label: String,
     // In percent.
     level: u32,
     half_steps: i32,
@@ -163,10 +166,12 @@ pub struct PadView {
 
 fn drums_view_of(engine: &Engine, composer: &Composer) -> DrumsView {
     let (kit, playing) = engine.drum_kit();
+    let kit_file = kit_file::of_kit(composer.drums().kit.as_deref());
     let mut pads = Vec::new();
     for (pad, settings) in composer.drums().pads.iter().enumerate() {
         pads.push(PadView {
             name: PAD_NAMES[pad],
+            label: kit_file.labels[pad].clone(),
             level: settings.level,
             half_steps: settings.half_steps,
             pan: settings.pan,
@@ -833,6 +838,39 @@ pub fn set_drum_kit(
     Ok(sound_view_of(&mut engine, &composer, now))
 }
 
+// Adds a drums track playing kit `kit`, in the kit's choke groups, and
+// picks it: each drum family gets its own track, a Tab apart in drum mode
+// (docs/design.md#drum-families). The Drums page's New track sends it.
+// Fails with 9 tracks already, or for a kit the Instruments folder hasn't.
+#[tauri::command]
+pub fn add_drums_track(
+    key_map: State<'_, Mutex<KeyMap>>,
+    composer: State<'_, Mutex<Composer>>,
+    engine: State<'_, Mutex<Engine>>,
+    kit: String,
+) -> Result<SoundView, String> {
+    let now = Instant::now();
+    let mut key_map = key_map.lock().unwrap();
+    let mut composer = composer.lock().unwrap();
+    let mut engine = engine.lock().unwrap();
+    engine.start_audio()?;
+    add_drums_track_on(&mut composer, &mut engine, &kit)?;
+    follow_picked_track(&mut key_map, &composer);
+    Ok(sound_view_of(&mut engine, &composer, now))
+}
+
+pub(crate) fn add_drums_track_on(composer: &mut Composer, engine: &mut Engine, kit: &str) -> Result<usize, String> {
+    if !instruments::list().iter().any(|name| name == kit) {
+        return Err(format!("there is no instrument called {kit}"));
+    }
+    let groups = kit_file::of_kit(Some(kit)).groups;
+    let Some(made) = composer.tracks_mut().add(engine, Track::new_drums_playing(kit, &groups)) else {
+        return Err(format!("{TRACK_COUNT} tracks is the most, so none can be made for {kit}"));
+    };
+    composer.tracks_mut().pick(engine, made);
+    Ok(made + 1)
+}
+
 // Sets how the song's pad `pad`, from 0, sounds from the next hit on: its
 // level and pan in percent, its tuning in half steps and its choke group.
 // Values outside their ranges are brought within them. The Drums page
@@ -877,6 +915,9 @@ pub struct InstrumentsView {
 pub fn list_instruments(starters: State<'_, Mutex<Starters>>) -> InstrumentsView {
     let folder = instruments::folder();
     let starters = starters.lock().unwrap();
+    // Opening a picker reads each kit's labels again, so a kit.toml the
+    // player changed shows.
+    kit_file::forget_all();
     let mut shown_folder = None;
     if let Some(folder) = &folder {
         shown_folder = Some(folder.to_string_lossy().to_string());
@@ -1429,6 +1470,11 @@ pub(crate) fn press_key_on(key_map: &mut KeyMap, composer: &mut Composer, engine
         follow_picked_track(key_map, composer);
         return;
     }
+    if action == KeyAction::NextDrums {
+        next_drums(composer, engine);
+        follow_picked_track(key_map, composer);
+        return;
+    }
     take_key_action(engine, composer, action, now);
 }
 
@@ -1462,6 +1508,16 @@ fn jump_to_drums(composer: &mut Composer, engine: &mut Engine) {
     if !composer.tracks().picked_track().is_drums() {
         engine.show_message("9 tracks is the most, so none can be made for drums");
     }
+}
+
+// Tab's step in drum mode: to the song's next drums track, each its own
+// drum family (docs/design.md#drum-families). With only one, the top bar
+// says how to add another.
+fn next_drums(composer: &mut Composer, engine: &mut Engine) {
+    if composer.tracks_mut().next_drums(engine) {
+        return;
+    }
+    engine.show_message("This song has one drums track. + track beside a kit on the Drums page adds another");
 }
 
 // While Esc waits, 1 to 8 pick a layer for it to remove instead of playing
@@ -1522,8 +1578,10 @@ fn take_key_action(engine: &mut Engine, composer: &mut Composer, action: KeyActi
                 engine.note_off(note);
             }
         }
-        // press_key_on jumps, since drum mode follows in the key map.
+        // press_key_on jumps and steps, since drum mode follows in the key
+        // map.
         KeyAction::JumpToDrums => {}
+        KeyAction::NextDrums => {}
         KeyAction::SwitchWave => {
             composer.sound_profile_mut().switch_first_kind(engine);
         }
@@ -3489,6 +3547,87 @@ mod track_tests {
         assert_eq!(composer.tracks().picked(), 8);
         let message = engine.take_looper_message().unwrap();
         assert_eq!(message, "9 tracks is the most, so none can be made for drums");
+    }
+
+    #[test]
+    fn new_track_adds_a_drums_track_playing_the_kit_in_its_groups() {
+        crate::instruments::testing::use_test_folder();
+        let family = crate::instruments::testing::FAMILY;
+        let (open, mut key_map, mut composer, mut engine) = starting("tracks-family");
+        assert_eq!(add_drums_track_on(&mut composer, &mut engine, family), Ok(2));
+        follow_picked_track(&mut key_map, &composer);
+        assert_eq!(composer.tracks().picked(), 1);
+        assert!(key_map.drum_mode());
+        let drums = composer.drums();
+        assert_eq!(drums.kit.as_deref(), Some(family));
+        assert_eq!(drums.pads[0].group, 2);
+        assert_eq!(drums.pads[6].group, 0);
+        assert_eq!(drums.pads[4].group, 1);
+
+        // The pads show what the kit calls them, and their own names.
+        let json = serde_json::to_value(sound_view_of(&mut engine, &composer, Instant::now())).unwrap();
+        let pads = json["drums"]["pads"].as_array().unwrap();
+        assert_eq!(pads[0]["name"], "kick");
+        assert_eq!(pads[0]["label"], "deep taiko");
+        assert_eq!(pads[14]["label"], "gong");
+        assert_eq!(pads[1]["label"], "snare");
+
+        // A kit that isn't there makes nothing.
+        let missing = add_drums_track_on(&mut composer, &mut engine, "No such kit");
+        assert_eq!(missing, Err(String::from("there is no instrument called No such kit")));
+        let outside = add_drums_track_on(&mut composer, &mut engine, "../Test family");
+        assert!(outside.is_err());
+        assert_eq!(composer.tracks().len(), 2);
+
+        // Nine tracks is the most.
+        for _ in 3..=TRACK_COUNT {
+            pick_track_on(&open, &mut composer, &mut engine, 9).unwrap();
+        }
+        let full = add_drums_track_on(&mut composer, &mut engine, family);
+        assert_eq!(full, Err(String::from("9 tracks is the most, so none can be made for Test family")));
+        assert_eq!(composer.tracks().len(), TRACK_COUNT);
+    }
+
+    #[test]
+    fn tab_steps_to_the_next_drums_track_and_says_when_there_is_none() {
+        crate::instruments::testing::use_test_folder();
+        let (_, mut key_map, mut composer, mut engine) = starting("tracks-tab");
+        let now = Instant::now();
+
+        // On an instrument track Tab plays its chord, as ever.
+        let chord = press_key_on_and_tell(&mut key_map, &mut composer, &mut engine, "Tab", now);
+        assert!(chord.is_none());
+        assert_eq!(composer.tracks().picked(), 0);
+
+        // With one drums track, Tab says how to add another.
+        press_key_on(&mut key_map, &mut composer, &mut engine, DRUM_MODE_KEY, now);
+        release_key_on(&mut key_map, &mut composer, &mut engine, DRUM_MODE_KEY, now);
+        assert_eq!(composer.tracks().picked(), 1);
+        let said = press_key_on_and_tell(&mut key_map, &mut composer, &mut engine, "Tab", now);
+        assert_eq!(said.as_deref(), Some("This song has one drums track. + track beside a kit on the Drums page adds another"));
+        assert_eq!(composer.tracks().picked(), 1);
+
+        // With two, it steps between them, and right Option still goes back.
+        add_drums_track_on(&mut composer, &mut engine, crate::instruments::testing::FAMILY).unwrap();
+        composer.tracks_mut().pick(&mut engine, 0);
+        follow_picked_track(&mut key_map, &composer);
+        press_key_on_and_tell(&mut key_map, &mut composer, &mut engine, DRUM_MODE_KEY, now);
+        assert_eq!(composer.tracks().picked(), 2);
+        press_key_on_and_tell(&mut key_map, &mut composer, &mut engine, "Tab", now);
+        assert_eq!(composer.tracks().picked(), 1);
+        assert!(key_map.drum_mode());
+        press_key_on_and_tell(&mut key_map, &mut composer, &mut engine, "Tab", now);
+        assert_eq!(composer.tracks().picked(), 2);
+        press_key_on_and_tell(&mut key_map, &mut composer, &mut engine, DRUM_MODE_KEY, now);
+        assert_eq!(composer.tracks().picked(), 0);
+        assert!(!key_map.drum_mode());
+    }
+
+    // Presses and lets go of `key`, and returns what the top bar was told.
+    fn press_key_on_and_tell(key_map: &mut KeyMap, composer: &mut Composer, engine: &mut Engine, key: &str, now: Instant) -> Option<String> {
+        press_key_on(key_map, composer, engine, key, now);
+        release_key_on(key_map, composer, engine, key, now);
+        engine.take_looper_message()
     }
 
     #[test]

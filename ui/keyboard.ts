@@ -43,6 +43,9 @@ export interface KeyLayout {
   drum_mode: boolean;
   drum_mode_keys: string[];
   drums: Record<string, string>;
+  // In drum mode, the keys that pick the song's next drums track: Tab
+  // (docs/design.md#drum-families).
+  next_drums_keys: string[];
   // Whether the keys play a guitar (docs/adr/0049-the-keyboard-guitar.md), the
   // keys that lay a palm on its strings, its strings and its shape keys. Their
   // notes and names are in `notes` and `chords`.
@@ -86,7 +89,8 @@ export interface KeyRow {
 // What a key is for, which decides how it is drawn. A "vibrato" key is held
 // for vibrato, a "glide" key to glide, a "pedal" key holds the sustain pedal,
 // a "beat" key runs the beat, a
-// "drum" key hits a drum, the "drum mode" key switches drum mode, and an
+// "drum" key hits a drum, the "drum mode" key switches drum mode, a "next
+// drums" key picks the next drums track, and an
 // "action" key does something on the open tab, like Compose's Return.
 export type KeyKind =
   | "note"
@@ -100,6 +104,7 @@ export type KeyKind =
   | "beat"
   | "drum"
   | "drum mode"
+  | "next drums"
   | "action"
   | "plain"
   | "blank";
@@ -326,6 +331,9 @@ export function kindOf(code: string, layout: KeyLayout): KeyKind {
   }
   if (layout.drum_mode_keys.includes(code)) {
     return "drum mode";
+  }
+  if (layout.next_drums_keys.includes(code)) {
+    return "next drums";
   }
   return "plain";
 }

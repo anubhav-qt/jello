@@ -70,6 +70,9 @@ export interface DrumsView {
 // One drum pad, like the snare.
 export interface PadView {
   name: string;
+  // What the kit calls it, like "gong" on the china pad
+  // (src-tauri/src/kit_file.rs). The pad's own name when the kit says none.
+  label: string;
   // In percent.
   level: number;
   // How far it is tuned, from minus to plus DRUM_MOST_HALF_STEPS.
@@ -425,6 +428,9 @@ export interface SoundSender {
   setInstrument(index: number, name: string | null): void;
   // Picks instrument `name` as the drum kit, or with null, none.
   setDrumKit(name: string | null): void;
+  // Adds a drums track playing kit `name` and picks it
+  // (docs/design.md#drum-families).
+  addDrumsTrack(name: string): void;
   // Sets pad `pad`, from 0, from the next hit on.
   setDrumPad(pad: number, settings: PadView): void;
   // The instruments, as Rust lists them now.

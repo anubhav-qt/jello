@@ -13,7 +13,7 @@ use std::time::Instant;
 use serde_json::{Value, json};
 
 use crate::cards::{self, Offers};
-use crate::commands::{follow_picked_track, pick_track_on, remove_track_on, sound_view_of};
+use crate::commands::{add_drums_track_on, follow_picked_track, pick_track_on, remove_track_on, sound_view_of};
 use crate::compose::Composer;
 use crate::drum_changes;
 use crate::engine::{Engine, FASTEST_TEMPO, FULL_VOLUME, SLOWEST_TEMPO, TRACK_COUNT};
@@ -22,6 +22,7 @@ use crate::harmony::{key_name, key_of_name};
 use crate::instruments;
 use crate::key_map::KeyMap;
 use crate::key_stats::KeyStats;
+use crate::kit_file;
 use crate::keys_tool::{self, KeyOffers};
 use crate::path_tool;
 use crate::layer_notes;
@@ -142,7 +143,8 @@ pub fn list() -> Value {
                 what bars of the player's own songs needed (like \"run of sixteenths\"), each \
                 skill's area, level, trend and the song, section and bar it was last met in. memory: your \
                 notes about the player, and whether you ask before saving one. drums: the drum \
-                kit's instrument, whether it is ready, and every pad. instruments: the instruments \
+                kit's instrument, whether it is ready, and every pad with its label, what the kit \
+                calls that drum. instruments: the instruments \
                 in Music/Jello/Instruments, by name. tracks: the song's tracks, which is picked, \
                 and each one's layers. sections: the song's sections, the order it plays them \
                 in, and the place playing now. mix: each track's pan, sends and effects, the \
@@ -187,10 +189,12 @@ pub fn list() -> Value {
                 instrument the drums play, as jello_look's instruments lists them, or null for none. \
                 pads: [{pad, level, half_steps, pan, group}] by pad name (kick, snare, rim, clap, \
                 closed hat, pedal hat, open hat, low tom, mid tom, high tom, crash, crash 2, ride, \
-                ride bell, china, tambourine). level and pan are percent (pan -100 left to 100 \
+                ride bell, china, tambourine) or by the pad's label, what the kit calls that \
+                drum (a taiko kit's kick may be \"odaiko\"), as jello_look's drums shows it; the \
+                song keeps pad names, so a groove plays on any kit. level and pan are percent (pan -100 left to 100 \
                 right), half_steps -12 to 12, group 0 (none) to 4: a hit cuts off the pads ringing \
                 in its group, as a closed hat cuts an open one. Hits are one-shots, written with \
-                jello_notes by pad name, like {\"note\": \"kick\", \"start\": 0, \"hold\": 0.25}. \
+                jello_notes by pad name or label, like {\"note\": \"kick\", \"start\": 0, \"hold\": 0.25}. \
                 Only a drums track has drums: an instrument track is refused. track: the drums \
                 track whose drums change, from 1, by default the picked one. Refused with \
                 what is allowed if Jello doesn't know a name or a value is outside its range, and \
@@ -437,7 +441,7 @@ pub fn list() -> Value {
             "description": "Writes a loop layer's notes directly, at exact times and any pitch, \
                 not only what the keys reach. notes: [{note|chord, start, hold}] in beats from \
                 the layer's start, a chord giving its three notes, at most 2048. A note can be a \
-                drum pad's name, like \"kick\" or \"closed hat\", which hits that drum. track: the \
+                drum pad's name or label, like \"kick\" or \"closed hat\", which hits that drum. track: the \
                 track the layer is on, from 1, by default the picked one. layer: that track's layer \
                 to replace, from 1; without it a new layer goes on top (8 at most). bars: how \
                 long the layer lasts, 1 to 64, by default what its notes need, or a replaced \
@@ -534,8 +538,11 @@ pub fn list() -> Value {
             "description": "Works with the song's tracks, 1 to 9 instruments, each with its own \
                 sound or drum kit, volume and loop layers. One is picked: the keys, jello_play and \
                 the looper's recording play it. Tracks count from 1. make: makes a track after the \
-                last, on the starting sound, or with drums: true a drums track, and picks it. \
-                pick: picks track. name: names track name, or with a blank name lets its name \
+                last, on the starting sound, or with drums: true a drums track, or with kit (an \
+                instrument, as jello_look's instruments lists them) a drums track playing that kit \
+                in its own groups, and picks it. Each drum family (rock, electronic, big drums, \
+                taiko, hand drums) is its own kit on its own drums track; in drum mode Tab steps \
+                the player to the next drums track. pick: picks track. name: names track name, or with a blank name lets its name \
                 follow its sound. volume: track's volume in percent. remove: removes track with \
                 its layers, not the only one and not while the looper records. A track's sound and \
                 kit change with jello_sound and jello_drums. Answers with every track.",
@@ -545,6 +552,7 @@ pub fn list() -> Value {
                     "action": {"type": "string", "enum": ["make", "pick", "name", "volume", "remove"]},
                     "track": {"type": "integer"},
                     "drums": {"type": "boolean"},
+                    "kit": {"type": "string"},
                     "name": {"type": "string"},
                     "volume": {"type": "integer"},
                 },
@@ -949,7 +957,6 @@ fn run_looper_on(
 
 // jello_notes: writes a loop layer's notes, as `arguments` give them.
 fn write_notes(studio: &Studio, arguments: &Value) -> Result<ToolAnswer, String> {
-    let notes = layer_notes::notes_of(arguments)?;
     let layer = optional_count_argument(arguments, "layer")?;
     let bars = optional_count_argument(arguments, "bars")?;
     let volume = optional_count_argument(arguments, "volume")?;
@@ -957,7 +964,12 @@ fn write_notes(studio: &Studio, arguments: &Value) -> Result<ToolAnswer, String>
     let mut engine = studio.engine.lock().unwrap();
     let picked = pick_named_track(&mut composer, &mut engine, arguments)?;
     let track = engine.track();
-    let written = layer_notes::write_layer(&mut engine, layer, bars, volume, &notes);
+    // Drums are named by the track's own kit's labels too.
+    let kit = kit_file::of_kit(composer.drums().kit.as_deref());
+    let written = match layer_notes::notes_on_kit(arguments, &kit) {
+        Ok(notes) => layer_notes::write_layer(&mut engine, layer, bars, volume, &notes),
+        Err(error) => Err(error),
+    };
     pick_again(&mut composer, &mut engine, picked);
     let written = written?;
     // The loop as written, which the engine's audio thread takes in a moment.
@@ -1254,8 +1266,13 @@ fn use_tracks(studio: &Studio, arguments: &Value) -> Result<ToolAnswer, String> 
     match action.as_str() {
         "make" => {
             let drums = optional_flag_argument(arguments, "drums")?;
+            let kit = optional_text_argument(arguments, "kit")?;
             let count = composer.tracks().len();
-            if drums {
+            if let Some(kit) = kit {
+                // A kit makes a drums track playing it, in its own groups.
+                let made = add_drums_track_on(&mut composer, &mut engine, &kit)?;
+                lines.push(format!("Made drums track {made} playing {kit}"));
+            } else if drums {
                 let Some(made) = composer.tracks_mut().add(&mut engine, Track::new_drums()) else {
                     return Err(format!("{TRACK_COUNT} tracks is the most"));
                 };
@@ -1457,6 +1474,9 @@ mod tests {
     use std::time::Duration;
 
     use crate::commands::{key_down, key_up};
+    use crate::drums::pad_named;
+    use crate::engine::drum_note;
+    use crate::instruments::testing::{FAMILY, use_test_folder};
     use crate::presets::test_folder;
     use crate::song_session::Folders;
 
@@ -1659,6 +1679,61 @@ mod tests {
         assert!(answer.failed);
         assert!(answer.text.starts_with("pad is one of kick, snare"), "{}", answer.text);
         assert_eq!(test.composer.lock().unwrap().drums().pads[0].level, 100);
+    }
+
+    #[test]
+    fn a_kit_makes_its_own_drums_track_and_its_labels_name_the_pads() {
+        use_test_folder();
+        let test = TestStudio::new();
+
+        // A kit Jello doesn't have makes no track.
+        let missing = test.call("jello_tracks", json!({"action": "make", "kit": "Tin cans"}));
+        assert!(missing.failed);
+        assert_eq!(missing.text, "there is no instrument called Tin cans");
+        assert_eq!(test.composer.lock().unwrap().tracks().len(), 1);
+
+        let made = test.call("jello_tracks", json!({"action": "make", "kit": FAMILY}));
+        assert!(!made.failed, "{}", made.text);
+        assert_eq!(made.changes, vec![format!("Made drums track 2 playing {FAMILY}")]);
+        let tracks = &json_text(&made)["tracks"];
+        assert_eq!(tracks[1]["drums"], true);
+        assert_eq!(tracks[1]["kit"], FAMILY);
+        assert_eq!(json_text(&made)["picked"], 2);
+        // The kit's own groups: its kick is in group 2, its open hat in none.
+        let drums = test.composer.lock().unwrap().drums().clone();
+        assert_eq!(drums.pads[0].group, 2);
+        assert_eq!(drums.pads[pad_named("open hat").unwrap()].group, 0);
+        assert!(test.key_map.lock().unwrap().drum_mode());
+
+        // jello_look shows each pad's label.
+        let looked = test.call("jello_look", json!({"parts": ["drums"]}));
+        let pads = &json_text(&looked)["drums"]["pads"];
+        assert_eq!(pads[0]["pad"], "kick");
+        assert_eq!(pads[0]["label"], "deep taiko");
+        assert_eq!(pads[1]["label"], "snare");
+
+        // jello_drums and jello_notes take a label as well as a pad name.
+        let answer = test.call("jello_drums", json!({"pads": [{"pad": "gong", "level": 30}]}));
+        assert!(!answer.failed, "{}", answer.text);
+        assert_eq!(answer.changes, vec![String::from("China level 100 -> 30%")]);
+        let notes = json!({"notes": [
+            {"note": "deep taiko", "start": 0, "hold": 0.25},
+            {"note": "snare", "start": 1, "hold": 0.25}]});
+        let written = test.call("jello_notes", notes);
+        assert!(!written.failed, "{}", written.text);
+        let (_, layers) = test.engine.lock().unwrap().loop_to_keep().unwrap();
+        let hit: Vec<u8> = layers[0].notes.iter().map(|note| note.note).collect();
+        assert_eq!(hit, vec![drum_note(0), drum_note(1)]);
+
+        // On an instrument track the label means nothing.
+        test.call("jello_tracks", json!({"action": "pick", "track": 1}));
+        let wrong = test.call("jello_notes", json!({"notes": [{"note": "deep taiko", "start": 0, "hold": 1}]}));
+        assert!(wrong.failed);
+        assert!(wrong.text.starts_with("note 1: deep taiko is not a note"), "{}", wrong.text);
+        // A refusal leaves the pick as it was.
+        let named = test.call("jello_notes", json!({"track": 2, "notes": [{"note": "bongo", "start": 0, "hold": 1}]}));
+        assert!(named.failed);
+        assert_eq!(test.composer.lock().unwrap().tracks().picked(), 0);
     }
 
     #[test]

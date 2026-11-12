@@ -4,7 +4,9 @@
      read. Under them, the starters not fetched yet, each fetched only by
      its own Download button, with whose it is and on what terms, and a
      button that opens the folder. The Oscillators page shows the note
-     starters and the Drums page the drum kits. -->
+     starters and the Drums page the drum kits. On the Drums page each kit
+     also has "+ track", which adds a drums track playing it: each drum
+     family its own track, Tab apart (docs/design.md#drum-families). -->
 <script lang="ts">
   import { listen } from "@tauri-apps/api/event";
   import { onMount } from "svelte";
@@ -18,9 +20,28 @@
     // True on the Drums page.
     drums: boolean;
     send: SoundSender;
+    // What "+ track" beside a kit does, on the Drums page only.
+    onNewTrack?: (name: string) => void;
   }
 
-  let { chosen, onChoose, drums, send }: Props = $props();
+  let { chosen, onChoose, drums, send, onNewTrack }: Props = $props();
+
+  // Whether `name` gets a "+ track": only a kit that is in the folder.
+  function takesNewTrack(name: string): boolean {
+    if (onNewTrack === undefined) {
+      return false;
+    }
+    if (view === null) {
+      return false;
+    }
+    return view.names.includes(name);
+  }
+
+  function newTrack(name: string) {
+    if (onNewTrack !== undefined) {
+      onNewTrack(name);
+    }
+  }
 
   // The instruments, as Rust listed them when the page opened or after the
   // folder last changed. null until the first list comes back.
@@ -139,18 +160,30 @@
     <span class="instrument-name">None</span>
   </button>
   {#each names as name (name)}
-    <button
-      type="button"
-      class="sound-tile instrument-tile"
-      class:is-chosen={chosen.name === name}
-      title={name}
-      onclick={(event) => clickThenLetGo(event, () => onChoose(name))}
-    >
-      <span class="instrument-name">{name}</span>
-      {#if chosen.name === name && chosenWords !== ""}
-        <span class="instrument-state">{chosenWords}</span>
+    <span class="instrument-pair">
+      <button
+        type="button"
+        class="sound-tile instrument-tile"
+        class:is-chosen={chosen.name === name}
+        title={name}
+        onclick={(event) => clickThenLetGo(event, () => onChoose(name))}
+      >
+        <span class="instrument-name">{name}</span>
+        {#if chosen.name === name && chosenWords !== ""}
+          <span class="instrument-state">{chosenWords}</span>
+        {/if}
+      </button>
+      {#if takesNewTrack(name)}
+        <button
+          type="button"
+          class="instrument-new-track"
+          title="A new drums track playing {name}"
+          onclick={(event) => clickThenLetGo(event, () => newTrack(name))}
+        >
+          + track
+        </button>
       {/if}
-    </button>
+    </span>
   {/each}
 </div>
 
@@ -163,19 +196,21 @@
 
 <div class="instrument-actions">
   {#each starters as starter (starter.name)}
-    {#if isDownloading(starter.name, starter.downloading)}
-      <span class="instrument-downloading">Downloading {starter.name} {percentOf(starter.name)}</span>
-    {:else}
-      <button
-        type="button"
-        class="instrument-action"
-        disabled={anyDownloading}
-        onclick={(event) => clickThenLetGo(event, () => download(starter.name))}
-      >
-        Download {starter.name}, {starter.megabytes} MB
-      </button>
-    {/if}
-    <span class="instrument-credit">{starter.license}, {starter.credit}</span>
+    <span class="instrument-starter" title="{starter.license}, {starter.credit}">
+      {#if isDownloading(starter.name, starter.downloading)}
+        <span class="instrument-downloading">Downloading {starter.name} {percentOf(starter.name)}</span>
+      {:else}
+        <button
+          type="button"
+          class="instrument-action"
+          disabled={anyDownloading}
+          onclick={(event) => clickThenLetGo(event, () => download(starter.name))}
+        >
+          Download {starter.name}, {starter.megabytes} MB
+        </button>
+      {/if}
+      <span class="instrument-credit">{starter.license}, {starter.credit}</span>
+    </span>
   {/each}
   <button
     type="button"
@@ -206,6 +241,27 @@
     padding: 2px 7px;
   }
 
+  .instrument-pair {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .instrument-new-track {
+    flex: none;
+    padding: 2px 4px;
+    font-size: 10px;
+    color: var(--text-3);
+    transition: color 600ms ease-out;
+  }
+
+  .instrument-new-track:hover {
+    color: var(--text);
+    transition: color 40ms;
+  }
+
   .instrument-name {
     max-width: 100%;
     overflow: hidden;
@@ -228,11 +284,22 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 3px;
+    gap: 2px;
     margin-top: 8px;
   }
 
+  /* One line each, so four drum families still leave the kits room: the
+     credit is cut short here and shown whole on hover. */
+  .instrument-starter {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    max-width: 100%;
+    min-width: 0;
+  }
+
   .instrument-action {
+    flex: none;
     padding: 2px 0;
     font-size: 11.5px;
     color: var(--text-2);
@@ -249,13 +316,17 @@
   }
 
   .instrument-downloading {
+    flex: none;
     padding: 2px 0;
     font-size: 11.5px;
     color: rgb(var(--accent));
   }
 
   .instrument-credit {
-    margin-bottom: 4px;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
     font-size: 10px;
     color: var(--text-3);
   }

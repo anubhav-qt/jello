@@ -3,6 +3,9 @@
      the open pad's level, tuning, pan and group. A pad's group stops the
      others in it when it is hit, like the closed hat stopping the open hat.
      Right Option (right Ctrl on Windows) switches the letters to drums.
+     Each pad shows what its kit calls it ("gong" on the china pad), with
+     the pad's own name under it when that differs. Tab steps to the
+     song's next drums track.
      Changes start with the next hit. -->
 <script lang="ts">
   import { isPicked, PERCENT, signedScale, type Picked, type Setting } from "./sound-scales";
@@ -40,6 +43,7 @@
     const now = sound.drums.pads[index];
     const settings: PadView = {
       name: now.name,
+      label: now.label,
       level: now.level,
       half_steps: now.half_steps,
       pan: now.pan,
@@ -115,6 +119,7 @@
         onChoose={(name) => send.setDrumKit(name)}
         drums={true}
         {send}
+        onNewTrack={(name) => send.addDrumsTrack(name)}
       />
     </div>
   </div>
@@ -133,7 +138,10 @@
           class:is-dim={each.level === 0}
           onclick={(event) => clickThenLetGo(event, () => openPad(index))}
         >
-          <span class="drum-pad-name">{each.name}</span>
+          <span class="drum-pad-name">{each.label}</span>
+          {#if each.label !== each.name}
+            <span class="drum-pad-own">{each.name} pad</span>
+          {/if}
           {#if each.group !== 0}
             <span class="drum-pad-group">group {each.group}</span>
           {/if}
@@ -144,7 +152,7 @@
 
   <div class="sound-module">
     <div class="sound-module-top">
-      <span class="sound-label" class:is-picked={padPicked}>{pad.name}</span>
+      <span class="sound-label" class:is-picked={padPicked}>{pad.label}</span>
       <span class="sound-hint">&nbsp;</span>
     </div>
     <div class="sound-fields" style:grid-template-columns="1fr">
@@ -190,7 +198,8 @@
     text-transform: uppercase;
   }
 
-  .drum-pad-group {
+  .drum-pad-group,
+  .drum-pad-own {
     font-size: 10px;
     color: var(--text-3);
   }

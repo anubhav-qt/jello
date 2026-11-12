@@ -240,6 +240,23 @@
     }
     return "";
   });
+
+  // What the picked kit calls the drum this key hits ("gong" on the china
+  // pad, docs/design.md#drum-families), or the pad's own name.
+  let drumLabel = $derived.by(() => {
+    const pad = layout.drums[spec.code];
+    if (pad === undefined) {
+      return "";
+    }
+    if (sound === null) {
+      return pad;
+    }
+    const found = sound.drums.pads.find((each) => each.name === pad);
+    if (found === undefined) {
+      return pad;
+    }
+    return found.label;
+  });
 </script>
 
 <div
@@ -331,10 +348,13 @@
     <span class="key-note">strum {layout.strum_keys[spec.code]}</span>
   {/if}
   {#if kind === "drum"}
-    <span class="key-note">{layout.drums[spec.code]}</span>
+    <span class="key-note">{drumLabel}</span>
   {/if}
   {#if kind === "drum mode"}
     <span class="key-note">drums</span>
+  {/if}
+  {#if kind === "next drums"}
+    <span class="key-note">next kit</span>
   {/if}
   {#if isLooper}
     <LooperFace {sound} beats={looperBeats} />

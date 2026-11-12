@@ -147,6 +147,11 @@ pub(crate) const DRUM_MODE_KEY: &str = "AltRight";
 #[cfg(target_os = "windows")]
 pub(crate) const DRUM_MODE_KEY: &str = "ControlRight";
 
+// In drum mode Tab picks the song's next drums track, so each drum family
+// (rock, taiko, big drums and so on, docs/design.md#drum-families) is a
+// press away on the same keys.
+const NEXT_DRUMS_KEY: &str = "Tab";
+
 // In drum mode the number row, the letters and Space hit drums, by pad
 // name. Each drum played fast has two keys under each hand, so four fingers
 // can roll it: the index and middle fingers play the ride, closed hat,
@@ -251,6 +256,8 @@ enum KeyRole {
     Drum(usize),
     // Jumps to the drums track and back.
     DrumMode,
+    // Picks the song's next drums track.
+    NextDrums,
     // A guitar's string, thickest first (src/guitar.rs).
     GuitarString(usize),
     // Holds a guitar shape: the mapping says what it plays.
@@ -300,6 +307,9 @@ pub enum KeyAction {
     // Jumps to the drums track used last, or back to the track it came
     // from (docs/design.md#tracks-and-sections). Drum mode follows.
     JumpToDrums,
+    // Picks the song's next drums track, from a drums track, wrapping
+    // round (docs/design.md#drum-families).
+    NextDrums,
     // Moves new notes on to the next wave.
     SwitchWave,
     // Counts in, records or closes the loop, or starts or stops a layer,
@@ -471,6 +481,9 @@ pub struct LayoutForUi {
     drum_mode: bool,
     drum_mode_keys: Vec<String>,
     drums: HashMap<String, &'static str>,
+    // In drum mode, the keys that pick the next drums track. What the kit
+    // calls each pad is in the sound's drums (src/kit_file.rs).
+    next_drums_keys: Vec<String>,
     // Whether the keys play a guitar, and in guitar mode, its strings and its
     // shape keys. Their notes and names are in `notes` and `chords`.
     guitar_mode: bool,
@@ -503,6 +516,7 @@ impl KeyMap {
                 drum_layout.insert(String::from(key), KeyRole::Drum(pad));
             }
         }
+        drum_layout.insert(String::from(NEXT_DRUMS_KEY), KeyRole::NextDrums);
 
         // A guitar keeps them too, with a palm in the pedal's place.
         let mut guitar_layout = layout.clone();
@@ -913,6 +927,7 @@ impl KeyMap {
                 Some(KeyAction::StopNotes(stops))
             }
             KeyRole::DrumMode => Some(KeyAction::JumpToDrums),
+            KeyRole::NextDrums => Some(KeyAction::NextDrums),
             KeyRole::Wave => Some(KeyAction::SwitchWave),
             KeyRole::Looper => Some(KeyAction::PressLooper),
             KeyRole::RemoveLayer => Some(KeyAction::RemoveLayer),
@@ -1087,6 +1102,7 @@ impl KeyMap {
         let mut beat_keys = HashMap::new();
         let mut drum_mode_keys = Vec::new();
         let mut drums = HashMap::new();
+        let mut next_drums_keys = Vec::new();
         let mut damp_keys = Vec::new();
         let mut strum_keys = HashMap::new();
         for (key, role) in self.roles() {
@@ -1131,6 +1147,9 @@ impl KeyMap {
                 }
                 KeyRole::DrumMode => {
                     drum_mode_keys.push(key.clone());
+                }
+                KeyRole::NextDrums => {
+                    next_drums_keys.push(key.clone());
                 }
                 KeyRole::Wave => {
                     wave_keys.push(key.clone());
@@ -1177,6 +1196,7 @@ impl KeyMap {
             drum_mode: self.drum_mode,
             drum_mode_keys,
             drums,
+            next_drums_keys,
             guitar_mode: self.guitar_mode,
             damp_keys,
             strum_keys,
@@ -1540,10 +1560,14 @@ mod tests {
         assert_eq!(key_map.press("ShiftLeft"), Some(KeyAction::HoldVibratoKey));
         assert_eq!(key_map.press("BracketLeft"), None);
         assert_eq!(key_map.press("Backquote"), None);
+        // Tab picks the next drums track, one family to the next.
+        assert_eq!(key_map.press("Tab"), Some(KeyAction::NextDrums));
+        key_map.release("Tab");
 
         // The keys show each drum's name.
         let layout = key_map.layout_for_ui();
         assert!(layout.drum_mode);
+        assert_eq!(layout.next_drums_keys, vec![String::from("Tab")]);
         assert_eq!(layout.drums.get("KeyJ"), Some(&"snare"));
         assert_eq!(layout.drums.get("Digit9"), Some(&"tambourine"));
         assert!(layout.notes.is_empty());
@@ -1560,6 +1584,8 @@ mod tests {
         key_map.set_drum_mode(false);
         assert_eq!(key_map.press("KeyM"), Some(KeyAction::PlayNote(60)));
         assert!(key_map.layout_for_ui().drums.is_empty());
+        assert!(key_map.layout_for_ui().next_drums_keys.is_empty());
+        assert_ne!(key_map.press("Tab"), Some(KeyAction::NextDrums));
     }
 
     // The keys a touch typist's left hand plays, from the number row down.
