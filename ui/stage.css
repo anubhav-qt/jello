@@ -160,61 +160,54 @@
 }
 
 .stage .actions {
-  gap: 10px;
+  gap: 6px;
 }
 
-/* Buttons: thin outlines that light up under the pointer. */
+/* Buttons: squircle icons with no outline, lit faintly under the pointer
+   and in lavender while their panel is open. Their names are in the hints. */
 .stage .action {
-  gap: 10px;
-  height: 32px;
-  padding: 0 12px;
-  border: 1px solid rgba(var(--ink), 0.16);
-  border-radius: 4px;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
   background: transparent;
-  color: var(--text);
+  color: var(--text-2);
   transition:
-    border-color 600ms ease-out,
+    color 600ms ease-out,
     background-color 600ms ease-out;
 }
 
+/* A true squircle where the webview draws one; a rounded square elsewhere. */
+@supports (corner-shape: squircle) {
+  .stage .action {
+    border-radius: 17px;
+    corner-shape: squircle;
+  }
+}
+
+.stage .action-icon {
+  width: 18px;
+  height: 18px;
+}
+
 .stage .action:hover {
-  border-color: rgba(var(--accent), 0.75);
+  color: var(--text);
+  background-color: rgba(var(--ink), 0.07);
   transition:
-    border-color 40ms,
+    color 40ms,
     background-color 40ms;
 }
 
 .stage .action:active {
-  background-color: rgba(var(--accent), 0.2);
+  background-color: rgba(var(--ink), 0.12);
 }
 
-/* Sound and Render WAV are one width, and the agent's button keeps one
-   width whether it says Tutor, Composer or Producer. */
-.stage .top-button,
-.stage .agent-button {
-  justify-content: center;
-}
-
-.stage .top-button {
-  width: 210px;
-}
-
-/* A long value, like a drums track's kit, is cut short to keep the width. */
-.stage .top-button .action-value {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.stage .agent-button {
-  width: 140px;
-}
-
-/* A button whose panel is open stays lit in lavender. */
 .stage .action.is-open {
-  border-color: rgba(var(--accent), 0.75);
-  background-color: rgba(var(--accent), 0.12);
+  color: rgb(var(--accent));
+  background-color: rgba(var(--accent), 0.13);
 }
 
 /* DRUMS, lit while drum mode is on, with the key that switches it. */
@@ -222,11 +215,11 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 32px;
+  height: 34px;
   padding: 0 12px;
-  border: 1px solid rgba(var(--accent), 0.75);
-  border-radius: 4px;
-  background-color: rgba(var(--accent), 0.12);
+  margin-right: 4px;
+  border-radius: 11px;
+  background-color: rgba(var(--accent), 0.13);
 }
 
 .stage .topbar-drums .action-name {
@@ -238,17 +231,7 @@
   color: var(--text-2);
 }
 
-/* The agent's button in Compose, until its panel is built. */
-.stage .action:disabled {
-  opacity: 0.4;
-}
-
-.stage .action:disabled:hover {
-  border-color: rgba(var(--ink), 0.16);
-}
-
-.stage .action-name,
-.stage .action-value {
+.stage .action-name {
   font-family: "Doto", monospace;
   font-size: 16px;
   font-weight: 800;
@@ -257,10 +240,6 @@
 
 .stage .action-name {
   color: var(--text);
-}
-
-.stage .action-value {
-  color: rgb(var(--accent));
 }
 
 .stage .tabs {

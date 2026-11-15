@@ -56,9 +56,12 @@
     type MomentPick,
     type ShownMoment,
   } from "./jam";
+  import type { Platform } from "./keyboard";
 
   interface Props {
     visible: boolean;
+    // Mac or Windows: only a Mac has the talk key, right Command.
+    platform: Platform;
     // What is open, in words the agent reads, like "Compose tab, Sound
     // panel on the Filter page".
     place: string;
@@ -74,7 +77,17 @@
     learn: boolean | null;
     onLearn: (on: boolean) => void;
   }
-  let { visible, place, onSongChanged, onTake, onSent, learn, onLearn }: Props = $props();
+  let { visible, platform, place, onSongChanged, onTake, onSent, learn, onLearn }: Props = $props();
+
+  // What the message box and the take's flip button say about the talk key.
+  let askHint = $derived(platform === "mac" ? "Ask, or hold right ⌘ and talk" : "Ask Jello AI");
+  let flipHint = $derived.by(() => {
+    if (platform === "mac") {
+      return "Right ⌘ flips between your version and the take";
+    }
+    return "Flips between your version and the take";
+  });
+  let keepHint = $derived(platform === "mac" ? "Return keeps it" : "Enter keeps it");
 
   interface Status {
     models: ModelView[];
@@ -1727,7 +1740,7 @@
                       type="button"
                       class="agent-button-plain"
                       disabled={working}
-                      title="Right ⌘ flips between your version and the take"
+                      title={flipHint}
                       onclick={() => changeTake(turn, "flip")}
                       >{take.showingTake ? "Hear mine" : "Hear take"}</button
                     >
@@ -1735,7 +1748,7 @@
                       type="button"
                       class="agent-button-plain is-lit"
                       disabled={working}
-                      title="Return keeps it"
+                      title={keepHint}
                       onclick={() => changeTake(turn, "keep")}>Keep</button
                     >
                     <button
@@ -1937,7 +1950,7 @@
           rows="3"
           maxlength="12000"
           readonly={speech === "listening"}
-          placeholder={mode === "hum" ? "Describe it" : "Ask, or hold right ⌘ and talk"}
+          placeholder={mode === "hum" ? "Describe it" : askHint}
           aria-label={mode === "hum" ? "Describe the hum" : "Ask Jello AI"}
           disabled={needsSignIn || status === null}
           onkeydown={onFieldKey}
@@ -1981,7 +1994,7 @@
         </button>
       {:else}
         <button type="button" class="agent-button-plain is-lit agent-send" disabled={!canSend} onclick={sendFromBox}>
-          Send <kbd>return</kbd>
+          Send <kbd>{platform === "mac" ? "return" : "enter"}</kbd>
         </button>
       {/if}
     </div>

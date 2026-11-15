@@ -15,12 +15,14 @@
     sections: SectionsView | null;
     // Left Cmd on a Mac, left Alt on Windows.
     modifierName: string;
+    // Return on a Mac, Enter on Windows.
+    returnName: string;
     // The place in the order picked, from 1, or null.
     picked: number | null;
     onPick: (place: number | null) => void;
     onEdit: (edit: SectionEdit) => void;
   }
-  let { sections, modifierName, picked, onPick, onEdit }: Props = $props();
+  let { sections, modifierName, returnName, picked, onPick, onEdit }: Props = $props();
 
   // How wide one bar of a section is drawn, in pixels.
   const PIXELS_PER_BAR = 22;
@@ -81,7 +83,7 @@
   {#if sections === null || isEmpty}
     <p class="tape-empty sections-empty">
       Sections go here. Turn on the layers you want in the looper, then press
-      {modifierName} + Return to save them as a section.
+      {modifierName} + {returnName} to save them as a section.
     </p>
   {:else}
     <div class="tape-lane">
@@ -127,7 +129,7 @@
         title="Save the layers playing now as a section"
         onclick={(event) => clickThenLetGo(event, () => onEdit({ action: "save" }))}
       >
-        + Save layers as section <kbd>{modifierName} Return</kbd>
+        + Save layers as section <kbd>{modifierName} {returnName}</kbd>
       </button>
     </div>
   {/if}

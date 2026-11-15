@@ -166,6 +166,8 @@
     border-radius: 5px;
   }
   .track.is-picked {
+    /* The picked track keeps its whole name; the others give way. */
+    flex-shrink: 0;
     border-color: rgb(var(--accent));
     box-shadow: 0 0 14px -4px rgba(var(--accent), 0.5);
   }

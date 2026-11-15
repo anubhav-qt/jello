@@ -8,10 +8,12 @@ and this file should be fixed.
 
 [0039](adr/0039-fullscreen-guided-workspace.md) supersedes the older fixed,
 centered layout descriptions below. Panels fill the available workspace;
-the compact keyboard and looper remain visible beneath it. Sound and Render
-WAV share the top action row, one width, in every mode; there is no separate
-Wave button: Sound shows oscillator 1's kind (like "triangle") in lavender
-after its name, and F12 steps it. The agent's button at the right end of the
+the compact keyboard and looper remain visible beneath it. Keys, Sound, Mix
+and Render WAV share the top action row in every mode, each a squircle icon
+with no outline, lit faintly under the pointer and in lavender while its
+panel is open (2026-11-15); the name, the scale and oscillator 1's kind are
+in each button's hint, and F12 steps the kind. The agent's button, Jello AI,
+is the same kind of icon. The agent's button at the right end of the
 tabs is named for its job, Tutor in Play, Composer in Compose and Producer
 in Produce, one width in every tab; only Play's opens a panel until the
 agent's panel is built, so it is dimmed in the other two. Escape dismisses
@@ -937,7 +939,7 @@ sixth kind, and a drum kit beside the synth.
   whatever the key does. They are notes 130 to 145, after the vibrato and
   glide keys, so the looper records and snaps them, and song files write
   them by pad name, with the kit and pads under `[drums]`.
-- **Drum mode.** Right Option (right Ctrl on Windows) switches the number
+- **Drum mode.** Right Option (Caps Lock on Windows) switches the number
   row, the letters and Space to drums and back; DRUMS shows in the top bar
   and each key shows its drum. Each drum played fast has two keys under each
   hand, side by side, so four fingers can roll it: index and middle play
@@ -1132,7 +1134,8 @@ Then each key press gets the next note. Details:
 - Ignore auto-repeat (`event.repeat`).
 - Release every note when the window loses focus, and forget which keys were
   held.
-- Block right Option/Alt, Cmd/Win, Fn and Caps Lock. Tab and left
+- Block right Option/Alt, Cmd/Win, Fn and Caps Lock (Caps Lock is drum mode
+  on Windows). Tab and left
   Control play chords like any other key, Space holds the sustain pedal
   ([ADR 0048](adr/0048-the-grand-piano.md)), left Shift holds the vibrato
   key and left Option (left Alt on Windows) holds the glide key. While Cmd
@@ -1680,7 +1683,7 @@ song, and the song built from sections in order. Roadmap step 5.
   finish on their old track. Removing a track is done on screen.
 - **Drum mode follows the track.** Picking a drums track switches the
   letters to drums; picking another switches them back. Right Option
-  (right Ctrl on Windows) jumps to the drums track used last, and again
+  (Caps Lock on Windows) jumps to the drums track used last, and again
   back to the track it came from. DRUMS shows in the top bar while a drums
   track is picked. Drums never take a section's key shift.
 - **Layers.** Each track holds up to 8 loop layers, which play in its
@@ -2689,7 +2692,7 @@ attachments stay underneath.
   shortcuts to the app menu before the page sees them, so the menu is put
   away while the key is down (`talk_key.rs`). A take on a song you leave
   stays, and follows a rename. Windows has no free
-  modifier left (right Ctrl is drum mode): its key is picked later.
+  modifier left on every keyboard: its key is picked later.
 - **Never lose an idea: who picks** (2026-11-03). Jello records every
   press. After a jam, Rust measures candidates (phrases played again in
   about the same rhythm, held or looped moments); the AI chooses the 2 or

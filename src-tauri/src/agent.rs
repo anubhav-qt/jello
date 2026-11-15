@@ -113,7 +113,7 @@ fn host_command(app: &AppHandle) -> Result<Command, String> {
     if let Ok(chosen) = std::env::var("JELLO_NODE") {
         node = PathBuf::from(chosen);
     }
-    let mut command = Command::new(node);
+    let mut command = crate::quiet::command(node);
     command
         .arg(place.script)
         .env("JELLO_TOOLS_URL", &server.url)

@@ -2,9 +2,9 @@
      with the open song's name on the left, which opens the Songs panel
      (docs/adr/0038-song-files.md), and actions on the right, then a row of
      tabs: Play and Compose. Messages for the player are typed out
-     after the title, wrapping onto a second line when long. The Sound and
-     Render WAV buttons sit on the right of the title row, one width, and the
-     rail's button, Jello AI, at the right end of the tabs: one agent with no
+     after the title, wrapping onto a second line when long. The Keys, Sound,
+     Mix and Render WAV buttons sit on the right of the title row, an icon
+     each, and the rail's button, Jello AI, at the right end of the tabs: one agent with no
      jobs (docs/adr/0050-ai-and-learning-rethought.md). While drum mode is on,
      DRUMS is lit before them (docs/design.md#sampler), and Tab steps to the
      song's next kit (docs/design.md#drum-families). -->
@@ -89,10 +89,21 @@
       <button
         type="button"
         class="action top-button"
-        title="Save the song as a WAV file: its sections, or the loop when there are none"
+        aria-label="Render WAV"
+        title="Render WAV: save the song as a WAV file, its sections, or the loop when there are none"
         onclick={(event) => clickThenLetGo(event, onRenderClick)}
       >
-        <span class="action-name">Render WAV</span>
+        <!-- An arrow down onto a line. -->
+        <svg class="action-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="M8 2.25v8M4.75 7.25L8 10.5l3.25-3.25M2.75 13.25h10.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
       </button>
     </div>
   </div>
@@ -172,10 +183,21 @@
         type="button"
         class="action agent-button"
         class:is-open={agentOpen}
-        title="The agent's panel"
+        aria-label="Jello AI"
+        title="Jello AI: the agent's panel"
         onclick={(event) => clickThenLetGo(event, onAgentClick)}
       >
-        <span class="action-name">Jello AI</span>
+        <!-- A four-point spark. -->
+        <svg class="action-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="M8 1.75l1.6 4.65 4.65 1.6-4.65 1.6L8 14.25 6.4 9.6 1.75 8 6.4 6.4z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
       </button>
     </div>
   </nav>

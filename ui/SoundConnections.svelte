@@ -635,13 +635,13 @@
       <!-- Snap rounds a pitch move to whole half steps, so it plays notes. -->
       <button
         type="button"
-        class="lane-snap sound-snap"
+        class="lane-switch sound-snap"
         class:is-off={!connection.snap}
         class:is-dim={!snapsPitch}
         onclick={(event) => clickThenLetGo(event, () => sendConnection({ snap: !connection.snap }))}
       >
-        <span class="lane-snap-label">Snap to notes</span>
-        <span class="lane-snap-value">
+        <span class="lane-switch-label">Snap to notes</span>
+        <span class="lane-switch-value">
           {#if connection.snap}
             on
           {:else}

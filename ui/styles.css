@@ -20,6 +20,12 @@
   box-sizing: border-box;
 }
 
+/* The page is dark, so the system draws its own parts dark too: a
+   dropdown's list would otherwise open white on Windows. */
+:root {
+  color-scheme: dark;
+}
+
 html,
 body {
   height: 100%;
@@ -35,6 +41,15 @@ body {
   -webkit-user-select: none;
   user-select: none;
   cursor: default;
+}
+
+/* Controls take the page's font, not the system's: without this a button
+   with no font of its own shows in Arial on Windows. */
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
 }
 
 #app {

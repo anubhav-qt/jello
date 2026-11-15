@@ -2,7 +2,7 @@
      kit, picked from the instruments, then its sixteen pads as tiles, and
      the open pad's level, tuning, pan and group. A pad's group stops the
      others in it when it is hit, like the closed hat stopping the open hat.
-     Right Option (right Ctrl on Windows) switches the letters to drums.
+     Right Option (Caps Lock on Windows) switches the letters to drums.
      Each pad shows what its kit calls it ("gong" on the china pad), with
      the pad's own name under it when that differs. Tab steps to the
      song's next drums track.

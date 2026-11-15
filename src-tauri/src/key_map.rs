@@ -141,11 +141,12 @@ pub(crate) const GLIDE_KEY: &str = "AltRight";
 const PEDAL_KEY: &str = "Space";
 
 // The key that switches drum mode on and off (docs/design.md#sampler):
-// right Option on Mac, right Control on Windows, where right Alt glides.
+// right Option on Mac, Caps Lock on Windows, where right Alt glides and many
+// laptops have no right Control.
 #[cfg(not(target_os = "windows"))]
 pub(crate) const DRUM_MODE_KEY: &str = "AltRight";
 #[cfg(target_os = "windows")]
-pub(crate) const DRUM_MODE_KEY: &str = "ControlRight";
+pub(crate) const DRUM_MODE_KEY: &str = "CapsLock";
 
 // In drum mode Tab picks the song's next drums track, so each drum family
 // (rock, taiko, big drums and so on, docs/design.md#drum-families) is a
@@ -1518,7 +1519,7 @@ mod tests {
             "MetaLeft",
         ];
         for key in keys {
-            // Right Control switches drum mode on Windows.
+            // Caps Lock switches drum mode on Windows.
             if key == DRUM_MODE_KEY {
                 continue;
             }

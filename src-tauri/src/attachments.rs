@@ -6,7 +6,6 @@
 
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 use std::sync::Mutex;
 
 use base64::Engine as _;
@@ -334,7 +333,7 @@ fn seconds_of(path: &Path) -> Result<f64, String> {
     let Some(ffprobe) = audio_file::program("ffprobe") else {
         return Err(String::from(audio_file::NO_FFMPEG));
     };
-    let output = Command::new(ffprobe)
+    let output = crate::quiet::command(ffprobe)
         .args(["-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1"])
         .arg(path)
         .output()
@@ -362,7 +361,7 @@ fn read_video(path: &Path, attachment: &mut Attachment) -> Result<(), String> {
     if rate > 1.0 {
         rate = 1.0;
     }
-    let output = Command::new(ffmpeg)
+    let output = crate::quiet::command(ffmpeg)
         .args(["-v", "error", "-nostdin", "-i"])
         .arg(path)
         .args(["-vf", &format!("fps={rate:.6}"), "-frames:v", &VIDEO_FRAMES.to_string(), "-q:v", "3"])
@@ -561,7 +560,7 @@ mod tests {
         let folder = test_folder("attach-video");
         fs::create_dir_all(&folder).unwrap();
         let path = folder.join("clip.mp4");
-        let status = Command::new(ffmpeg)
+        let status = std::process::Command::new(ffmpeg)
             .args(["-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=duration=4:size=320x240:rate=10"])
             .args(["-f", "lavfi", "-i", "sine=frequency=440:duration=4", "-shortest"])
             .arg(&path)

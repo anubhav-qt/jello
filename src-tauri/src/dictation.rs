@@ -6,7 +6,7 @@
 use std::fs;
 use std::io::Read;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::Stdio;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::thread::{self, JoinHandle};
@@ -102,7 +102,7 @@ fn download(app: &AppHandle, path: &Path) -> Result<(), String> {
     let part = path.with_extension("part");
 
     // curl comes with macOS and Windows.
-    let mut curl = Command::new("curl")
+    let mut curl = crate::quiet::command("curl")
         .args(["--location", "--fail", "--silent", "--show-error", "--output"])
         .arg(&part)
         .arg(MODEL_URL)
@@ -313,7 +313,7 @@ mod tests {
         let folder = test_folder("dictation-speech");
         fs::create_dir_all(&folder).unwrap();
         let path = folder.join("said.aiff");
-        let said = Command::new("say").arg("-o").arg(&path).arg(sentence).status().ok()?;
+        let said = std::process::Command::new("say").arg("-o").arg(&path).arg(sentence).status().ok()?;
         if !said.success() {
             return None;
         }

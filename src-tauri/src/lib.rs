@@ -48,6 +48,7 @@ mod practice;
 mod practice_run;
 mod practice_song;
 mod presets;
+mod quiet;
 mod scales;
 mod scoring;
 mod sections;

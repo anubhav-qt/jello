@@ -50,6 +50,8 @@
     pickedSection: number | null;
     // Left Cmd on a Mac, left Alt on Windows.
     modifierName: string;
+    // Return on a Mac, Enter on Windows.
+    returnName: string;
     onSectionEdit: (edit: SectionEdit) => void;
     // The song's learning path, or null until Rust has said. With Learn
     // on, a strip of its stages sits on top of the tape.
@@ -72,6 +74,7 @@
     sections,
     pickedSection = $bindable(),
     modifierName,
+    returnName,
     onSectionEdit,
     path,
     draft,
@@ -436,7 +439,7 @@
           {#if songIsEmpty}
             <p class="tape-empty">
               Your final progression goes here. Try chords freely, then add
-              from the chords tried or press Return.
+              from the chords tried or press {returnName}.
             </p>
           {:else}
             <div class="tape-lane">
@@ -496,6 +499,7 @@
       <SectionsLane
         {sections}
         {modifierName}
+        {returnName}
         picked={pickedSection}
         onPick={(place) => (pickedSection = place)}
         onEdit={onSectionEdit}

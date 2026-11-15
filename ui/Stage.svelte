@@ -125,6 +125,8 @@
 
   // The modifier that picks tracks and saves sections, as the keys say it.
   let modifierName = $derived(platform === "mac" ? "Left ⌘" : "Left Alt");
+  // What the key that saves and adds is called: Return on a Mac.
+  let returnName = $derived(platform === "mac" ? "Return" : "Enter");
 
   // How long the page takes to power on, in milliseconds, and how it moves:
   // slow, then fast, then slow.
@@ -342,7 +344,7 @@
     if (platform === "mac") {
       return "Right ⌥";
     }
-    return "Right Ctrl";
+    return "Caps Lock";
   });
 
   // The songs and the one open, or null until Rust has said, and whether
@@ -379,6 +381,12 @@
   function clickKeysButton() {
     if (tab === "play") {
       playPickerOpen = !playPickerOpen;
+      if (playPickerOpen) {
+        // The picker shows in the room the panels take.
+        soundPanelOpen = false;
+        mixPanelOpen = false;
+        songsOpen = false;
+      }
       return;
     }
     keysPageOpen = !keysPageOpen;
@@ -433,6 +441,7 @@
     if (songsOpen) {
       soundPanelOpen = false;
       mixPanelOpen = false;
+      playPickerOpen = false;
     }
     letGo();
   }
@@ -442,6 +451,7 @@
     if (soundPanelOpen) {
       songsOpen = false;
       mixPanelOpen = false;
+      playPickerOpen = false;
     }
     letGo();
   }
@@ -451,6 +461,7 @@
     if (mixPanelOpen) {
       songsOpen = false;
       soundPanelOpen = false;
+      playPickerOpen = false;
     }
     letGo();
   }
@@ -719,6 +730,11 @@
       mixPanelOpen = false;
       songsOpen = false;
       letGo();
+      return true;
+    }
+    // Play's scale picker, opened with the Keys button.
+    if (tab === "play" && playPickerOpen) {
+      playPickerOpen = false;
       return true;
     }
     if (tab === "compose" && isSongPractice(practice)) {
@@ -1013,33 +1029,39 @@
   <!-- The line of light that sweeps down as the page powers on. -->
   <div class="stage-scan-line" bind:this={scanLine}></div>
 
-  <!-- The button for the sound panel: a small wave, "Sound" and the kind
-       oscillator 1 plays, which F12 steps, or a drums track's kit. -->
+  <!-- The Keys, Sound and Mix buttons: an icon each, with the scale and the
+       kind oscillator 1 plays (or a drums track's kit) in their hints. -->
   {#snippet endButtons()}
     <button
       type="button"
       class="action top-button"
       class:is-open={keysPageOpen || playPickerOpen}
-      title="The scale, and which notes each key plays"
+      aria-label="Keys"
+      title={`Keys, ${keysValue}: the scale, and which notes each key plays`}
       onclick={(event) => clickThenLetGo(event, clickKeysButton)}
     >
-      <span class="action-name">Keys</span>
-      <span class="action-value">{keysValue}</span>
+      <!-- A keyboard. -->
+      <svg class="action-icon" viewBox="0 0 16 16" aria-hidden="true">
+        <path
+          d="M3.25 3.75h9.5a1.5 1.5 0 0 1 1.5 1.5v5.5a1.5 1.5 0 0 1-1.5 1.5h-9.5a1.5 1.5 0 0 1-1.5-1.5v-5.5a1.5 1.5 0 0 1 1.5-1.5zM4.5 6.75h.01M8 6.75h.01M11.5 6.75h.01M5.25 9.5h5.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
     </button>
     <button
       type="button"
       class="action top-button"
       class:is-open={soundPanelOpen}
-      title="The sound panel (oscillator 1's kind: F12 steps it)"
+      aria-label="Sound"
+      title={`Sound, ${wave}: the sound panel (F12 steps oscillator 1's kind)`}
       onclick={(event) => clickThenLetGo(event, switchSoundPanel)}
     >
-      <svg
-        class="tab-icon"
-        viewBox="0 0 16 16"
-        width="16"
-        height="16"
-        aria-hidden="true"
-      >
+      <!-- A wave. -->
+      <svg class="action-icon" viewBox="0 0 16 16" aria-hidden="true">
         <path
           d="M1 8c1.5-5 3-5 4.5 0s3 5 4.5 0 3-5 4.5 0"
           fill="none"
@@ -1048,23 +1070,17 @@
           stroke-linecap="round"
         />
       </svg>
-      <span class="action-name">Sound</span>
-      <span class="action-value">{wave}</span>
     </button>
     <button
       type="button"
       class="action top-button"
       class:is-open={mixPanelOpen}
-      title="The Mix panel: levels, effects and the master"
+      aria-label="Mix"
+      title="Mix: levels, effects and the master"
       onclick={(event) => clickThenLetGo(event, switchMixPanel)}
     >
-      <svg
-        class="tab-icon"
-        viewBox="0 0 16 16"
-        width="16"
-        height="16"
-        aria-hidden="true"
-      >
+      <!-- Three faders. -->
+      <svg class="action-icon" viewBox="0 0 16 16" aria-hidden="true">
         <path
           d="M4 2v12M8 2v12M12 2v12M2.5 10h3M6.5 5h3M10.5 8h3"
           fill="none"
@@ -1073,7 +1089,6 @@
           stroke-linecap="round"
         />
       </svg>
-      <span class="action-name">Mix</span>
     </button>
   {/snippet}
 
@@ -1199,6 +1214,7 @@
               onEdit={onComposeEdit}
               {sections}
               {modifierName}
+              {returnName}
               {onSectionEdit}
               bind:pickedSection
               {path}
@@ -1251,6 +1267,7 @@
     <AgentPanel
       bind:this={agentPanel}
       visible={agentOpen}
+      {platform}
       {place}
       {onSongChanged}
       onTake={(next) => (take = next)}

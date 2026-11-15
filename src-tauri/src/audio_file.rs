@@ -7,7 +7,6 @@
 // JELLO_FFMPEG, then where Homebrew puts it, then on the PATH.
 
 use std::path::{Path, PathBuf};
-use std::process::Command;
 
 use serde_json::{Value, json};
 
@@ -70,7 +69,7 @@ pub fn program(name: &str) -> Option<PathBuf> {
             return Some(path);
         }
     }
-    let Ok(output) = Command::new(name).arg("-version").output() else {
+    let Ok(output) = crate::quiet::command(name).arg("-version").output() else {
         return None;
     };
     if !output.status.success() {
@@ -84,7 +83,7 @@ pub fn samples_of(path: &Path) -> Result<Vec<f32>, String> {
     let Some(ffmpeg) = program("ffmpeg") else {
         return Err(String::from(NO_FFMPEG));
     };
-    let output = Command::new(ffmpeg)
+    let output = crate::quiet::command(ffmpeg)
         .args(["-v", "error", "-nostdin", "-i"])
         .arg(path)
         .args(["-t", &MOST_SECONDS.to_string(), "-vn", "-ac", "2", "-ar", &RATE.to_string(), "-f", "f32le", "-"])
@@ -399,7 +398,7 @@ mod tests {
         let folder = crate::presets::test_folder("audio-file");
         std::fs::create_dir_all(&folder).unwrap();
         let path = folder.join("tone.wav");
-        let status = Command::new(program("ffmpeg").unwrap())
+        let status = std::process::Command::new(program("ffmpeg").unwrap())
             .args(["-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=1"])
             .arg(&path)
             .status()

@@ -8,7 +8,7 @@
 use std::fs;
 use std::io::Read;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::Stdio;
 use std::sync::Mutex;
 use std::thread;
 use std::time::{Duration, Instant};
@@ -518,7 +518,7 @@ fn archive_name(url: &str) -> String {
 // have come every so often. Fails unless exactly `bytes` came.
 fn download(url: &str, file: &Path, bytes: u64, name: &str, progress: &dyn Fn(u64)) -> Result<(), String> {
     // curl comes with macOS and Windows.
-    let mut curl = Command::new("curl")
+    let mut curl = crate::quiet::command("curl")
         .args(["--location", "--fail", "--silent", "--show-error", "--output"])
         .arg(file)
         .arg(url)
@@ -568,7 +568,7 @@ fn tell_progress(app: &AppHandle, starter: &Starter, received: u64) {
 // Windows and reads both .zip and .tar.gz. It refuses any file that would
 // land outside `into`.
 fn unpack(archive: &Path, into: &Path) -> Result<(), String> {
-    let output = Command::new("tar")
+    let output = crate::quiet::command("tar")
         .arg("-xf")
         .arg(archive)
         .arg("-C")
@@ -715,7 +715,7 @@ mod tests {
         fs::create_dir_all(&source).unwrap();
         fs::write(source.join("drums.sfz"), "<region> sample=kick.wav").unwrap();
         let archive = folder.join("drums.zip");
-        let made = Command::new("tar")
+        let made = std::process::Command::new("tar")
             .arg("-a")
             .arg("-cf")
             .arg(&archive)

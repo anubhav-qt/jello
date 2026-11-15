@@ -38,7 +38,7 @@ export interface KeyLayout {
   // the looper, Esc clears it, - slows the beat down and = speeds it up.
   beat_keys: Record<string, BeatKey>;
   // Whether drum mode is on, the key that switches it (right Option, or
-  // right Ctrl on Windows), and in drum mode, each key that hits a drum
+  // Caps Lock on Windows), and in drum mode, each key that hits a drum
   // with the drum's name, like "KeyF": "snare" (docs/design.md#sampler).
   drum_mode: boolean;
   drum_mode_keys: string[];
