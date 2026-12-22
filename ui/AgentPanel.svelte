@@ -42,6 +42,7 @@
     type AttachmentCard,
     type Card,
     type ChatView,
+    type DrillView,
     type ToolStep,
     type HostEvent,
     type ModelView,
@@ -199,6 +200,9 @@
     const unlistenOption = listen<{ why: string }>("agent-option-failed", (event) => {
       problem = event.payload.why;
     });
+    const unlistenDrill = listen<DrillView>("agent-drill", (event) => {
+      askedDrill = event.payload;
+    });
     const unlistenAsks = listen<{ number: number; question: string }>(
       "agent-asks",
       (event) => {
@@ -213,6 +217,7 @@
     return () => {
       unlistenHost.then((unlisten) => unlisten());
       unlistenAsks.then((unlisten) => unlisten());
+      unlistenDrill.then((unlisten) => unlisten());
       unlistenPhrase.then((unlisten) => unlisten());
       unlistenOption.then((unlisten) => unlisten());
     };
@@ -324,6 +329,10 @@
     }
     if (event.type === "moments_picked") {
       hearMomentsPicked(event);
+      return;
+    }
+    if (event.type === "not_added") {
+      putBack(String(event.text));
       return;
     }
     const turn = turns[turns.length - 1];
@@ -498,6 +507,13 @@
   let typedBefore = "";
   // Return while listening sends once the last words are in.
   let sendWhenHeard = false;
+
+  // The ear drill the agent started, shown even with Learn off.
+  let askedDrill: DrillView | null = $state(null);
+
+  function drillEnded() {
+    askedDrill = null;
+  }
 
   function withSpoken(words: string): string {
     if (typedBefore === "") {
@@ -855,13 +871,22 @@
   // True from Send until the run starts, so a quick second click or
   // Return doesn't send the message twice.
   let sending = false;
+  // The slowest double click most people make.
+  const DOUBLE_CLICK_MS = 500;
+  // When the last message went, by performance.now().
+  let sentAt = 0;
 
   async function send(text: string) {
     const said = text.trim();
-    if (working || attaching || sending) {
+    if (attaching || sending) {
       return;
     }
     if (said === "" && waiting.length === 0) {
+      return;
+    }
+    sentAt = performance.now();
+    if (working) {
+      await addToAnswer(said);
       return;
     }
     sending = true;
@@ -894,7 +919,7 @@
       list.scrollTop = list.scrollHeight;
     }
     try {
-      await invoke("agent_say", { text: said, place });
+      await invoke("agent_say", { text: said, place, adding: false });
     } catch (error) {
       const turn = turns[turns.length - 1];
       turn.errors.push(String(error));
@@ -902,9 +927,54 @@
     }
   }
 
+  // The player says more while the agent works: it joins the answer going
+  // on, and its take.
+  async function addToAnswer(said: string) {
+    const turn = turns[turns.length - 1];
+    if (said === "" || turn === undefined) {
+      return;
+    }
+    sending = true;
+    const before = draft;
+    draft = "";
+    waiting = [];
+    turn.steps.push({ kind: "said", text: said });
+    try {
+      await invoke("agent_say", { text: said, place, adding: true });
+    } catch (error) {
+      turn.errors.push(String(error));
+      draft = before;
+    }
+    sending = false;
+    showLatest();
+  }
+
+  // The answer ended or was stopped before the agent read the player's
+  // addition: it goes back in the box, to send as a message of its own.
+  function putBack(text: string) {
+    const turn = turns[turns.length - 1];
+    if (turn !== undefined) {
+      turn.steps = turn.steps.filter((step) => step.kind !== "said" || step.text !== text);
+    }
+    if (draft === "") {
+      draft = text;
+    } else {
+      draft = `${text}\n${draft}`;
+    }
+  }
+
   // Stop, or Escape while the agent works.
   export function stop() {
     invoke("stop_agent");
+  }
+
+  // Stop takes Send's place under the mouse, so the second click of a
+  // double click on Send doesn't stop what the first one sent.
+  function clickStop() {
+    if (performance.now() - sentAt < DOUBLE_CLICK_MS) {
+      return;
+    }
+    stop();
   }
 
   export function isWorking(): boolean {
@@ -1011,6 +1081,9 @@
   // (src-tauri/src/practice_run.rs). While the agent works, they wait for
   // the next message.
   export function coach(number: number) {
+    if (working) {
+      return;
+    }
     send(`Coach me on try ${number}.`);
   }
 
@@ -1148,7 +1221,7 @@
   let stopWhenListening = false;
 
   export function talkStarts() {
-    if (status === null || needsSignIn || working) {
+    if (status === null || needsSignIn) {
       return;
     }
     if (speech !== "off" || mode === "hum") {
@@ -1374,7 +1447,10 @@
   // Send's state: off while there is nothing to send or something is
   // still being read or heard.
   let canSend = $derived.by(() => {
-    if (status === null || needsSignIn || working || attaching) {
+    if (status === null || needsSignIn || attaching) {
+      return false;
+    }
+    if (working && draft.trim() === "") {
       return false;
     }
     if (speech === "starting" || speech === "finishing") {
@@ -1700,6 +1776,8 @@
                 {@const place = `${turnPlace}-${stepPlace}`}
                 <AgentCard card={step.card} playhead={playheadOf(place, step.card)} />
               {/if}
+            {:else if step.kind === "said"}
+              <p class="agent-said">{step.text}</p>
             {:else}
               <div class="agent-text"><Markdown text={step.text} /></div>
             {/if}
@@ -1812,8 +1890,8 @@
     {#if !chatsOpen && !memoryOpen}
       <RailPractice onCoach={coach} {working} />
     {/if}
-    {#if learn === true && !chatsOpen && !memoryOpen && !needsSignIn}
-      <RailDrill />
+    {#if (learn === true || askedDrill !== null) && !chatsOpen && !memoryOpen && !needsSignIn}
+      <RailDrill given={askedDrill} onEnd={drillEnded} />
     {/if}
     {#if status !== null && !chatsOpen && !memoryOpen && !needsSignIn}
       <RailPartner />
@@ -2008,9 +2086,10 @@
           aria-label="Stop"
           data-tip="Stop"
           data-keys="Esc"
-          onclick={stop}><Icon name="stop" size="14px" /></button
+          onclick={clickStop}><Icon name="stop" size="14px" /></button
         >
-      {:else}
+      {/if}
+      {#if !working || draft.trim() !== ""}
         <button
           type="button"
           class="icon-button is-framed is-main agent-send"

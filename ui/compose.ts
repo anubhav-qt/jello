@@ -262,6 +262,39 @@ export interface AutomationView {
   value: string;
   from: number;
   to: number;
+  // The corners between them, each a beat and a value, or none for a
+  // straight line.
+  points: [number, number][];
+}
+
+// The size a move's little drawing is made at, in ui/SectionDetails.svelte.
+const RAMP_WIDTH = 26;
+const RAMP_HEIGHT = 10;
+
+// The line a move draws over its section's `beats`: from its start to its
+// end through its points, its lowest value at the bottom. A level move is a
+// line through the middle.
+export function rampPath(moved: AutomationView, beats: number): string {
+  const corners: [number, number][] = [[0, moved.from], ...moved.points, [beats, moved.to]];
+  const values = corners.map((corner) => corner[1]);
+  const lowest = Math.min(...values);
+  const highest = Math.max(...values);
+  let path = "";
+  for (const [beat, value] of corners) {
+    let height = 0.5;
+    if (highest > lowest) {
+      height = (value - lowest) / (highest - lowest);
+    }
+    const x = 1 + (beat / beats) * RAMP_WIDTH;
+    const y = 1 + (1 - height) * RAMP_HEIGHT;
+    const command = path === "" ? "M" : " L";
+    path += `${command}${rounded(x)} ${rounded(y)}`;
+  }
+  return path;
+}
+
+function rounded(value: number): number {
+  return Math.round(value * 10) / 10;
 }
 
 export interface TrackLayers {

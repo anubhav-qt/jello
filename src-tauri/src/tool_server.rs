@@ -20,10 +20,14 @@ use serde_json::{Value, json};
 use tauri::{AppHandle, Emitter, Manager, State};
 use tiny_http::{Header, Method, Request, Response, Server};
 
+use crate::commands;
 use crate::compose::Composer;
+use crate::drills;
 use crate::engine::Engine;
 use crate::key_map::KeyMap;
 use crate::key_stats::KeyStats;
+use crate::jam::Jam;
+use crate::jam_partner;
 use crate::keys_tool::KeyOffers;
 use crate::memory::Memory;
 use crate::cards::Offers;
@@ -31,6 +35,7 @@ use crate::phrases::{Phrase, Phrases};
 use crate::practice::Practice;
 use crate::practice_run;
 use crate::song_session::OpenSong;
+use crate::starters::{self, StarterView, Starters};
 use crate::takes::Takes;
 use crate::tools::{self, Screen, Studio, ToolAnswer};
 
@@ -41,10 +46,9 @@ const PROTOCOL_VERSIONS: [&str; 3] = ["2025-11-25", "2025-06-18", "2025-03-26"];
 // The longest message read. A tool call is a few kilobytes.
 const MOST_BODY_BYTES: u64 = 1_000_000;
 
-// What the agent is told about the tools as it connects.
-const INSTRUCTIONS: &str = "Jello's tools: look at any part of what Jello is doing, change the \
-                            sound, and more as they come. Look before changing, and say what you \
-                            changed.";
+// How to work with the tools, told to every agent as it connects: Jello's
+// own in the rail and any other are told the same (agent-host/host.mjs).
+const INSTRUCTIONS: &str = include_str!("tool_guide.md");
 
 // How long a tool waits for the player to answer its question. No answer
 // counts as No.
@@ -68,7 +72,7 @@ pub fn start(app: &AppHandle) -> Result<ToolServer, String> {
     start_with(call)
 }
 
-fn start_with(call: ToolCall) -> Result<ToolServer, String> {
+pub fn start_with(call: ToolCall) -> Result<ToolServer, String> {
     let server = match Server::http("127.0.0.1:0") {
         Ok(server) => server,
         Err(error) => return Err(format!("the tool server couldn't start: {error}")),
@@ -239,7 +243,9 @@ fn call_tool(app: &AppHandle, name: &str, arguments: &Value) -> ToolAnswer {
     }
 
     let answer = with_studio(app, |studio| tools::call(studio, name, arguments));
-    if changes && !answer.failed {
+    // A batch that stopped partway failed, but its first steps are done.
+    let changed = !answer.failed || !answer.changes.is_empty();
+    if changes && changed {
         let _ = app.emit("agent-acted", json!({"tool": name, "changes": answer.changes}));
     }
     answer
@@ -259,6 +265,7 @@ pub fn with_studio<T>(app: &AppHandle, work: impl FnOnce(&Studio) -> T) -> T {
     let key_stats = app.state::<Mutex<KeyStats>>();
     let key_offers = app.state::<Mutex<KeyOffers>>();
     let takes = app.state::<Mutex<Takes>>();
+    let jam = app.state::<Mutex<Jam>>();
     let screen = AppScreen { app };
     let studio = Studio {
         open_song: open_song.inner(),
@@ -272,6 +279,7 @@ pub fn with_studio<T>(app: &AppHandle, work: impl FnOnce(&Studio) -> T) -> T {
         key_stats: key_stats.inner(),
         key_offers: key_offers.inner(),
         takes: takes.inner(),
+        jam: jam.inner(),
         screen: &screen,
     };
     work(&studio)
@@ -312,6 +320,49 @@ impl Screen for AppScreen<'_> {
 
     fn start_practice(&self) -> Result<(), String> {
         practice_run::start(self.app)
+    }
+
+    // The rail's drill card shows it (ui/RailDrill.svelte).
+    fn start_drill(&self, kind: &str) -> Result<Value, String> {
+        let view = tools::to_json(&drills::begin(self.app, String::from(kind))?);
+        let _ = self.app.emit("agent-drill", &view);
+        Ok(view)
+    }
+
+    fn open_tab(&self, tab: &str) {
+        let _ = self.app.emit("agent-tab", json!({"tab": tab}));
+    }
+
+    fn show_loop_keys(&self, shown: bool) {
+        let _ = self.app.emit("agent-loop-keys", json!({"shown": shown}));
+    }
+
+    fn starters(&self) -> Vec<StarterView> {
+        let folder = commands::instruments_folder(self.app).ok();
+        let starters = self.app.state::<Mutex<Starters>>();
+        let starters = starters.lock().unwrap();
+        starters::starter_views(folder.as_deref(), &starters)
+    }
+
+    // Each waits its turn (starters.rs), on threads of their own: a download
+    // can take minutes, and the agent goes on meanwhile. The screen hears
+    // how each one went, as after a click.
+    fn download(&self, names: &[&str]) -> Result<(), String> {
+        for name in names {
+            let app = self.app.clone();
+            let name = String::from(*name);
+            thread::spawn(move || starters::download_starter(app, name));
+        }
+        Ok(())
+    }
+
+    fn set_partner(&self, on: bool) -> Result<(), String> {
+        let partner = self.app.state::<Mutex<jam_partner::Partner>>();
+        if on {
+            return jam_partner::start_partner(self.app.clone(), partner);
+        }
+        jam_partner::stop_partner(partner);
+        Ok(())
     }
 }
 

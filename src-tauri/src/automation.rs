@@ -45,6 +45,11 @@ pub fn part_at(name: &str, number: f64, sound: &Sound) -> Result<Part, String> {
         }
         return Ok(Part::Volume(number.round() as u32));
     }
+    if name == "loudness" {
+        return Err(String::from(
+            "loudness is how a note fades, like \"loudness attack_ms\": for how loud the track is, move \"volume\"",
+        ));
+    }
     let change = change_of(name, number)?;
     let after = match changed(sound, &change) {
         Ok(after) => after,
@@ -314,6 +319,7 @@ mod tests {
         );
         assert_eq!(part_at("volume", 101.0, &sound), Err(String::from("volume is 0 to 100%, not 101")));
         assert!(part_at("filter loudness", 1.0, &sound).is_err());
+        assert!(part_at("loudness", 1.0, &sound).unwrap_err().ends_with("for how loud the track is, move \"volume\""));
         assert!(part_at("oscillator two level", 1.0, &sound).is_err());
         assert!(part_at("delay 1 time", 1.0, &sound).is_err());
         assert!(part_at("oscillator 9 level", 1.0, &sound).is_err());

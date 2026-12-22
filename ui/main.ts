@@ -37,6 +37,9 @@ const page = findElement<HTMLElement>("#app");
 
 // What ui/Stage.svelte lets main.ts do.
 interface StageControls {
+  // The agent opens a page, or lights the loop's keys.
+  openAgentTab(tab: Tab): void;
+  lightLoopKeys(shown: boolean): void;
   // A key went down or came back up. `code` is its place, like "KeyQ".
   keyDown(code: string): void;
   showLayout(layout: KeyLayout): void;
@@ -1643,6 +1646,12 @@ function hearTheAgent() {
   });
   listen("agent-acted", () => {
     redrawAfterAgent();
+  });
+  listen<{ tab: Tab }>("agent-tab", (event) => {
+    screen?.openAgentTab(event.payload.tab);
+  });
+  listen<{ shown: boolean }>("agent-loop-keys", (event) => {
+    screen?.lightLoopKeys(event.payload.shown);
   });
   // Practice starts, ends or scores a try: a section's practice puts the
   // loop away and moves the keys by its key shift, then gives both back, so

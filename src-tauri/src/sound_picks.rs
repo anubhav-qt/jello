@@ -151,7 +151,9 @@ fn track_playing(composer: &Composer, name: &str, drums: bool) -> Option<usize> 
     None
 }
 
-fn play_on_picked_track(composer: &mut Composer, engine: &mut Engine, name: &str, made: &Made) -> Result<(), String> {
+// Plays sound `name`, made of `made`, on the picked track, which has to be of
+// its sort.
+pub fn play_on_picked_track(composer: &mut Composer, engine: &mut Engine, name: &str, made: &Made) -> Result<(), String> {
     let sound = match made {
         Made::Kit => return play_kit(composer, engine, name),
         Made::Preset(sound) => sound.clone(),

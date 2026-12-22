@@ -19,6 +19,7 @@ use std::time::{Duration, Instant};
 use serde::Serialize;
 use tauri::State;
 
+use crate::arrange;
 use crate::commands::load_starting_sound;
 use crate::compose::Composer;
 use crate::engine::{Engine, LoopLayer, LoopNote, LooperState, START_TEMPO};
@@ -315,6 +316,35 @@ pub(crate) fn open_song_loop(engine: &mut Engine, tempo: u32, looped: Option<&So
         });
     }
     engine.open_loop(tempo, looped.bars, &layers, LAPTOP_VELOCITY)
+}
+
+// Sets the song's tempo to `tempo` for an agent. The player's own tempo keys
+// stay locked while there is a loop; here the loop opens again at the new
+// tempo with every note on its beat, as a section's does, and goes on
+// playing if it was. Fails, changing nothing, while the looper records.
+pub(crate) fn change_tempo(composer: &mut Composer, engine: &mut Engine, tempo: u32) -> Result<(), String> {
+    arrange::stop(composer, engine);
+    if !engine.is_looper_busy() {
+        composer.set_tempo(engine, tempo);
+        return Ok(());
+    }
+    let state = engine.looper_status().state;
+    if matches!(state, LooperState::CountingIn | LooperState::Recording | LooperState::Layering) {
+        return Err(String::from("the tempo can't change while the looper records"));
+    }
+    let Some(looped) = loop_now(engine) else {
+        return Err(String::from("the tempo can't change yet: the looper is still busy"));
+    };
+    let before = engine.tempo();
+    if let Err(why) = open_song_loop(engine, tempo, Some(&looped)) {
+        open_song_loop(engine, before, Some(&looped))?;
+        return Err(why);
+    }
+    composer.follow_tempo(engine);
+    if state == LooperState::Looping {
+        engine.play_loop();
+    }
+    Ok(())
 }
 
 // Saves the open song now if it changed since it was saved last.

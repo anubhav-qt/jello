@@ -37,9 +37,15 @@
 
   onMount(() => {
     relist();
-    const stop = listen("instruments-changed", relist);
+    const stops = [
+      listen("instruments-changed", relist),
+      // The agent may have saved a sound, or marked the starting one.
+      listen("agent-acted", relist),
+    ];
     return () => {
-      stop.then((unlisten) => unlisten());
+      for (const stop of stops) {
+        stop.then((unlisten) => unlisten());
+      }
     };
   });
 

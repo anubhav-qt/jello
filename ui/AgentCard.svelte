@@ -14,6 +14,7 @@
     shareOf,
     type Card,
     type LaneCard,
+    type ListenCard,
     type SoundSketch,
   } from "./agent";
   import { invoke } from "@tauri-apps/api/core";
@@ -161,6 +162,14 @@
       points.push(`${x.toFixed(1)},${y.toFixed(1)}`);
     }
     return points.join(" ");
+  }
+
+  // What each loudness bar is of.
+  function loudnessUnit(listened: ListenCard): string {
+    if (listened.measured_by === "bar") {
+      return "Bar";
+    }
+    return "Beat";
   }
 
   function decibels(value: number | null): string {
@@ -424,9 +433,9 @@
       </div>
     </div>
     {#if card.loudness.length > 1}
-      <div class="agent-beats" aria-label="Loudness beat by beat">
+      <div class="agent-beats" aria-label={`Loudness ${loudnessUnit(card).toLowerCase()} by ${loudnessUnit(card).toLowerCase()}`}>
         {#each card.loudness as beat, place (place)}
-          <span style:height={`${Math.max(4, shareOf(beat, -60, 0) * 100)}%`} data-tip={`Beat ${place + 1}: ${decibels(beat)}`}></span>
+          <span style:height={`${Math.max(4, shareOf(beat, -60, 0) * 100)}%`} data-tip={`${loudnessUnit(card)} ${place + 1}: ${decibels(beat)}`}></span>
         {/each}
       </div>
     {/if}

@@ -22,10 +22,10 @@ use crate::presets::{set_setting, setting};
 use crate::scales::{Scale, ScaleKind};
 use crate::song_file::{Song, SongLayer, beats_of, note_name, note_of_name};
 use crate::song_session::{OpenSong, loop_now, song_now};
-use crate::tools::{Studio, ToolAnswer, optional_text_argument, text_argument};
+use crate::tools::{Studio, ToolAnswer, optional_flag_argument, optional_text_argument, text_argument, whole_argument};
 
 // The actions jello_keys takes.
-pub const ACTIONS: [&str; 8] = ["look", "scale", "set", "lock", "reset", "own", "optimize", "guitar"];
+pub const ACTIONS: [&str; 10] = ["look", "scale", "play_scale", "octave", "set", "lock", "reset", "own", "optimize", "guitar"];
 
 // The setting that names the scale the Play tab opened on last.
 const PLAY_SCALE: &str = "play_scale";
@@ -46,14 +46,16 @@ pub fn description() -> Value {
             its own. look: the scale and every key. scale: picks the song's scale, like \"A dorian\" \
             (major, minor, dorian, mixolydian, lydian, harmonic minor, melodic minor, phrygian, \
             major pentatonic, minor pentatonic, blues); every unlocked key goes to its default and \
-            sections go back to the main mapping. set: puts notes (names like [\"C4\", \"E4\"], empty \
+            sections go back to the main mapping. play_scale: the scale the Play tab's keys play, which \
+            is the player's and not the song's, kept for next time. octave: moves every key to octave, \
+            -4 to 4, as the arrows do; 0 is where a song starts. set: puts notes (names like [\"C4\", \"E4\"], empty \
             clears it) on key (a place like \"KeyF\"). lock: locks key, or with locked false lets it \
             go; a locked key never moves. reset: puts unlocked keys back on the scale's default. \
             own: with section (a name), on true gives it its own copy of the main mapping, on false \
             puts it back on the main one. optimize: finds the most comfortable mapping for the \
             song's notes and chords, or a section's, and shows the player a card with the moves and \
-            the comfort gain, where Try plays it unsaved and Use saves it. It changes nothing by \
-            itself. guitar: on a track that plays a string kind the same keys are a guitar: U I O P \
+            the comfort gain, where Try plays it unsaved and Use saves it; with use true it is saved at once, for when \
+            the player asked for it to be done. guitar: on a track that plays a string kind the same keys are a guitar: U I O P \
             [ ] are the strings, thickest first, and the keys from 1QAZ to 5TGB hold shapes. Each \
             scale has a default. With key, name and strings (six note names, thickest first, \
             \"\" for a silent string) it changes one shape; with strings alone it tunes the open \
@@ -70,9 +72,11 @@ pub fn description() -> Value {
                 "name": {"type": "string"},
                 "strings": {"type": "array", "items": {"type": "string"}},
                 "strum_ms": {"type": "integer"},
+                "octave": {"type": "integer"},
                 "locked": {"type": "boolean"},
                 "section": {"type": "string"},
                 "on": {"type": "boolean"},
+                "use": {"type": "boolean"},
             },
             "required": ["action"],
         },
@@ -108,6 +112,10 @@ impl KeyOffers {
             self.kept.pop_front();
         }
         self.next
+    }
+
+    fn newest(&self) -> Result<KeyOffer, String> {
+        self.get(self.next)
     }
 
     fn get(&self, number: u64) -> Result<KeyOffer, String> {
@@ -245,9 +253,18 @@ fn section_argument(composer: &Composer, arguments: &Value) -> Result<Option<usi
     }
 }
 
+fn scale_argument(arguments: &Value) -> Result<Scale, String> {
+    let name = text_argument(arguments, "scale")?;
+    match Scale::of_name(&name) {
+        Some(scale) => Ok(scale),
+        None => Err(format!("{name} is not a scale, like \"A minor\" or \"D dorian\"")),
+    }
+}
+
 // jello_keys.
 pub fn answer(studio: &Studio, arguments: &Value) -> Result<ToolAnswer, String> {
     let action = text_argument(arguments, "action")?;
+    let folders = studio.open_song.lock().unwrap().folders();
     let mut key_map = studio.key_map.lock().unwrap();
     let mut composer = studio.composer.lock().unwrap();
     let mut engine = studio.engine.lock().unwrap();
@@ -259,13 +276,31 @@ pub fn answer(studio: &Studio, arguments: &Value) -> Result<ToolAnswer, String> 
             if composer.is_playing(&engine) {
                 return Err(String::from("the song is playing: stop it before changing the scale"));
             }
-            let name = text_argument(arguments, "scale")?;
-            let Some(scale) = Scale::of_name(&name) else {
-                return Err(format!("{name} is not a scale, like \"A minor\" or \"D dorian\""));
-            };
+            let scale = scale_argument(arguments)?;
             composer.pick_scale(scale);
             composer.send_vocal_scale(&mut engine);
             Some(format!("scale {}", scale.name()))
+        }
+        "play_scale" => {
+            let scale = scale_argument(arguments)?;
+            key_map.set_play_scale(Some(scale));
+            follow_picked_track(&mut key_map, &composer);
+            if let Ok(folders) = &folders {
+                set_setting(&folders.settings, PLAY_SCALE, Some(&scale.name()))?;
+            }
+            Some(format!("Play tab scale {}", scale.name()))
+        }
+        "octave" => {
+            let octave = whole_argument(arguments, "octave")?;
+            if !(-4..=4).contains(&octave) {
+                return Err(format!("octave is -4 to 4, not {octave}"));
+            }
+            let steps = octave as i8 - key_map.octave();
+            if !key_map.octave_fits(steps) {
+                return Err(format!("the keys' notes don't all fit at octave {octave}"));
+            }
+            key_map.shift_octave(steps);
+            Some(format!("keys at octave {octave}"))
         }
         "set" => {
             let key = text_argument(arguments, "key")?;
@@ -310,6 +345,14 @@ pub fn answer(studio: &Studio, arguments: &Value) -> Result<ToolAnswer, String> 
             }
             let song = song_now(&composer, &mut engine);
             let card = offer_optimized(studio, &song, section)?;
+            if optional_flag_argument(arguments, "use")? {
+                let offer = studio.key_offers.lock().unwrap().newest()?;
+                use_offer(offer, &mut key_map, &mut composer, &engine)?;
+                let mut answer = mapping_json(&composer, section)?;
+                answer["gain_percent"] = card["gain_percent"].clone();
+                answer["moves"] = card["moves"].clone();
+                return Ok(ToolAnswer::of(answer, vec![String::from("More comfortable keys")]));
+            }
             let answer = mapping_json(&composer, section)?;
             return Ok(ToolAnswer::of(answer, Vec::new()).with_card(card));
         }
@@ -320,7 +363,8 @@ pub fn answer(studio: &Studio, arguments: &Value) -> Result<ToolAnswer, String> 
     };
 
     key_map.follow(composer.keys_now());
-    let answer = mapping_json(&composer, section)?;
+    let mut answer = mapping_json(&composer, section)?;
+    answer["octave"] = json!(key_map.octave());
     let changes = match change {
         Some(change) => vec![change],
         None => Vec::new(),

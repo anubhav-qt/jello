@@ -5,20 +5,19 @@
      a moment after the last key goes up, or by picking one of four answers.
      The sound drill is matched in the Sound panel, then measured. -->
 <script lang="ts">
-  import { onDestroy, onMount } from "svelte";
+  import { onDestroy, onMount, untrack } from "svelte";
   import { invoke } from "@tauri-apps/api/core";
   import Icon from "./Icon.svelte";
+  import type { DrillView } from "./agent";
   import type { IconName } from "./icons";
 
-  interface DrillView {
-    kind: string;
-    prompt: string;
-    choices: string[];
-    state: string;
-    said: string;
-    wrong: number;
-    closeness: number | null;
+  interface Props {
+    // The drill the agent started (jello_practice), or null.
+    given: DrillView | null;
+    // The player ended the drill.
+    onEnd: () => void;
   }
+  let { given, onEnd }: Props = $props();
 
   const KINDS: { kind: string; label: string; icon: IconName }[] = [
     { kind: "chord", label: "Chord", icon: "chords" },
@@ -55,6 +54,17 @@
     if (drill !== null) {
       invoke("end_drill");
     }
+  });
+
+  // The agent's drill takes the place of one going on.
+  $effect(() => {
+    if (given === null) {
+      return;
+    }
+    clearCheck();
+    problem = "";
+    drill = given;
+    untrack(questionPlays);
   });
 
   function isOver(view: DrillView | null): boolean {
@@ -163,6 +173,7 @@
     drill = null;
     problem = "";
     await invoke("end_drill");
+    onEnd();
   }
 
   // The answer picked wrong, or the right one once the drill is over.

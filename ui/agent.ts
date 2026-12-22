@@ -205,7 +205,20 @@ export interface ListenCard {
   seconds: number;
   whole: Measures;
   loudness: (number | null)[];
+  // What each loudness is of. Cards from older chats don't say: beats.
+  measured_by?: "beat" | "bar";
   silences: { from_beat: number; to_beat: number }[];
+}
+
+// An ear drill as Rust shows it (src-tauri/src/drills.rs).
+export interface DrillView {
+  kind: string;
+  prompt: string;
+  choices: string[];
+  state: string;
+  said: string;
+  wrong: number;
+  closeness: number | null;
 }
 
 // The piece jello_practice set, as the Play tab shows it.
@@ -331,7 +344,14 @@ export interface TextStep {
   text: string;
 }
 
-export type Step = ThinkingStep | ToolStep | TextStep;
+// What the player said while the agent was still answering. The agent reads
+// it before its next step.
+export interface SaidStep {
+  kind: "said";
+  text: string;
+}
+
+export type Step = ThinkingStep | ToolStep | TextStep | SaidStep;
 
 // A question a tool asks the player, by number, like whether to save over
 // a preset.
@@ -637,60 +657,47 @@ export function changedSomething(turn: Turn): boolean {
 }
 
 // What a tool step's row says, short, like "Changed the sound".
+// jello_presets is in older chats only.
+const TOOL_TITLES: Record<string, string> = {
+  jello_look: "Looked at",
+  jello_batch: "Made changes",
+  jello_sound: "Changed the sound",
+  jello_sounds: "Sounds",
+  jello_presets: "Presets",
+  jello_drums: "Changed the drums",
+  jello_play: "Played it for you",
+  jello_looper: "Looper",
+  jello_song: "Song",
+  jello_listen: "Listened",
+  jello_show: "Showed",
+  jello_options: "Options",
+  jello_notes: "Notes",
+  jello_theory: "Worked out",
+  jello_practice: "Practice",
+  jello_memory: "Memory",
+  jello_tracks: "Tracks",
+  jello_arrange: "Sections",
+  jello_mix: "Mix",
+  jello_keys: "Keys",
+  jello_path: "Path",
+  jello_vocals: "Vocals",
+  jello_jam: "Jam",
+  jello_screen: "Screen",
+};
+
+// The same while the step still runs, for the tools that take a while.
+const RUNNING_TITLES: Record<string, string> = {
+  jello_batch: "Making changes",
+  jello_play: "Playing it for you",
+  jello_listen: "Listening",
+};
+
 export function toolTitle(step: ToolStep): string {
-  if (step.tool === "jello_look") {
-    return "Looked at";
+  if (!step.done && step.tool in RUNNING_TITLES) {
+    return RUNNING_TITLES[step.tool];
   }
-  if (step.tool === "jello_sound") {
-    return "Changed the sound";
-  }
-  if (step.tool === "jello_drums") {
-    return "Changed the drums";
-  }
-  if (step.tool === "jello_play") {
-    if (step.done) {
-      return "Played it for you";
-    }
-    return "Playing it for you";
-  }
-  if (step.tool === "jello_looper") {
-    return "Looper";
-  }
-  if (step.tool === "jello_song") {
-    return "Song";
-  }
-  if (step.tool === "jello_presets") {
-    return "Presets";
-  }
-  if (step.tool === "jello_listen") {
-    if (step.done) {
-      return "Listened";
-    }
-    return "Listening";
-  }
-  if (step.tool === "jello_show") {
-    return "Showed";
-  }
-  if (step.tool === "jello_options") {
-    return "Options";
-  }
-  if (step.tool === "jello_notes") {
-    return "Wrote notes";
-  }
-  if (step.tool === "jello_theory") {
-    return "Worked out";
-  }
-  if (step.tool === "jello_practice") {
-    return "Practice";
-  }
-  if (step.tool === "jello_tracks") {
-    return "Tracks";
-  }
-  if (step.tool === "jello_arrange") {
-    return "Sections";
-  }
-  if (step.tool === "jello_mix") {
-    return "Mix";
+  if (step.tool in TOOL_TITLES) {
+    return TOOL_TITLES[step.tool];
   }
   return step.tool.replace("jello_", "");
 }
@@ -705,9 +712,15 @@ export function toolDetail(step: ToolStep): string {
     }
     return "everything";
   }
+  if (step.tool === "jello_batch" && Array.isArray(args.steps)) {
+    return counted(args.steps.length, "step");
+  }
   if (step.tool === "jello_play" || step.tool === "jello_listen") {
     if (Array.isArray(args.presses)) {
-      return `${args.presses.length} presses`;
+      return counted(args.presses.length, "press");
+    }
+    if (typeof args.what === "string") {
+      return args.what;
     }
     return "";
   }
@@ -725,12 +738,32 @@ export function toolDetail(step: ToolStep): string {
     return args.question.split("_").join(" ");
   }
   if (step.tool === "jello_notes" && Array.isArray(args.notes)) {
-    return `${args.notes.length} notes`;
+    return counted(args.notes.length, "note");
+  }
+  if (step.tool === "jello_sounds" && typeof args.name === "string") {
+    return args.name;
   }
   if (typeof args.action === "string") {
     return args.action.split("_").join(" ");
   }
   return "";
+}
+
+// "1 step", "12 steps" or "3 presses".
+function counted(count: number, word: string): string {
+  if (count === 1) {
+    return `1 ${word}`;
+  }
+  if (word.endsWith("s")) {
+    return `${count} ${word}es`;
+  }
+  return `${count} ${word}s`;
+}
+
+// Whether a tool the agent called may have changed its memory: a batch may
+// hold any tool's step.
+export function mayChangeMemory(tool: string): boolean {
+  return tool === "jello_memory" || tool === "jello_batch";
 }
 
 // The space between one press and the next, as a presses strip marks it:

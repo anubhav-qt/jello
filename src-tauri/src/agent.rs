@@ -259,7 +259,7 @@ pub fn agent_status(app: AppHandle) -> Result<(), String> {
 // what is open (like "Compose tab, Sound panel on the Filter page"). A new
 // chat is noted as begun on the open song.
 #[tauri::command]
-pub fn agent_say(app: AppHandle, text: String, place: String) -> Result<(), String> {
+pub fn agent_say(app: AppHandle, text: String, place: String, adding: bool) -> Result<(), String> {
     let text = text.trim();
     let nothing_attached = app.state::<Mutex<Attachments>>().lock().unwrap().is_empty();
     if text.is_empty() && nothing_attached {
@@ -295,6 +295,7 @@ pub fn agent_say(app: AppHandle, text: String, place: String) -> Result<(), Stri
         "memory": memory,
         "attachments": attached,
         "learn": learn,
+        "adding": adding,
     });
     send(&app, message)
 }

@@ -129,6 +129,43 @@ impl Clock {
     }
 }
 
+// The way a value moves across a section: its corners, in seconds from the
+// section's start, with straight lines between them.
+struct Route {
+    corners: Vec<(f64, f64)>,
+}
+
+impl Route {
+    // The way of `moved` in a section on `clock`: from its start, through
+    // its points, to its end. Points past the section's end are left out, as
+    // in a section made shorter.
+    fn of(moved: &Automation, clock: &Clock) -> Route {
+        let mut corners = vec![(0.0, moved.from)];
+        for (beat, value) in &moved.points {
+            if *beat < clock.beats {
+                corners.push((clock.seconds_at(*beat), *value));
+            }
+        }
+        corners.push((clock.seconds_at(clock.beats), moved.to));
+        Route { corners }
+    }
+
+    // The value `seconds` in. Two corners at one time make a jump, which
+    // the later one wins.
+    fn value_at(&self, seconds: f64) -> f64 {
+        let mut before = self.corners[0];
+        for corner in &self.corners[1..] {
+            if corner.0 <= seconds {
+                before = *corner;
+                continue;
+            }
+            let share = (seconds - before.0) / (corner.0 - before.0);
+            return before.1 + (corner.1 - before.1) * share;
+        }
+        before.1
+    }
+}
+
 // One use of a section in the arrangement: its place among the sections,
 // and when it starts and how long it lasts, in samples.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -517,7 +554,7 @@ pub fn section_messages(
             continue;
         }
         if moves_mix(moved) {
-            messages.extend(mix_messages(moved, start, length, mix, sample_rate));
+            messages.extend(mix_messages(moved, start, &clock, mix, sample_rate));
             continue;
         }
         let Some(track) = moved.track else {
@@ -526,6 +563,7 @@ pub fn section_messages(
         let Some(own) = tracks.get(track) else {
             continue;
         };
+        let route = Route::of(moved, &clock);
         let mut last: Option<Part> = None;
         let mut step = 0;
         loop {
@@ -533,7 +571,7 @@ pub fn section_messages(
             if seconds >= length {
                 break;
             }
-            let value = moved.from + (moved.to - moved.from) * seconds / length;
+            let value = route.value_at(seconds);
             step += 1;
             let Ok(part) = part_at(&moved.value, value, &own.sound) else {
                 continue;
@@ -633,9 +671,11 @@ fn moves_mix(moved: &Automation) -> bool {
     is_track_mix_value(&moved.value)
 }
 
-// The steps of `moved`, a value of `mix`, across a section `length` seconds
-// long starting `start` samples in, then the step back to the mix's own.
-fn mix_messages(moved: &Automation, start: u64, length: f64, mix: &Mix, sample_rate: u32) -> Vec<Timed> {
+// The steps of `moved`, a value of `mix`, across a section on `clock`
+// starting `start` samples in, then the step back to the mix's own.
+fn mix_messages(moved: &Automation, start: u64, clock: &Clock, mix: &Mix, sample_rate: u32) -> Vec<Timed> {
+    let route = Route::of(moved, clock);
+    let length = clock.seconds_at(clock.beats);
     let mut messages = Vec::new();
     let mut last: Option<MixPart> = None;
     let mut step = 0;
@@ -644,7 +684,7 @@ fn mix_messages(moved: &Automation, start: u64, length: f64, mix: &Mix, sample_r
         if seconds >= length {
             break;
         }
-        let value = moved.from + (moved.to - moved.from) * seconds / length;
+        let value = route.value_at(seconds);
         step += 1;
         let Ok(part) = mix_part_at(moved.track, &moved.value, value, mix) else {
             continue;
@@ -711,6 +751,17 @@ pub fn period_beats(layer: &SongLayer, looped: &SongLoop) -> f64 {
     looped.bars as f64 * BAR_BEATS
 }
 
+// Every value `moved` turns at: its start, its points and its end. The ones
+// between them are in range when these are.
+pub fn values_of(moved: &Automation) -> Vec<f64> {
+    let mut values = vec![moved.from];
+    for (_, value) in &moved.points {
+        values.push(*value);
+    }
+    values.push(moved.to);
+    values
+}
+
 // Why `section`'s automation can't play on `tracks`, if it can't: a track
 // it doesn't have, or a value it can't move to its start or end.
 fn automation_problem(section: &SongSection, tracks: &[TrackSound], mix: &Mix) -> Result<(), String> {
@@ -719,8 +770,9 @@ fn automation_problem(section: &SongSection, tracks: &[TrackSound], mix: &Mix) -
             continue;
         }
         if moves_mix(moved) {
-            mix_part_at(moved.track, &moved.value, moved.from, mix)?;
-            mix_part_at(moved.track, &moved.value, moved.to, mix)?;
+            for value in values_of(moved) {
+                mix_part_at(moved.track, &moved.value, value, mix)?;
+            }
             continue;
         }
         let Some(track) = moved.track else {
@@ -729,8 +781,9 @@ fn automation_problem(section: &SongSection, tracks: &[TrackSound], mix: &Mix) -
         let Some(own) = tracks.get(track) else {
             return Err(format!("there is no track {}", track + 1));
         };
-        part_at(&moved.value, moved.from, &own.sound)?;
-        part_at(&moved.value, moved.to, &own.sound)?;
+        for value in values_of(moved) {
+            part_at(&moved.value, value, &own.sound)?;
+        }
     }
     Ok(())
 }
@@ -891,11 +944,26 @@ const RENDER_CHUNK: usize = 512;
 const RENDER_LONGEST_SECONDS: u64 = 600;
 
 // `song`'s sections in order, rendered on a new engine with no speakers, as
-// left, right, left, right, and the sample rate. The sequencer is fed between
+// left, right, left, right, and the sample rate. Fails as render_places does.
+pub fn render(song: &Song, takes_folder: Option<&Path>) -> Result<(Vec<f32>, u32), String> {
+    let rendered = render_places(song, takes_folder)?;
+    Ok((rendered.samples, rendered.sample_rate))
+}
+
+// A render of the sections, and where each place in the order is in it.
+pub struct Rendered {
+    pub samples: Vec<f32>,
+    pub sample_rate: u32,
+    // Each place's start and length, in frames. The render goes on a little
+    // after the last one, for the sound to die away.
+    pub places: Vec<(u64, u64)>,
+}
+
+// Renders `song`'s sections in order. The sequencer is fed between
 // chunks just as it is live, so the same song always gives the same sound.
 // Kept vocal takes are read from `takes_folder`, the song's Vocals folder. Fails with no loop or sections, or
 // sections longer than 10 minutes.
-pub fn render(song: &Song, takes_folder: Option<&Path>) -> Result<(Vec<f32>, u32), String> {
+pub fn render_places(song: &Song, takes_folder: Option<&Path>) -> Result<Rendered, String> {
     let Some(looped) = &song.looped else {
         return Err(String::from("there is no loop: sections play its layers"));
     };
@@ -938,7 +1006,17 @@ pub fn render(song: &Song, takes_folder: Option<&Path>) -> Result<(Vec<f32>, u32
         rendered += chunk as u64;
         player.feed(&mut engine, rendered);
     }
-    Ok((samples, sample_rate))
+    let mut places = Vec::new();
+    for place in 0..song.arrangement.len() {
+        if let Some(span) = player.use_span(place) {
+            places.push(span);
+        }
+    }
+    Ok(Rendered {
+        samples,
+        sample_rate,
+        places,
+    })
 }
 
 // Reads each section's kept take from `takes_folder` into `engine`, bent as
@@ -1055,6 +1133,7 @@ mod tests {
             value: String::from("tempo"),
             from,
             to,
+            points: Vec::new(),
         }
     }
 
@@ -1293,6 +1372,18 @@ mod tests {
         assert_eq!(notes_of(&messages)[1], (48_000, false, 60));
     }
 
+    #[test]
+    fn a_curve_reaches_each_point_on_its_beat_and_jumps_where_two_meet() {
+        let clock = Clock::of(&section("Swept", 1, 120, &[]));
+        let mut moved = moving(Some(0), "pan", 0.0, 100.0);
+        moved.points = vec![(2.0, 20.0), (3.0, 20.0), (3.0, 60.0), (9.0, 0.0)];
+        let route = Route::of(&moved, &clock);
+        // A beat is half a second.
+        for (seconds, value) in [(0.0, 0.0), (0.5, 10.0), (1.0, 20.0), (1.25, 20.0), (1.5, 60.0), (1.75, 80.0), (2.0, 100.0)] {
+            assert!((route.value_at(seconds) - value).abs() < 1e-9, "{seconds}: {}", route.value_at(seconds));
+        }
+    }
+
     // Moves of mix values across a section.
     fn moving(track: Option<usize>, value: &str, from: f64, to: f64) -> Automation {
         Automation {
@@ -1300,6 +1391,7 @@ mod tests {
             value: String::from(value),
             from,
             to,
+            points: Vec::new(),
         }
     }
 

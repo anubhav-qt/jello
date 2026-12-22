@@ -3095,18 +3095,18 @@ comes before the sampler, and replaces the Tutor of
 
   | Tool | Does |
   |---|---|
-  | `jello_look` | Reads any parts: sound, keys, song, looper, Compose, recent presses, presets, songs |
+  | `jello_look` | Reads any parts: sound, keys, song, looper, Compose, recent presses, songs, tracks, sections, mix, vocals |
   | `jello_sound` | Changes any sound values, naming only what changes; Jello fills in the rest |
   | `jello_play` | Plays a timed phrase of key presses |
   | `jello_looper` | Records, stops, pauses, plays, snap, tempo, each layer's volume and pause, clears a layer |
   | `jello_song` | Key, adding, moving and removing chords, play and stop, open, make and rename songs |
-  | `jello_presets` | Lists, loads and saves presets, marks the starting sound |
+  | `jello_sounds` | Every preset, instrument and kit ([below](#every-sound-by-name)); was `jello_presets` |
   | `jello_drums` | Picks the drum kit and sets each pad ([sampler](#sampler)) |
   | `jello_practice` | Sets an exercise that Jello highlights and checks |
   | `jello_listen` | Renders silently and measures it |
 
-  Arrange and Mix add one or two tools each, like `jello_tracks` and
-  `jello_mix`.
+  These were the first. There are 23 now
+  ([all of them](#the-whole-of-jello-by-tool)).
 - **Playing.** A phrase is a list of presses, each with a start and a hold,
   in beats (following the song's tempo) or milliseconds. Each press names a
   key ("KeyC") or a note ("E4"); for a note Jello finds the key that plays
@@ -3183,6 +3183,98 @@ comes before the sampler, and replaces the Tutor of
 - **Later:** real listening, once a test shows a model can hear a WAV;
   a picture of the sound over time. Saved chats, memory and the rest of
   the mode are in [the agent mode](#the-agent-mode).
+
+### The same agent inside and out (2026-12-22)
+
+Claude Code on Jello's tools did better than Jello's own agent on the same
+tools. Saved chats showed why: 376 turns of the model took 4,360 s, and all
+the tools together 158 s. The agent made one small edit a turn, so a song
+took 50 turns; the outside agent wrote itself a script and sent whole
+batches. Both now get the same tools, the same guide and the same batch, and
+a [golden set](evals.md) measures one against the other.
+
+- **One guide.** `src-tauri/src/tool_guide.md` says how to work with the
+  tools. The tool server tells it to every agent that connects (MCP's
+  `instructions`), and the rail's host puts the same text in its prompt.
+  `instructions.mjs` keeps only what is the rail's own: takes, cards,
+  lessons and how to talk with the player.
+- **Calls in order.** pi runs the calls of one message all at once, so notes
+  could be written before their track was made. Tools that change something
+  now run in their turn; ones that only read still run together.
+- **Ready for the next call.** A tool answers once the looper has taken its
+  change in, so a call right after it finds the layer just written.
+- **Say more while it works.** Return during an answer adds to that answer:
+  the agent reads it before its next step, in the same take. If the answer
+  ended first, the words go back in the box. Stop takes Send's place, so it
+  ignores clicks for half a second after a message: the second click of a
+  double click must not stop what the first one sent.
+
+#### Many edits in one call
+
+`jello_batch` (`batch_tool.rs`) does up to 250 tool calls in order. Every
+step is read before the first is done, so a badly written batch changes
+nothing. It stops at the first step that fails: the ones before it stay done,
+and the answer says why and which step to go on from. Cards and options stay
+calls of their own, since each draws one card in the reply.
+
+#### The whole of Jello by tool
+
+Everything a player can do on screen, an agent can do with a tool, or it is
+the player's own on purpose: the rail itself, keeping and dropping takes, the
+microphone, answers to an ear drill. `tool_coverage.rs` lists every command
+the page can send with its tool or its reason, and a new command fails the
+test there until it has one.
+
+| Tool | New or grown |
+|---|---|
+| `jello_batch` | many calls in one |
+| `jello_sounds` | every preset, instrument and kit by name |
+| `jello_notes` | reads and edits notes, not only writes them |
+| `jello_arrange` | `set` and `order` change a section or the whole order at once; `automate` takes points |
+| `jello_listen` | a section, the whole song, each track alone |
+| `jello_vocals` | the vocal track, its autotune, its takes |
+| `jello_jam` | the moments worth keeping from a jam, and the partner |
+| `jello_screen` | which page is open, and the loop's keys lit |
+| `jello_looper` | `layer_bars`; `tempo` with notes there |
+| `jello_song` | `export` to WAV, `sketch_to_song` |
+| `jello_keys` | the Play tab's scale, the octave, saving the better mapping |
+| `jello_practice` | starts an ear drill |
+
+- **Tempo with a loop.** The player's tempo keys stay locked while there is a
+  loop ([looper](#looper)). For the agent the loop opens again at the new
+  tempo with every note on its beat (`song_session::change_tempo`), and goes
+  on playing if it was. While the looper records it is refused.
+- **Curves.** A section's move can go through points, `[beat, value]`, up to
+  64, in straight lines; two on one beat jump. The song file keeps them as
+  `points = [[4.0, 800.0]]`. The tempo still moves in one line.
+- **Listening** measures by the beat, or by the bar past 32 beats, so an
+  answer stays short. `by_track` measures each track alone, to balance them.
+
+#### Every sound by name
+
+`jello_sounds` (`sounds_tool.rs`) lists what is ready to play and what could
+be downloaded, puts a sound on a track or a new one, saves a preset and marks
+the starting sound. It never downloads by itself: `ask_download` asks the
+player in the rail, and only a Yes starts it. Each sound comes with the feel
+its column has on the [Instruments page](#instruments-page), a search finds
+feels too, and a sound is put on a track the way a click there does it.
+
+#### Finer notes
+
+`jello_notes` (`note_tool.rs`, `note_edits.rs`) works on notes the way a
+player edits them.
+
+- **Written short:** `["E4", 0, 1]`, or a grid for drums and steady parts,
+  `{"step": 0.25, "lines": {"kick": "x...x..."}}`, where x plays, - holds on
+  and . rests. `repeat_every` repeats a pattern until the bars are full.
+- **Chords** take an octave, an inversion, a bass note ("C/E") and a strum.
+- **Picked by** beat (`from`, `to`) and pitch (`only`), then changed, removed
+  or copied to another track.
+- **Reshaped:** half steps, steps along the song's scale, quantize, swing,
+  shift, humanize, hold. In minor a scale step counts one seventh, the
+  natural one, so a third above F is A. A shift that would push a note out of
+  the layer is refused.
+- Drums written on a track with no kit come back with `silent`, saying so.
 
 ### The agent mode
 

@@ -7,7 +7,15 @@ fn main() {
 }
 
 fn build_engine() {
-    cc::Build::new()
+    // With the feature `silent` miniaudio knows only its null device, so
+    // Jello can make no sound and open no mic (src/headless.rs).
+    let silent = std::env::var("CARGO_FEATURE_SILENT").is_ok();
+    let mut engine = cc::Build::new();
+    if silent {
+        engine.define("MA_ENABLE_ONLY_SPECIFIC_BACKENDS", None);
+        engine.define("MA_ENABLE_NULL", None);
+    }
+    engine
         .cpp(true)
         .std("c++17")
         .include("../engine/include")
@@ -70,7 +78,7 @@ fn build_engine() {
     // On macOS, miniaudio talks to the speakers through Apple's audio
     // frameworks (see engine/src/miniaudio_settings.h). Windows needs nothing.
     let target_os = std::env::var("CARGO_CFG_TARGET_OS").unwrap();
-    if target_os == "macos" {
+    if target_os == "macos" && !silent {
         println!("cargo:rustc-link-lib=framework=CoreFoundation");
         println!("cargo:rustc-link-lib=framework=CoreAudio");
         println!("cargo:rustc-link-lib=framework=AudioToolbox");

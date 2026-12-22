@@ -1333,7 +1333,7 @@ pub fn mark_starting_preset(app: AppHandle, name: Option<String>) -> Result<(), 
 // The setting that says whether the keyboard lights the keys the picked
 // track's loop presses as it plays: "off" hides them, and anything else,
 // or nothing, shows them.
-const LOOP_KEYS: &str = "loop_keys";
+pub const LOOP_KEYS: &str = "loop_keys";
 
 // Whether the keys the loop presses show, by the settings in `settings`.
 fn loop_keys_shown_in(settings: &Path) -> bool {
@@ -2089,10 +2089,15 @@ pub fn render_wav(
         crate::song_session::song_now(&composer, &mut engine)
     };
     let folder = renders_folder(&app)?;
+    let path = render_song_now(&song, takes_folder.as_deref(), &folder)?;
+    Ok(path.display().to_string())
+}
+
+// Renders `song` into `folder`, named after the time now.
+pub fn render_song_now(song: &crate::song_file::Song, takes_folder: Option<&Path>, folder: &Path) -> Result<PathBuf, String> {
     let since_1970 = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH);
     let stamp = since_1970.map_err(|error| error.to_string())?.as_millis();
-    let path = render_song(&song, takes_folder.as_deref(), &folder, stamp)?;
-    Ok(path.display().to_string())
+    render_song(song, takes_folder, folder, stamp)
 }
 
 // Renders `song` into `folder`, stamped with `stamp`: its sections in order

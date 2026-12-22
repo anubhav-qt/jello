@@ -91,9 +91,11 @@ export function toolServer(url, password) {
   return { ask };
 }
 
-// Jello's tools, as pi tools that pass each call on to `server`.
-export async function jelloTools(server) {
-  await server.ask("initialize", {
+// What Jello's tool server hands every agent that connects: its tools, as
+// pi tools that pass each call on to `server`, and its guide to working
+// with them (src-tauri/src/tool_guide.md).
+export async function connectTo(server) {
+  const met = await server.ask("initialize", {
     protocolVersion: "2025-11-25",
     capabilities: {},
     clientInfo: { name: "jello-agent-host", version: "1" },
@@ -103,14 +105,21 @@ export async function jelloTools(server) {
   for (const tool of listed.tools) {
     tools.push(passedOn(server, tool));
   }
-  return tools;
+  return { tools, guide: met.instructions ?? "" };
 }
 
 // The pi tool for `tool` from the server's list. Its answer keeps the
 // lines saying what changed, like "Filter cutoff 1200 -> 800 Hz", and the
-// card Jello drew, for the panel.
+// card Jello drew, for the panel. A tool that can change something runs in
+// its turn: pi runs a message's calls all at once otherwise, and notes
+// could be written before the track they are for is made.
 function passedOn(server, tool) {
+  let executionMode = "sequential";
+  if (tool.annotations !== undefined && tool.annotations.readOnlyHint === true) {
+    executionMode = "parallel";
+  }
   return {
+    executionMode,
     name: tool.name,
     label: tool.name,
     description: tool.description,
@@ -494,13 +503,14 @@ function replayAnswer(events, message) {
 export class Host {
   // `tell` writes one event out. `agentDir` keeps the login and the model
   // picked, and `chatsDir` the chats. `runtime` is pi's model runtime;
-  // `tools` are Jello's.
-  constructor({ tell, agentDir, chatsDir, runtime, tools, openUrl = openInBrowser }) {
+  // `tools` are Jello's, and `guide` its guide to them.
+  constructor({ tell, agentDir, chatsDir, runtime, tools, guide = "", openUrl = openInBrowser }) {
     this.tell = tell;
     this.agentDir = agentDir;
     this.chatsDir = chatsDir;
     this.runtime = runtime;
     this.tools = tools;
+    this.guide = guide;
     this.openUrl = openUrl;
     this.session = null;
     // The chat's saved file, kept by pi's session manager.
@@ -632,6 +642,10 @@ export class Host {
 
   // One message from Jello.
   async handle(message) {
+    if (message.type === "send" && message.adding === true) {
+      await this.addToAnswer(message);
+      return;
+    }
     if (message.type === "send") {
       // Not waited for, so Stop can come in while it answers.
       this.send(
@@ -759,7 +773,7 @@ export class Host {
       thinkingLevel: this.usedThinking(),
       noTools: "builtin",
       customTools: this.tools,
-      resourceLoader: jelloResources(systemPromptWith(memory)),
+      resourceLoader: jelloResources(systemPromptWith(this.guide, memory)),
       sessionManager: chat,
       settingsManager: SettingsManager.inMemory({}),
     });
@@ -799,37 +813,67 @@ export class Host {
         await this.startChat(song, memory);
         this.tell({ type: "chat", path: this.chat.getSessionFile() });
       }
-      let prompt = text;
-      const images = [];
-      if (attachments.length > 0) {
-        const seesPictures = (this.model.input ?? []).includes("image");
-        prompt = `${attachedBlock(attachments, seesPictures)}${prompt}`;
-        if (seesPictures) {
-          for (const attachment of attachments) {
-            images.push(...picturesOf(attachment));
-          }
-        }
-        keepAttached(this.chat.getSessionFile(), attachments);
-      }
-      if (used.length > 0) {
-        prompt = `${usedLine(used)}\n\n${prompt}`;
-      }
-      if (learn !== null && learn !== this.learn) {
-        prompt = `${learnLine(learn)}\n\n${prompt}`;
-        this.learn = learn;
-      }
-      if (place !== "" && place !== this.place) {
-        prompt = `${placeLine(place)}\n\n${prompt}`;
-        this.place = place;
-        this.chat.appendCustomEntry(PLACE_ENTRY, { place });
-      }
+      const { prompt, images } = this.promptOf({ text, place, used, attachments, learn });
       await this.session.prompt(prompt, { images });
+      // What the player added just as the answer ended still gets one.
+      while (!this.stopped && this.session !== null && this.session.pendingMessageCount > 0) {
+        const { steering } = this.session.clearQueue();
+        await this.session.prompt(steering.join("\n\n"));
+      }
     } catch (error) {
       this.tell({ type: "error", message: String(error.message ?? error) });
     } finally {
       this.answering = false;
       this.tell({ type: "run_end", stopped: this.stopped });
     }
+  }
+
+  // What the model is sent for the player's `text`: the lines that say what
+  // changed around it since the last message, the files attached, and it.
+  promptOf({ text, place, used, attachments, learn }) {
+    let prompt = text;
+    const images = [];
+    if (attachments.length > 0) {
+      const seesPictures = (this.model.input ?? []).includes("image");
+      prompt = `${attachedBlock(attachments, seesPictures)}${prompt}`;
+      if (seesPictures) {
+        for (const attachment of attachments) {
+          images.push(...picturesOf(attachment));
+        }
+      }
+      keepAttached(this.chat.getSessionFile(), attachments);
+    }
+    if (used.length > 0) {
+      prompt = `${usedLine(used)}\n\n${prompt}`;
+    }
+    if (learn !== null && learn !== this.learn) {
+      prompt = `${learnLine(learn)}\n\n${prompt}`;
+      this.learn = learn;
+    }
+    if (place !== "" && place !== this.place) {
+      prompt = `${placeLine(place)}\n\n${prompt}`;
+      this.place = place;
+      this.chat.appendCustomEntry(PLACE_ENTRY, { place });
+    }
+    return { prompt, images };
+  }
+
+  // The player said more while the chat answers. It waits for the calls
+  // going on to end, then the model reads it before going on. If the answer
+  // ended just before it came, Jello is told it wasn't added.
+  async addToAnswer(message) {
+    if (this.session === null || !this.answering || this.stopped) {
+      this.tell({ type: "not_added", text: message.text });
+      return;
+    }
+    const { prompt, images } = this.promptOf({
+      text: message.text,
+      place: message.place ?? "",
+      used: message.used ?? [],
+      attachments: message.attachments ?? [],
+      learn: message.learn ?? null,
+    });
+    await this.session.steer(prompt, images);
   }
 
   // Tells Jello what pi just did, in Jello's own few kinds of event.
@@ -912,6 +956,11 @@ export class Host {
       return;
     }
     this.stopped = true;
+    // What the player added and the model hasn't read goes back to them.
+    const { steering } = this.session.clearQueue();
+    for (const prompt of steering) {
+      this.tell({ type: "not_added", text: withoutJelloLines(prompt) });
+    }
     await this.session.abort();
   }
 
@@ -1159,8 +1208,8 @@ async function main() {
       modelsPath: join(agentDir, "models.json"),
     });
     const server = toolServer(process.env.JELLO_TOOLS_URL, process.env.JELLO_TOOLS_PASSWORD);
-    const tools = await jelloTools(server);
-    host = new Host({ tell, agentDir, chatsDir, runtime, tools });
+    const { tools, guide } = await connectTo(server);
+    host = new Host({ tell, agentDir, chatsDir, runtime, tools, guide });
     await host.refresh();
   } catch (error) {
     tell({ type: "error", message: `The agent couldn't start: ${error.message ?? error}` });

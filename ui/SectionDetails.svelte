@@ -8,15 +8,15 @@
   import { invoke } from "@tauri-apps/api/core";
   import {
     moveName,
+    rampPath,
     TRACK_MOVES,
-    type AutomationView,
     type SectionEdit,
     type SectionsView,
   } from "./compose";
   import { clickOnceThenLetGo, clickThenLetGo } from "./dom";
   import Icon from "./Icon.svelte";
   import { instrumentIcon, type IconName } from "./icons";
-  import { TEMPO_FASTEST, TEMPO_SLOWEST } from "./sound";
+  import { BEATS_PER_BAR, TEMPO_FASTEST, TEMPO_SLOWEST } from "./sound";
   import Stepper from "./Stepper.svelte";
 
   interface Props {
@@ -168,17 +168,6 @@
     return sections.tracks[track - 1]?.name ?? `Track ${track}`;
   }
 
-  // The ramp a move draws: up, down, or level.
-  function rampPath(moved: AutomationView): string {
-    if (moved.to > moved.from) {
-      return "M1 11 L27 1";
-    }
-    if (moved.to < moved.from) {
-      return "M1 1 L27 11";
-    }
-    return "M1 6 L27 6";
-  }
-
   // Where the section plays, with the key it is shifted to.
   let keyTip = $derived.by(() => {
     if (section.key === null) {
@@ -304,7 +293,7 @@
           <span class="section-move-name">{moveName(moved.value)}</span>
           <span class="section-move-number">{moved.from}</span>
           <svg class="section-ramp" viewBox="0 0 28 12" aria-hidden="true"
-            ><path d={rampPath(moved)} /></svg
+            ><path d={rampPath(moved, section.bars * BEATS_PER_BAR)} /></svg
           >
           <span class="section-move-number">{moved.to}</span>
           <button
