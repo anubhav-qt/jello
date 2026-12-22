@@ -1,0 +1,42 @@
+// name Rock Organ
+// family organs
+// role pads
+// license CC0 1.0
+// credit Strix SoundFont Team, FreePats project, recorded from the setBfree organ
+// archive 12576272 https://freepats.zenvoid.org/Organ/RockOrganEmulation/RockOrganEmulation-SFZ-20190715.tar.xz
+// release 90
+// fetch 612254 RockOrganEmulation-SFZ-20190715/samples/C2L.wav
+// fetch 446196 RockOrganEmulation-SFZ-20190715/samples/C3L.wav
+// fetch 477102 RockOrganEmulation-SFZ-20190715/samples/C4L.wav
+// fetch 329534 RockOrganEmulation-SFZ-20190715/samples/C5L.wav
+// fetch 396852 RockOrganEmulation-SFZ-20190715/samples/C6L.wav
+// fetch 353540 RockOrganEmulation-SFZ-20190715/samples/C7L.wav
+// fetch 563322 RockOrganEmulation-SFZ-20190715/samples/E2L.wav
+// fetch 393136 RockOrganEmulation-SFZ-20190715/samples/E3L.wav
+// fetch 477044 RockOrganEmulation-SFZ-20190715/samples/E4L.wav
+// fetch 378750 RockOrganEmulation-SFZ-20190715/samples/E5L.wav
+// fetch 290256 RockOrganEmulation-SFZ-20190715/samples/E6L.wav
+// fetch 438244 RockOrganEmulation-SFZ-20190715/samples/G#2L.wav
+// fetch 456540 RockOrganEmulation-SFZ-20190715/samples/G#4L.wav
+// fetch 350010 RockOrganEmulation-SFZ-20190715/samples/G#5L.wav
+// fetch 377920 RockOrganEmulation-SFZ-20190715/samples/G#6L.wav
+// fetch 470806 RockOrganEmulation-SFZ-20190715/samples/G3L.wav
+
+<control> default_path=samples/
+
+<region> sample=C2L.wav lokey=31 hikey=37 pitch_keycenter=36 loop_mode=loop_continuous loop_start=54485 loop_end=306061
+<region> sample=E2L.wav lokey=38 hikey=41 pitch_keycenter=40 loop_mode=loop_continuous loop_start=140822 loop_end=281595
+<region> sample=G#2L.wav lokey=42 hikey=45 pitch_keycenter=44 loop_mode=loop_continuous loop_start=48673 loop_end=219056
+<region> sample=C3L.wav lokey=46 hikey=49 pitch_keycenter=48 loop_mode=loop_continuous loop_start=57829 loop_end=223032
+<region> sample=E3L.wav lokey=50 hikey=53 pitch_keycenter=52 loop_mode=loop_continuous loop_start=56784 loop_end=196502
+<region> sample=G3L.wav lokey=54 hikey=57 pitch_keycenter=55 loop_mode=loop_continuous loop_start=117016 loop_end=235337
+<region> sample=C4L.wav lokey=58 hikey=61 pitch_keycenter=60 loop_mode=loop_continuous loop_start=97859 loop_end=238485
+<region> sample=E4L.wav lokey=62 hikey=66 pitch_keycenter=64 loop_mode=loop_continuous loop_start=75731 loop_end=238456
+<region> sample=G#4L.wav lokey=67 hikey=70 pitch_keycenter=68 loop_mode=loop_continuous loop_start=146830 loop_end=228204
+<region> sample=C5L.wav lokey=71 hikey=73 pitch_keycenter=72 loop_mode=loop_continuous loop_start=106370 loop_end=164701
+<region> sample=E5L.wav lokey=74 hikey=78 pitch_keycenter=76 loop_mode=loop_continuous loop_start=108070 loop_end=189309
+<region> sample=G#5L.wav lokey=79 hikey=82 pitch_keycenter=80 loop_mode=loop_continuous loop_start=49907 loop_end=174939
+<region> sample=C6L.wav lokey=83 hikey=85 pitch_keycenter=84 loop_mode=loop_continuous loop_start=117174 loop_end=198360
+<region> sample=E6L.wav lokey=86 hikey=89 pitch_keycenter=88 loop_mode=loop_continuous loop_start=38814 loop_end=145062
+<region> sample=G#6L.wav lokey=90 hikey=94 pitch_keycenter=92 loop_mode=loop_continuous loop_start=95199 loop_end=188894
+<region> sample=C7L.wav lokey=95 hikey=108 pitch_keycenter=96 loop_mode=loop_continuous loop_start=89192 loop_end=176704

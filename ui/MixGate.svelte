@@ -36,16 +36,6 @@
   // It counts as open while it turns down less than this, in dB.
   const OPEN_UNDER_DB = 1;
 
-  // Where a square's words go: right of it, or left near the right edge.
-  const LABEL_ROOM = 70;
-
-  function labelX(x: number): number {
-    if (x > WIDTH - LABEL_ROOM) {
-      return x - LABEL_ROOM + 6;
-    }
-    return x + 8;
-  }
-
   function value(word: string): number {
     return numberOf(effect.values[word]);
   }
@@ -95,13 +85,6 @@
     range.set(range.scale.at(range.scale.share(within)));
   }
 
-  let rangeWords = $derived.by(() => {
-    const drop = numberOf(effect.values.range_db);
-    if (drop <= GATE_SILENT_DB) {
-      return "silent";
-    }
-    return `${-drop} dB down`;
-  });
 </script>
 
 <div class="mix-effect">
@@ -111,12 +94,11 @@
         <path class="sound-lit-soft is-faint" d={pathOf([[EDGE, HEIGHT - EDGE], [WIDTH - EDGE, EDGE]])} />
         <path class="sound-lit" d={curve.below} />
         <path class="sound-lit" d={curve.above} />
-        <text class="sound-axis" x={labelX(thresholdX)} y={thresholdY + 14}>{threshold.scale.words(threshold.now())} dB</text>
-        <text class="sound-axis" x={labelX(thresholdX)} y={Math.min(rangeY + 4, HEIGHT - 4)}>{rangeWords}</text>
         <SoundHandle
           x={thresholdX}
           y={thresholdY}
           ringed={isPicked(picked, threshold.id)}
+          tip="Threshold"
           onGrab={() => onPick(pickedOf(threshold))}
           onMove={moveThreshold}
         />
@@ -124,14 +106,14 @@
           x={thresholdX}
           y={rangeY}
           ringed={isPicked(picked, range.id)}
+          tip="Range"
           onGrab={() => onPick(pickedOf(range))}
           onMove={moveRange}
         />
       </svg>
     </div>
-    <div class="mix-gate-state" class:is-open={open}>
+    <div class="mix-gate-state" class:is-open={open} data-tip={open ? "Open" : "Closed"}>
       <i></i>
-      <span>{open ? "open" : "closed"}</span>
     </div>
   </div>
   <div class="mix-fields">

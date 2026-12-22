@@ -1,13 +1,16 @@
 <!-- The sound panel's Oscillators page (docs/design.md#sound-panel): the
      three oscillators every note plays, side by side
      (docs/adr/0035-oscillators-with-kinds.md). Each has a drawing of what it
-     plays, its six kind tiles, its level and a square's width
+     plays, its eight kind tiles in one row, its level and a square's width
      (docs/design.md#pulse-width), and its tuning. A sample shows its
      instrument in the drawing's place (docs/design.md#sampler): clicking
      it lists the instruments over the oscillator until one is picked. Its
      touch, how hard its keys are struck, takes the width's place. A string
      (docs/design.md#guitar) has its decay there, and a row of its own for its
-     tone, where it is plucked, its pickup and its body. All of them start with
+     tone, where it is plucked, its pickup and its body. A flute
+     (docs/design.md#flute) has its breath there, and a row of its own for its
+     tone, its chiff and its vibrato's depth and speed. Those two rows take
+     the drawing's room, so a string and a flute have none. All of them start with
      the next key pressed. -->
 <script lang="ts">
   import {
@@ -24,6 +27,8 @@
     OSCILLATOR_MOST_CENTS,
     OSCILLATOR_MOST_HALF_STEPS,
     OSCILLATOR_MOST_OCTAVES,
+    FLUTE_FASTEST_VIBRATO_TENTHS,
+    FLUTE_SLOWEST_VIBRATO_TENTHS,
     PULSE_NARROWEST_PERCENT,
     PULSE_WIDEST_PERCENT,
     STRING_FURTHEST,
@@ -32,6 +37,7 @@
     STRING_SHORTEST_DECAY_MS,
     TOUCH_HARDEST,
     TOUCH_SOFTEST,
+    type FluteSound,
     type Oscillator,
     type OscillatorView,
     type SoundSender,
@@ -39,6 +45,7 @@
     type StringSound,
   } from "./sound";
   import { clickThenLetGo } from "./dom";
+  import Icon from "./Icon.svelte";
   import SoundHandle from "./SoundHandle.svelte";
   import SoundInstruments from "./SoundInstruments.svelte";
   import SoundValue from "./SoundValue.svelte";
@@ -63,6 +70,14 @@
   const DECAY_SCALE = evenScale(STRING_SHORTEST_DECAY_MS, STRING_LONGEST_DECAY_MS, 100, " ms", " ms");
   const PICK_SCALE = evenScale(STRING_NEAREST, STRING_FURTHEST, 1, "%", "%");
   const PICKUP_SCALE = evenScale(0, STRING_FURTHEST, 1, "%", "%");
+  // A flute's vibrato speed is kept in tenths of a Hz and shown in Hz.
+  const VIBRATO_SPEED_SCALE = evenScale(
+    FLUTE_SLOWEST_VIBRATO_TENTHS / 10,
+    FLUTE_FASTEST_VIBRATO_TENTHS / 10,
+    0.1,
+    " Hz",
+    " Hz",
+  );
 
   // Oscillator `index` as it is now, with `change` made to it.
   function sendOscillator(index: number, change: Partial<Oscillator>) {
@@ -76,6 +91,7 @@
       width: now.width,
       touch: now.touch,
       string: now.string,
+      flute: now.flute,
       ...change,
     };
     send.setOscillator(index, oscillator);
@@ -93,6 +109,33 @@
       scale,
       now: () => sound.oscillators[index].string[field],
       set: (value) => sendString(index, { [field]: value }),
+    };
+  }
+
+  function sendFlute(index: number, change: Partial<FluteSound>) {
+    sendOscillator(index, { flute: { ...sound.oscillators[index].flute, ...change } });
+  }
+
+  // One value of a flute, picked by its own id, like "osc 2 chiff". Its
+  // tone's id says flute, so it is never the same as a string's.
+  function fluteSetting(index: number, name: string, field: keyof FluteSound, scale: Setting["scale"]): Setting {
+    return {
+      id: `osc ${index + 1} flute ${field}`,
+      name,
+      scale,
+      now: () => sound.oscillators[index].flute[field],
+      set: (value) => sendFlute(index, { [field]: value }),
+    };
+  }
+
+  // A flute's vibrato speed, shown in Hz and sent in tenths.
+  function vibratoSpeedSetting(index: number): Setting {
+    return {
+      id: `osc ${index + 1} flute vibrato_tenths_hz`,
+      name: "Speed",
+      scale: VIBRATO_SPEED_SCALE,
+      now: () => sound.oscillators[index].flute.vibrato_tenths_hz / 10,
+      set: (hz) => sendFlute(index, { vibrato_tenths_hz: Math.round(hz * 10) }),
     };
   }
 
@@ -148,7 +191,30 @@
     const pickup = stringSetting(index, "Pickup", "pickup", PICKUP_SCALE);
     const pickupTone = stringSetting(index, "Coil", "pickup_tone", PERCENT);
     const body = stringSetting(index, "Body", "body", PERCENT);
-    return { level, width, touch, octaves, halfSteps, cents, decay, tone, pick, pickup, pickupTone, body };
+    const breath = fluteSetting(index, "Breath", "breath", PERCENT);
+    const fluteTone = fluteSetting(index, "Tone", "tone", PERCENT);
+    const chiff = fluteSetting(index, "Chiff", "chiff", PERCENT);
+    const vibrato = fluteSetting(index, "Vibrato", "vibrato", PERCENT);
+    const vibratoSpeed = vibratoSpeedSetting(index);
+    return {
+      level,
+      width,
+      touch,
+      octaves,
+      halfSteps,
+      cents,
+      decay,
+      tone,
+      pick,
+      pickup,
+      pickupTone,
+      body,
+      breath,
+      fluteTone,
+      chiff,
+      vibrato,
+      vibratoSpeed,
+    };
   }
 
   const SETTINGS = [settingsOf(0), settingsOf(1), settingsOf(2)];
@@ -161,19 +227,20 @@
     choosing = null;
   }
 
-  // What a sample's button says: its instrument, and whether it is ready.
-  function instrumentWords(oscillator: OscillatorView): string {
-    const instrument = oscillator.instrument;
-    if (instrument.name === null) {
-      return "No instrument";
+  // What the instrument's drawing says on hover: how loading it went, or
+  // that a click lists the others.
+  function pickTip(oscillator: OscillatorView): string {
+    if (oscillator.instrument.state === "loading") {
+      return "Loading";
     }
-    if (instrument.state === "loading") {
-      return `${instrument.name}, loading`;
+    if (oscillator.instrument.state === "failed") {
+      return "Can't be read";
     }
-    if (instrument.state === "failed") {
-      return `${instrument.name}, can't be read`;
-    }
-    return instrument.name;
+    return "Change instrument";
+  }
+
+  function instrumentName(oscillator: OscillatorView): string {
+    return oscillator.instrument.name ?? "No instrument";
   }
 
   // The drawing, 280 by 40, as wide for its height as the box it fills:
@@ -248,7 +315,26 @@
     return PERCENT.at(Math.max(0, Math.min(1, share)));
   }
 
+  // Whether `kind` gets a wave drawing. A sample shows its instrument there
+  // instead. A string and a flute have none: their extra row of values
+  // takes its room, so all of their values fit the panel.
+  function drawsAWave(kind: string): boolean {
+    if (kind === "sample") {
+      return false;
+    }
+    if (kind === "string") {
+      return false;
+    }
+    if (kind === "flute") {
+      return false;
+    }
+    return true;
+  }
+
   function pathOf(oscillator: OscillatorView): string {
+    if (!drawsAWave(oscillator.kind)) {
+      return "";
+    }
     const size = (oscillator.level / 100) * TALLEST;
     const cycles = cyclesOf(oscillator);
     const points: string[] = [];
@@ -258,9 +344,6 @@
       let height = 0;
       if (oscillator.kind === "noise") {
         height = noiseHeight(point);
-      } else if (oscillator.kind === "string") {
-        // Plucked, then ringing away.
-        height = Math.sin(2 * Math.PI * along * cycles * 3) * Math.exp(-3 * along);
       } else {
         const phase = (along * cycles) % 1;
         height = kindHeight(oscillator.kind, phase, oscillator.width);
@@ -292,19 +375,12 @@
     return WIDTH_SCALE.at(WIDTH_SCALE.share(percent));
   }
 
-  // Only a square has a width.
+  // Only a square has a width, and noise has no tuning.
   function widthDoesNothing(oscillator: OscillatorView): boolean {
-    if (oscillator.level === 0) {
-      return true;
-    }
     return oscillator.kind !== "square";
   }
 
-  // A silent oscillator's tuning does nothing, and nor does noise's.
   function tuningDoesNothing(oscillator: OscillatorView): boolean {
-    if (oscillator.level === 0) {
-      return true;
-    }
     return oscillator.kind === "noise";
   }
 </script>
@@ -312,24 +388,20 @@
 <div class="sound-modules" style:grid-template-columns="1fr 1fr 1fr">
   {#each sound.oscillators as oscillator, index}
     {@const settings = SETTINGS[index]}
-    <div class="sound-module">
+    <div class="sound-module" class:is-silent={oscillator.level === 0}>
       <div class="sound-module-top">
         <span class="sound-label">Oscillator {index + 1}</span>
         {#if choosing === index}
           <button
             type="button"
-            class="sound-hint sound-hint-button"
+            class="icon-button is-small"
+            aria-label="Close the list"
+            data-tip="Close"
             onclick={(event) => clickThenLetGo(event, () => (choosing = null))}
+            ><Icon name="close" size="13px" /></button
           >
-            Close the list
-          </button>
-        {:else}
-          <span class="sound-hint">
-            {oscillator.kind}
-            {#if index === 0}
-              <span class="sound-key-chip">F12</span>
-            {/if}
-          </span>
+        {:else if index === 0}
+          <span class="sound-key-chip" data-tip="Next wave">F12</span>
         {/if}
       </div>
       {#if choosing === index}
@@ -347,12 +419,18 @@
             type="button"
             class="sound-drawing sound-instrument-pick"
             class:is-silent={oscillator.level === 0}
+            class:is-loading={oscillator.instrument.state === "loading"}
+            class:is-failed={oscillator.instrument.state === "failed"}
+            aria-label="Pick an instrument"
+            data-tip={pickTip(oscillator)}
             onclick={(event) => clickThenLetGo(event, () => (choosing = index))}
           >
-            <span class="sound-instrument-name">{instrumentWords(oscillator)}</span>
-            <span class="sound-instrument-more">pick</span>
+            <span class="sound-instrument-name">
+              {instrumentName(oscillator)}
+              <Icon name="down" size="12px" />
+            </span>
           </button>
-        {:else}
+        {:else if drawsAWave(oscillator.kind)}
           <div class="sound-drawing" class:is-silent={oscillator.level === 0}>
             <svg viewBox="0 0 {WIDTH} {HEIGHT}" preserveAspectRatio="xMidYMid meet">
               <path class="sound-lit-soft is-faint" d="M{LEFT} {MIDDLE_Y} L {RIGHT} {MIDDLE_Y}" />
@@ -361,6 +439,7 @@
                 x={RIGHT + 10}
                 y={levelY(oscillator.level)}
                 ringed={isPicked(picked, settings.level.id)}
+                tip="Level"
                 onGrab={() => onPick(pickedOf(settings.level))}
                 onMove={(_x, y) => settings.level.set(levelAt(y))}
               />
@@ -369,6 +448,7 @@
                   x={fallX(oscillator)}
                   y={MIDDLE_Y}
                   ringed={isPicked(picked, settings.width.id)}
+                  tip="Width"
                   onGrab={() => onPick(pickedOf(settings.width))}
                   onMove={(x) => settings.width.set(widthAt(oscillator, x))}
                 />
@@ -382,7 +462,8 @@
               type="button"
               class="sound-shape"
               class:is-chosen={oscillator.kind === kind.name}
-              title={kind.name}
+              aria-label={kind.name}
+              data-tip={kind.name}
               onclick={(event) => clickThenLetGo(event, () => sendOscillator(index, { kind: kind.name }))}
             >
               <svg class="sound-glyph" viewBox="0 0 20 12"><path d={kind.glyph} /></svg>
@@ -390,22 +471,38 @@
           {/each}
         </div>
         <div class="sound-fields" style:grid-template-columns="1fr 1fr">
-          <SoundValue setting={settings.level} dots={11} {picked} {onPick} />
+          <span class="sound-level"><SoundValue setting={settings.level} dots={11} {picked} {onPick} /></span>
           {#if oscillator.kind === "sample"}
-            <SoundValue setting={settings.touch} dots={11} {picked} {onPick} dim={oscillator.level === 0} />
+            <SoundValue setting={settings.touch} dots={11} {picked} {onPick} />
           {:else if oscillator.kind === "string"}
-            <SoundValue setting={settings.decay} dots={11} {picked} {onPick} dim={oscillator.level === 0} />
+            <SoundValue setting={settings.decay} dots={11} {picked} {onPick} />
+          {:else if oscillator.kind === "flute"}
+            <SoundValue setting={settings.breath} dots={11} {picked} {onPick} />
           {:else}
             <SoundValue setting={settings.width} dots={11} {picked} {onPick} dim={widthDoesNothing(oscillator)} />
           {/if}
         </div>
         {#if oscillator.kind === "string"}
           <div class="sound-fields" style:grid-template-columns="1fr 1fr 1fr 1fr 1fr">
-            <SoundValue setting={settings.tone} dots={7} {picked} {onPick} dim={oscillator.level === 0} />
-            <SoundValue setting={settings.pick} dots={7} {picked} {onPick} dim={oscillator.level === 0} />
-            <SoundValue setting={settings.pickup} dots={7} {picked} {onPick} dim={oscillator.level === 0} />
-            <SoundValue setting={settings.pickupTone} dots={7} {picked} {onPick} dim={oscillator.level === 0 || oscillator.string.pickup === 0} />
-            <SoundValue setting={settings.body} dots={7} {picked} {onPick} dim={oscillator.level === 0} />
+            <SoundValue setting={settings.tone} dots={7} {picked} {onPick} />
+            <SoundValue setting={settings.pick} dots={7} {picked} {onPick} />
+            <SoundValue setting={settings.pickup} dots={7} {picked} {onPick} />
+            <SoundValue setting={settings.pickupTone} dots={7} {picked} {onPick} dim={oscillator.string.pickup === 0} />
+            <SoundValue setting={settings.body} dots={7} {picked} {onPick} />
+          </div>
+        {/if}
+        {#if oscillator.kind === "flute"}
+          <div class="sound-fields" style:grid-template-columns="1fr 1fr 1fr 1fr">
+            <SoundValue setting={settings.fluteTone} dots={7} {picked} {onPick} />
+            <SoundValue setting={settings.chiff} dots={7} {picked} {onPick} />
+            <SoundValue setting={settings.vibrato} dots={7} {picked} {onPick} />
+            <SoundValue
+              setting={settings.vibratoSpeed}
+              dots={7}
+              {picked}
+              {onPick}
+              dim={oscillator.flute.vibrato === 0}
+            />
           </div>
         {/if}
         <div class="sound-fields" style:grid-template-columns="1fr 1fr 1fr">

@@ -37,16 +37,6 @@
 
   const LOWEST_DB = -60;
 
-  // Where a square's words go: right of it, or left near the right edge.
-  const LABEL_ROOM = 70;
-
-  function labelX(x: number): number {
-    if (x > WIDTH - LABEL_ROOM) {
-      return x - LABEL_ROOM + 6;
-    }
-    return x + 8;
-  }
-
   function value(word: string): number {
     return numberOf(effect.values[word]);
   }
@@ -124,11 +114,11 @@
       <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none">
         <path class="sound-lit-soft is-faint" d={pathOf([[EDGE, HEIGHT - EDGE], [WIDTH - EDGE, EDGE]])} />
         <path class="sound-lit" d={curve} />
-        <text class="sound-axis" x={labelX(squareX)} y={squareY + 16}>{threshold.scale.words(threshold.now())} dB</text>
         <SoundHandle
           x={squareX}
           y={squareY}
           ringed={isPicked(picked, threshold.id)}
+          tip="Threshold"
           onGrab={grabThreshold}
           onMove={moveThreshold}
         />

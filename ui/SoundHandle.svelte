@@ -12,13 +12,15 @@
     y: number;
     solid?: boolean;
     ringed: boolean;
+    // What it drags, for its hover label.
+    tip: string;
     // Pressing on it picks its value; dragging calls `onMove` with where
     // the pointer is, in the drawing's units.
     onGrab: () => void;
     onMove: (x: number, y: number) => void;
   }
 
-  let { x, y, solid = false, ringed, onGrab, onMove }: Props = $props();
+  let { x, y, solid = false, ringed, tip, onGrab, onMove }: Props = $props();
 
   function grab(event: PointerEvent) {
     onGrab();
@@ -28,7 +30,7 @@
 
 <!-- Like the values, it is played with the pointer and the arrow keys. -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<rect class="sound-handle" x={x - 8} y={y - 8} width="16" height="16" onpointerdown={grab} />
+<rect class="sound-handle" x={x - 8} y={y - 8} width="16" height="16" data-tip={tip} onpointerdown={grab} />
 {#if ringed}
   <rect class="sound-ring" x={x - 7.5} y={y - 7.5} width="15" height="15" />
 {/if}

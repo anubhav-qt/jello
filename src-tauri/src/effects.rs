@@ -19,9 +19,12 @@ use crate::engine::{
     EQ_BAND_VALUES, EQ_BAND_WIDTH, EQ_BELL, EQ_OUTPUT, EffectKind, FILTER_EFFECT_CUTOFF,
     FILTER_EFFECT_DRIVE, FILTER_EFFECT_FOLLOW, FILTER_EFFECT_FOLLOW_ATTACK,
     FILTER_EFFECT_FOLLOW_RELEASE, FILTER_EFFECT_LISTENS_TO, FILTER_EFFECT_MIX,
-    FILTER_EFFECT_RESONANCE, FILTER_EFFECT_SLOPE, FILTER_EFFECT_TYPE, FIRST_BUS_CHAIN, GATE_ATTACK,
+    FILTER_EFFECT_RESONANCE, FILTER_EFFECT_SLOPE, FILTER_EFFECT_TYPE, FIRST_BUS_CHAIN, FLANGER_CYCLE, FLANGER_DELAY,
+    FLANGER_DEPTH, FLANGER_FEEDBACK, FLANGER_MIX, FLANGER_ON_BEAT, FLANGER_SPEED, FLANGER_SPREAD,
+    FLANGER_THROUGH_ZERO, GATE_ATTACK,
     GATE_HOLD, GATE_LISTENS_TO, GATE_RANGE, GATE_RELEASE, GATE_SILENT_RANGE_DB, GATE_THRESHOLD,
-    LISTEN_TO_OWN, REVERB_DAMPING, REVERB_DECAY, REVERB_DIFFUSION, REVERB_FREEZE, REVERB_LOW_CUT,
+    LISTEN_TO_OWN, PHASER_CENTER, PHASER_CYCLE, PHASER_DEPTH, PHASER_FEEDBACK, PHASER_MIX,
+    PHASER_ON_BEAT, PHASER_SPEED, PHASER_SPREAD, PHASER_STAGES, REVERB_DAMPING, REVERB_DECAY, REVERB_DIFFUSION, REVERB_FREEZE, REVERB_LOW_CUT,
     REVERB_MIX, REVERB_MODULATION, REVERB_PRE_DELAY, REVERB_SIZE, REVERB_WIDTH, SATURATION_CURVE,
     SATURATION_DRIVE, SATURATION_MATCH, SATURATION_MIX, SATURATION_OUTPUT, SATURATION_TAPE,
     SATURATION_TONE, SHAPER_CYCLE, SHAPER_DEPTH, SHAPER_POINT_BEND, SHAPER_POINT_LEVEL,
@@ -38,7 +41,7 @@ const EQ_START_HZ: [f32; EQ_BAND_COUNT] = [40.0, 100.0, 250.0, 600.0, 1500.0, 35
 
 // The words for the kinds of effect, in the order of `EffectKind`, none left
 // out.
-const KIND_WORDS: [(EffectKind, &str); 9] = [
+const KIND_WORDS: [(EffectKind, &str); 11] = [
     (EffectKind::Eq, "eq"),
     (EffectKind::Filter, "filter"),
     (EffectKind::Saturation, "saturation"),
@@ -48,6 +51,8 @@ const KIND_WORDS: [(EffectKind, &str); 9] = [
     (EffectKind::Chorus, "chorus"),
     (EffectKind::Delay, "delay"),
     (EffectKind::Reverb, "reverb"),
+    (EffectKind::Phaser, "phaser"),
+    (EffectKind::Flanger, "flanger"),
 ];
 
 // The words for an EQ band's shapes, a filter's types and saturation's
@@ -158,6 +163,8 @@ pub fn values_of(kind: EffectKind, on_bus: bool) -> Vec<EffectValue> {
         EffectKind::Chorus => chorus_values(start_mix),
         EffectKind::Delay => delay_values(start_mix),
         EffectKind::Reverb => reverb_values(start_mix),
+        EffectKind::Phaser => phaser_values(),
+        EffectKind::Flanger => flanger_values(),
     }
 }
 
@@ -352,6 +359,36 @@ fn reverb_values(start_mix: f32) -> Vec<EffectValue> {
     ]
 }
 
+// A phaser and a flanger are deepest half mixed, so they start there on a bus
+// too.
+fn phaser_values() -> Vec<EffectValue> {
+    vec![
+        value(PHASER_STAGES, "stages", Sort::Whole, 2.0, 12.0, 4.0),
+        value(PHASER_SPEED, "speed_hz", Sort::Number, 0.01, 10.0, 0.5),
+        value(PHASER_CYCLE, "cycle_beats", Sort::Number, 1.0 / 16.0, 32.0, 4.0),
+        switch(PHASER_ON_BEAT, "on_beat", false),
+        percent(PHASER_DEPTH, "depth", 0.5),
+        value(PHASER_CENTER, "center_hz", Sort::Number, 50.0, 10000.0, 800.0),
+        value(PHASER_FEEDBACK, "feedback", Sort::Percent, 0.0, 0.95, 0.0),
+        percent(PHASER_SPREAD, "spread", 0.0),
+        percent(PHASER_MIX, "mix", 0.5),
+    ]
+}
+
+fn flanger_values() -> Vec<EffectValue> {
+    vec![
+        value(FLANGER_SPEED, "speed_hz", Sort::Number, 0.01, 10.0, 0.2),
+        value(FLANGER_CYCLE, "cycle_beats", Sort::Number, 1.0 / 16.0, 32.0, 4.0),
+        switch(FLANGER_ON_BEAT, "on_beat", false),
+        percent(FLANGER_DEPTH, "depth", 0.7),
+        value(FLANGER_DELAY, "delay_ms", Sort::Number, 0.1, 20.0, 3.0),
+        value(FLANGER_FEEDBACK, "feedback", Sort::Percent, -0.95, 0.95, 0.3),
+        switch(FLANGER_THROUGH_ZERO, "through_zero", false),
+        percent(FLANGER_SPREAD, "spread", 0.0),
+        percent(FLANGER_MIX, "mix", 0.5),
+    ]
+}
+
 // `number`, in the engine's units, kept within `value`'s range: a number
 // past either end counts as that end, a whole number or a choice is
 // rounded, and a step is the nearest one. "Listens to" and a compressor at
@@ -423,6 +460,13 @@ fn tidy_percent(share: f32) -> f64 {
     let percent = f64::from(share) * 100.0;
     let text = format!("{percent:.4}");
     text.parse().unwrap_or(percent)
+}
+
+// The percents `value` takes, in words.
+fn percent_range(value: &EffectValue) -> String {
+    let lowest = tidy_percent(value.lowest);
+    let highest = tidy_percent(value.highest);
+    format!("a percent from {lowest} to {highest}")
 }
 
 // `written` as `value` takes it, in the engine's units, kept within its
@@ -508,7 +552,7 @@ pub fn is_in_range(value: &EffectValue, written: &Written) -> bool {
 pub fn what_it_takes(value: &EffectValue) -> String {
     match value.sort {
         Sort::Number | Sort::Whole => format!("a number from {} to {}", tidy(value.lowest), tidy(value.highest)),
-        Sort::Percent => format!("a percent from 0 to {}", tidy_percent(value.highest)),
+        Sort::Percent => percent_range(value),
         Sort::Switch => String::from("true or false"),
         Sort::Choice(words) => format!("one of {}", words.join(", ")),
         Sort::Steps(steps) => {
@@ -564,7 +608,7 @@ mod tests {
     use super::*;
     use crate::engine::{EFFECT_MOST_VALUES, EQ_HIGH_CUT};
 
-    const ALL_KINDS: [EffectKind; 9] = [
+    const ALL_KINDS: [EffectKind; 11] = [
         EffectKind::Eq,
         EffectKind::Filter,
         EffectKind::Saturation,
@@ -574,6 +618,8 @@ mod tests {
         EffectKind::Chorus,
         EffectKind::Delay,
         EffectKind::Reverb,
+        EffectKind::Phaser,
+        EffectKind::Flanger,
     ];
 
     #[test]

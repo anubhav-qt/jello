@@ -1,0 +1,63 @@
+# A Jello sound. Any value left out takes a new song's.
+# A fuzzy guitar with all its top rolled off.
+role = "guitar"
+
+tuning_hz = 440
+glide_ms = 0
+
+[[oscillators]]
+kind = "string"
+level = 100
+string_decay_ms = 18000
+string_tone = 70
+string_pick = 22
+string_pickup = 24
+string_pickup_tone = 40
+string_body = 0
+
+[[oscillators]]
+kind = "triangle"
+level = 0
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[[oscillators]]
+kind = "triangle"
+level = 0
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[loudness]
+attack_ms = 1
+decay_ms = 1
+sustain = 100
+release_ms = 110
+
+[amp]
+on = true
+gain = 78
+bass = 46
+middle = 68
+treble = 34
+presence = 30
+speaker = 44
+volume = 56
+
+[[lfos]]
+shape = "sine"
+per_note = true
+speed = "hz"
+hz = 5.5
+
+[[connections]]
+index = 1
+source = "lfo 1"
+target = "pitch"
+amount = 30
+one_way = false
+snap = false
+scaled_by = "vibrato key"

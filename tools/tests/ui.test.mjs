@@ -2,11 +2,15 @@
 // delay's length in beats is written. Node runs the TypeScript files as they
 // are, so they may only import types.
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 
 import { keysByNotes, keysOfPresses, keysPressedNow, layerPresses } from "../../ui/loop-keys.ts";
 import { beatWords } from "../../ui/mix.ts";
+import { flangerDb, phaserDb } from "../../ui/mix-drawing.ts";
 import { canThink, shortThinkingWord, thinkingWord } from "../../ui/agent.ts";
+import { isPlaying, problemWith, stateOf } from "../../ui/sound-picks.ts";
+import { FLAVORS, groupByRole, octaveWords, partSounds, ROLE_GROUPS, splitMessage } from "../../ui/sketch.ts";
 
 // A layout with a melody key, two keys for one chord and a drum key.
 function layout() {
@@ -165,4 +169,144 @@ test("only a model with a level besides off can think", () => {
   assert.equal(canThink(model(["low", "medium", "high"])), true);
   assert.equal(canThink(model(["off", "low"])), true);
   assert.equal(canThink(model(["high"])), true);
+});
+
+function sketchSound(name, role) {
+  return { name, role, instrument: false };
+}
+
+test("sketch sounds group by role in the column's order, empty groups left out", () => {
+  const sounds = [
+    sketchSound("Low Bass", "bass"),
+    sketchSound("Glass Keys", "keys"),
+    sketchSound("Big Drums", "drums"),
+    sketchSound("Soft Pad", "pads"),
+    sketchSound("Grand", "keys"),
+  ];
+  const groups = groupByRole(sounds);
+  assert.deepEqual(
+    groups.map((group) => group.label),
+    ["Keys", "Organs and pads", "Bass", "Drums"],
+  );
+  assert.deepEqual(
+    groups[0].sounds.map((sound) => sound.name),
+    ["Glass Keys", "Grand"],
+  );
+  assert.deepEqual(groupByRole([]), []);
+});
+
+test("every role Rust sends has a group, and every flavor a word Rust takes", () => {
+  assert.deepEqual(
+    ROLE_GROUPS.map((group) => group.role),
+    ["keys", "pads", "leads", "bass", "guitar", "drums"],
+  );
+  assert.deepEqual(
+    FLAVORS.map((flavor) => flavor.word),
+    ["room", "hall", "echo", "warm", "punch", "wide"],
+  );
+});
+
+test("a part's sounds are its tracks' names, in track order, each once", () => {
+  const tracks = [
+    { name: "Soft Pad", layers: 2 },
+    { name: "Grand", layers: 1 },
+    { name: "Big Drums", layers: 1 },
+  ];
+  const part = { layers: [[3, 1], [1, 2], [1, 1], [9, 1]] };
+  assert.deepEqual(partSounds(part, tracks), ["Soft Pad", "Big Drums"]);
+  assert.deepEqual(partSounds({ layers: [] }, tracks), []);
+});
+
+test("Split into parts sends its label, then the story, trimmed", () => {
+  assert.equal(splitMessage("  A slow song.\n"), "Split into parts: A slow song.");
+});
+
+test("the octave reads with its sign, and none for no shift", () => {
+  assert.equal(octaveWords(0), "0");
+  assert.equal(octaveWords(2), "+2");
+  assert.equal(octaveWords(-1), "-1");
+});
+
+// Whether two levels in dB are as good as the same.
+function near(one, other) {
+  return Math.abs(one - other) < 0.01;
+}
+
+test("a phaser's curve has a notch for each two stages, around its middle", () => {
+  // Four stages turn the copy half a turn round at these two places.
+  const notches = [1000 * Math.tan(Math.PI / 8), 1000 * Math.tan((3 * Math.PI) / 8)];
+  for (const hz of notches) {
+    assert.ok(phaserDb(hz, 4, 1000, 0, 0.5) < -60);
+  }
+  // Between them, and far below, the copy lines up again.
+  assert.ok(near(phaserDb(1000, 4, 1000, 0, 0.5), 0));
+  assert.ok(near(phaserDb(1, 4, 1000, 0, 0.5), 0));
+  // None of the copy is the sound alone.
+  assert.ok(near(phaserDb(notches[0], 4, 1000, 0.9, 0), 0));
+});
+
+test("feedback makes a phaser's peaks stand up", () => {
+  assert.ok(phaserDb(1000, 4, 1000, 0.8, 0.5) > phaserDb(1000, 4, 1000, 0, 0.5) + 3);
+});
+
+test("a flanger's notches are even steps apart, as its copy is late", () => {
+  // A copy 1 ms late lines up at every 1000 Hz and cancels between.
+  assert.ok(flangerDb(500, 1, 0, 0, 0.5) < -60);
+  assert.ok(flangerDb(1500, 1, 0, 0, 0.5) < -60);
+  assert.ok(near(flangerDb(1000, 1, 0, 0, 0.5), 0));
+  // Through zero, a sound as late as its copy is the sound itself.
+  assert.ok(near(flangerDb(500, 1, 1, 0, 0.5), 0));
+});
+
+// A sound as Rust sends it, with only what the Instruments page reads.
+function soundPlaying(changes) {
+  const silent = { kind: "saw", instrument: { name: null, state: "none", problem: null } };
+  return {
+    picked_track: 1,
+    tracks: [{ drums: false }],
+    preset: null,
+    oscillators: [silent, silent, silent],
+    drums: { kit: { name: null, state: "none", problem: null } },
+    ...changes,
+  };
+}
+
+function sampleOf(name, state, problem = null) {
+  return { kind: "sample", instrument: { name, state, problem } };
+}
+
+test("the tile lit is the one the picked track plays", () => {
+  const preset = { name: "Harp", kind: "preset" };
+  const kit = { name: "Harp", kind: "kit" };
+  const own = { name: "My Cello", kind: "instrument" };
+  assert.ok(isPlaying(preset, soundPlaying({ preset: "Harp" })));
+  assert.ok(!isPlaying(kit, soundPlaying({ preset: "Harp" })));
+  // A kit lights only while a drums track is picked.
+  assert.ok(!isPlaying(kit, soundPlaying({ drums: { kit: { name: "Harp", state: "ready" } } })));
+  assert.ok(!isPlaying(preset, soundPlaying({})));
+
+  const drums = { tracks: [{ drums: true }], preset: "Harp", drums: { kit: { name: "Harp", state: "ready" } } };
+  assert.ok(isPlaying(kit, soundPlaying(drums)));
+  assert.ok(!isPlaying(preset, soundPlaying(drums)));
+
+  // An instrument with no saved sound, as when its song is opened again.
+  const cello = sampleOf("My Cello", "ready");
+  assert.ok(isPlaying(own, soundPlaying({ oscillators: [cello] })));
+  assert.ok(isPlaying(own, soundPlaying({ oscillators: [cello], preset: "My Cello" })));
+  assert.ok(!isPlaying(own, soundPlaying({ oscillators: [cello], preset: "Bowed Dream" })));
+  assert.ok(!isPlaying(preset, soundPlaying({ oscillators: [sampleOf("Harp", "ready")] })));
+});
+
+test("a lit tile says when its recordings load or can't be read", () => {
+  const pick = { name: "Layers", kind: "preset" };
+  const loading = soundPlaying({ oscillators: [sampleOf("Harp", "ready"), sampleOf("Sitar", "loading")] });
+  assert.equal(stateOf(pick, loading), "loading");
+  assert.equal(problemWith(pick, loading), "");
+  const failed = soundPlaying({ oscillators: [sampleOf("Harp", "loading"), sampleOf("Sitar", "failed", "no recordings")] });
+  assert.equal(stateOf(pick, failed), "failed");
+  assert.equal(problemWith(pick, failed), "no recordings");
+  assert.equal(stateOf(pick, soundPlaying({})), "ready");
+
+  const kit = { name: "Rock Kit", kind: "kit" };
+  assert.equal(stateOf(kit, soundPlaying({ drums: { kit: { name: "Rock Kit", state: "loading" } } })), "loading");
 });

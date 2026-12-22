@@ -44,7 +44,12 @@ pub struct Folders {
     pub sounds: PathBuf,
     pub settings: PathBuf,
     pub renders: PathBuf,
+    // Where the one sketch is kept while it isn't open (docs/design.md#sketch).
+    pub sketches: PathBuf,
 }
+
+// The sketch's file name in the Sketches folder.
+pub const SKETCH_NAME: &str = "Sketch";
 
 pub struct OpenSong {
     // None when the folders couldn't be found: then nothing is saved, and
@@ -63,6 +68,9 @@ pub struct OpenSong {
     // would then leave the loop out of the file, so the file is kept as it
     // is until another song opens.
     saves: bool,
+    // While the sketch is open, the song set aside for it, which opens again
+    // once the sketch closes. None while a song is open.
+    set_aside: Option<String>,
 }
 
 // What the Songs panel shows: every song, and the one open.
@@ -81,6 +89,7 @@ impl OpenSong {
             saved_text: String::new(),
             changed: None,
             saves: true,
+            set_aside: None,
         }
     }
 
@@ -104,7 +113,31 @@ impl OpenSong {
         if self.name.is_empty() {
             return None;
         }
-        Some(crate::vocal_takes::folder_of(&folders.songs, &self.name))
+        Some(crate::vocal_takes::folder_of(self.open_folder(&folders), &self.name))
+    }
+
+    // True while the sketch is open in the song's place.
+    pub fn in_sketch(&self) -> bool {
+        self.set_aside.is_some()
+    }
+
+    // Fails while the sketch is open: songs are opened, made and renamed
+    // only once Sketch is left, so the sketch never ends up in Songs by
+    // mistake.
+    pub fn refuse_in_sketch(&self) -> Result<(), String> {
+        if self.in_sketch() {
+            return Err(String::from("the sketch is open: songs open again once Sketch is left"));
+        }
+        Ok(())
+    }
+
+    // The folder the open song's file is in: Sketches while the sketch is
+    // open, Songs otherwise.
+    fn open_folder<'a>(&self, folders: &'a Folders) -> &'a PathBuf {
+        if self.in_sketch() {
+            return &folders.sketches;
+        }
+        &folders.songs
     }
 
     // True while there is a song file to save to.
@@ -294,7 +327,7 @@ pub fn save_now(open: &mut OpenSong, composer: &Composer, engine: &mut Engine) -
         return Ok(());
     }
     let folders = open.folders()?;
-    songs::save_text(&folders.songs, &open.name, &text)?;
+    songs::save_text(open.open_folder(&folders), &open.name, &text)?;
     open.saved_text = text;
     open.changed = None;
     Ok(())
@@ -329,7 +362,7 @@ pub fn save_if_settled(open: &mut OpenSong, composer: &Composer, engine: &mut En
     let Ok(folders) = open.folders() else {
         return;
     };
-    if songs::save_text(&folders.songs, &open.name, &text).is_ok() {
+    if songs::save_text(open.open_folder(&folders), &open.name, &text).is_ok() {
         open.saved_text = text;
         open.changed = None;
     }
@@ -387,8 +420,12 @@ fn open_read_song(
     open.saved_text = text_of(&song_now(composer, engine));
     open.changed = None;
     open.saves = loop_opened.is_ok();
-    let _ = songs::remember_last_song(&folders.settings, name);
-    let takes_loaded = vocal_session::load_kept_takes(composer, engine, &vocal_takes::folder_of(&folders.songs, name));
+    // Jello opens on the song open last, never on the sketch.
+    if !open.in_sketch() {
+        let _ = songs::remember_last_song(&folders.settings, name);
+    }
+    let vocals = vocal_takes::folder_of(open.open_folder(&folders), name);
+    let takes_loaded = vocal_session::load_kept_takes(composer, engine, &vocals);
     loop_opened?;
     if engine.dropped_messages() > dropped_before {
         return Err(String::from("the engine was too busy to take all of the song: open it again"));
@@ -413,8 +450,11 @@ pub fn put_back_song(
     let folders = open.folders()?;
     song_of(text, &SoundProfile::new())?;
     save_now(open, composer, engine)?;
-    songs::save_text(&folders.songs, name, text)?;
-    open_song_named(open, composer, engine, name, now)
+    // While the sketch is open, what is put back is the sketch.
+    let folder = open.open_folder(&folders).clone();
+    songs::save_text(&folder, name, text)?;
+    let song = songs::read(&folder, name, &SoundProfile::new())?;
+    open_read_song(open, composer, engine, name, now, song)
 }
 
 // Makes a new song at `now`, after saving the one open: "Untitled 1" or
@@ -423,8 +463,29 @@ pub fn put_back_song(
 pub fn new_song(open: &mut OpenSong, composer: &mut Composer, engine: &mut Engine) -> Result<(), String> {
     let folders = open.folders()?;
     save_now(open, composer, engine)?;
-    let name = songs::new_name(&folders.songs);
+    make_and_open_new_song(open, composer, engine, &folders)
+}
 
+fn make_and_open_new_song(
+    open: &mut OpenSong,
+    composer: &mut Composer,
+    engine: &mut Engine,
+    folders: &Folders,
+) -> Result<(), String> {
+    let name = songs::new_name(&folders.songs);
+    open_empty(open, composer, engine, folders, &name)?;
+    let _ = songs::remember_last_song(&folders.settings, &open.name);
+    Ok(())
+}
+
+// Opens an empty song called `name` in the open folder, and writes its file.
+fn open_empty(
+    open: &mut OpenSong,
+    composer: &mut Composer,
+    engine: &mut Engine,
+    folders: &Folders,
+    name: &str,
+) -> Result<(), String> {
     if let Err(problem) = vocal_session::finish(composer, engine) {
         composer.set_vocal_problem(Some(problem));
     }
@@ -438,13 +499,101 @@ pub fn new_song(open: &mut OpenSong, composer: &mut Composer, engine: &mut Engin
     composer.send_all(engine);
     load_starting_sound(&folders.sounds, &folders.settings, composer, engine);
 
-    open.name = name;
+    open.name = String::from(name);
     open.saved_text = String::new();
     open.changed = None;
     open.saves = true;
+    save_now(open, composer, engine)
+}
+
+// Sets the open song aside and opens the sketch in its place at `now`,
+// after saving the song (docs/design.md#sketch). A sketch never kept
+// before starts empty, like a new song. Opening it again changes nothing.
+pub fn open_sketch(open: &mut OpenSong, composer: &mut Composer, engine: &mut Engine, now: Instant) -> Result<(), String> {
+    if open.in_sketch() {
+        return Ok(());
+    }
+    let folders = open.folders()?;
     save_now(open, composer, engine)?;
-    let _ = songs::remember_last_song(&folders.settings, &open.name);
-    Ok(())
+    let mut kept = None;
+    if sketch_is_kept(&folders) {
+        // A sketch that can't be read leaves the song open.
+        kept = Some(songs::read(&folders.sketches, SKETCH_NAME, &SoundProfile::new())?);
+    }
+    open.set_aside = Some(open.name.clone());
+    match kept {
+        Some(sketch) => open_read_song(open, composer, engine, SKETCH_NAME, now, sketch),
+        None => open_empty(open, composer, engine, &folders, SKETCH_NAME),
+    }
+}
+
+// Whether the Sketches folder holds the sketch.
+fn sketch_is_kept(folders: &Folders) -> bool {
+    for kept in songs::list(&folders.sketches) {
+        if kept.name == SKETCH_NAME {
+            return true;
+        }
+    }
+    false
+}
+
+// Saves the sketch and opens the song set aside for it again at `now`. If
+// that song is gone, a new song opens. Does nothing while no sketch is open.
+pub fn close_sketch(open: &mut OpenSong, composer: &mut Composer, engine: &mut Engine, now: Instant) -> Result<(), String> {
+    let Some(song_name) = open.set_aside.clone() else {
+        return Ok(());
+    };
+    let folders = open.folders()?;
+    save_now(open, composer, engine)?;
+    open.set_aside = None;
+    match songs::read(&folders.songs, &song_name, &SoundProfile::new()) {
+        Ok(song) => open_read_song(open, composer, engine, &song_name, now, song),
+        Err(_) => make_and_open_new_song(open, composer, engine, &folders),
+    }
+}
+
+// Turns the sketch into a new song in Songs, open now just as the sketch
+// was, and empties the Sketches folder for the next sketch. Returns the new
+// song's name. Fails, changing nothing, while no sketch is open.
+pub fn sketch_to_song(open: &mut OpenSong, composer: &Composer, engine: &mut Engine) -> Result<String, String> {
+    if !open.in_sketch() {
+        return Err(String::from("no sketch is open"));
+    }
+    let song = song_now(composer, engine);
+    if is_empty_sketch(&song) {
+        return Err(String::from("the sketch is empty: pick a scale or add a part first"));
+    }
+    let folders = open.folders()?;
+    let text = text_of(&song);
+    let name = songs::new_name(&folders.songs);
+    songs::save_text(&folders.songs, &name, &text)?;
+    songs::remove(&folders.sketches, SKETCH_NAME)?;
+    open.set_aside = None;
+    open.name = name.clone();
+    open.saved_text = text;
+    open.changed = None;
+    let _ = songs::remember_last_song(&folders.settings, &name);
+    Ok(name)
+}
+
+// Whether `song` holds nothing to make a song of: no key or scale, no
+// chords, no parts and no notes in the loop. Its sounds and mix alone don't
+// count.
+pub fn is_empty_sketch(song: &Song) -> bool {
+    if song.key.is_some() || song.scale.is_some() {
+        return false;
+    }
+    if !song.chords.is_empty() || !song.sections.is_empty() {
+        return false;
+    }
+    if let Some(looped) = &song.looped {
+        for layer in &looped.layers {
+            if !layer.notes.is_empty() {
+                return false;
+            }
+        }
+    }
+    true
 }
 
 // Opens the song open last, or if it is gone or can't be read, makes a new
@@ -514,6 +663,7 @@ pub fn open_song(
     let mut open = open.lock().unwrap();
     let mut composer = composer.lock().unwrap();
     let mut engine = engine.lock().unwrap();
+    open.refuse_in_sketch()?;
     let folders = open.folders()?;
     save_now(&mut open, &composer, &mut engine)?;
     let song = songs::read(&folders.songs, &name, &SoundProfile::new())?;
@@ -534,6 +684,7 @@ pub fn make_new_song(
     let mut open = open.lock().unwrap();
     let mut composer = composer.lock().unwrap();
     let mut engine = engine.lock().unwrap();
+    open.refuse_in_sketch()?;
     engine.start_audio()?;
     new_song(&mut open, &mut composer, &mut engine)?;
     takes.lock().unwrap().song_left(open.name());
@@ -552,6 +703,7 @@ pub fn rename_song(
     let mut open = open.lock().unwrap();
     let composer = composer.lock().unwrap();
     let mut engine = engine.lock().unwrap();
+    open.refuse_in_sketch()?;
     let was = String::from(open.name());
     rename_open_song(&mut open, &composer, &mut engine, &name)?;
     takes.lock().unwrap().song_renamed(&was, open.name());
@@ -597,6 +749,7 @@ mod tests {
             sounds: test_folder(&format!("{label}-sounds")),
             settings: test_folder(&format!("{label}-settings")),
             renders: test_folder(&format!("{label}-renders")),
+            sketches: test_folder(&format!("{label}-sketches")),
         }
     }
 
@@ -650,6 +803,7 @@ mod tests {
         kit.name = Some(String::from("Track 2"));
         kit.drums = Some(crate::drums::Drums::new());
         let verse = SongSection {
+            words: String::new(),
             keys: None,
             name: String::from("Verse"),
             bars: 2,
@@ -849,6 +1003,201 @@ mod tests {
         assert_eq!(open.name(), "Untitled 1");
         assert_eq!(composer.key(), Some(a_minor()));
         assert_eq!(last_song_of(&open), Some(String::from("Untitled 1")));
+    }
+
+    // The sketch as its file in the Sketches folder holds it now.
+    fn sketch_file_of(open: &OpenSong) -> Option<Song> {
+        let folders = open.folders().unwrap();
+        songs::read(&folders.sketches, SKETCH_NAME, &SoundProfile::new()).ok()
+    }
+
+    // Night drive open, as Jello would have it before Sketch opens.
+    fn night_drive_open(label: &str) -> (OpenSong, Composer, Engine) {
+        let (mut open, mut composer, mut engine) = starting(label);
+        put(&open, "Night drive", &night_drive());
+        open_song_named(&mut open, &mut composer, &mut engine, "Night drive", Instant::now()).unwrap();
+        (open, composer, engine)
+    }
+
+    #[test]
+    fn opening_sketch_sets_the_song_aside_and_opens_an_empty_sketch() {
+        let (mut open, mut composer, mut engine) = night_drive_open("sketch-opens");
+        composer.pick_key(Key { tonic: 0, mode: Mode::Major });
+
+        open_sketch(&mut open, &mut composer, &mut engine, Instant::now()).unwrap();
+        assert!(open.in_sketch());
+        assert_eq!(open.name(), SKETCH_NAME);
+        // The song's change was saved before it was set aside.
+        assert_eq!(file_of(&open, "Night drive").key, Some(Key { tonic: 0, mode: Mode::Major }));
+        // The sketch starts empty, and its file is written at once.
+        assert_eq!(composer.key(), None);
+        assert!(song_now(&composer, &mut engine).looped.is_none());
+        assert!(sketch_file_of(&open).is_some());
+        // Jello still opens on the song next time.
+        assert_eq!(last_song_of(&open), Some(String::from("Night drive")));
+        // The sketch never shows in Songs.
+        assert_eq!(songs::list(&open.folders().unwrap().songs).len(), 1);
+    }
+
+    #[test]
+    fn the_sketch_saves_to_sketches_and_leaving_it_brings_the_song_back() {
+        let (mut open, mut composer, mut engine) = night_drive_open("sketch-leaves");
+        let song_before = song_now(&composer, &mut engine);
+        let now = Instant::now();
+        open_sketch(&mut open, &mut composer, &mut engine, now).unwrap();
+        composer.pick_key(a_minor());
+        save_if_settled(&mut open, &composer, &mut engine, now);
+        save_if_settled(&mut open, &composer, &mut engine, now + SAVE_AFTER);
+        assert_eq!(sketch_file_of(&open).unwrap().key, Some(a_minor()));
+
+        close_sketch(&mut open, &mut composer, &mut engine, now).unwrap();
+        assert!(!open.in_sketch());
+        assert_eq!(open.name(), "Night drive");
+        assert_eq!(song_now(&composer, &mut engine), song_before);
+        assert_eq!(file_of(&open, "Night drive"), song_before);
+        // The song never heard of the sketch's change.
+        assert_eq!(last_song_of(&open), Some(String::from("Night drive")));
+    }
+
+    #[test]
+    fn the_sketch_is_kept_until_sketch_opens_again() {
+        let (mut open, mut composer, mut engine) = night_drive_open("sketch-kept");
+        let now = Instant::now();
+        open_sketch(&mut open, &mut composer, &mut engine, now).unwrap();
+        composer.pick_key(a_minor());
+        close_sketch(&mut open, &mut composer, &mut engine, now).unwrap();
+        assert_eq!(composer.key(), Some(a_minor()));
+
+        open_sketch(&mut open, &mut composer, &mut engine, now).unwrap();
+        assert_eq!(composer.key(), Some(a_minor()));
+    }
+
+    #[test]
+    fn opening_sketch_twice_or_closing_it_while_shut_changes_nothing() {
+        let (mut open, mut composer, mut engine) = night_drive_open("sketch-twice");
+        let now = Instant::now();
+        close_sketch(&mut open, &mut composer, &mut engine, now).unwrap();
+        assert_eq!(open.name(), "Night drive");
+
+        open_sketch(&mut open, &mut composer, &mut engine, now).unwrap();
+        composer.pick_key(a_minor());
+        open_sketch(&mut open, &mut composer, &mut engine, now).unwrap();
+        assert_eq!(composer.key(), Some(a_minor()));
+        close_sketch(&mut open, &mut composer, &mut engine, now).unwrap();
+        assert_eq!(open.name(), "Night drive");
+    }
+
+    #[test]
+    fn a_sketch_that_can_t_be_read_leaves_the_song_open() {
+        let (mut open, mut composer, mut engine) = night_drive_open("sketch-broken");
+        let folders = open.folders().unwrap();
+        songs::save_text(&folders.sketches, SKETCH_NAME, "tempo = [oops").unwrap();
+
+        assert!(open_sketch(&mut open, &mut composer, &mut engine, Instant::now()).is_err());
+        assert!(!open.in_sketch());
+        assert_eq!(open.name(), "Night drive");
+        assert_eq!(song_now(&composer, &mut engine), night_drive());
+    }
+
+    #[test]
+    fn a_song_gone_while_sketching_leaves_a_new_song_open() {
+        let (mut open, mut composer, mut engine) = night_drive_open("sketch-song-gone");
+        let now = Instant::now();
+        open_sketch(&mut open, &mut composer, &mut engine, now).unwrap();
+        composer.pick_key(a_minor());
+        songs::remove(&open.folders().unwrap().songs, "Night drive").unwrap();
+
+        close_sketch(&mut open, &mut composer, &mut engine, now).unwrap();
+        assert!(!open.in_sketch());
+        assert_eq!(open.name(), "Untitled 1");
+        assert_eq!(composer.key(), None);
+        assert_eq!(last_song_of(&open), Some(String::from("Untitled 1")));
+        // The sketch was saved, not turned into the new song.
+        assert_eq!(sketch_file_of(&open).unwrap().key, Some(a_minor()));
+    }
+
+    #[test]
+    fn a_sketch_is_empty_until_it_has_a_scale_chords_parts_or_notes() {
+        let mut song = song_of("", &SoundProfile::new()).unwrap();
+        assert!(is_empty_sketch(&song));
+        song.tracks.push(SongTrack::new(&SoundProfile::new()));
+        assert!(is_empty_sketch(&song));
+
+        let full = night_drive();
+        let mut with_key = song.clone();
+        with_key.key = full.key;
+        assert!(!is_empty_sketch(&with_key));
+        let mut with_scale = song.clone();
+        with_scale.scale = full.scale;
+        assert!(!is_empty_sketch(&with_scale));
+        let mut with_chords = song.clone();
+        with_chords.chords = full.chords.clone();
+        assert!(!is_empty_sketch(&with_chords));
+        let mut with_parts = song.clone();
+        with_parts.sections = full.sections.clone();
+        assert!(!is_empty_sketch(&with_parts));
+
+        let mut looped = full.looped.clone().unwrap();
+        let mut with_notes = song.clone();
+        with_notes.looped = Some(looped.clone());
+        assert!(!is_empty_sketch(&with_notes));
+        for layer in &mut looped.layers {
+            layer.notes.clear();
+        }
+        let mut with_silent_loop = song.clone();
+        with_silent_loop.looped = Some(looped);
+        assert!(is_empty_sketch(&with_silent_loop));
+    }
+
+    #[test]
+    fn a_sketch_becomes_a_new_song_and_the_next_sketch_starts_empty() {
+        let (mut open, mut composer, mut engine) = night_drive_open("sketch-to-song");
+        let now = Instant::now();
+        assert!(sketch_to_song(&mut open, &composer, &mut engine).is_err());
+
+        open_sketch(&mut open, &mut composer, &mut engine, now).unwrap();
+        // An empty sketch makes no song.
+        assert!(sketch_to_song(&mut open, &composer, &mut engine).is_err());
+        assert!(open.in_sketch());
+        composer.pick_key(a_minor());
+        let name = sketch_to_song(&mut open, &composer, &mut engine).unwrap();
+        assert_eq!(name, "Untitled 1");
+        assert!(!open.in_sketch());
+        assert_eq!(open.name(), "Untitled 1");
+        assert_eq!(file_of(&open, "Untitled 1").key, Some(a_minor()));
+        assert_eq!(last_song_of(&open), Some(String::from("Untitled 1")));
+        assert!(sketch_file_of(&open).is_none());
+        // The song set aside is left as it was.
+        assert_eq!(file_of(&open, "Night drive"), night_drive());
+
+        open_sketch(&mut open, &mut composer, &mut engine, now).unwrap();
+        assert_eq!(composer.key(), None);
+        close_sketch(&mut open, &mut composer, &mut engine, now).unwrap();
+        assert_eq!(open.name(), "Untitled 1");
+    }
+
+    #[test]
+    fn songs_open_and_change_name_only_outside_sketch() {
+        let (mut open, mut composer, mut engine) = night_drive_open("sketch-refuses");
+        assert!(open.refuse_in_sketch().is_ok());
+        open_sketch(&mut open, &mut composer, &mut engine, Instant::now()).unwrap();
+        assert!(open.refuse_in_sketch().is_err());
+    }
+
+    #[test]
+    fn putting_back_while_sketching_puts_back_the_sketch() {
+        let (mut open, mut composer, mut engine) = night_drive_open("sketch-put-back");
+        let now = Instant::now();
+        open_sketch(&mut open, &mut composer, &mut engine, now).unwrap();
+        let mut earlier = song_now(&composer, &mut engine);
+        earlier.key = Some(a_minor());
+
+        put_back_song(&mut open, &mut composer, &mut engine, SKETCH_NAME, &text_of(&earlier), now).unwrap();
+        assert!(open.in_sketch());
+        assert_eq!(composer.key(), Some(a_minor()));
+        assert_eq!(sketch_file_of(&open).unwrap().key, Some(a_minor()));
+        assert_eq!(file_of(&open, "Night drive"), night_drive());
+        assert_eq!(songs::list(&open.folders().unwrap().songs).len(), 1);
     }
 
     #[test]

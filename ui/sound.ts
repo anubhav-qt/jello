@@ -1,3 +1,5 @@
+import type { IconName } from "./icons";
+
 // What Rust says about the sound after each key press (`SoundView` in
 // src-tauri/src/commands.rs).
 export interface SoundView {
@@ -82,19 +84,60 @@ export interface PadView {
   // Hitting a pad stops the others in its group, like the closed hat
   // stopping the open hat. 0 is no group.
   group: number;
+  // How hard it is hit, from TOUCH_SOFTEST to TOUCH_HARDEST: which of its
+  // recordings plays, in a kit recorded soft and hard.
+  touch: number;
 }
 
 // How many pads a kit has, how far each can be tuned either way, and the
 // highest group (`DRUM_` in src-tauri/src/drums.rs).
+// The song's tempo, in beats a minute (`set_tempo` in
+// src-tauri/src/commands.rs).
+export const TEMPO_SLOWEST = 40;
+export const TEMPO_FASTEST = 240;
+
 export const DRUM_PAD_COUNT = 16;
 export const DRUM_MOST_HALF_STEPS = 12;
 export const DRUM_MOST_GROUP = 4;
 
-// The instruments in Music/Jello/Instruments and the starters Jello can
-// fetch (`InstrumentsView` in src-tauri/src/commands.rs).
-export interface InstrumentsView {
-  // The folder, or null if it can't be found.
-  folder: string | null;
+// How a sound feels, the groups the pickers show (`Feel` in
+// src-tauri/src/feels.rs).
+export type Feel =
+  | "deep"
+  | "warm"
+  | "dreamy"
+  | "breathy"
+  | "bold"
+  | "bright"
+  | "plucky"
+  | "sparkly"
+  | "punchy"
+  | "yours";
+
+// One sound to pick (`SoundPick` in src-tauri/src/sound_picks.rs).
+export type PickKind = "preset" | "kit" | "instrument" | "starter";
+export interface SoundPick {
+  name: string;
+  kind: PickKind;
+  // False for a file that is not a sound file: its tile is dimmed.
+  readable: boolean;
+  // Whether new songs start with it.
+  starting: boolean;
+  // Only for a starter not downloaded yet.
+  starter: StarterView | null;
+}
+
+// The sounds that feel alike, as the Instruments page shows them.
+export interface FeelGroup {
+  feel: Feel;
+  sounds: SoundPick[];
+}
+
+// The instruments that feel alike, as the kit and oscillator pickers show
+// them (`InstrumentGroup` in src-tauri/src/sound_picks.rs): the ones in
+// Music/Jello/Instruments, then the starters Jello can fetch.
+export interface InstrumentGroup {
+  feel: Feel;
   names: string[];
   starters: StarterView[];
 }
@@ -103,36 +146,35 @@ export interface InstrumentsView {
 export interface StarterView {
   name: string;
   megabytes: number;
-  // Whether it plays drums, for the Drums page, or notes.
+  // Whether it plays drums, or notes.
   drums: boolean;
   license: string;
   credit: string;
   // True once it is in the folder.
   fetched: boolean;
   downloading: boolean;
+  // True while it waits for another one to finish downloading.
+  waiting: boolean;
 }
 
 // How far a starter's download has got, as Rust tells it
-// ("starter-download" in src-tauri/src/starters.rs).
+// ("starter-download" in src-tauri/src/starters.rs), and how it went
+// ("starter-done"), with why it failed or null.
 export interface StarterProgress {
   name: string;
   received: number;
   total: number;
 }
 
-// One preset in Music/Jello/Sounds (`PresetView` in
-// src-tauri/src/presets.rs).
-export interface PresetView {
+export interface StarterDone {
   name: string;
-  // False for a file that is not a sound file: its tile is dimmed.
-  readable: boolean;
-  // Whether new songs start with it.
-  starting: boolean;
+  problem: string | null;
 }
 
 // One oscillator (`OscillatorView` in src-tauri/src/commands.rs).
 export interface OscillatorView {
-  // "sine", "triangle", "square", "saw", "noise" or "sample".
+  // "sine", "triangle", "square", "saw", "noise", "sample", "string" or
+  // "flute".
   kind: string;
   // In percent: at 0 it is silent.
   level: number;
@@ -152,6 +194,8 @@ export interface OscillatorView {
   instrument: InstrumentView;
   // How a string kind sounds (docs/design.md#guitar).
   string: StringSound;
+  // How a flute kind sounds (docs/design.md#flute).
+  flute: FluteSound;
 }
 
 // How a plucked string sounds (`StringSound` in src-tauri/src/engine.rs).
@@ -169,6 +213,19 @@ export const STRING_LONGEST_DECAY_MS = 30000;
 export const STRING_NEAREST = 2;
 export const STRING_FURTHEST = 50;
 
+// How a blown flute sounds (`FluteSound` in src-tauri/src/engine.rs), each in
+// percent but its vibrato's speed, in tenths of a Hz.
+export interface FluteSound {
+  breath: number;
+  tone: number;
+  chiff: number;
+  vibrato: number;
+  vibrato_tenths_hz: number;
+}
+
+export const FLUTE_SLOWEST_VIBRATO_TENTHS = 30;
+export const FLUTE_FASTEST_VIBRATO_TENTHS = 80;
+
 // An oscillator as the sound panel sends it (`set_oscillator` in
 // src-tauri/src/commands.rs).
 export interface Oscillator {
@@ -180,6 +237,7 @@ export interface Oscillator {
   width: number;
   touch: number;
   string: StringSound;
+  flute: FluteSound;
 }
 
 // The softest and hardest touches (`TOUCH_` in src-tauri/src/engine.rs).
@@ -412,10 +470,11 @@ export interface SoundSender {
   // `index` counts from 0.
   setLfo(index: number, lfo: LfoView): void;
   setConnection(index: number, connection: ConnectionView): void;
-  // The presets, as Rust lists them now (docs/adr/0037-presets.md).
-  listPresets(): Promise<PresetView[]>;
-  // Copies preset `name` into the song.
-  loadPreset(name: string): void;
+  // Every sound to pick, by feel, as Rust lists them now, or null if it
+  // couldn't (docs/design.md#instruments-page).
+  listPicks(): Promise<FeelGroup[] | null>;
+  // Plays sound `name` on the picked track, or on one of its own.
+  pickSound(name: string, kind: PickKind): void;
   // Saves the song's sound as preset `name`. Done once it is saved, or
   // once saving failed and the top bar says why.
   savePreset(name: string): Promise<void>;
@@ -433,12 +492,13 @@ export interface SoundSender {
   addDrumsTrack(name: string): void;
   // Sets pad `pad`, from 0, from the next hit on.
   setDrumPad(pad: number, settings: PadView): void;
-  // The instruments, as Rust lists them now.
-  listInstruments(): Promise<InstrumentsView | null>;
+  // The instruments, as Rust lists them now, for the Drums page or an
+  // oscillator, or null if it couldn't.
+  listInstruments(drums: boolean): Promise<InstrumentGroup[] | null>;
   openInstrumentsFolder(): void;
-  // Fetches starter `name` into the folder. Done once it is kept, or once
-  // it failed and the top bar says why.
-  downloadStarter(name: string): Promise<void>;
+  // Fetches starter `name` into the folder, after the ones asked for before
+  // it. The top bar says how it went.
+  downloadStarter(name: string): void;
   // The track row's changes, each track counted from 1
   // (docs/design.md#tracks-and-sections). Picking one past the last makes it.
   pickTrack(track: number): void;
@@ -571,29 +631,36 @@ export function barNow(beats: number): number {
   return Math.floor(beats / BEATS_PER_BAR) + 1;
 }
 
-// What right Shift says.
-export function looperWords(view: SoundView, beats: number): string {
+// What right Shift shows (ui/LooperFace.svelte): an icon for what the looper
+// is doing, a number that goes with it or null, and what pressing it does.
+export function looperFace(
+  view: SoundView,
+  beats: number,
+): { icon: IconName; number: number | null; tip: string } {
   const looper = view.looper;
   if (looper.state === "counting in") {
-    return `count ${litBeat(looper, beats)}`;
+    return { icon: "record", number: litBeat(looper, beats), tip: "Cancel" };
   }
   if (looper.state === "recording") {
-    return `rec ${barNow(beats)}`;
+    return { icon: "record", number: barNow(beats), tip: "Close loop" };
   }
   if (looper.state === "looping") {
-    if (looper.number === 1) {
-      return "1 bar";
-    }
-    return `${looper.number} bars`;
+    return { icon: "loop", number: looper.number, tip: "Record layer" };
   }
   // The layer being recorded is always the last.
   if (looper.state === "layering") {
-    return `layer ${looper.layers.length}`;
+    return { icon: "record", number: looper.layers.length, tip: "Finish layer" };
   }
   if (looper.state === "paused") {
-    return "paused";
+    return { icon: "pause", number: null, tip: "Record layer" };
   }
-  return "looper";
+  return { icon: "record", number: null, tip: "Record loop" };
+}
+
+// Whether the loop has a finished layer playing, so it can be saved as a
+// section (Sections::save in src-tauri/src/sections.rs).
+export function canSaveLoop(looper: LooperView): boolean {
+  return looper.layers.some((layer) => layer.playing && !layer.recording);
 }
 
 // How full right Shift's bar is, from 0 to 1. While the first loop is
@@ -606,13 +673,4 @@ export function looperFill(looper: LooperView, beats: number): number {
     return beats / loopBeats(looper);
   }
   return 0;
-}
-
-// What Esc says: "clear" while the looper has something to clear, and
-// nothing otherwise.
-export function clearLabel(view: SoundView): string {
-  if (view.looper.state === "idle") {
-    return "";
-  }
-  return "clear";
 }

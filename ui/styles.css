@@ -89,13 +89,6 @@ select {
 }
 
 /* How the top bar's parts are laid out. stage.css styles them. */
-.topbar-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.crumbs,
 .actions,
 .tabs,
 .tab,

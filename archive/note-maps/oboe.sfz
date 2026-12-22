@@ -1,0 +1,46 @@
+// name Oboe
+// family winds
+// role leads
+// license CC0 1.0
+// credit Versilian Studios, VSCO 2 Community Edition, Sam Gossner
+// from https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/
+// release 120
+// fetch 1962784 Woodwinds/Oboe/Vib/Oboe_Vib_A#2_v1_Main.wav
+// fetch 1612072 Woodwinds/Oboe/Vib/Oboe_Vib_A#2_v3_Main.wav
+// fetch 1190800 Woodwinds/Oboe/Vib/Oboe_Vib_A#3_v1_Main.wav
+// fetch 1276400 Woodwinds/Oboe/Vib/Oboe_Vib_A#3_v3_Main.wav
+// fetch 1238560 Woodwinds/Oboe/Vib/Oboe_Vib_A#4_v1_Main.wav
+// fetch 1220064 Woodwinds/Oboe/Vib/Oboe_Vib_A#4_v3_Main.wav
+// fetch 1717568 Woodwinds/Oboe/Vib/Oboe_Vib_D3_v1_Main.wav
+// fetch 1219492 Woodwinds/Oboe/Vib/Oboe_Vib_D3_v3_Main.wav
+// fetch 1215096 Woodwinds/Oboe/Vib/Oboe_Vib_D4_v1_Main.wav
+// fetch 1279084 Woodwinds/Oboe/Vib/Oboe_Vib_D4_v3_Main.wav
+// fetch 1183256 Woodwinds/Oboe/Vib/Oboe_Vib_D5_v1_Main.wav
+// fetch 1343704 Woodwinds/Oboe/Vib/Oboe_Vib_D5_v3_Main.wav
+// fetch 1141364 Woodwinds/Oboe/Vib/Oboe_Vib_F3_v1_Main.wav
+// fetch 1167324 Woodwinds/Oboe/Vib/Oboe_Vib_F3_v3_Main.wav
+// fetch 1465564 Woodwinds/Oboe/Vib/Oboe_Vib_F4_v1_Main.wav
+// fetch 1290652 Woodwinds/Oboe/Vib/Oboe_Vib_F4_v3_Main.wav
+// fetch 1278544 Woodwinds/Oboe/Vib/Oboe_Vib_F5_v1_Main.wav
+// fetch 1220420 Woodwinds/Oboe/Vib/Oboe_Vib_F5_v3_Main.wav
+
+<control> default_path=samples/
+
+<region> sample=Oboe_Vib_A#2_v1_Main.wav lokey=0 hikey=60 pitch_keycenter=58 tune=-3 lovel=1 hivel=62 volume=1.3 loop_mode=loop_continuous loop_start=172911 loop_end=390248 loop_crossfade=0.250
+<region> sample=Oboe_Vib_A#2_v3_Main.wav lokey=0 hikey=60 pitch_keycenter=58 tune=-7 lovel=63 hivel=127 volume=5.2 loop_mode=loop_continuous loop_start=108021 loop_end=287837 loop_crossfade=0.250
+<region> sample=Oboe_Vib_D3_v1_Main.wav lokey=61 hikey=63 pitch_keycenter=62 tune=1 lovel=1 hivel=62 volume=-1.2 offset=132 loop_mode=loop_continuous loop_start=88590 loop_end=384140 loop_crossfade=0.250
+<region> sample=Oboe_Vib_D3_v3_Main.wav lokey=61 hikey=63 pitch_keycenter=62 tune=-2 lovel=63 hivel=127 volume=2.1 offset=220 loop_mode=loop_continuous loop_start=84954 loop_end=210860 loop_crossfade=0.250
+<region> sample=Oboe_Vib_F3_v1_Main.wav lokey=64 hikey=67 pitch_keycenter=65 tune=2 lovel=1 hivel=62 loop_mode=loop_continuous loop_start=89703 loop_end=194228 loop_crossfade=0.250
+<region> sample=Oboe_Vib_F3_v3_Main.wav lokey=64 hikey=67 pitch_keycenter=65 lovel=63 hivel=127 volume=-2.1 loop_mode=loop_continuous loop_start=51768 loop_end=201260 loop_crossfade=0.250
+<region> sample=Oboe_Vib_A#3_v1_Main.wav lokey=68 hikey=72 pitch_keycenter=70 tune=1 lovel=1 hivel=62 volume=1.9 loop_mode=loop_continuous loop_start=106866 loop_end=196685 loop_crossfade=0.250
+<region> sample=Oboe_Vib_A#3_v3_Main.wav lokey=68 hikey=72 pitch_keycenter=70 lovel=63 hivel=127 volume=-3.7 offset=352 loop_mode=loop_continuous loop_start=49818 loop_end=273377 loop_crossfade=0.250
+<region> sample=Oboe_Vib_D4_v1_Main.wav lokey=73 hikey=75 pitch_keycenter=74 tune=-2 lovel=1 hivel=62 volume=7.3 loop_mode=loop_continuous loop_start=51441 loop_end=233969 loop_crossfade=0.250
+<region> sample=Oboe_Vib_D4_v3_Main.wav lokey=73 hikey=75 pitch_keycenter=74 tune=-1 lovel=63 hivel=127 volume=0.9 offset=220 loop_mode=loop_continuous loop_start=44871 loop_end=229895 loop_crossfade=0.250
+<region> sample=Oboe_Vib_F4_v1_Main.wav lokey=76 hikey=79 pitch_keycenter=77 tune=-3 lovel=1 hivel=62 volume=-6.1 offset=308 loop_mode=loop_continuous loop_start=84495 loop_end=270203 loop_crossfade=0.250
+<region> sample=Oboe_Vib_F4_v3_Main.wav lokey=76 hikey=79 pitch_keycenter=77 tune=-4 lovel=63 hivel=127 volume=-7.5 offset=308 loop_mode=loop_continuous loop_start=88053 loop_end=207938 loop_crossfade=0.250
+<region> sample=Oboe_Vib_A#4_v1_Main.wav lokey=80 hikey=84 pitch_keycenter=82 tune=-2 lovel=1 hivel=62 volume=2.2 loop_mode=loop_continuous loop_start=51405 loop_end=218996 loop_crossfade=0.250
+<region> sample=Oboe_Vib_A#4_v3_Main.wav lokey=80 hikey=84 pitch_keycenter=82 tune=15 lovel=63 hivel=127 volume=6.4 loop_mode=loop_continuous loop_start=98469 loop_end=196685 loop_crossfade=0.250
+<region> sample=Oboe_Vib_D5_v1_Main.wav lokey=85 hikey=87 pitch_keycenter=86 tune=3 lovel=1 hivel=62 loop_mode=loop_continuous loop_start=70029 loop_end=224483 loop_crossfade=0.250
+<region> sample=Oboe_Vib_D5_v3_Main.wav lokey=85 hikey=87 pitch_keycenter=86 tune=5 lovel=63 hivel=127 loop_mode=loop_continuous loop_start=113280 loop_end=226832 loop_crossfade=0.250
+<region> sample=Oboe_Vib_F5_v1_Main.wav lokey=88 hikey=127 pitch_keycenter=89 tune=5 lovel=1 hivel=62 volume=-3.1 offset=132 loop_mode=loop_continuous loop_start=84699 loop_end=220454 loop_crossfade=0.250
+<region> sample=Oboe_Vib_F5_v3_Main.wav lokey=88 hikey=127 pitch_keycenter=89 tune=7 lovel=63 hivel=127 volume=-1.8 offset=528 loop_mode=loop_continuous loop_start=45819 loop_end=218549 loop_crossfade=0.250

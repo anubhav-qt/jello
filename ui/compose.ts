@@ -150,42 +150,78 @@ export function songKeysOf(
   };
 }
 
-// The fit in a few words, for Trying.
+// The fit in a word or three, for a hover label.
 export function fitWords(fit: Fit): string {
   if (fit === "in_key") {
-    return "in the key";
+    return "In key";
   }
   if (fit === "can_work") {
-    return "outside the key, but can work";
+    return "Can work";
   }
-  return "outside the key";
+  return "Outside the key";
+}
+
+const LETTER_PITCHES: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+// A chord's root as a pitch, from 0 (C) to 11 (B), read from its name:
+// "Bbm" is 10.
+export function rootOf(name: string): number {
+  let pitch = LETTER_PITCHES[name[0]] ?? 0;
+  if (name[1] === "#") {
+    pitch += 1;
+  }
+  if (name[1] === "b") {
+    pitch += 11;
+  }
+  return pitch % 12;
+}
+
+// One of the best chords to play next, with every key that plays it.
+export interface NextChord {
+  name: string;
+  rank: number;
+  why: string;
+  // By place, like ["KeyC", "KeyD"].
+  keys: string[];
+}
+
+// The best chords to play next in `guide`, the strongest first. A chord on
+// two keys, as two shapes of it are, is listed once.
+export function nextChordsOf(guide: Record<string, ChordGuide>): NextChord[] {
+  const chords: NextChord[] = [];
+  for (const [key, chord] of Object.entries(guide)) {
+    if (chord.next === null) {
+      continue;
+    }
+    const listed = chords.find((each) => each.name === chord.name);
+    if (listed === undefined) {
+      chords.push({ name: chord.name, rank: chord.next.rank, why: chord.next.why, keys: [key] });
+    } else {
+      listed.keys.push(key);
+    }
+  }
+  chords.sort((first, second) => first.rank - second.rank);
+  return chords;
+}
+
+// Why a chord or a note fits, short enough for a hover label: the first
+// sentence, without its full stop.
+export function shortWhy(why: string): string {
+  const end = why.indexOf(". ");
+  let first = why;
+  if (end !== -1) {
+    first = why.slice(0, end);
+  }
+  if (first.endsWith(".")) {
+    first = first.slice(0, -1);
+  }
+  return first;
 }
 
 // A length in seconds, like "1.4 s".
 export function secondsWords(ms: number): string {
   const seconds = ms / 1000;
   return `${seconds.toFixed(1)} s`;
-}
-
-// The song so far, like "4 chords, 9.2 s".
-export function songWords(chordCount: number, ms: number): string {
-  if (chordCount === 0) {
-    return "No chords yet";
-  }
-  let chords = `${chordCount} chords`;
-  if (chordCount === 1) {
-    chords = "1 chord";
-  }
-  return `${chords}, ${secondsWords(ms)}`;
-}
-
-// A key's name in the picker, like "Db" for Db major and "C#m" for C# minor.
-export function pickerName(choice: KeyChoice): string {
-  const tonic = choice.name.split(" ")[0];
-  if (choice.mode === "minor") {
-    return `${tonic}m`;
-  }
-  return tonic;
 }
 
 // What the sections lane and a section's details show
@@ -215,6 +251,8 @@ export interface SectionView {
   // The layers it plays, as [track, layer].
   layers: [number, number][];
   automation: AutomationView[];
+  // What it is about, or "": a Sketch part's words.
+  words: string;
 }
 
 // A value a section moves from `from` to `to` across it.
@@ -266,10 +304,36 @@ export type SectionEdit =
   | { action: "use_again"; place: number }
   | { action: "remove_use"; place: number }
   | { action: "play" }
-  | { action: "stop" };
+  | { action: "stop" }
+  | { action: "add"; name: string; bars: number; words: string }
+  | { action: "words"; section: number; words: string }
+  | { action: "remove"; section: number };
 
-// What a section's block says under its name: its bars, and its tempo and
-// key shift when they differ from the song's.
+// The values a section can move from the page, with where each starts out
+// moving from and to. The agent can move any other
+// (src-tauri/src/automation.rs).
+export const TRACK_MOVES = [
+  { value: "volume", name: "Volume", from: 0, to: 100 },
+  { value: "pan", name: "Pan", from: -100, to: 100 },
+  { value: "filter cutoff_hz", name: "Cutoff", from: 200, to: 8000 },
+  { value: "filter resonance", name: "Resonance", from: 0, to: 60 },
+  { value: "loudness attack_ms", name: "Attack", from: 1, to: 500 },
+  { value: "loudness release_ms", name: "Release", from: 100, to: 2000 },
+];
+
+// What a moved value is called: "filter cutoff_hz" is "Cutoff", and one not
+// in the list loses its unit, so "oscillator 2 level" is "Oscillator 2 level".
+export function moveName(value: string): string {
+  const known = TRACK_MOVES.find((each) => each.value === value);
+  if (known !== undefined) {
+    return known.name;
+  }
+  const words = value.replace(/_(hz|ms|db)$/, "").replace(/_/g, " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+// What a section's block says on hover: its bars, and its tempo and key shift
+// when they differ from the song's.
 export function sectionWords(section: SectionView, songTempo: number): string {
   const words = [barsWords(section.bars)];
   if (section.tempo !== songTempo) {

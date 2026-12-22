@@ -1,0 +1,67 @@
+// name French Horn
+// role leads
+// license CC0 1.0
+// credit Versilian Studios, VSCO 2 Community Edition, Sam Gossner
+// from https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/
+// release 180
+// fetch 2417592 Brass/F Horn/sus/MOHorn_sus_A#1_v1_1.wav
+// fetch 2740036 Brass/F Horn/sus/MOHorn_sus_A#1_v2_1.wav
+// fetch 1829064 Brass/F Horn/sus/MOHorn_sus_A#1_v3_1.wav
+// fetch 947196 Brass/F Horn/sus/MOHorn_sus_A0_v1_1.wav
+// fetch 2672192 Brass/F Horn/sus/MOHorn_sus_A2_v1_1.wav
+// fetch 2542000 Brass/F Horn/sus/MOHorn_sus_A2_v2_1.wav
+// fetch 1305440 Brass/F Horn/sus/MOHorn_sus_A2_v3_1.wav
+// fetch 1093856 Brass/F Horn/sus/MOHorn_sus_C1_v1_1.wav
+// fetch 807756 Brass/F Horn/sus/MOHorn_sus_C1_v2_1.wav
+// fetch 704216 Brass/F Horn/sus/MOHorn_sus_C1_v3_1.wav
+// fetch 2519448 Brass/F Horn/sus/MOHorn_sus_C3_v1_1.wav
+// fetch 2240888 Brass/F Horn/sus/MOHorn_sus_C3_v2_1.wav
+// fetch 2114316 Brass/F Horn/sus/MOHorn_sus_C3_v3_1.wav
+// fetch 1761688 Brass/F Horn/sus/MOHorn_sus_C3_v4_1.wav
+// fetch 1425196 Brass/F Horn/sus/MOHorn_sus_D#1_v1_1.wav
+// fetch 970468 Brass/F Horn/sus/MOHorn_sus_D#1_v2_1.wav
+// fetch 927292 Brass/F Horn/sus/MOHorn_sus_D#1_v3_1.wav
+// fetch 2500360 Brass/F Horn/sus/MOHorn_sus_D2_v1_1.wav
+// fetch 2583372 Brass/F Horn/sus/MOHorn_sus_D2_v2_1.wav
+// fetch 1746204 Brass/F Horn/sus/MOHorn_sus_D2_v3_1.wav
+// fetch 1166236 Brass/F Horn/sus/MOHorn_sus_D2_v4_1.wav
+// fetch 1445100 Brass/F Horn/sus/MOHorn_sus_D4_v1_1.wav
+// fetch 2163124 Brass/F Horn/sus/MOHorn_sus_F2_v1_1.wav
+// fetch 2558276 Brass/F Horn/sus/MOHorn_sus_F2_v2_1.wav
+// fetch 1692688 Brass/F Horn/sus/MOHorn_sus_F2_v3_1.wav
+// fetch 1477536 Brass/F Horn/sus/MOHorn_sus_F4_v1_1.wav
+// fetch 2038728 Brass/F Horn/sus/MOHorn_sus_G1_v1_1.wav
+// fetch 1300556 Brass/F Horn/sus/MOHorn_sus_G1_v2_1.wav
+// fetch 941656 Brass/F Horn/sus/MOHorn_sus_G1_v3_1.wav
+
+<control> default_path=samples/
+
+<region> sample=MOHorn_sus_A0_v1_1.wav lokey=0 hikey=34 pitch_keycenter=33 tune=4 volume=3.8 offset=176 loop_mode=loop_continuous loop_start=75240 loop_end=164963 loop_crossfade=0.250
+<region> sample=MOHorn_sus_C1_v1_1.wav lokey=35 hikey=37 pitch_keycenter=36 lovel=1 hivel=41 volume=-0.5 loop_mode=loop_continuous loop_start=66790 loop_end=171281 loop_crossfade=0.250
+<region> sample=MOHorn_sus_C1_v2_1.wav lokey=35 hikey=37 pitch_keycenter=36 tune=-3 lovel=42 hivel=83 volume=2.0 loop_mode=loop_continuous loop_start=72618 loop_end=128417 loop_crossfade=0.250
+<region> sample=MOHorn_sus_C1_v3_1.wav lokey=35 hikey=37 pitch_keycenter=36 tune=6 lovel=84 hivel=127 volume=4.8 offset=132 loop_mode=loop_continuous loop_start=38076 loop_end=137723 loop_crossfade=0.250
+<region> sample=MOHorn_sus_D#1_v1_1.wav lokey=38 hikey=41 pitch_keycenter=39 tune=2 lovel=1 hivel=41 volume=-0.8 loop_mode=loop_continuous loop_start=113317 loop_end=260531 loop_crossfade=0.250
+<region> sample=MOHorn_sus_D#1_v2_1.wav lokey=38 hikey=41 pitch_keycenter=39 tune=6 lovel=42 hivel=83 loop_mode=loop_continuous loop_start=69411 loop_end=180446 loop_crossfade=0.250
+<region> sample=MOHorn_sus_D#1_v3_1.wav lokey=38 hikey=41 pitch_keycenter=39 tune=2 lovel=84 hivel=127 volume=0.4 offset=440 loop_mode=loop_continuous loop_start=64603 loop_end=149018 loop_crossfade=0.250
+<region> sample=MOHorn_sus_G1_v1_1.wav lokey=42 hikey=44 pitch_keycenter=43 tune=-1 lovel=1 hivel=41 volume=8.6 loop_mode=loop_continuous loop_start=91107 loop_end=363920 loop_crossfade=0.250
+<region> sample=MOHorn_sus_G1_v2_1.wav lokey=42 hikey=44 pitch_keycenter=43 tune=-6 lovel=42 hivel=83 volume=4.3 offset=264 loop_mode=loop_continuous loop_start=94413 loop_end=259760 loop_crossfade=0.250
+<region> sample=MOHorn_sus_G1_v3_1.wav lokey=42 hikey=44 pitch_keycenter=43 tune=8 lovel=84 hivel=127 volume=5.1 offset=396 loop_mode=loop_continuous loop_start=69092 loop_end=179246 loop_crossfade=0.250
+<region> sample=MOHorn_sus_A#1_v1_1.wav lokey=45 hikey=48 pitch_keycenter=46 tune=-3 lovel=1 hivel=41 volume=15.1 loop_mode=loop_continuous loop_start=156929 loop_end=403073 loop_crossfade=0.250
+<region> sample=MOHorn_sus_A#1_v2_1.wav lokey=45 hikey=48 pitch_keycenter=46 tune=1 lovel=42 hivel=83 volume=13.4 loop_mode=loop_continuous loop_start=208549 loop_end=472925 loop_crossfade=0.250
+<region> sample=MOHorn_sus_A#1_v3_1.wav lokey=45 hikey=48 pitch_keycenter=46 tune=1 lovel=84 hivel=127 volume=10.5 offset=2816 loop_mode=loop_continuous loop_start=159012 loop_end=312218 loop_crossfade=0.250
+<region> sample=MOHorn_sus_D2_v1_1.wav lokey=49 hikey=51 pitch_keycenter=50 tune=-1 lovel=1 hivel=30 volume=4.8 offset=1232 loop_mode=loop_continuous loop_start=100674 loop_end=405890 loop_crossfade=0.250
+<region> sample=MOHorn_sus_D2_v2_1.wav lokey=49 hikey=51 pitch_keycenter=50 tune=8 lovel=31 hivel=62 volume=4.9 offset=176 loop_mode=loop_continuous loop_start=86214 loop_end=447365 loop_crossfade=0.250
+<region> sample=MOHorn_sus_D2_v3_1.wav lokey=49 hikey=51 pitch_keycenter=50 tune=2 lovel=63 hivel=94 volume=-1.3 loop_mode=loop_continuous loop_start=81066 loop_end=310115 loop_crossfade=0.250
+<region> sample=MOHorn_sus_D2_v4_1.wav lokey=49 hikey=51 pitch_keycenter=50 tune=-6 lovel=95 hivel=127 volume=-1.0 offset=308 loop_mode=loop_continuous loop_start=92720 loop_end=183722 loop_crossfade=0.250
+<region> sample=MOHorn_sus_F2_v1_1.wav lokey=52 hikey=55 pitch_keycenter=53 tune=4 lovel=1 hivel=41 volume=7.9 loop_mode=loop_continuous loop_start=111090 loop_end=361793 loop_crossfade=0.250
+<region> sample=MOHorn_sus_F2_v2_1.wav lokey=52 hikey=55 pitch_keycenter=53 tune=6 lovel=42 hivel=83 volume=9.4 offset=264 loop_mode=loop_continuous loop_start=112089 loop_end=563477 loop_crossfade=0.250
+<region> sample=MOHorn_sus_F2_v3_1.wav lokey=52 hikey=55 pitch_keycenter=53 tune=7 lovel=84 hivel=127 volume=2.5 offset=440 loop_mode=loop_continuous loop_start=87939 loop_end=279677 loop_crossfade=0.250
+<region> sample=MOHorn_sus_A2_v1_1.wav lokey=56 hikey=58 pitch_keycenter=57 tune=7 lovel=1 hivel=41 volume=0.7 offset=836 loop_mode=loop_continuous loop_start=187791 loop_end=451535 loop_crossfade=0.250
+<region> sample=MOHorn_sus_A2_v2_1.wav lokey=56 hikey=58 pitch_keycenter=57 lovel=42 hivel=83 loop_mode=loop_continuous loop_start=69867 loop_end=422123 loop_crossfade=0.250
+<region> sample=MOHorn_sus_A2_v3_1.wav lokey=56 hikey=58 pitch_keycenter=57 tune=4 lovel=84 hivel=127 volume=-0.3 loop_mode=loop_continuous loop_start=79785 loop_end=201173 loop_crossfade=0.250
+<region> sample=MOHorn_sus_C3_v1_1.wav lokey=59 hikey=67 pitch_keycenter=60 lovel=1 hivel=30 volume=-8.1 offset=1892 loop_mode=loop_continuous loop_start=65472 loop_end=432314 loop_crossfade=0.250
+<region> sample=MOHorn_sus_C3_v2_1.wav lokey=59 hikey=67 pitch_keycenter=60 tune=2 lovel=31 hivel=62 volume=-4.2 loop_mode=loop_continuous loop_start=35961 loop_end=418472 loop_crossfade=0.250
+<region> sample=MOHorn_sus_C3_v3_1.wav lokey=59 hikey=67 pitch_keycenter=60 tune=1 lovel=63 hivel=94 volume=-1.9 loop_mode=loop_continuous loop_start=172788 loop_end=343628 loop_crossfade=0.250
+<region> sample=MOHorn_sus_C3_v4_1.wav lokey=59 hikey=67 pitch_keycenter=60 tune=7 lovel=95 hivel=127 volume=-3.0 loop_mode=loop_continuous loop_start=79215 loop_end=282413 loop_crossfade=0.250
+<region> sample=MOHorn_sus_D4_v1_1.wav lokey=68 hikey=75 pitch_keycenter=74 tune=-6 volume=-7.9 offset=176 loop_mode=loop_continuous loop_start=115407 loop_end=230198 loop_crossfade=0.250
+<region> sample=MOHorn_sus_F4_v1_1.wav lokey=76 hikey=127 pitch_keycenter=77 tune=-2 volume=-9.8 offset=2552 loop_mode=loop_continuous loop_start=129144 loop_end=242099 loop_crossfade=0.250

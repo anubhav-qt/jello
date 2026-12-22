@@ -1,0 +1,48 @@
+// name Hand Chimes
+// family mallets and bells
+// role keys
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 900
+// fetch 2214486 Idiophones/Struck Idiophones/Hand Chimes/sus_A#3_r01_main.wav
+// fetch 1083072 Idiophones/Struck Idiophones/Hand Chimes/sus_A#5_r01_main.wav
+// fetch 2349762 Idiophones/Struck Idiophones/Hand Chimes/sus_A4_r01_main.wav
+// fetch 3438132 Idiophones/Struck Idiophones/Hand Chimes/sus_C3_r01_main.wav
+// fetch 2177592 Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav
+// fetch 1894740 Idiophones/Struck Idiophones/Hand Chimes/sus_C5_r01_main.wav
+// fetch 960096 Idiophones/Struck Idiophones/Hand Chimes/sus_C6_r01_main.wav
+// fetch 2989254 Idiophones/Struck Idiophones/Hand Chimes/sus_D3_r01_main.wav
+// fetch 2595720 Idiophones/Struck Idiophones/Hand Chimes/sus_D4_r01_main.wav
+// fetch 2411250 Idiophones/Struck Idiophones/Hand Chimes/sus_D5_r01_main.wav
+// fetch 4311288 Idiophones/Struck Idiophones/Hand Chimes/sus_E3_r01_main.wav
+// fetch 1827102 Idiophones/Struck Idiophones/Hand Chimes/sus_E4_r01_main.wav
+// fetch 1359780 Idiophones/Struck Idiophones/Hand Chimes/sus_E5_r01_main.wav
+// fetch 3708690 Idiophones/Struck Idiophones/Hand Chimes/sus_F#3_r01_main.wav
+// fetch 1218348 Idiophones/Struck Idiophones/Hand Chimes/sus_F#4_r01_main.wav
+// fetch 1531950 Idiophones/Struck Idiophones/Hand Chimes/sus_F#5_r01_main.wav
+// fetch 3142980 Idiophones/Struck Idiophones/Hand Chimes/sus_G#3_r01_main.wav
+// fetch 2442000 Idiophones/Struck Idiophones/Hand Chimes/sus_G#4_r01_main.wav
+// fetch 1285992 Idiophones/Struck Idiophones/Hand Chimes/sus_G#5_r01_main.wav
+
+<control> default_path=samples/
+
+<region> sample=sus_C3_r01_main.wav lokey=0 hikey=61 pitch_keycenter=60 tune=-13 volume=0.9 end=529199
+<region> sample=sus_D3_r01_main.wav lokey=62 hikey=63 pitch_keycenter=62 tune=-12 volume=-2.6 end=496565
+<region> sample=sus_E3_r01_main.wav lokey=64 hikey=65 pitch_keycenter=64 tune=-6 volume=2.7 end=529199
+<region> sample=sus_F#3_r01_main.wav lokey=66 hikey=67 pitch_keycenter=66 tune=-12 volume=4.1 end=526553
+<region> sample=sus_G#3_r01_main.wav lokey=68 hikey=69 pitch_keycenter=68 tune=-2 volume=3.4 end=498329
+<region> sample=sus_A#3_r01_main.wav lokey=70 hikey=71 pitch_keycenter=70 tune=-3 volume=-3.4
+<region> sample=sus_C4_r01_main.wav lokey=72 hikey=73 pitch_keycenter=72 volume=-4.9 end=285767
+<region> sample=sus_D4_r01_main.wav lokey=74 hikey=75 pitch_keycenter=74 volume=-1.3
+<region> sample=sus_E4_r01_main.wav lokey=76 hikey=77 pitch_keycenter=76 tune=-3 volume=-1.0 end=199331
+<region> sample=sus_F#4_r01_main.wav lokey=78 hikey=79 pitch_keycenter=78 tune=-5 volume=-4.4 end=158759
+<region> sample=sus_G#4_r01_main.wav lokey=80 hikey=80 pitch_keycenter=80 tune=-3 volume=-0.5 end=360737
+<region> sample=sus_A4_r01_main.wav lokey=81 hikey=82 pitch_keycenter=81 volume=11.4 end=313991
+<region> sample=sus_C5_r01_main.wav lokey=83 hikey=85 pitch_keycenter=84 tune=-1 end=279593
+<region> sample=sus_D5_r01_main.wav lokey=86 hikey=87 pitch_keycenter=86 tune=3 volume=9.5 offset=132 end=285899
+<region> sample=sus_E5_r01_main.wav lokey=88 hikey=89 pitch_keycenter=88 tune=-4 volume=1.6 end=161493
+<region> sample=sus_F#5_r01_main.wav lokey=90 hikey=91 pitch_keycenter=90 tune=-2 volume=-2.3 offset=132 end=181823
+<region> sample=sus_G#5_r01_main.wav lokey=92 hikey=93 pitch_keycenter=92 tune=-5 volume=-3.2 end=138517
+<region> sample=sus_A#5_r01_main.wav lokey=94 hikey=95 pitch_keycenter=94 tune=-3 volume=3.8 offset=176 end=117481
+<region> sample=sus_C6_r01_main.wav lokey=96 hikey=127 pitch_keycenter=96 tune=2 volume=3.1 end=101429

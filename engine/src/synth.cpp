@@ -198,8 +198,14 @@ void Synth::move_string(int from, int to) {
         let_go_now(from, Source::live, 0);
         return;
     }
+    // A flute's slur always slides, as a player's fingers bend one note into
+    // the next; a string slides only while the glide key is held.
+    bool glides = melodies_[player_of(Source::live, 0)].glide_key;
+    if (voice->blows_a_flute()) {
+        glides = true;
+    }
     int glide_ms = 0;
-    if (melodies_[player_of(Source::live, 0)].glide_key) {
+    if (glides) {
         glide_ms = note_sound_.glide_ms;
     }
     voice->move_string(to, now_, note_sound_.a4_hz, glide_ms, routing_);
@@ -295,6 +301,10 @@ Voice* Synth::play_note(int note, int velocity, Source source, int layer, const 
     start.press_number = press_count_;
     start.press = routing_.press(player_of(source, layer), now_);
     start.sample = now_;
+    // Neighbouring notes often share recordings, so each starts at a
+    // different one.
+    start.turn = note_turns_[note] + static_cast<std::uint32_t>(note);
+    note_turns_[note] += 1;
 
     float volume = 1.0f;
     if (source == Source::loop) {

@@ -1,38 +1,49 @@
-<!-- The picked strip's chain (docs/design.md#mix): its 8 slots, top to
-     bottom, then Out, where the sound leaves. A click opens a slot or Out on
-     the right, the first empty slot offers "+ Add effect", the dot at the
-     right switches an effect on or off, and dragging a slot moves it. -->
+<!-- The picked strip's chain (docs/design.md#mix): its effects, top to
+     bottom, a plus for the next one, then Out, where the sound leaves. A
+     click opens an effect or Out on the right, the dot at the right switches
+     an effect on or off, and dragging an effect moves it. -->
 <script lang="ts">
   import { clickThenLetGo } from "./dom";
+  import Icon from "./Icon.svelte";
   import { kindName, type Chain } from "./mix";
 
   interface Props {
     chain: Chain;
     // The slot open on the right, from 1, or "out" or "add".
     open: number | "out" | "add";
-    // The slot "+ Add effect" was clicked for, while the list is open.
+    // The slot whose plus was clicked, while the effects to add are open.
     adding: number | null;
     // How far each slot turns the sound down now, in dB.
     reductions: number[];
-    // What Out reads, like "22 · L24 · 2 sends".
-    outWords: string;
+    // What Out is called: "Out", or the master's "Limiter".
+    outName: string;
     onOpen: (slot: number | "out") => void;
     onAdd: (slot: number) => void;
     onSwitch: (slot: number, on: boolean) => void;
     onMove: (from: number, to: number) => void;
   }
 
-  let { chain, open, adding, reductions, outWords, onOpen, onAdd, onSwitch, onMove }: Props = $props();
+  let { chain, open, adding, reductions, outName, onOpen, onAdd, onSwitch, onMove }: Props = $props();
 
-  // The first empty slot, from 1, which says "+ Add effect", or null when
-  // every slot is full.
-  let firstEmpty = $derived.by(() => {
+  // How many slots show: every one up to the last effect, and an empty one
+  // to add the next.
+  let shownSlots = $derived.by(() => {
+    let last = 0;
+    let empties = 0;
     for (let slot = 1; slot <= chain.length; slot += 1) {
-      if (chain[slot - 1] === null) {
-        return slot;
+      if (chain[slot - 1] !== null) {
+        last = slot;
       }
     }
-    return null;
+    for (let slot = 1; slot <= last; slot += 1) {
+      if (chain[slot - 1] === null) {
+        empties += 1;
+      }
+    }
+    if (empties === 0 && last < chain.length) {
+      return last + 1;
+    }
+    return last;
   });
 
   // How far it turns down, written like "-4.2", or "" under 0.1 dB.
@@ -139,7 +150,7 @@
 </script>
 
 <div class="mix-chain" class:is-dragging={dragging} bind:this={rows}>
-  {#each chain as effect, place (place)}
+  {#each chain.slice(0, shownSlots) as effect, place (place)}
     {@const slot = place + 1}
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div
@@ -149,12 +160,12 @@
       class:is-off={effect !== null && !effect.on}
       class:is-from={from === slot}
       class:is-over={dragging && over === slot && over !== from}
+      data-tip={effect === null ? "Add effect" : ""}
       onpointerdown={(event) => press(event, slot)}
       onpointermove={move}
       onpointerup={release}
       onpointercancel={cancel}
     >
-      <span class="mix-slot-number">{slot}</span>
       {#if effect !== null}
         <span class="mix-slot-name">{kindName(effect.kind)}</span>
         <span class="mix-slot-reduction">{reductionWords(slot)}</span>
@@ -162,12 +173,14 @@
           type="button"
           class="mix-on"
           class:is-on={effect.on}
-          title={effect.on ? "On: click to switch it off" : "Off: click to switch it on"}
+          aria-label={`${kindName(effect.kind)} on`}
+          aria-pressed={effect.on}
+          data-tip={effect.on ? "Turn off" : "Turn on"}
           onpointerdown={(event) => event.stopPropagation()}
           onclick={(event) => switchOn(event, slot)}
         ></button>
-      {:else if slot === firstEmpty || isOpen(slot)}
-        <span class="mix-slot-add">+ Add effect</span>
+      {:else}
+        <Icon name="plus" />
       {/if}
     </div>
   {/each}
@@ -177,8 +190,6 @@
     class:is-open={open === "out"}
     onclick={(event) => clickThenLetGo(event, () => onOpen("out"))}
   >
-    <span class="mix-slot-number">→</span>
-    <span class="mix-slot-name">Out</span>
-    <span class="mix-out-words">{outWords}</span>
+    <span class="mix-slot-name">{outName}</span>
   </button>
 </div>

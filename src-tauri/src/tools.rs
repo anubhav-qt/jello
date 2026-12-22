@@ -187,13 +187,14 @@ pub fn list() -> Value {
             "name": "jello_drums",
             "description": "Changes the song's drums, naming only what changes. kit: the \
                 instrument the drums play, as jello_look's instruments lists them, or null for none. \
-                pads: [{pad, level, half_steps, pan, group}] by pad name (kick, snare, rim, clap, \
+                pads: [{pad, level, half_steps, pan, group, touch}] by pad name (kick, snare, rim, clap, \
                 closed hat, pedal hat, open hat, low tom, mid tom, high tom, crash, crash 2, ride, \
                 ride bell, china, tambourine) or by the pad's label, what the kit calls that \
                 drum (a taiko kit's kick may be \"odaiko\"), as jello_look's drums shows it; the \
                 song keeps pad names, so a groove plays on any kit. level and pan are percent (pan -100 left to 100 \
                 right), half_steps -12 to 12, group 0 (none) to 4: a hit cuts off the pads ringing \
-                in its group, as a closed hat cuts an open one. Hits are one-shots, written with \
+                in its group, as a closed hat cuts an open one. touch 1 to 127, 80 at first, is how \
+                hard the pad is hit: which recording plays in a kit recorded soft and hard. Hits are one-shots, written with \
                 jello_notes by pad name or label, like {\"note\": \"kick\", \"start\": 0, \"hold\": 0.25}. \
                 Only a drums track has drums: an instrument track is refused. track: the drums \
                 track whose drums change, from 1, by default the picked one. Refused with \
@@ -214,6 +215,7 @@ pub fn list() -> Value {
                                 "half_steps": {"type": "integer"},
                                 "pan": {"type": "integer"},
                                 "group": {"type": "integer"},
+                                "touch": {"type": "integer"},
                             },
                             "required": ["pad"],
                         },
@@ -577,14 +579,17 @@ pub fn list() -> Value {
                 move: the place in the order place goes to place to. use_again: plays place again \
                 just after it. remove_use: takes place out of the order. remove_last: takes the \
                 last place out. play: plays the order from the start, putting the loop away until \
-                it stops. stop: stops it. A section no place uses is forgotten. Answers with the \
-                sections.",
+                it stops. stop: stops it. add: a section with no layers yet at the end of the \
+                order, with name (blank takes the next \"Section 3\"), bars and words (what it \
+                is about); a Sketch part card is one. words: section, words. remove: takes \
+                section out of every place. A section no place uses is forgotten. Answers with \
+                the sections.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
                     "action": {
                         "type": "string",
-                        "enum": ["save", "save_again", "open", "rename", "bars", "tempo", "key_shift", "layer", "automate", "stop_automating", "move", "use_again", "remove_use", "remove_last", "play", "stop"],
+                        "enum": ["save", "save_again", "open", "rename", "bars", "tempo", "key_shift", "layer", "automate", "stop_automating", "move", "use_again", "remove_use", "remove_last", "play", "stop", "add", "words", "remove"],
                     },
                     "section": {"type": "integer"},
                     "name": {"type": "string"},
@@ -598,6 +603,7 @@ pub fn list() -> Value {
                     "from": {"type": "number"},
                     "to": {"type": "number"},
                     "place": {"type": "integer"},
+                    "words": {"type": "string"},
                 },
                 "required": ["action"],
             },
@@ -1102,15 +1108,18 @@ fn change_song(studio: &Studio, arguments: &Value) -> Result<ToolAnswer, String>
             lines.push(String::from("Song stopped"));
         }
         "open" => {
+            open_song.refuse_in_sketch()?;
             let name = text_argument(arguments, "name")?;
             song_session::open_song_named(&mut open_song, &mut composer, &mut engine, &name, now)?;
             lines.push(format!("Opened {name}"));
         }
         "new" => {
+            open_song.refuse_in_sketch()?;
             song_session::new_song(&mut open_song, &mut composer, &mut engine)?;
             lines.push(format!("Made {}", open_song.name()));
         }
         "rename" => {
+            open_song.refuse_in_sketch()?;
             let name = text_argument(arguments, "name")?;
             let was = String::from(open_song.name());
             song_session::rename_open_song(&mut open_song, &composer, &mut engine, &name)?;
@@ -1574,6 +1583,7 @@ mod tests {
             sounds: test_folder(&format!("{label}-sounds")),
             settings: test_folder(&format!("{label}-settings")),
             renders: test_folder(&format!("{label}-renders")),
+            sketches: test_folder(&format!("{label}-sketches")),
         }
     }
 

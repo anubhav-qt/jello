@@ -23,6 +23,7 @@
   } from "./sound-scales";
   import { LFO_MOST_STEPS, type LfoView, type SoundSender, type SoundView } from "./sound";
   import { clickThenLetGo } from "./dom";
+  import Icon from "./Icon.svelte";
   import SoundHandle from "./SoundHandle.svelte";
   import SoundValue from "./SoundValue.svelte";
 
@@ -50,6 +51,15 @@
   function sendLfo(change: Partial<LfoView>) {
     const now = $state.snapshot(sound.lfos[open]);
     send.setLfo(open, { ...now, ...change });
+  }
+
+  // What LFO `index` says on hover: what it moves, or that it moves nothing.
+  function lfoTip(index: number): string {
+    const moves = movesOf(index);
+    if (moves === "") {
+      return "Moves nothing";
+    }
+    return `Moves ${moves}`;
   }
 
   // What each LFO moves, from the connections, like "pitch, cutoff", or
@@ -368,10 +378,7 @@
 
 <div class="sound-modules" style:grid-template-columns="176fr 330fr 250fr 231fr">
   <div class="sound-module">
-    <div class="sound-module-top">
-      <span class="sound-label">LFOs</span>
-      <span class="sound-hint">what each moves</span>
-    </div>
+    <div class="sound-module-top"></div>
     <div class="sound-list is-lfos">
       {#each sound.lfos as each, index}
         <button
@@ -379,17 +386,12 @@
           class="sound-list-row is-lfo"
           class:is-open={index === open}
           class:is-unused={movesOf(index) === ""}
+          data-tip={lfoTip(index)}
           onclick={(event) => clickThenLetGo(event, () => openLfo(index))}
         >
           <span class="sound-list-number">{index + 1}</span>
           <svg class="sound-glyph" viewBox="0 0 20 12"><path d={shapeGlyph(each.shape)} /></svg>
-          <span class="sound-list-words">
-            {#if movesOf(index) === ""}
-              not connected
-            {:else}
-              {movesOf(index)}
-            {/if}
-          </span>
+          <span class="sound-list-words">{movesOf(index)}</span>
         </button>
       {/each}
     </div>
@@ -397,8 +399,7 @@
 
   <div class="sound-module">
     <div class="sound-module-top">
-      <span class="sound-label">LFO {open + 1} shape</span>
-      <span class="sound-hint">{lfo.shape}</span>
+      <span class="sound-label">LFO {open + 1}</span>
     </div>
     <div class="sound-drawing is-fixed" style:height="160px">
       <svg viewBox="0 0 286 160" preserveAspectRatio="xMidYMid meet">
@@ -414,29 +415,37 @@
               y={square.y}
               solid
               ringed={isPicked(picked, square.setting.id)}
+              tip={square.setting.name}
               onGrab={() => onPick(pickedOf(square.setting))}
               onMove={(_x, y) => square.setting.set(heightAt(y))}
             />
           {/each}
           <path class="sound-lit-soft" d="M{RIGHT} 10 L {RIGHT} 150" />
-          <SoundHandle x={RIGHT} y={150} ringed={isPicked(picked, stepCount.id)} onGrab={grabCount} onMove={moveCount} />
+          <SoundHandle x={RIGHT} y={150} ringed={isPicked(picked, stepCount.id)} tip="Steps" onGrab={grabCount} onMove={moveCount} />
           <text class="sound-axis" text-anchor="end" x={RIGHT - 8} y="154">
             {lfo.step_count}
             {stepCount.scale.unit(lfo.step_count).toUpperCase()}
           </text>
         {:else}
           {#if lfo.per_note}
-            <rect class="sound-band" x={LEFT} y="10" width={bandEnd - LEFT} height="140" />
+            <rect
+              class="sound-band"
+              x={LEFT}
+              y="10"
+              width={bandEnd - LEFT}
+              height="140"
+              data-tip="Where notes start"
+            />
             <path class="sound-lit-soft" d="M{bandEnd} 10 L {bandEnd} 150" />
-            <text class="sound-axis" x={LEFT + 2} y="155">EACH NOTE STARTS IN THE SHADED PART</text>
           {/if}
           <path class="sound-lit" d={shapePath} />
-          <SoundHandle x={LEFT} y={startY} solid ringed={isPicked(picked, start.id)} onGrab={grabStart} onMove={moveStart} />
+          <SoundHandle x={LEFT} y={startY} solid ringed={isPicked(picked, start.id)} tip="Start" onGrab={grabStart} onMove={moveStart} />
           {#if lfo.per_note}
             <SoundHandle
               x={bandEnd}
               y={bandEndY}
               ringed={isPicked(picked, spread.id)}
+          tip={spread.name}
               onGrab={() => onPick(pickedOf(spread))}
               onMove={moveSpread}
             />
@@ -450,7 +459,8 @@
           type="button"
           class="sound-shape"
           class:is-chosen={lfo.shape === shape.name}
-          title={shape.name}
+          aria-label={shape.name}
+          data-tip={shape.name}
           onclick={(event) => clickThenLetGo(event, () => sendLfo({ shape: shape.name }))}
         >
           <svg class="sound-glyph" viewBox="0 0 20 12"><path d={shape.glyph} /></svg>
@@ -460,20 +470,12 @@
   </div>
 
   <div class="sound-module">
-    <div class="sound-module-top">
-      <span class="sound-label">Speed</span>
-      <span class="sound-hint">
-        {#if lfo.per_note}
-          each note runs its own
-        {:else}
-          one runs for every note
-        {/if}
-      </span>
-    </div>
+    <div class="sound-module-top"></div>
     <div class="sound-choice">
       <button
         type="button"
         class:is-chosen={lfo.per_note}
+        data-tip="Each note its own"
         onclick={(event) => clickThenLetGo(event, () => sendLfo({ per_note: true }))}
       >
         Per note
@@ -481,6 +483,7 @@
       <button
         type="button"
         class:is-chosen={shared}
+        data-tip="One for every note"
         onclick={(event) => clickThenLetGo(event, () => sendLfo({ per_note: false }))}
       >
         Shared
@@ -518,22 +521,18 @@
   </div>
 
   <div class="sound-module">
-    <div class="sound-module-top">
-      <span class="sound-label">Delay, fade-in</span>
-      <!-- Empty, to keep the name level with the others (sound-panel.css). -->
-      <span class="sound-hint">&nbsp;</span>
-    </div>
+    <div class="sound-module-top"></div>
     <div class="sound-drawing is-fixed" style:height="96px">
       <svg viewBox="0 0 187 96" preserveAspectRatio="xMidYMid meet">
         <path class="sound-lit-soft" d="M{delayX} {FADE_MID} L {fadeX} {FADE_MID - FADE_SWING} L {FADE_RIGHT} {FADE_MID - FADE_SWING}" />
         <path class="sound-lit-soft" d="M{delayX} {FADE_MID} L {fadeX} {FADE_MID + FADE_SWING} L {FADE_RIGHT} {FADE_MID + FADE_SWING}" />
         <path class="sound-lit is-fine" d={wobblePath} />
-        <text class="sound-axis" x={FADE_LEFT} y="93">NOTE STARTS</text>
         <SoundHandle
           x={delayX}
           y={FADE_MID}
           solid
           ringed={isPicked(picked, delay.id)}
+          tip={delay.name}
           onGrab={() => onPick(pickedOf(delay))}
           onMove={moveDelay}
         />
@@ -542,6 +541,7 @@
           y={FADE_MID - FADE_SWING}
           solid
           ringed={isPicked(picked, fade.id)}
+          tip={fade.name}
           onGrab={() => onPick(pickedOf(fade))}
           onMove={moveFade}
         />
@@ -555,16 +555,20 @@
       <button
         type="button"
         class:is-chosen={!lfo.once}
+        aria-label="Keeps going"
+        data-tip="Keeps going"
         onclick={(event) => clickThenLetGo(event, () => sendLfo({ once: false }))}
       >
-        Keeps going
+        <Icon name="loop" />
       </button>
       <button
         type="button"
         class:is-chosen={lfo.once}
+        aria-label="Plays once"
+        data-tip="Plays once"
         onclick={(event) => clickThenLetGo(event, () => sendLfo({ once: true }))}
       >
-        Once
+        <Icon name="oneShot" />
       </button>
     </div>
   </div>

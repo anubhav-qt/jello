@@ -1,18 +1,24 @@
 <!-- The sections lane, under the progression on Compose's tape
      (docs/design.md#tracks-and-sections): one block per place in the order
-     the song plays its sections, a play button for the whole order, and a
-     button that saves the layers playing now as a new section. Clicking a
-     block picks it and opens its details; clicking it again closes them. -->
+     the song plays its sections, as wide as its bars, a play button for the
+     whole order, and a dashed plus that saves the layers playing now as a new
+     section. Clicking a block picks it, opens its details and shows what can
+     be done with it; clicking it again closes them. -->
 <script lang="ts">
   import {
     sectionWords,
     type SectionEdit,
     type SectionsView,
   } from "./compose";
-  import { clickThenLetGo } from "./dom";
+  import { clickOnceThenLetGo, clickThenLetGo } from "./dom";
+  import Icon from "./Icon.svelte";
 
   interface Props {
     sections: SectionsView | null;
+    // Whether there is a loop, whose layers the sections play, and whether
+    // it can be saved as a section.
+    loopExists: boolean;
+    canSave: boolean;
     // Left Cmd on a Mac, left Alt on Windows.
     modifierName: string;
     // Return on a Mac, Enter on Windows.
@@ -22,26 +28,23 @@
     onPick: (place: number | null) => void;
     onEdit: (edit: SectionEdit) => void;
   }
-  let { sections, modifierName, returnName, picked, onPick, onEdit }: Props = $props();
+  let {
+    sections,
+    loopExists,
+    canSave,
+    modifierName,
+    returnName,
+    picked,
+    onPick,
+    onEdit,
+  }: Props = $props();
 
   // How wide one bar of a section is drawn, in pixels.
   const PIXELS_PER_BAR = 22;
 
-  let isEmpty = $derived(sections === null || sections.order.length === 0);
   let isPlaying = $derived(sections !== null && sections.playing !== null);
-  let pickedName = $derived.by(() => {
-    if (sections === null || picked === null) {
-      return null;
-    }
-    const number = sections.order[picked - 1];
-    if (number === undefined) {
-      return null;
-    }
-    return sections.sections[number - 1].name;
-  });
-
   // A click on a block picks it and turns its layers on in the looper, at
-  // its tempo; a click on the picked one closes it.
+  // its tempo, if there is a loop; a click on the picked one closes it.
   function pick(place: number) {
     if (sections === null) {
       return;
@@ -51,7 +54,9 @@
       return;
     }
     onPick(place);
-    onEdit({ action: "open", section: sections.order[place - 1] });
+    if (loopExists) {
+      onEdit({ action: "open", section: sections.order[place - 1] });
+    }
   }
 
   function playOrStop() {
@@ -78,27 +83,22 @@
   }
 </script>
 
-<div class="tape-row sections-slot">
-  <span class="tape-row-label">Sections</span>
-  {#if sections === null || isEmpty}
-    <p class="tape-empty sections-empty">
-      Sections go here. Turn on the layers you want in the looper, then press
-      {modifierName} + {returnName} to save them as a section.
-    </p>
-  {:else}
+{#if sections !== null}
+  <div class="tape-row sections-slot">
+    <span class="icon-label tape-row-label" data-tip="Sections"><Icon name="sections" /></span>
     <div class="tape-lane">
-      <button
-        type="button"
-        class="tape-play"
-        aria-label={isPlaying ? "Stop the sections" : "Play the sections"}
-        onclick={(event) => clickThenLetGo(event, playOrStop)}
-      >
-        {#if isPlaying}
-          &#9632;
-        {:else}
-          &#9654;
-        {/if}
-      </button>
+      {#if sections.order.length > 0}
+        <button
+          type="button"
+          class="tape-play"
+          aria-label={isPlaying ? "Stop the sections" : "Play the sections"}
+          data-tip={isPlaying ? "Stop" : "Play"}
+          disabled={!loopExists}
+          onclick={(event) => clickThenLetGo(event, playOrStop)}
+        >
+          <Icon name={isPlaying ? "stop" : "play"} size="14px" />
+        </button>
+      {/if}
       <div class="tape-scroller">
         <div class="tape-track">
           {#each sections.order as number, index}
@@ -110,77 +110,81 @@
               class:is-playing={sections.playing === place}
               class:is-selected={picked === place}
               style:width={`${section.bars * PIXELS_PER_BAR}px`}
+              data-tip={sectionWords(section, sections.tempo)}
               onclick={(event) => clickThenLetGo(event, () => pick(place))}
             >
               <span class="tape-block-name"
                 ><span class="section-number">{number}</span>
                 {section.name}</span
               >
-              <span class="tape-block-length"
-                >{sectionWords(section, sections.tempo)}</span
-              >
+              <span class="section-bars">
+                {#each { length: section.bars } as _}
+                  <i></i>
+                {/each}
+              </span>
             </button>
           {/each}
         </div>
       </div>
       <button
         type="button"
-        class="section-save"
-        title="Save the layers playing now as a section"
-        onclick={(event) => clickThenLetGo(event, () => onEdit({ action: "save" }))}
+        class="tape-add"
+        disabled={!canSave}
+        aria-label="Save loop as section"
+        data-tip="Save loop as section"
+        data-keys={`${modifierName}+${returnName}`}
+        onclick={(event) => clickOnceThenLetGo(event, () => onEdit({ action: "save" }))}
       >
-        + Save layers as section <kbd>{modifierName} {returnName}</kbd>
+        <Icon name="plus" size="14px" />
       </button>
     </div>
-  {/if}
-</div>
-
-{#if sections !== null && picked !== null && pickedName !== null}
-  <div class="tape-row tape-bottom">
-    <span class="tape-row-label">Section</span>
-    <span class="tape-chosen">{pickedName}</span>
-    <div class="tape-tools">
-      <button
-        type="button"
-        disabled={picked === 1}
-        onclick={(event) => clickThenLetGo(event, () => move(picked, picked - 1))}
-        >← Move</button
-      >
-      <button
-        type="button"
-        disabled={picked === sections.order.length}
-        onclick={(event) => clickThenLetGo(event, () => move(picked, picked + 1))}
-        >Move →</button
-      >
-      <button
-        type="button"
-        onclick={(event) => clickThenLetGo(event, () => useAgain(picked))}
-        >Use again</button
-      >
-      <button
-        type="button"
-        onclick={(event) => clickThenLetGo(event, () => remove(picked))}
-        >Remove</button
-      >
-    </div>
+    {#if picked !== null && sections.order[picked - 1] !== undefined}
+      <div class="tape-tools">
+        <button
+          type="button"
+          class="icon-button"
+          aria-label="Move left"
+          data-tip="Move left"
+          disabled={picked === 1}
+          onclick={(event) => clickThenLetGo(event, () => move(picked, picked - 1))}
+          ><Icon name="left" /></button
+        >
+        <button
+          type="button"
+          class="icon-button"
+          aria-label="Move right"
+          data-tip="Move right"
+          disabled={picked === sections.order.length}
+          onclick={(event) => clickThenLetGo(event, () => move(picked, picked + 1))}
+          ><Icon name="right" /></button
+        >
+        <button
+          type="button"
+          class="icon-button"
+          aria-label="Use again"
+          data-tip="Repeat"
+          onclick={(event) => clickOnceThenLetGo(event, () => useAgain(picked))}
+          ><Icon name="copy" /></button
+        >
+        <button
+          type="button"
+          class="icon-button is-danger"
+          aria-label="Remove section"
+          data-tip="Remove"
+          onclick={(event) => clickOnceThenLetGo(event, () => remove(picked))}
+          ><Icon name="trash" /></button
+        >
+      </div>
+    {/if}
   </div>
 {/if}
 
 <style>
-  .sections-slot {
-    height: 46px;
-  }
-  /* The save button follows the last block. */
-  .sections-slot :global(.tape-scroller) {
-    flex: 0 1 auto;
-  }
-  .sections-empty {
-    font-size: 11px;
-  }
   /* White blocks, lavender once picked, as wide as their bars. */
   .section-block {
+    justify-content: space-between;
     min-width: 96px;
-    padding: 4px 7px;
+    padding: 6px 8px 7px;
     border-color: rgba(var(--ink), 0.35);
     background: rgba(var(--ink), 0.04);
   }
@@ -209,27 +213,19 @@
   .section-block.is-selected .section-number {
     color: rgba(var(--accent), 0.6);
   }
-  /* Dashed, like a block still to come. */
-  .section-save {
-    flex: none;
-    margin: 0;
-    padding: 0 12px;
-    border: 1px dashed rgba(var(--ink), 0.2);
-    border-radius: 4px;
-    background: none;
-    font: inherit;
-    font-size: 11px;
-    color: var(--text-2);
-    white-space: nowrap;
-    cursor: default;
+  /* One tick for each bar. */
+  .section-bars {
+    display: flex;
+    gap: 2px;
+    width: 100%;
   }
-  .section-save:hover {
-    border-color: rgba(var(--ink), 0.45);
-    color: var(--text);
+  .section-bars i {
+    flex: 1 1 0;
+    height: 3px;
+    border-radius: 1px;
+    background: rgba(var(--ink), 0.3);
   }
-  .section-save kbd {
-    margin-left: 5px;
-    font: 10px monospace;
-    color: var(--text-3);
+  .section-block.is-selected .section-bars i {
+    background: rgba(var(--accent), 0.55);
   }
 </style>

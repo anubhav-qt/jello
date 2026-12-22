@@ -1,0 +1,74 @@
+// name Choir Ah
+// role pads
+// license CC BY 4.0
+// credit Wilkins, Seetharaman, Wahl and Pardo (VocalSet), made into a choir by thepok
+// archive 173859746 https://github.com/thepok/epic-choir/releases/download/v1.0/epic-choir-v1.0-B.zip
+// archive 175828851 https://github.com/thepok/epic-choir/releases/download/v1.0/epic-choir-v1.0-S.zip
+// release 500
+// fetch 1296544 samples/B/B_ah_mf_As2.wav
+// fetch 1243144 samples/B/B_ah_mf_As3.wav
+// fetch 1305744 samples/B/B_ah_mf_C3.wav
+// fetch 1386200 samples/B/B_ah_mf_D3.wav
+// fetch 1174368 samples/B/B_ah_mf_E3.wav
+// fetch 1174268 samples/B/B_ah_mf_Fs3.wav
+// fetch 1175904 samples/B/B_ah_mf_Gs3.wav
+// fetch 1230244 samples/B/B_ah_p_As2.wav
+// fetch 1285868 samples/B/B_ah_p_As3.wav
+// fetch 1235924 samples/B/B_ah_p_C3.wav
+// fetch 1413396 samples/B/B_ah_p_D3.wav
+// fetch 1308120 samples/B/B_ah_p_E3.wav
+// fetch 1175540 samples/B/B_ah_p_Fs3.wav
+// fetch 1272232 samples/B/B_ah_p_Gs3.wav
+// fetch 1175832 samples/S/S_ah_mf_As4.wav
+// fetch 1348020 samples/S/S_ah_mf_C4.wav
+// fetch 1253148 samples/S/S_ah_mf_C5.wav
+// fetch 1456952 samples/S/S_ah_mf_D4.wav
+// fetch 1252504 samples/S/S_ah_mf_D5.wav
+// fetch 1351324 samples/S/S_ah_mf_E4.wav
+// fetch 1217152 samples/S/S_ah_mf_E5.wav
+// fetch 1176080 samples/S/S_ah_mf_Fs4.wav
+// fetch 1222960 samples/S/S_ah_mf_Fs5.wav
+// fetch 1175568 samples/S/S_ah_mf_Gs4.wav
+// fetch 1364288 samples/S/S_ah_p_As4.wav
+// fetch 1342060 samples/S/S_ah_p_C4.wav
+// fetch 1414476 samples/S/S_ah_p_D4.wav
+// fetch 1302456 samples/S/S_ah_p_D5.wav
+// fetch 1373852 samples/S/S_ah_p_E4.wav
+// fetch 1286604 samples/S/S_ah_p_Fs4.wav
+// fetch 1276888 samples/S/S_ah_p_Fs5.wav
+// fetch 1174476 samples/S/S_ah_p_Gs4.wav
+
+<control> default_path=samples/
+
+<region> sample=B_ah_p_As2.wav lokey=0 hikey=47 pitch_keycenter=46 tune=-6 lovel=1 hivel=59 volume=0.4 offset=8272 loop_mode=loop_continuous loop_start=98360 loop_end=258143 loop_crossfade=0.500
+<region> sample=B_ah_mf_As2.wav lokey=0 hikey=47 pitch_keycenter=46 tune=17 lovel=60 hivel=127 volume=2.0 offset=6644 loop_mode=loop_continuous loop_start=44746 loop_end=239357 loop_crossfade=0.500
+<region> sample=B_ah_p_C3.wav lokey=48 hikey=49 pitch_keycenter=48 lovel=1 hivel=59 volume=0.3 offset=8052 loop_mode=loop_continuous loop_start=109029 loop_end=227744 loop_crossfade=0.500
+<region> sample=B_ah_mf_C3.wav lokey=48 hikey=49 pitch_keycenter=48 tune=-5 lovel=60 hivel=127 volume=1.5 offset=6908 loop_mode=loop_continuous loop_start=120135 loop_end=240080 loop_crossfade=0.500
+<region> sample=B_ah_p_D3.wav lokey=50 hikey=51 pitch_keycenter=50 lovel=1 hivel=59 volume=1.1 offset=9372 loop_mode=loop_continuous loop_start=114802 loop_end=229694 loop_crossfade=0.500
+<region> sample=B_ah_mf_D3.wav lokey=50 hikey=51 pitch_keycenter=50 tune=17 lovel=60 hivel=127 volume=0.8 offset=5940 loop_mode=loop_continuous loop_start=93049 loop_end=244970 loop_crossfade=0.500
+<region> sample=B_ah_p_E3.wav lokey=52 hikey=53 pitch_keycenter=52 tune=18 lovel=1 hivel=59 volume=-0.5 offset=15268 loop_mode=loop_continuous loop_start=69330 loop_end=265223 loop_crossfade=0.500
+<region> sample=B_ah_mf_E3.wav lokey=52 hikey=53 pitch_keycenter=52 tune=-12 lovel=60 hivel=127 offset=4576 loop_mode=loop_continuous loop_start=40310 loop_end=246065 loop_crossfade=0.500
+<region> sample=B_ah_p_Fs3.wav lokey=54 hikey=55 pitch_keycenter=54 tune=17 lovel=1 hivel=59 volume=-1.0 offset=4796 loop_mode=loop_continuous loop_start=70899 loop_end=205100 loop_crossfade=0.500
+<region> sample=B_ah_mf_Fs3.wav lokey=54 hikey=55 pitch_keycenter=54 tune=6 lovel=60 hivel=127 volume=-1.6 offset=4752 loop_mode=loop_continuous loop_start=38828 loop_end=215192 loop_crossfade=0.500
+<region> sample=B_ah_p_Gs3.wav lokey=56 hikey=57 pitch_keycenter=56 tune=18 lovel=1 hivel=59 volume=1.1 offset=4664 loop_mode=loop_continuous loop_start=36129 loop_end=281105 loop_crossfade=0.500
+<region> sample=B_ah_mf_Gs3.wav lokey=56 hikey=57 pitch_keycenter=56 tune=21 lovel=60 hivel=127 volume=-0.7 offset=4708 loop_mode=loop_continuous loop_start=72111 loop_end=246197 loop_crossfade=0.500
+<region> sample=B_ah_p_As3.wav lokey=58 hikey=59 pitch_keycenter=58 tune=15 lovel=1 hivel=59 volume=-0.3 offset=13992 loop_mode=loop_continuous loop_start=38416 loop_end=267743 loop_crossfade=0.498
+<region> sample=B_ah_mf_As3.wav lokey=58 hikey=59 pitch_keycenter=58 tune=12 lovel=60 hivel=127 offset=7260 loop_mode=loop_continuous loop_start=93804 loop_end=224249 loop_crossfade=0.500
+<region> sample=S_ah_p_C4.wav lokey=60 hikey=61 pitch_keycenter=60 tune=-18 lovel=1 hivel=59 volume=0.7 offset=11220 loop_mode=loop_continuous loop_start=94211 loop_end=218198 loop_crossfade=0.500
+<region> sample=S_ah_mf_C4.wav lokey=60 hikey=61 pitch_keycenter=60 tune=-11 lovel=60 hivel=127 volume=2.0 offset=10076 loop_mode=loop_continuous loop_start=103879 loop_end=272546 loop_crossfade=0.500
+<region> sample=S_ah_p_D4.wav lokey=62 hikey=63 pitch_keycenter=62 lovel=1 hivel=59 volume=0.4 offset=10428 loop_mode=loop_continuous loop_start=55737 loop_end=224936 loop_crossfade=0.500
+<region> sample=S_ah_mf_D4.wav lokey=62 hikey=63 pitch_keycenter=62 tune=7 lovel=60 hivel=127 volume=2.1 offset=9768 loop_mode=loop_continuous loop_start=45020 loop_end=296969 loop_crossfade=0.500
+<region> sample=S_ah_p_E4.wav lokey=64 hikey=65 pitch_keycenter=64 tune=-29 lovel=1 hivel=59 offset=4840 loop_mode=loop_continuous loop_start=51037 loop_end=248372 loop_crossfade=0.500
+<region> sample=S_ah_mf_E4.wav lokey=64 hikey=65 pitch_keycenter=64 tune=-8 lovel=60 hivel=127 volume=-0.4 offset=4576 loop_mode=loop_continuous loop_start=97614 loop_end=223760 loop_crossfade=0.500
+<region> sample=S_ah_p_Fs4.wav lokey=66 hikey=67 pitch_keycenter=66 tune=9 lovel=1 hivel=59 volume=1.2 offset=8184 loop_mode=loop_continuous loop_start=57888 loop_end=242294 loop_crossfade=0.500
+<region> sample=S_ah_mf_Fs4.wav lokey=66 hikey=67 pitch_keycenter=66 tune=-5 lovel=60 hivel=127 volume=-0.7 offset=4796 loop_mode=loop_continuous loop_start=77004 loop_end=205100 loop_crossfade=0.500
+<region> sample=S_ah_p_Gs4.wav lokey=68 hikey=69 pitch_keycenter=68 tune=-15 lovel=1 hivel=59 volume=-0.4 offset=4796 loop_mode=loop_continuous loop_start=90514 loop_end=216284 loop_crossfade=0.500
+<region> sample=S_ah_mf_Gs4.wav lokey=68 hikey=69 pitch_keycenter=68 tune=-17 lovel=60 hivel=127 volume=-0.4 offset=4884 loop_mode=loop_continuous loop_start=60069 loop_end=212504 loop_crossfade=0.500
+<region> sample=S_ah_p_As4.wav lokey=70 hikey=71 pitch_keycenter=70 lovel=1 hivel=59 offset=17028 loop_mode=loop_continuous loop_start=74307 loop_end=252011 loop_crossfade=0.500
+<region> sample=S_ah_mf_As4.wav lokey=70 hikey=71 pitch_keycenter=70 lovel=60 hivel=127 offset=4708 loop_mode=loop_continuous loop_start=62097 loop_end=238562 loop_crossfade=0.500
+<region> sample=S_ah_mf_C5.wav lokey=72 hikey=73 pitch_keycenter=72 tune=-7 volume=0.7 offset=5500 loop_mode=loop_continuous loop_start=79048 loop_end=233426 loop_crossfade=0.500
+<region> sample=S_ah_p_D5.wav lokey=74 hikey=75 pitch_keycenter=74 tune=-14 lovel=1 hivel=59 volume=-0.2 offset=6864 loop_mode=loop_continuous loop_start=51282 loop_end=277712 loop_crossfade=0.500
+<region> sample=S_ah_mf_D5.wav lokey=74 hikey=75 pitch_keycenter=74 tune=-14 lovel=60 hivel=127 offset=5720 loop_mode=loop_continuous loop_start=81501 loop_end=230555 loop_crossfade=0.500
+<region> sample=S_ah_mf_E5.wav lokey=76 hikey=77 pitch_keycenter=76 tune=-6 offset=5632 loop_mode=loop_continuous loop_start=99606 loop_end=274301 loop_crossfade=0.500
+<region> sample=S_ah_p_Fs5.wav lokey=78 hikey=127 pitch_keycenter=78 tune=37 lovel=1 hivel=59 volume=-1.2 offset=9944 loop_mode=loop_continuous loop_start=64634 loop_end=275954 loop_crossfade=0.500
+<region> sample=S_ah_mf_Fs5.wav lokey=78 hikey=127 pitch_keycenter=78 lovel=60 hivel=127 volume=-1.2 offset=5764 loop_mode=loop_continuous loop_start=106698 loop_end=273602 loop_crossfade=0.500

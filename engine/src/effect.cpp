@@ -8,7 +8,9 @@
 #include "delay.h"
 #include "eq.h"
 #include "filter_effect.h"
+#include "flanger.h"
 #include "gate.h"
+#include "phaser.h"
 #include "reverb.h"
 #include "saturation.h"
 #include "volume_shaper.h"
@@ -23,6 +25,8 @@ static_assert(shaper_value_count <= effect_most_values, "the volume shaper's val
 static_assert(chorus_value_count <= effect_most_values, "the chorus's values fit");
 static_assert(delay_value_count <= effect_most_values, "the delay's values fit");
 static_assert(reverb_value_count <= effect_most_values, "the reverb's values fit");
+static_assert(phaser_value_count <= effect_most_values, "the phaser's values fit");
+static_assert(flanger_value_count <= effect_most_values, "the flanger's values fit");
 
 Effect::Effect(EffectKind kind) : kind_(kind) {}
 
@@ -69,6 +73,12 @@ Effect* make_effect(EffectKind kind, int sample_rate, bool on_bus) {
     if (kind == EffectKind::reverb) {
         return new Reverb(sample_rate, on_bus);
     }
+    if (kind == EffectKind::phaser) {
+        return new Phaser(sample_rate);
+    }
+    if (kind == EffectKind::flanger) {
+        return new Flanger(sample_rate);
+    }
     return nullptr;
 }
 
@@ -106,6 +116,12 @@ ValueRange effect_value_range(EffectKind kind, int value) {
     }
     if (kind == EffectKind::reverb) {
         return reverb_value_range(value);
+    }
+    if (kind == EffectKind::phaser) {
+        return phaser_value_range(value);
+    }
+    if (kind == EffectKind::flanger) {
+        return flanger_value_range(value);
     }
     return ValueRange{};
 }
@@ -150,6 +166,12 @@ bool is_valid_effect_value(EffectKind kind, int value, float number) {
     }
     if (kind == EffectKind::reverb) {
         return is_valid_reverb_value(value, number);
+    }
+    if (kind == EffectKind::phaser) {
+        return is_valid_phaser_value(value, number);
+    }
+    if (kind == EffectKind::flanger) {
+        return is_valid_flanger_value(value, number);
     }
     return false;
 }

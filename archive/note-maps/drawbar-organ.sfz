@@ -1,0 +1,42 @@
+// name Drawbar Organ
+// family organs
+// role pads
+// license CC0 1.0
+// credit Roberto, FreePats project, recorded from the setBfree organ
+// archive 6042972 https://freepats.zenvoid.org/Organ/DrawbarOrganEmulation/DrawbarOrganEmulation-SFZ-20190712.tar.xz
+// release 90
+// fetch 705874 DrawbarOrganEmulation-SFZ-20190712/samples/C2.wav
+// fetch 441178 DrawbarOrganEmulation-SFZ-20190712/samples/C3.wav
+// fetch 372420 DrawbarOrganEmulation-SFZ-20190712/samples/C4.wav
+// fetch 395338 DrawbarOrganEmulation-SFZ-20190712/samples/C5.wav
+// fetch 379978 DrawbarOrganEmulation-SFZ-20190712/samples/C6.wav
+// fetch 300106 DrawbarOrganEmulation-SFZ-20190712/samples/C7.wav
+// fetch 414282 DrawbarOrganEmulation-SFZ-20190712/samples/E2.wav
+// fetch 441410 DrawbarOrganEmulation-SFZ-20190712/samples/E3.wav
+// fetch 363594 DrawbarOrganEmulation-SFZ-20190712/samples/E4.wav
+// fetch 390672 DrawbarOrganEmulation-SFZ-20190712/samples/E5.wav
+// fetch 328778 DrawbarOrganEmulation-SFZ-20190712/samples/E6.wav
+// fetch 497578 DrawbarOrganEmulation-SFZ-20190712/samples/G#2.wav
+// fetch 356554 DrawbarOrganEmulation-SFZ-20190712/samples/G#3.wav
+// fetch 408338 DrawbarOrganEmulation-SFZ-20190712/samples/G#4.wav
+// fetch 391688 DrawbarOrganEmulation-SFZ-20190712/samples/G#5.wav
+// fetch 315256 DrawbarOrganEmulation-SFZ-20190712/samples/G#6.wav
+
+<control> default_path=samples/
+
+<region> sample=C2.wav lokey=33 hikey=37 pitch_keycenter=36 loop_mode=loop_continuous loop_start=58165 loop_end=352899
+<region> sample=E2.wav lokey=38 hikey=41 pitch_keycenter=40 loop_mode=loop_continuous loop_start=59903 loop_end=207103
+<region> sample=G#2.wav lokey=42 hikey=45 pitch_keycenter=44 loop_mode=loop_continuous loop_start=104618 loop_end=248751
+<region> sample=C3.wav lokey=46 hikey=49 pitch_keycenter=48 loop_mode=loop_continuous loop_start=73860 loop_end=220551
+<region> sample=E3.wav lokey=50 hikey=53 pitch_keycenter=52 loop_mode=loop_continuous loop_start=72699 loop_end=220667
+<region> sample=G#3.wav lokey=54 hikey=57 pitch_keycenter=56 loop_mode=loop_continuous loop_start=35211 loop_end=178239
+<region> sample=C4.wav lokey=58 hikey=61 pitch_keycenter=60 loop_mode=loop_continuous loop_start=38804 loop_end=186172
+<region> sample=E4.wav lokey=62 hikey=65 pitch_keycenter=64 loop_mode=loop_continuous loop_start=48435 loop_end=181759
+<region> sample=G#4.wav lokey=66 hikey=69 pitch_keycenter=68 loop_mode=loop_continuous loop_start=54553 loop_end=204131
+<region> sample=C5.wav lokey=70 hikey=73 pitch_keycenter=72 loop_mode=loop_continuous loop_start=50253 loop_end=197631
+<region> sample=E5.wav lokey=74 hikey=77 pitch_keycenter=76 loop_mode=loop_continuous loop_start=49295 loop_end=195298
+<region> sample=G#5.wav lokey=78 hikey=81 pitch_keycenter=80 loop_mode=loop_continuous loop_start=56418 loop_end=195806
+<region> sample=C6.wav lokey=82 hikey=85 pitch_keycenter=84 loop_mode=loop_continuous loop_start=58367 loop_end=189951
+<region> sample=E6.wav lokey=86 hikey=89 pitch_keycenter=88 loop_mode=loop_continuous loop_start=33023 loop_end=164351
+<region> sample=G#6.wav lokey=90 hikey=93 pitch_keycenter=92 loop_mode=loop_continuous loop_start=26693 loop_end=157590
+<region> sample=C7.wav lokey=94 hikey=98 pitch_keycenter=96 loop_mode=loop_continuous loop_start=19071 loop_end=150015

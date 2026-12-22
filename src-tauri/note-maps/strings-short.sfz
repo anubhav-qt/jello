@@ -1,0 +1,129 @@
+// name Strings Short
+// role leads
+// license CC0 1.0
+// credit Versilian Studios, VSCO 2 Community Edition, Sam Gossner
+// from https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/
+// release 300
+// fetch 460220 Strings/Cello Section/spic/spic_B1_v1_RR1.wav
+// fetch 503720 Strings/Cello Section/spic/spic_B1_v1_RR2.wav
+// fetch 476396 Strings/Cello Section/spic/spic_B1_v2_RR1.wav
+// fetch 527474 Strings/Cello Section/spic/spic_B1_v2_RR2.wav
+// fetch 825956 Strings/Cello Section/spic/spic_C1_v1_RR1.wav
+// fetch 851288 Strings/Cello Section/spic/spic_C1_v1_RR2.wav
+// fetch 853964 Strings/Cello Section/spic/spic_C1_v2_RR1.wav
+// fetch 926798 Strings/Cello Section/spic/spic_C1_v2_RR2.wav
+// fetch 394016 Strings/Cello Section/spic/spic_D2_v1_RR1.wav
+// fetch 371936 Strings/Cello Section/spic/spic_D2_v1_RR2.wav
+// fetch 896108 Strings/Cello Section/spic/spic_D2_v2_RR1.wav
+// fetch 783068 Strings/Cello Section/spic/spic_D2_v2_RR2.wav
+// fetch 302264 Strings/Cello Section/spic/spic_E1_v1_RR1.wav
+// fetch 359180 Strings/Cello Section/spic/spic_E1_v1_RR2.wav
+// fetch 459140 Strings/Cello Section/spic/spic_E1_v2_RR1.wav
+// fetch 494612 Strings/Cello Section/spic/spic_E1_v2_RR2.wav
+// fetch 567434 Strings/Cello Section/spic/spic_G1_v1_RR1.wav
+// fetch 495434 Strings/Cello Section/spic/spic_G1_v1_RR2.wav
+// fetch 856028 Strings/Cello Section/spic/spic_G1_v2_RR1.wav
+// fetch 755624 Strings/Cello Section/spic/spic_G1_v2_RR2.wav
+// fetch 204768 Strings/Viola Section/spic/Violas_spic_B2_v1_rr1.wav
+// fetch 206688 Strings/Viola Section/spic/Violas_spic_B2_v1_rr2.wav
+// fetch 381464 Strings/Viola Section/spic/Violas_spic_B2_v2_rr1.wav
+// fetch 348488 Strings/Viola Section/spic/Violas_spic_B2_v2_rr2.wav
+// fetch 185208 Strings/Viola Section/spic/Violas_spic_D3_v1_rr1.wav
+// fetch 196864 Strings/Viola Section/spic/Violas_spic_D3_v1_rr2.wav
+// fetch 229276 Strings/Viola Section/spic/Violas_spic_D3_v2_rr1.wav
+// fetch 272300 Strings/Viola Section/spic/Violas_spic_D3_v2_rr2.wav
+// fetch 196048 Strings/Viola Section/spic/Violas_spic_G2_v1_rr1.wav
+// fetch 137708 Strings/Viola Section/spic/Violas_spic_G2_v1_rr2.wav
+// fetch 211020 Strings/Viola Section/spic/Violas_spic_G2_v2_rr1.wav
+// fetch 248216 Strings/Viola Section/spic/Violas_spic_G2_v2_rr2.wav
+// fetch 167582 Strings/Violin Section/Spic/VlnEns_Spic_A3_v1_rr1.wav
+// fetch 158622 Strings/Violin Section/Spic/VlnEns_Spic_A3_v1_rr2.wav
+// fetch 213126 Strings/Violin Section/Spic/VlnEns_Spic_A3_v2_rr1.wav
+// fetch 246210 Strings/Violin Section/Spic/VlnEns_Spic_A3_v2_rr2.wav
+// fetch 182342 Strings/Violin Section/Spic/VlnEns_Spic_B4_v1_rr1.wav
+// fetch 153682 Strings/Violin Section/Spic/VlnEns_Spic_B4_v1_rr2.wav
+// fetch 199926 Strings/Violin Section/Spic/VlnEns_Spic_B4_v2_rr1.wav
+// fetch 168810 Strings/Violin Section/Spic/VlnEns_Spic_B4_v2_rr2.wav
+// fetch 130390 Strings/Violin Section/Spic/VlnEns_Spic_C4_v1_rr1.wav
+// fetch 110434 Strings/Violin Section/Spic/VlnEns_Spic_C4_v1_rr2.wav
+// fetch 167454 Strings/Violin Section/Spic/VlnEns_Spic_C4_v2_rr1.wav
+// fetch 124626 Strings/Violin Section/Spic/VlnEns_Spic_C4_v2_rr2.wav
+// fetch 107654 Strings/Violin Section/Spic/VlnEns_Spic_D5_v1_rr1.wav
+// fetch 124034 Strings/Violin Section/Spic/VlnEns_Spic_D5_v1_rr2.wav
+// fetch 136734 Strings/Violin Section/Spic/VlnEns_Spic_D5_v2_rr1.wav
+// fetch 124686 Strings/Violin Section/Spic/VlnEns_Spic_D5_v2_rr2.wav
+// fetch 87666 Strings/Violin Section/Spic/VlnEns_Spic_E4_v1_rr1.wav
+// fetch 183402 Strings/Violin Section/Spic/VlnEns_Spic_E4_v1_rr2.wav
+// fetch 106314 Strings/Violin Section/Spic/VlnEns_Spic_E4_v2_rr1.wav
+// fetch 134190 Strings/Violin Section/Spic/VlnEns_Spic_E4_v2_rr2.wav
+// fetch 126294 Strings/Violin Section/Spic/VlnEns_Spic_F#3_v1_rr1.wav
+// fetch 112254 Strings/Violin Section/Spic/VlnEns_Spic_F#3_v1_rr2.wav
+// fetch 166870 Strings/Violin Section/Spic/VlnEns_Spic_F#3_v2_rr1.wav
+// fetch 192442 Strings/Violin Section/Spic/VlnEns_Spic_F#3_v2_rr2.wav
+// fetch 193166 Strings/Violin Section/Spic/VlnEns_Spic_G4_v1_rr1.wav
+// fetch 221382 Strings/Violin Section/Spic/VlnEns_Spic_G4_v1_rr2.wav
+// fetch 162898 Strings/Violin Section/Spic/VlnEns_Spic_G4_v2_rr1.wav
+// fetch 154078 Strings/Violin Section/Spic/VlnEns_Spic_G4_v2_rr2.wav
+
+<control> default_path=samples/
+
+<region> sample=spic_C1_v1_RR1.wav lokey=0 hikey=38 pitch_keycenter=36 tune=-4 lovel=1 hivel=62 volume=1.2
+<region> sample=spic_C1_v1_RR2.wav lokey=0 hikey=38 pitch_keycenter=36 tune=-5 lovel=1 hivel=62 seq_position=2 volume=1.4 end=108485
+<region> sample=spic_C1_v2_RR1.wav lokey=0 hikey=38 pitch_keycenter=36 tune=3 lovel=63 hivel=127 volume=-5.8 offset=308
+<region> sample=spic_C1_v2_RR2.wav lokey=0 hikey=38 pitch_keycenter=36 tune=7 lovel=63 hivel=127 seq_position=2 volume=-5.8 offset=440 end=124801
+<region> sample=spic_E1_v1_RR1.wav lokey=39 hikey=41 pitch_keycenter=40 tune=-4 lovel=1 hivel=62 volume=5.3 offset=176 end=36337
+<region> sample=spic_E1_v1_RR2.wav lokey=39 hikey=41 pitch_keycenter=40 tune=-12 lovel=1 hivel=62 seq_position=2 volume=5.0 end=44143
+<region> sample=spic_E1_v2_RR1.wav lokey=39 hikey=41 pitch_keycenter=40 lovel=63 hivel=127 volume=0.3 offset=220 end=57549
+<region> sample=spic_E1_v2_RR2.wav lokey=39 hikey=41 pitch_keycenter=40 lovel=63 hivel=127 seq_position=2 volume=-0.3 offset=396 end=53315
+<region> sample=spic_G1_v1_RR1.wav lokey=42 hikey=45 pitch_keycenter=43 tune=-7 lovel=1 hivel=62 volume=1.1 offset=220 end=76953
+<region> sample=spic_G1_v1_RR2.wav lokey=42 hikey=45 pitch_keycenter=43 tune=4 lovel=1 hivel=62 seq_position=2 volume=1.0 offset=352 end=55035
+<region> sample=spic_G1_v2_RR1.wav lokey=42 hikey=45 pitch_keycenter=43 tune=1 lovel=63 hivel=127 volume=-1.2 offset=132 end=116555
+<region> sample=spic_G1_v2_RR2.wav lokey=42 hikey=45 pitch_keycenter=43 lovel=63 hivel=127 seq_position=2 volume=-1.9 end=104957
+<region> sample=spic_B1_v1_RR1.wav lokey=46 hikey=48 pitch_keycenter=47 tune=9 lovel=1 hivel=62 volume=0.4 offset=176 end=64561
+<region> sample=spic_B1_v1_RR2.wav lokey=46 hikey=48 pitch_keycenter=47 tune=2 lovel=1 hivel=62 seq_position=2 offset=264 end=69059
+<region> sample=spic_B1_v2_RR1.wav lokey=46 hikey=48 pitch_keycenter=47 tune=-5 lovel=63 hivel=127 volume=-0.9 offset=396 end=58607
+<region> sample=spic_B1_v2_RR2.wav lokey=46 hikey=48 pitch_keycenter=47 tune=3 lovel=63 hivel=127 seq_position=2 volume=-1.6 offset=308 end=63811
+<region> sample=spic_D2_v1_RR1.wav lokey=49 hikey=52 pitch_keycenter=50 tune=3 lovel=1 hivel=62 volume=1.4 offset=220
+<region> sample=spic_D2_v1_RR2.wav lokey=49 hikey=52 pitch_keycenter=50 tune=8 lovel=1 hivel=62 seq_position=2 volume=1.3 offset=264 end=46127
+<region> sample=spic_D2_v2_RR1.wav lokey=49 hikey=52 pitch_keycenter=50 tune=3 lovel=63 hivel=127 volume=-3.8 offset=220 end=113997
+<region> sample=spic_D2_v2_RR2.wav lokey=49 hikey=52 pitch_keycenter=50 tune=3 lovel=63 hivel=127 seq_position=2 volume=-3.6 offset=220 end=108705
+<region> sample=Violas_spic_G2_v1_rr1.wav lokey=53 hikey=57 pitch_keycenter=55 tune=5 lovel=1 hivel=62 volume=7.8 end=43217
+<region> sample=Violas_spic_G2_v1_rr2.wav lokey=53 hikey=57 pitch_keycenter=55 tune=5 lovel=1 hivel=62 seq_position=2 volume=6.9 end=33515
+<region> sample=Violas_spic_G2_v2_rr1.wav lokey=53 hikey=57 pitch_keycenter=55 tune=-9 lovel=63 hivel=127 volume=3.0 end=40571
+<region> sample=Violas_spic_G2_v2_rr2.wav lokey=53 hikey=57 pitch_keycenter=55 tune=-3 lovel=63 hivel=127 seq_position=2 volume=3.5 end=39689
+<region> sample=Violas_spic_B2_v1_rr1.wav lokey=58 hikey=60 pitch_keycenter=59 tune=-1 lovel=1 hivel=62 volume=7.7 end=44099
+<region> sample=Violas_spic_B2_v1_rr2.wav lokey=58 hikey=60 pitch_keycenter=59 tune=-3 lovel=1 hivel=62 seq_position=2 volume=7.2 end=43217
+<region> sample=Violas_spic_B2_v2_rr1.wav lokey=58 hikey=60 pitch_keycenter=59 tune=-1 lovel=63 hivel=127 volume=1.5 end=67031
+<region> sample=Violas_spic_B2_v2_rr2.wav lokey=58 hikey=60 pitch_keycenter=59 tune=2 lovel=63 hivel=127 seq_position=2 volume=2.7 end=73205
+<region> sample=Violas_spic_D3_v1_rr1.wav lokey=61 hikey=64 pitch_keycenter=62 tune=1 lovel=1 hivel=62 volume=8.0 end=39689
+<region> sample=Violas_spic_D3_v1_rr2.wav lokey=61 hikey=64 pitch_keycenter=62 lovel=1 hivel=62 seq_position=2 volume=6.7 end=41453
+<region> sample=Violas_spic_D3_v2_rr1.wav lokey=61 hikey=64 pitch_keycenter=62 tune=-2 lovel=63 hivel=127 volume=2.6 end=44981
+<region> sample=Violas_spic_D3_v2_rr2.wav lokey=61 hikey=64 pitch_keycenter=62 tune=1 lovel=63 hivel=127 seq_position=2 volume=2.5 end=52037
+<region> sample=VlnEns_Spic_F#3_v1_rr1.wav lokey=65 hikey=67 pitch_keycenter=66 tune=3 lovel=1 hivel=62 volume=4.5
+<region> sample=VlnEns_Spic_F#3_v1_rr2.wav lokey=65 hikey=67 pitch_keycenter=66 tune=-16 lovel=1 hivel=62 seq_position=2 volume=4.3 offset=132 end=27473
+<region> sample=VlnEns_Spic_F#3_v2_rr1.wav lokey=65 hikey=67 pitch_keycenter=66 tune=-8 lovel=63 hivel=127 volume=1.2 offset=352 end=39159
+<region> sample=VlnEns_Spic_F#3_v2_rr2.wav lokey=65 hikey=67 pitch_keycenter=66 tune=-6 lovel=63 hivel=127 seq_position=2 volume=1.6 offset=308 end=44407
+<region> sample=VlnEns_Spic_A3_v1_rr1.wav lokey=68 hikey=70 pitch_keycenter=69 tune=3 lovel=1 hivel=62 volume=3.4 offset=132 end=34529
+<region> sample=VlnEns_Spic_A3_v1_rr2.wav lokey=68 hikey=70 pitch_keycenter=69 tune=-4 lovel=1 hivel=62 seq_position=2 volume=3.1 offset=396 end=33029
+<region> sample=VlnEns_Spic_A3_v2_rr1.wav lokey=68 hikey=70 pitch_keycenter=69 tune=2 lovel=63 hivel=127 volume=2.5 offset=352 end=43569
+<region> sample=VlnEns_Spic_A3_v2_rr2.wav lokey=68 hikey=70 pitch_keycenter=69 tune=-3 lovel=63 hivel=127 seq_position=2 volume=2.2 offset=528 end=39335
+<region> sample=VlnEns_Spic_C4_v1_rr1.wav lokey=71 hikey=74 pitch_keycenter=72 tune=-5 lovel=1 hivel=62 volume=-1.2 offset=132 end=30119
+<region> sample=VlnEns_Spic_C4_v1_rr2.wav lokey=71 hikey=74 pitch_keycenter=72 tune=-6 lovel=1 hivel=62 seq_position=2 volume=-0.5 offset=484
+<region> sample=VlnEns_Spic_C4_v2_rr1.wav lokey=71 hikey=74 pitch_keycenter=72 tune=7 lovel=63 hivel=127 volume=0.7 offset=264 end=38189
+<region> sample=VlnEns_Spic_C4_v2_rr2.wav lokey=71 hikey=74 pitch_keycenter=72 tune=-3 lovel=63 hivel=127 seq_position=2 volume=0.3 offset=880 end=28221
+<region> sample=VlnEns_Spic_E4_v1_rr1.wav lokey=75 hikey=77 pitch_keycenter=76 lovel=1 hivel=62 volume=1.0 offset=176
+<region> sample=VlnEns_Spic_E4_v1_rr2.wav lokey=75 hikey=77 pitch_keycenter=76 lovel=1 hivel=62 seq_position=2 volume=-0.1 offset=220 end=36381
+<region> sample=VlnEns_Spic_E4_v2_rr1.wav lokey=75 hikey=77 pitch_keycenter=76 tune=3 lovel=63 hivel=127 volume=4.8 offset=132 end=25709
+<region> sample=VlnEns_Spic_E4_v2_rr2.wav lokey=75 hikey=77 pitch_keycenter=76 tune=-11 lovel=63 hivel=127 seq_position=2 volume=5.4 end=31839
+<region> sample=VlnEns_Spic_G4_v1_rr1.wav lokey=78 hikey=81 pitch_keycenter=79 tune=-7 lovel=1 hivel=62 volume=-0.9 offset=308 end=44407
+<region> sample=VlnEns_Spic_G4_v1_rr2.wav lokey=78 hikey=81 pitch_keycenter=79 tune=-4 lovel=1 hivel=62 seq_position=2 volume=-0.9 offset=264 end=49655
+<region> sample=VlnEns_Spic_G4_v2_rr1.wav lokey=78 hikey=81 pitch_keycenter=79 lovel=63 hivel=127 volume=-1.3 offset=132 end=33647
+<region> sample=VlnEns_Spic_G4_v2_rr2.wav lokey=78 hikey=81 pitch_keycenter=79 tune=3 lovel=63 hivel=127 seq_position=2 volume=-1.0 offset=264 end=35543
+<region> sample=VlnEns_Spic_B4_v1_rr1.wav lokey=82 hikey=84 pitch_keycenter=83 tune=-5 lovel=1 hivel=62 volume=-1.9 offset=176 end=40747
+<region> sample=VlnEns_Spic_B4_v1_rr2.wav lokey=82 hikey=84 pitch_keycenter=83 tune=6 lovel=1 hivel=62 seq_position=2 volume=-2.5 offset=176 end=33691
+<region> sample=VlnEns_Spic_B4_v2_rr1.wav lokey=82 hikey=84 pitch_keycenter=83 tune=4 lovel=63 hivel=127 volume=-1.8 offset=792 end=34307
+<region> sample=VlnEns_Spic_B4_v2_rr2.wav lokey=82 hikey=84 pitch_keycenter=83 tune=-22 lovel=63 hivel=127 seq_position=2 volume=-1.2 offset=308 end=33823
+<region> sample=VlnEns_Spic_D5_v1_rr1.wav lokey=85 hikey=127 pitch_keycenter=86 tune=-10 lovel=1 hivel=62 volume=1.4 end=25665
+<region> sample=VlnEns_Spic_D5_v1_rr2.wav lokey=85 hikey=127 pitch_keycenter=86 tune=-13 lovel=1 hivel=62 seq_position=2 volume=-1.5 offset=484 end=27825
+<region> sample=VlnEns_Spic_D5_v2_rr1.wav lokey=85 hikey=127 pitch_keycenter=86 tune=-4 lovel=63 hivel=127 volume=-2.0 offset=308 end=29413
+<region> sample=VlnEns_Spic_D5_v2_rr2.wav lokey=85 hikey=127 pitch_keycenter=86 tune=-18 lovel=63 hivel=127 seq_position=2 volume=-3.0 offset=572 end=27913

@@ -1,5 +1,6 @@
 # A Jello sound. Any value left out takes a new song's.
 # A soft organ that slowly sways from side to side.
+role = "pads"
 
 tuning_hz = 440
 glide_ms = 0

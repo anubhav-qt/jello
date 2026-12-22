@@ -8,7 +8,9 @@
      Shift and a lane under the keyboard show the looper, messages are
      typed out in the top bar, and the open song's name there opens the
      Songs panel (docs/adr/0038-song-files.md). The agent's panel docks on
-     the right in every tab (docs/design.md#the-agent-mode). -->
+     the right in every tab (docs/design.md#the-agent-mode). Sketch puts its
+     mix and sounds on the left, and its story, parts and tune strip above
+     the keys (docs/design.md#sketch). -->
 <script lang="ts">
   import { invoke } from "@tauri-apps/api/core";
   import { onMount, tick } from "svelte";
@@ -26,6 +28,7 @@
   import SectionDetails from "./SectionDetails.svelte";
   import { clickThenLetGo } from "./dom";
   import { colorForNote, NOTE_COLORS } from "./note-colors";
+  import Icon from "./Icon.svelte";
   import Keyboard from "./Keyboard.svelte";
   import LooperLane from "./LooperLane.svelte";
   import LoopTransport from "./LoopTransport.svelte";
@@ -36,7 +39,7 @@
     type KeyLayout,
     type Platform,
   } from "./keyboard";
-  import { beatsNow, type SoundSender, type SoundView } from "./sound";
+  import { beatsNow, canSaveLoop, hasLoop, type SoundSender, type SoundView } from "./sound";
   import { keysByNotes, keysOfPresses, keysPressedNow, layerPresses } from "./loop-keys";
   import SoundPanel from "./SoundPanel.svelte";
   import MixPanel from "./MixPanel.svelte";
@@ -56,6 +59,11 @@
   import type { MappingSender } from "./keys";
   import { draftOnTape, type TakeView } from "./takes";
   import type { PathView } from "./path";
+  import { splitMessage, type SketchSender, type SketchSound, type SketchView } from "./sketch";
+  import SketchMix from "./SketchMix.svelte";
+  import SketchPage from "./SketchPage.svelte";
+  import SketchSounds from "./SketchSounds.svelte";
+  import Tips from "./Tips.svelte";
 
   interface Props {
     platform: Platform;
@@ -94,6 +102,8 @@
     songSender: SongSender;
     // The agent's Undo may have changed the song: ask Rust for it again.
     onSongChanged: () => void;
+    // What the Sketch tab sends to Rust.
+    sketchSender: SketchSender;
   }
 
   let {
@@ -121,6 +131,7 @@
     mixSender,
     songSender,
     onSongChanged,
+    sketchSender,
   }: Props = $props();
 
   // The modifier that picks tracks and saves sections, as the keys say it.
@@ -296,6 +307,48 @@
 
   // The tab open now.
   let tab: Tab = $state("play");
+
+  // Sketch (docs/design.md#sketch): every sound, or null until Rust has
+  // said, the flavors on the picked track, the story as typed or spoken,
+  // and the part Play opened last, from 1.
+  let sketchSounds: SketchSound[] | null = $state(null);
+  let sketchView: SketchView | null = $state(null);
+  let story = $state("");
+  let openedPart: number | null = $state(null);
+  // True from Open in Compose until the new song is open.
+  let leavingSketch = $state(false);
+
+  // The picked track's name, which lights its sound in the left column.
+  let pickedTrackName = $derived.by(() => {
+    if (sound === null) {
+      return "";
+    }
+    // Rust counts the picked track from 1.
+    const track = sound.tracks[sound.picked_track - 1];
+    if (track === undefined) {
+      return "";
+    }
+    return track.name;
+  });
+
+  // The part Play opened, while the loop plays.
+  let playingPart = $derived.by(() => {
+    if (sound === null || openedPart === null) {
+      return null;
+    }
+    if (sound.looper.state === "looping" || sound.looper.state === "layering") {
+      return openedPart;
+    }
+    return null;
+  });
+
+  // True while the agent works, so Split into parts waits for it.
+  let agentBusy = $derived.by(() => {
+    if (agentPanel === undefined) {
+      return false;
+    }
+    return agentPanel.isWorking();
+  });
   // Whether the agent's panel is open, and the panel, for Stop.
   let agentOpen = $state(false);
   let agentPanel: AgentPanel | undefined = $state();
@@ -312,6 +365,20 @@
   // The place in the sections' order picked on the tape, from 1, or null.
   // Its section's details show in the left rail.
   let pickedSection: number | null = $state(null);
+  // Whether there is a loop, for sections to play their layers from.
+  let loopExists = $derived.by(() => {
+    if (sound === null) {
+      return false;
+    }
+    return hasLoop(sound.looper);
+  });
+  // Whether the loop plays a layer that can be saved as a section.
+  let canSave = $derived.by(() => {
+    if (sound === null) {
+      return false;
+    }
+    return canSaveLoop(sound.looper);
+  });
   // The section shown in the left rail, from 1: only in Compose.
   let openSection: number | null = $derived.by(() => {
     if (tab !== "compose" || sections === null || pickedSection === null) {
@@ -587,12 +654,105 @@
     songsOpen = false;
     playPickerOpen = false;
     keysPageOpen = false;
+    // Sketch has no Sound or Mix button: its columns take their place.
+    if (newTab === "sketch") {
+      soundPanelOpen = false;
+      mixPanelOpen = false;
+      pickedSection = null;
+      listSketchSounds();
+    }
     onTabChange(newTab);
     // The sound panel is Compose's, so what it picked is let go.
     letGo();
     // A tab's screen can move the keyboard, so the lane follows it once
     // the page is drawn.
     tick().then(placeLane);
+  }
+
+  // Sketch's sounds are listed again each time it opens: presets may have
+  // been saved and kits downloaded since.
+  async function listSketchSounds() {
+    sketchSounds = await sketchSender.listSounds();
+  }
+
+  // Split into parts sends the story to the agent, whose rail opens.
+  function splitIntoParts() {
+    if (agentPanel === undefined) {
+      return;
+    }
+    agentOpen = true;
+    agentPanel.sendMessage(splitMessage(story));
+  }
+
+  function playPart(section: number) {
+    openedPart = section;
+    onSectionEdit({ action: "open", section });
+  }
+
+  function stopPart() {
+    onLoopPlayingChange(false);
+  }
+
+  // Removing a part numbers the ones after it again, so the part opened
+  // last is forgotten.
+  function editPart(edit: SectionEdit) {
+    if (edit.action === "remove") {
+      openedPart = null;
+    }
+    onSectionEdit(edit);
+  }
+
+  // A flavor switched on or off is heard at once: the picked sound plays
+  // its phrase again, if it is one the left column lists.
+  function switchFlavor(word: string, on: boolean) {
+    sketchSender.setFlavor(word, on);
+    if (sketchSounds === null) {
+      return;
+    }
+    for (const listed of sketchSounds) {
+      if (listed.name === pickedTrackName) {
+        sketchSender.pickSound(listed.name);
+        return;
+      }
+    }
+  }
+
+  let sketchIsEmpty = $derived(isSketchEmpty(sketchView));
+
+  // Until Rust has said, the sketch counts as empty.
+  function isSketchEmpty(view: SketchView | null): boolean {
+    if (view === null) {
+      return true;
+    }
+    return view.empty;
+  }
+
+  // Open in Compose: the sketch becomes a new song, open in Compose, and
+  // the next sketch starts empty.
+  async function openInCompose() {
+    if (leavingSketch) {
+      return;
+    }
+    leavingSketch = true;
+    const name = await sketchSender.toSong();
+    leavingSketch = false;
+    if (name === null) {
+      return;
+    }
+    story = "";
+    openedPart = null;
+    openTab("compose");
+  }
+
+  export function showSketch(view: SketchView) {
+    sketchView = view;
+  }
+
+  // Sketch could not open: the page goes back to Play, where the song is.
+  export function leaveSketch() {
+    if (tab === "sketch") {
+      openTab("play");
+    }
   }
 
   // What guidance says about the chord tried last.
@@ -605,14 +765,6 @@
       return null;
     }
     return keyGuide;
-  });
-
-  // The root of the chord tried last, its lowest note, for its color.
-  let triedRoot = $derived.by(() => {
-    if (tried === null) {
-      return null;
-    }
-    return notesOf(tried, layout)[0];
   });
 
   function isLetGo(note: number): boolean {
@@ -782,6 +934,9 @@
   function tabName(name: Tab): string {
     if (name === "compose") {
       return "Compose";
+    }
+    if (name === "sketch") {
+      return "Sketch";
     }
     return "Play";
   }
@@ -1028,68 +1183,54 @@
 >
   <!-- The line of light that sweeps down as the page powers on. -->
   <div class="stage-scan-line" bind:this={scanLine}></div>
+  <Tips />
 
-  <!-- The Keys, Sound and Mix buttons: an icon each, with the scale and the
-       kind oscillator 1 plays (or a drums track's kit) in their hints. -->
+  <!-- The Keys, Sound and Mix buttons, or Open in Compose while Sketch is
+       open. -->
   {#snippet endButtons()}
-    <button
-      type="button"
-      class="action top-button"
-      class:is-open={keysPageOpen || playPickerOpen}
-      aria-label="Keys"
-      title={`Keys, ${keysValue}: the scale, and which notes each key plays`}
-      onclick={(event) => clickThenLetGo(event, clickKeysButton)}
-    >
-      <!-- A keyboard. -->
-      <svg class="action-icon" viewBox="0 0 16 16" aria-hidden="true">
-        <path
-          d="M3.25 3.75h9.5a1.5 1.5 0 0 1 1.5 1.5v5.5a1.5 1.5 0 0 1-1.5 1.5h-9.5a1.5 1.5 0 0 1-1.5-1.5v-5.5a1.5 1.5 0 0 1 1.5-1.5zM4.5 6.75h.01M8 6.75h.01M11.5 6.75h.01M5.25 9.5h5.5"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
-    </button>
-    <button
-      type="button"
-      class="action top-button"
-      class:is-open={soundPanelOpen}
-      aria-label="Sound"
-      title={`Sound, ${wave}: the sound panel (F12 steps oscillator 1's kind)`}
-      onclick={(event) => clickThenLetGo(event, switchSoundPanel)}
-    >
-      <!-- A wave. -->
-      <svg class="action-icon" viewBox="0 0 16 16" aria-hidden="true">
-        <path
-          d="M1 8c1.5-5 3-5 4.5 0s3 5 4.5 0 3-5 4.5 0"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-        />
-      </svg>
-    </button>
-    <button
-      type="button"
-      class="action top-button"
-      class:is-open={mixPanelOpen}
-      aria-label="Mix"
-      title="Mix: levels, effects and the master"
-      onclick={(event) => clickThenLetGo(event, switchMixPanel)}
-    >
-      <!-- Three faders. -->
-      <svg class="action-icon" viewBox="0 0 16 16" aria-hidden="true">
-        <path
-          d="M4 2v12M8 2v12M12 2v12M2.5 10h3M6.5 5h3M10.5 8h3"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-        />
-      </svg>
-    </button>
+    {#if tab === "sketch"}
+      <button
+        type="button"
+        class="action top-button is-open"
+        disabled={leavingSketch || sketchIsEmpty}
+        aria-label="Open in Compose"
+        data-tip="Open in Compose"
+        onclick={(event) => clickThenLetGo(event, openInCompose)}
+      >
+        <Icon name="open" size="18px" />
+      </button>
+    {:else}
+      <button
+        type="button"
+        class="action top-button"
+        class:is-open={keysPageOpen || playPickerOpen}
+        aria-label="Keys"
+        data-tip={`Keys: ${keysValue}`}
+        onclick={(event) => clickThenLetGo(event, clickKeysButton)}
+      >
+        <Icon name="keys" size="18px" />
+      </button>
+      <button
+        type="button"
+        class="action top-button"
+        class:is-open={soundPanelOpen}
+        aria-label="Sound"
+        data-tip={`Sound: ${wave}`}
+        onclick={(event) => clickThenLetGo(event, switchSoundPanel)}
+      >
+        <Icon name="sound" size="18px" />
+      </button>
+      <button
+        type="button"
+        class="action top-button"
+        class:is-open={mixPanelOpen}
+        aria-label="Mix"
+        data-tip="Mix"
+        onclick={(event) => clickThenLetGo(event, switchMixPanel)}
+      >
+        <Icon name="mix" size="18px" />
+      </button>
+    {/if}
   {/snippet}
 
   <TopBar
@@ -1113,6 +1254,8 @@
   <main
     class="screen-body"
     class:is-composing={tab === "compose"}
+    class:is-sketching={tab === "sketch"}
+    class:has-lane={sound !== null && lanePlaced(sound) && !keysPageOpen}
     class:has-agent={agentOpen}
     class:has-section={openSection !== null}
   >
@@ -1120,9 +1263,32 @@
       <SectionDetails
         {sections}
         number={openSection}
+        {canSave}
         onEdit={onSectionEdit}
         onClose={() => (pickedSection = null)}
       />
+    {/if}
+    <!-- The Sketch tab's one column: the Mix on top, the sounds below,
+         each moving on its own, so the stage keeps the rest of the row. -->
+    {#if tab === "sketch"}
+      <div class="sketch-side">
+        {#if sound !== null}
+          <SketchMix
+            {sound}
+            {mix}
+            flavors={sketchView?.flavors ?? []}
+            onPick={soundSender.pickTrack}
+            onVolume={soundSender.setTrackVolume}
+            onPan={(track, pan) => mixSender.setPan(`track ${track}`, pan)}
+            onFlavor={switchFlavor}
+          />
+        {/if}
+        <SketchSounds
+          sounds={sketchSounds}
+          pickedName={pickedTrackName}
+          onPick={sketchSender.pickSound}
+        />
+      </div>
     {/if}
     <div class="screen-left">
       {#if keysPageOpen}
@@ -1168,7 +1334,6 @@
             <PracticeView view={practice} onTry={onPracticeTry} />
           {:else if playPickerShown}
             <div class="play-picker">
-              <p class="tape-label">Pick a scale to play in</p>
               <ScalePicker
                 tonic={null}
                 kind={null}
@@ -1178,6 +1343,28 @@
                 }}
               />
             </div>
+          {:else if tab === "sketch" && sound !== null}
+            <SketchPage
+              bind:story
+              {agentBusy}
+              onSplit={splitIntoParts}
+              {sections}
+              {loopExists}
+              {playingPart}
+              onPlay={playPart}
+              onStop={stopPart}
+              onEdit={editPart}
+              scale={compose?.scale ?? null}
+              {onScalePick}
+              octave={layout.octave}
+              octaveUpFits={layout.octave_up_fits}
+              octaveDownFits={layout.octave_down_fits}
+              onOctave={sketchSender.shiftOctave}
+              tempo={sound.tempo}
+              tempoHeld={sound.looper.busy}
+              onTempo={onTempoChange}
+              keysAcross={keysAcross(platform)}
+            />
           {:else if tab === "play"}
             <!-- The held notes, in big glowing dots. -->
             <div class="stage-readout" class:is-idle={idle}>
@@ -1206,13 +1393,14 @@
               view={compose}
               answeredAt={composeAt}
               tried={triedGuide}
-              {triedRoot}
               keysAcross={keysAcross(platform)}
               {onScalePick}
               {onChordClick}
               {onPlayClick}
               onEdit={onComposeEdit}
               {sections}
+              {loopExists}
+              {canSave}
               {modifierName}
               {returnName}
               {onSectionEdit}
@@ -1227,7 +1415,7 @@
 
       <!-- The keyboard, with no box around it. -->
       <div class="stage-panel" class:is-hidden={keysPageOpen} bind:this={panel}>
-        {#if sound !== null && !panelTakesControls}
+        {#if sound !== null && !panelTakesControls && tab !== "sketch"}
           <!-- The track row and the transport, as wide as the keys. -->
           <div class="stage-controls" style:--keys-across={keysAcross(platform)}>
             <TrackRow
@@ -1238,7 +1426,15 @@
               onVolume={soundSender.setTrackVolume}
               onRemove={soundSender.removeTrack}
             />
-            <LoopTransport {sound} onRecord={onRecordClick} onTempo={onTempoChange} onExpression={onExpressionChange} drumMode={layout.drum_mode} />
+            <LoopTransport
+              {sound}
+              beats={looperBeats}
+              {platform}
+              onRecord={onRecordClick}
+              onTempo={onTempoChange}
+              onExpression={onExpressionChange}
+              drumMode={layout.drum_mode}
+            />
           </div>
         {/if}
         <Keyboard

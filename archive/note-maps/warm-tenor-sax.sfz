@@ -1,0 +1,48 @@
+// name Warm Tenor Sax
+// family winds
+// role leads
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 120
+// fetch 1448798 Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_A#1_var2.wav
+// fetch 2245472 Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_A#2_var4.wav
+// fetch 1712954 Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_A#3_var3.wav
+// fetch 1851086 Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_A#4_var2.wav
+// fetch 2077850 Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_C2_var4.wav
+// fetch 1913534 Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_C3_var1.wav
+// fetch 1674950 Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_C4_var2.wav
+// fetch 1185332 Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_C5_var2.wav
+// fetch 2310956 Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_D2_var2.wav
+// fetch 2180402 Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_D3_var1.wav
+// fetch 1733996 Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_D4_var1.wav
+// fetch 1435880 Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_D5_var3.wav
+// fetch 1904570 Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_E2_var2.wav
+// fetch 1773740 Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_E3_var3.wav
+// fetch 1876448 Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_E4_var4.wav
+// fetch 1435442 Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_F#2_var3.wav
+// fetch 2173088 Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_F#3_var2.wav
+// fetch 1661900 Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_G#4_var3.wav
+// fetch 1179800 Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_G4_var3.wav
+
+<control> default_path=samples/
+
+<region> sample=BrettTenor_Vib_Main_A#1_var2.wav lokey=0 hikey=47 pitch_keycenter=46 tune=9 volume=-3.4 loop_mode=loop_continuous loop_start=65991 loop_end=111691 loop_crossfade=0.250
+<region> sample=BrettTenor_Vib_Main_C2_var4.wav lokey=48 hikey=49 pitch_keycenter=48 tune=-3 volume=1.7 loop_mode=loop_continuous loop_start=123631 loop_end=273743 loop_crossfade=0.250
+<region> sample=BrettTenor_Vib_Main_D2_var2.wav lokey=50 hikey=51 pitch_keycenter=50 tune=-6 volume=-0.4 loop_mode=loop_continuous loop_start=119344 loop_end=259555 loop_crossfade=0.250
+<region> sample=BrettTenor_Vib_Main_E2_var2.wav lokey=52 hikey=53 pitch_keycenter=52 tune=-6 volume=-4.2 loop_mode=loop_continuous loop_start=103740 loop_end=220463 loop_crossfade=0.250
+<region> sample=BrettTenor_Vib_Main_F#2_var3.wav lokey=54 hikey=56 pitch_keycenter=54 tune=1 volume=0.7 loop_mode=loop_continuous loop_start=70565 loop_end=142995 loop_crossfade=0.250
+<region> sample=BrettTenor_Vib_Main_A#2_var4.wav lokey=57 hikey=59 pitch_keycenter=58 tune=9 volume=10.3 loop_mode=loop_continuous loop_start=75308 loop_end=224755 loop_crossfade=0.250
+<region> sample=BrettTenor_Vib_Main_C3_var1.wav lokey=60 hikey=61 pitch_keycenter=60 tune=3 volume=6.3 loop_mode=loop_continuous loop_start=67561 loop_end=172103 loop_crossfade=0.250
+<region> sample=BrettTenor_Vib_Main_D3_var1.wav lokey=62 hikey=63 pitch_keycenter=62 tune=-7 volume=6.4 loop_mode=loop_continuous loop_start=88119 loop_end=197079 loop_crossfade=0.250
+<region> sample=BrettTenor_Vib_Main_E3_var3.wav lokey=64 hikey=65 pitch_keycenter=64 tune=-9 volume=-4.9 loop_mode=loop_continuous loop_start=96556 loop_end=184751 loop_crossfade=0.250
+<region> sample=BrettTenor_Vib_Main_F#3_var2.wav lokey=66 hikey=68 pitch_keycenter=66 tune=10 volume=-1.2 offset=1920 loop_mode=loop_continuous loop_start=87645 loop_end=173439 loop_crossfade=0.250
+<region> sample=BrettTenor_Vib_Main_A#3_var3.wav lokey=69 hikey=71 pitch_keycenter=70 tune=5 volume=-0.9 offset=1728 loop_mode=loop_continuous loop_start=86867 loop_end=172363 loop_crossfade=0.250
+<region> sample=BrettTenor_Vib_Main_C4_var2.wav lokey=72 hikey=73 pitch_keycenter=72 tune=3 offset=144 loop_mode=loop_continuous loop_start=87399 loop_end=170959 loop_crossfade=0.250
+<region> sample=BrettTenor_Vib_Main_D4_var1.wav lokey=74 hikey=75 pitch_keycenter=74 tune=-7 volume=2.7 loop_mode=loop_continuous loop_start=83492 loop_end=167659 loop_crossfade=0.250
+<region> sample=BrettTenor_Vib_Main_E4_var4.wav lokey=76 hikey=77 pitch_keycenter=76 tune=8 volume=0.2 offset=144 loop_mode=loop_continuous loop_start=71043 loop_end=201823 loop_crossfade=0.250
+<region> sample=BrettTenor_Vib_Main_G4_var3.wav lokey=78 hikey=79 pitch_keycenter=79 tune=-2 volume=-2.5 offset=144 loop_mode=loop_continuous loop_start=66112 loop_end=119183 loop_crossfade=0.250
+<region> sample=BrettTenor_Vib_Main_G#4_var3.wav lokey=80 hikey=81 pitch_keycenter=80 tune=7 volume=2.5 loop_mode=loop_continuous loop_start=56804 loop_end=230223 loop_crossfade=0.250
+<region> sample=BrettTenor_Vib_Main_A#4_var2.wav lokey=82 hikey=83 pitch_keycenter=82 tune=2 volume=1.1 loop_mode=loop_continuous loop_start=81600 loop_end=203199 loop_crossfade=0.250
+<region> sample=BrettTenor_Vib_Main_C5_var2.wav lokey=84 hikey=85 pitch_keycenter=84 tune=-10 volume=-1.1 offset=288 loop_mode=loop_continuous loop_start=55912 loop_end=139011 loop_crossfade=0.250
+<region> sample=BrettTenor_Vib_Main_D5_var3.wav lokey=86 hikey=127 pitch_keycenter=86 tune=-28 volume=-4.0 loop_mode=loop_continuous loop_start=85860 loop_end=157559 loop_crossfade=0.250

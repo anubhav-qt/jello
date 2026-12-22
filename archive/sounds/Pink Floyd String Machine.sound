@@ -1,0 +1,74 @@
+# A Jello sound. Any value left out takes a new song's.
+# A string machine that swells in slowly and hangs in the air.
+role = "pads"
+
+tuning_hz = 440
+glide_ms = 0
+
+[[oscillators]]
+kind = "sample"
+instrument = "String Machine Full"
+level = 100
+octaves = 0
+half_steps = 0
+cents = 0
+touch = 80
+
+[[oscillators]]
+kind = "sample"
+instrument = "String Machine Violin"
+level = 35
+octaves = 0
+half_steps = 0
+cents = 0
+touch = 80
+
+[[oscillators]]
+kind = "triangle"
+level = 0
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[loudness]
+attack_ms = 550
+decay_ms = 1
+sustain = 100
+release_ms = 1700
+
+[filter]
+type = "low-pass"
+cutoff_hz = 3000
+resonance = 4
+key_tracking = 35
+
+[[lfos]]
+shape = "sine"
+per_note = true
+speed = "hz"
+hz = 5.5
+
+[[connections]]
+index = 1
+source = "lfo 1"
+target = "pitch"
+amount = 30
+one_way = false
+snap = false
+scaled_by = "vibrato key"
+
+[[lfos]]
+shape = "sine"
+per_note = false
+speed = "hz"
+hz = 0.12
+
+[[connections]]
+index = 2
+source = "lfo 2"
+target = "cutoff"
+amount = 0.5
+one_way = false
+snap = false
+scaled_by = "none"

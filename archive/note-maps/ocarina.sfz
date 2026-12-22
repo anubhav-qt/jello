@@ -1,0 +1,30 @@
+// name Ocarina
+// family winds
+// role leads
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 120
+// fetch 1883036 Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/SusVib/StdOcarina_SusVib_A#4.wav
+// fetch 2868500 Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/SusVib/StdOcarina_SusVib_A3.wav
+// fetch 1871810 Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/SusVib/StdOcarina_SusVib_A4.wav
+// fetch 2024174 Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/SusVib/StdOcarina_SusVib_C#4.wav
+// fetch 2285636 Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/SusVib/StdOcarina_SusVib_C4.wav
+// fetch 1737302 Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/SusVib/StdOcarina_SusVib_C5.wav
+// fetch 2261282 Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/SusVib/StdOcarina_SusVib_D#4.wav
+// fetch 1899470 Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/SusVib/StdOcarina_SusVib_E4.wav
+// fetch 2386166 Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/SusVib/StdOcarina_SusVib_F#4.wav
+// fetch 2316326 Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/SusVib/StdOcarina_SusVib_G#4.wav
+
+<control> default_path=samples/
+
+<region> sample=StdOcarina_SusVib_A3.wav lokey=0 hikey=70 pitch_keycenter=69 tune=8 volume=2.8 loop_mode=loop_continuous loop_start=141729 loop_end=322103 loop_crossfade=0.250
+<region> sample=StdOcarina_SusVib_C4.wav lokey=71 hikey=72 pitch_keycenter=72 tune=-16 volume=-0.2 loop_mode=loop_continuous loop_start=100782 loop_end=254447 loop_crossfade=0.250
+<region> sample=StdOcarina_SusVib_C#4.wav lokey=73 hikey=74 pitch_keycenter=73 tune=-11 volume=0.2 loop_mode=loop_continuous loop_start=76461 loop_end=231977 loop_crossfade=0.250
+<region> sample=StdOcarina_SusVib_D#4.wav lokey=75 hikey=75 pitch_keycenter=75 volume=2.3 loop_mode=loop_continuous loop_start=100698 loop_end=252251 loop_crossfade=0.250
+<region> sample=StdOcarina_SusVib_E4.wav lokey=76 hikey=77 pitch_keycenter=76 tune=-5 volume=4.2 loop_mode=loop_continuous loop_start=106641 loop_end=206210 loop_crossfade=0.250
+<region> sample=StdOcarina_SusVib_F#4.wav lokey=78 hikey=79 pitch_keycenter=78 tune=-11 volume=-2.9 loop_mode=loop_continuous loop_start=84894 loop_end=264137 loop_crossfade=0.250
+<region> sample=StdOcarina_SusVib_G#4.wav lokey=80 hikey=80 pitch_keycenter=80 tune=-19 volume=-6.6 loop_mode=loop_continuous loop_start=105849 loop_end=260906 loop_crossfade=0.250
+<region> sample=StdOcarina_SusVib_A4.wav lokey=81 hikey=81 pitch_keycenter=81 tune=-26 volume=-2.0 loop_mode=loop_continuous loop_start=92586 loop_end=216662 loop_crossfade=0.250
+<region> sample=StdOcarina_SusVib_A#4.wav lokey=82 hikey=83 pitch_keycenter=82 tune=-19 volume=-3.7 loop_mode=loop_continuous loop_start=88779 loop_end=229244 loop_crossfade=0.250
+<region> sample=StdOcarina_SusVib_C5.wav lokey=84 hikey=127 pitch_keycenter=84 tune=-16 volume=1.6 loop_mode=loop_continuous loop_start=101661 loop_end=204176 loop_crossfade=0.250

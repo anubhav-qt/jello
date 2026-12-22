@@ -1,0 +1,508 @@
+/* The Sketch tab (docs/design.md#sketch): one column on the left with the
+   Mix on top and the sounds below, then the Story box, the part cards and
+   the tune strip above the keys, which keep the rest of the row. Labels in
+   Doto, text in Open Sans, lavender only for what is picked or on. */
+
+.screen {
+  --sketch-column-width: 229px;
+}
+
+/* The column shares the row with the keys, so a key is sized from what is
+   left of the window, with the Jello AI rail too. */
+.screen.stage:has(.screen-body.is-sketching) {
+  --u: clamp(
+    30px,
+    min(
+      calc((100vw - 72px - var(--sketch-column-width) - 8px) / 15),
+      calc((100vh - 300px) / 10)
+    ),
+    54px
+  );
+}
+.screen.stage:has(.screen-body.is-sketching.has-agent) {
+  --u: clamp(
+    30px,
+    min(
+      calc((100vw - 80px - var(--sketch-column-width) - 8px - var(--agent-width)) / 15),
+      calc((100vh - 300px) / 10)
+    ),
+    54px
+  );
+}
+
+/* The band under the keys waits for the looper lane. Until the lane shows,
+   the column and the stage use it; the keys move up once it comes. */
+.screen-body.is-sketching:not(.has-lane) {
+  padding-bottom: 16px;
+}
+
+/* The left column: the Mix in the top half, the sounds in the bottom half,
+   each a dark panel whose contents move by the wheel or trackpad. */
+.sketch-side {
+  flex: none;
+  width: var(--sketch-column-width);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sketch-column {
+  flex: 1 1 0;
+  min-height: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  background: var(--panel-bg);
+  border: 1px solid rgba(var(--ink), 0.09);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 12px;
+}
+.sketch-grow {
+  flex: 1;
+}
+
+/* The part of a column that moves by the wheel or trackpad. */
+.sketch-strips,
+.sketch-sound-list {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* The roles: an icon each, over the open one's sounds. */
+.sketch-roles {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+/* A sound: a thin outline, lit in lavender while picked. */
+.sketch-tile {
+  flex: none;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid rgba(var(--ink), 0.1);
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(var(--ink), 0.66);
+  font: inherit;
+  font-size: 12px;
+  line-height: 26px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sketch-tile:hover:not(:disabled) {
+  border-color: rgba(var(--accent), 0.75);
+  color: var(--text);
+}
+.sketch-tile.is-on {
+  border-color: rgba(var(--accent), 0.75);
+  background: rgba(var(--accent), 0.1);
+  color: rgb(var(--accent));
+}
+.sketch-tile:disabled {
+  opacity: 0.4;
+}
+
+/* The middle: story, cards and tune strip above the keys. */
+.sketch-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* The Story box takes the height the cards leave, so a long story shows
+   whole; its tools stay at the top right. */
+.sketch-story {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 110px;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  background: var(--panel-bg);
+  border: 1px solid rgba(var(--ink), 0.09);
+  border-radius: 12px;
+}
+.sketch-story:focus-within {
+  border-color: rgba(var(--ink), 0.22);
+}
+.sketch-story-text {
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.sketch-story-tools {
+  flex: none;
+  display: flex;
+  gap: 8px;
+}
+.sketch-story-tools .is-listening {
+  animation: sketch-listen 900ms ease-in-out infinite alternate;
+}
+@keyframes sketch-listen {
+  to {
+    box-shadow: 0 0 0 5px rgba(var(--accent), 0.14);
+  }
+}
+.sketch-story-problem {
+  position: absolute;
+  bottom: 10px;
+  left: 18px;
+  margin: 0;
+  font-size: 11.5px;
+  color: rgb(var(--rec));
+}
+
+/* An empty story's two ways to begin, or the speech model to fetch. */
+.sketch-story-start {
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.sketch-start {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 84px;
+  height: 84px;
+  border: 1px solid rgba(var(--ink), 0.14);
+  border-radius: 18px;
+  background: transparent;
+  color: var(--text-2);
+  transition:
+    border-color 300ms ease-out,
+    color 300ms ease-out;
+}
+button.sketch-start:hover {
+  border-color: rgba(var(--accent), 0.7);
+  color: rgb(var(--accent));
+}
+.sketch-start.is-wide {
+  width: auto;
+  padding: 0 24px;
+}
+.sketch-start.is-downloading {
+  border-color: rgba(var(--accent), 0.5);
+  background: linear-gradient(to right, rgba(var(--accent), 0.22) var(--got), transparent var(--got));
+}
+.sketch-start-size {
+  font-family: "Doto", monospace;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* The part cards, side by side and only as tall as a card needs; more
+   than fit move with the trackpad. */
+.sketch-parts {
+  flex: none;
+  height: 180px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+}
+.sketch-part {
+  flex: 1 0 200px;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px 14px 10px;
+  overflow: hidden;
+  background: var(--panel-bg);
+  border: 1px solid rgba(var(--ink), 0.1);
+  border-radius: 12px;
+  font-size: 12px;
+}
+.sketch-part.is-on {
+  border-color: rgba(var(--accent), 0.75);
+  background: rgba(var(--accent), 0.06);
+}
+.sketch-part-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.sketch-part-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: "Doto", monospace;
+  font-size: 15px;
+  font-weight: 800;
+  color: rgba(var(--ink), 0.95);
+}
+.sketch-part-number {
+  font:
+    800 13px Doto,
+    monospace;
+  color: var(--text-3);
+}
+/* How many bars, in the corner. */
+.sketch-part-length {
+  margin-left: auto;
+  font:
+    800 15px Doto,
+    monospace;
+  color: var(--text-2);
+}
+.sketch-part-words {
+  margin: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.sketch-part-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sketch-part-actions .icon-button {
+  margin: 0 -3px;
+}
+.sketch-part-name-field,
+.sketch-part-words-field {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 4px 8px;
+  border: 1px solid rgba(var(--ink), 0.16);
+  border-radius: 7px;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+.sketch-part-name-field:focus,
+.sketch-part-words-field:focus {
+  border-color: rgba(var(--accent), 0.6);
+}
+.sketch-part-name-field {
+  font-family: "Doto", monospace;
+  font-size: 14px;
+  font-weight: 800;
+}
+.sketch-part-words-field {
+  flex: 1;
+  min-height: 40px;
+  resize: none;
+  font-size: 12px;
+}
+.sketch-part-bars {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sketch-add-part {
+  flex: none;
+  width: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed rgba(var(--ink), 0.18);
+  border-radius: 12px;
+  background: none;
+  color: var(--text-2);
+}
+.sketch-add-part:hover:not(:disabled) {
+  border-color: rgba(var(--accent), 0.75);
+  color: var(--text);
+}
+.sketch-add-part:disabled {
+  opacity: 0.4;
+}
+
+/* The scale picker, in the cards' place while open. */
+.sketch-picker {
+  flex: none;
+  display: flex;
+  justify-content: center;
+}
+
+/* The tune strip: scale, octave and tempo, lined up with the outer keys'
+   edges like the track row in Play. */
+.sketch-tune {
+  flex: none;
+  width: calc(var(--u) * (var(--keys-across) - 0.1));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  height: 50px;
+  box-sizing: border-box;
+  background: var(--panel-bg);
+  border: 1px solid rgba(var(--ink), 0.09);
+  border-radius: 10px;
+  font-size: 14px;
+}
+.sketch-tune-cell {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 12px;
+  border: 0;
+  border-right: 1px solid rgba(var(--ink), 0.07);
+}
+.sketch-tune-cell:last-child {
+  border-right: none;
+}
+.sketch-tune-value {
+  font-family: "Doto", monospace;
+  font-size: 18px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.sketch-octave {
+  min-width: 2ch;
+  text-align: center;
+  color: rgba(var(--ink), 0.95);
+}
+.sketch-scale {
+  background: none;
+}
+.sketch-scale:hover,
+.sketch-scale.is-open {
+  background: rgba(var(--ink), 0.05);
+}
+
+/* The Mix column's strips: the name picks it, then volume and pan. */
+.sketch-strip {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(var(--ink), 0.07);
+}
+.sketch-strip-name {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sketch-strip-name:hover {
+  color: rgba(var(--ink), 1);
+}
+.sketch-strip-name.is-on {
+  color: rgb(var(--accent));
+}
+.sketch-mix-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sketch-mix-value {
+  flex: 1;
+  text-align: right;
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+/* A dot row: tall enough to hit easily, though the dots are small. */
+.sketch-dots {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 14px;
+  cursor: pointer;
+  touch-action: none;
+}
+.sketch-dots i {
+  flex: none;
+  width: 3px;
+  height: 3px;
+  border-radius: 1px;
+  background: rgba(var(--ink), 0.18);
+}
+.sketch-dots i.is-lit {
+  background: rgba(var(--ink), 0.92);
+  box-shadow: 0 0 4px rgba(var(--ink), 0.5);
+}
+.sketch-dots i.is-mark.is-lit {
+  width: 7px;
+  height: 7px;
+  margin: 0 -2px;
+  border-radius: 50%;
+}
+
+/* The flavors, an icon each, at the foot of the Mix. */
+.sketch-flavors {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+.sketch-flavors .icon-button {
+  width: 100%;
+  height: 40px;
+}
+.sketch-flavors .icon-button.is-on {
+  border-color: rgba(var(--accent), 0.7);
+}
+
+@supports (corner-shape: squircle) {
+  .sketch-column,
+  .sketch-story,
+  .sketch-part,
+  .sketch-add-part {
+    border-radius: 22px;
+    corner-shape: squircle;
+  }
+  .sketch-tile {
+    border-radius: 13px;
+    corner-shape: squircle;
+  }
+  .sketch-start {
+    border-radius: 38px;
+    corner-shape: squircle;
+  }
+}

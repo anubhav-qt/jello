@@ -1,0 +1,45 @@
+// name Tubular Bells
+// role keys
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 900
+// fetch 3331184 Idiophones/Struck Idiophones/Tubular Bells 1/chimes_A#3_ff_rr1.wav
+// fetch 3153092 Idiophones/Struck Idiophones/Tubular Bells 1/chimes_A#3_pp_rr1.wav
+// fetch 3010736 Idiophones/Struck Idiophones/Tubular Bells 1/chimes_C3_f_rr1.wav
+// fetch 2873558 Idiophones/Struck Idiophones/Tubular Bells 1/chimes_C3_pp_rr2.wav
+// fetch 4882730 Idiophones/Struck Idiophones/Tubular Bells 1/chimes_C4_ff_rr2.wav
+// fetch 5253332 Idiophones/Struck Idiophones/Tubular Bells 1/chimes_C4_p_rr1.wav
+// fetch 5195162 Idiophones/Struck Idiophones/Tubular Bells 1/chimes_D3_ff_rr1.wav
+// fetch 3059300 Idiophones/Struck Idiophones/Tubular Bells 1/chimes_D3_pp_rr3.wav
+// fetch 3639584 Idiophones/Struck Idiophones/Tubular Bells 1/chimes_D4_ff_rr2.wav
+// fetch 3476516 Idiophones/Struck Idiophones/Tubular Bells 1/chimes_D4_p_rr1.wav
+// fetch 4721192 Idiophones/Struck Idiophones/Tubular Bells 1/chimes_E3_ff_rr2.wav
+// fetch 3119642 Idiophones/Struck Idiophones/Tubular Bells 1/chimes_E3_pp_rr1.wav
+// fetch 3407718 Idiophones/Struck Idiophones/Tubular Bells 1/chimes_E4_ff_rr2.wav
+// fetch 2833514 Idiophones/Struck Idiophones/Tubular Bells 1/chimes_E4_pp_rr3.wav
+// fetch 3494870 Idiophones/Struck Idiophones/Tubular Bells 1/chimes_F#3_fff_rr1.wav
+// fetch 2825180 Idiophones/Struck Idiophones/Tubular Bells 1/chimes_F#3_p_rr1.wav
+// fetch 3895904 Idiophones/Struck Idiophones/Tubular Bells 1/chimes_G#3_ff_rr1.wav
+// fetch 3321236 Idiophones/Struck Idiophones/Tubular Bells 1/chimes_G#3_p_rr2.wav
+
+<control> default_path=samples/
+
+<region> sample=chimes_C3_pp_rr2.wav lokey=0 hikey=61 pitch_keycenter=60 lovel=1 hivel=83 volume=-1.9
+<region> sample=chimes_C3_f_rr1.wav lokey=0 hikey=61 pitch_keycenter=60 lovel=84 hivel=127 volume=-6.0
+<region> sample=chimes_D3_pp_rr3.wav lokey=62 hikey=63 pitch_keycenter=62 lovel=1 hivel=83 volume=7.6
+<region> sample=chimes_D3_ff_rr1.wav lokey=62 hikey=63 pitch_keycenter=62 lovel=84 hivel=127 volume=-9.2 end=529199
+<region> sample=chimes_E3_pp_rr1.wav lokey=64 hikey=65 pitch_keycenter=64 lovel=1 hivel=83 volume=6.7
+<region> sample=chimes_E3_ff_rr2.wav lokey=64 hikey=65 pitch_keycenter=64 lovel=84 hivel=127 volume=-9.0 end=529199
+<region> sample=chimes_F#3_p_rr1.wav lokey=66 hikey=67 pitch_keycenter=66 lovel=1 hivel=83 volume=-3.2
+<region> sample=chimes_F#3_fff_rr1.wav lokey=66 hikey=67 pitch_keycenter=66 lovel=84 hivel=127 volume=-14.4 end=529199
+<region> sample=chimes_G#3_p_rr2.wav lokey=68 hikey=69 pitch_keycenter=68 lovel=1 hivel=83 volume=-4.8 end=529199
+<region> sample=chimes_G#3_ff_rr1.wav lokey=68 hikey=69 pitch_keycenter=68 lovel=84 hivel=127 volume=-13.0 end=529199
+<region> sample=chimes_A#3_pp_rr1.wav lokey=70 hikey=71 pitch_keycenter=70 lovel=1 hivel=83 volume=6.8
+<region> sample=chimes_A#3_ff_rr1.wav lokey=70 hikey=71 pitch_keycenter=70 lovel=84 hivel=127 volume=-9.8 end=529199
+<region> sample=chimes_C4_p_rr1.wav lokey=72 hikey=73 pitch_keycenter=72 lovel=1 hivel=83 volume=-2.1 end=529199
+<region> sample=chimes_C4_ff_rr2.wav lokey=72 hikey=73 pitch_keycenter=72 lovel=84 hivel=127 volume=-11.6 end=529199
+<region> sample=chimes_D4_p_rr1.wav lokey=74 hikey=75 pitch_keycenter=74 lovel=1 hivel=83 end=529199
+<region> sample=chimes_D4_ff_rr2.wav lokey=74 hikey=75 pitch_keycenter=74 lovel=84 hivel=127 volume=-11.5 end=529199
+<region> sample=chimes_E4_pp_rr3.wav lokey=76 hikey=127 pitch_keycenter=76 lovel=1 hivel=83 volume=15.6
+<region> sample=chimes_E4_ff_rr2.wav lokey=76 hikey=127 pitch_keycenter=76 lovel=84 hivel=127 volume=-9.8 end=529199

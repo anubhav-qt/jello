@@ -1,0 +1,63 @@
+// name Renaissance Organ
+// role pads
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 250
+// fetch 1583234 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_A#1_rr1.wav
+// fetch 1473362 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_A#2_rr1.wav
+// fetch 1515728 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_A#3_rr1.wav
+// fetch 1420478 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_A#4_rr1.wav
+// fetch 1464032 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_C1_rr1.wav
+// fetch 1613594 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_C2_rr1.wav
+// fetch 1501214 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_C3_rr1.wav
+// fetch 1500236 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_C4_rr1.wav
+// fetch 1526180 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_C5_rr1.wav
+// fetch 2114984 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_D1_rr1.wav
+// fetch 1617158 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_D2_rr1.wav
+// fetch 1614968 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_D3_rr1.wav
+// fetch 1437200 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_D4_rr1.wav
+// fetch 1429748 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_D5_rr1.wav
+// fetch 1630736 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_E1_rr1.wav
+// fetch 1626062 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_E2_rr1.wav
+// fetch 1547840 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_E3_rr1.wav
+// fetch 1436792 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_E4_rr1.wav
+// fetch 1427876 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_E5_rr1.wav
+// fetch 1631708 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_F#1_rr1.wav
+// fetch 1599752 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_F#2_rr1.wav
+// fetch 1541462 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_F#3_rr1.wav
+// fetch 1500848 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_F#4_rr1.wav
+// fetch 1702748 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_G#1_rr1.wav
+// fetch 1599788 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_G#2_rr1.wav
+// fetch 1525106 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_G#3_rr1.wav
+// fetch 1566722 Aerophones/Edge-blown Aerophones/Renaissance Organ/Full/RenOrgan_Full_Room_G#4_rr1.wav
+
+<control> default_path=samples/
+
+<region> sample=RenOrgan_Full_Room_C1_rr1.wav lokey=0 hikey=37 pitch_keycenter=36 volume=2.4 loop_mode=loop_continuous loop_start=60870 loop_end=183464 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_D1_rr1.wav lokey=38 hikey=39 pitch_keycenter=38 volume=2.2 loop_mode=loop_continuous loop_start=22712 loop_end=243446 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_E1_rr1.wav lokey=40 hikey=41 pitch_keycenter=40 loop_mode=loop_continuous loop_start=42033 loop_end=216782 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_F#1_rr1.wav lokey=42 hikey=43 pitch_keycenter=42 volume=-1.0 offset=132 loop_mode=loop_continuous loop_start=100016 loop_end=182528 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_G#1_rr1.wav lokey=44 hikey=45 pitch_keycenter=44 volume=-0.4 loop_mode=loop_continuous loop_start=89202 loop_end=200348 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_A#1_rr1.wav lokey=46 hikey=47 pitch_keycenter=46 volume=-5.7 offset=132 loop_mode=loop_continuous loop_start=22479 loop_end=203672 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_C2_rr1.wav lokey=48 hikey=49 pitch_keycenter=48 volume=-2.1 loop_mode=loop_continuous loop_start=66006 loop_end=180809 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_D2_rr1.wav lokey=50 hikey=51 pitch_keycenter=50 volume=0.8 loop_mode=loop_continuous loop_start=86028 loop_end=221912 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_E2_rr1.wav lokey=52 hikey=53 pitch_keycenter=52 volume=-2.0 offset=132 loop_mode=loop_continuous loop_start=22240 loop_end=222662 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_F#2_rr1.wav lokey=54 hikey=55 pitch_keycenter=54 volume=1.0 loop_mode=loop_continuous loop_start=99738 loop_end=185072 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_G#2_rr1.wav lokey=56 hikey=57 pitch_keycenter=56 volume=3.2 loop_mode=loop_continuous loop_start=47700 loop_end=182396 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_A#2_rr1.wav lokey=58 hikey=59 pitch_keycenter=58 volume=1.3 loop_mode=loop_continuous loop_start=62466 loop_end=166562 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_C3_rr1.wav lokey=60 hikey=61 pitch_keycenter=60 tune=-1 volume=-4.3 loop_mode=loop_continuous loop_start=71862 loop_end=172913 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_D3_rr1.wav lokey=62 hikey=63 pitch_keycenter=62 volume=-3.3 loop_mode=loop_continuous loop_start=65418 loop_end=184025 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_E3_rr1.wav lokey=64 hikey=65 pitch_keycenter=64 loop_mode=loop_continuous loop_start=54771 loop_end=176045 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_F#3_rr1.wav lokey=66 hikey=67 pitch_keycenter=66 volume=-1.4 loop_mode=loop_continuous loop_start=25917 loop_end=229115 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_G#3_rr1.wav lokey=68 hikey=69 pitch_keycenter=68 volume=2.4 loop_mode=loop_continuous loop_start=66144 loop_end=195131 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_A#3_rr1.wav lokey=70 hikey=71 pitch_keycenter=70 volume=1.9 loop_mode=loop_continuous loop_start=87546 loop_end=205025 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_C4_rr1.wav lokey=72 hikey=73 pitch_keycenter=72 tune=1 volume=-0.9 loop_mode=loop_continuous loop_start=51456 loop_end=179372 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_D4_rr1.wav lokey=74 hikey=75 pitch_keycenter=74 volume=-5.5 loop_mode=loop_continuous loop_start=57984 loop_end=193754 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_E4_rr1.wav lokey=76 hikey=77 pitch_keycenter=76 volume=-2.1 loop_mode=loop_continuous loop_start=39000 loop_end=172592 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_F#4_rr1.wav lokey=78 hikey=79 pitch_keycenter=78 volume=0.8 loop_mode=loop_continuous loop_start=57954 loop_end=184211 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_G#4_rr1.wav lokey=80 hikey=81 pitch_keycenter=80 tune=8 volume=2.5 loop_mode=loop_continuous loop_start=77382 loop_end=196262 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_A#4_rr1.wav lokey=82 hikey=83 pitch_keycenter=82 tune=11 volume=-0.6 loop_mode=loop_continuous loop_start=68850 loop_end=203084 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_C5_rr1.wav lokey=84 hikey=85 pitch_keycenter=84 volume=8.5 loop_mode=loop_continuous loop_start=63864 loop_end=211961 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_D5_rr1.wav lokey=86 hikey=87 pitch_keycenter=86 volume=7.1 loop_mode=loop_continuous loop_start=36222 loop_end=209591 loop_crossfade=0.250
+<region> sample=RenOrgan_Full_Room_E5_rr1.wav lokey=88 hikey=127 pitch_keycenter=88 tune=7 volume=1.2 loop_mode=loop_continuous loop_start=62268 loop_end=165653 loop_crossfade=0.250

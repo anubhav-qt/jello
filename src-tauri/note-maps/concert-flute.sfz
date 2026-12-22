@@ -1,0 +1,35 @@
+// name Concert Flute
+// role leads
+// license CC0 1.0
+// credit Versilian Studios, VSCO 2 Community Edition, Sam Gossner
+// from https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/
+// release 120
+// fetch 2117124 Woodwinds/Flute/susvib/LDFlute_susvib_A3_v1_1.wav
+// fetch 1942296 Woodwinds/Flute/susvib/LDFlute_susvib_A4_v1_1.wav
+// fetch 1457676 Woodwinds/Flute/susvib/LDFlute_susvib_A5_v1_1.wav
+// fetch 2088144 Woodwinds/Flute/susvib/LDFlute_susvib_C3_v1_1.wav
+// fetch 2009832 Woodwinds/Flute/susvib/LDFlute_susvib_C4_v1_1.wav
+// fetch 2140530 Woodwinds/Flute/susvib/LDFlute_susvib_C4_v1_2.wav
+// fetch 1930938 Woodwinds/Flute/susvib/LDFlute_susvib_C5_v1_1.wav
+// fetch 1260120 Woodwinds/Flute/susvib/LDFlute_susvib_C6_v1_1.wav
+// fetch 2802054 Woodwinds/Flute/susvib/LDFlute_susvib_E3_v1_1.wav
+// fetch 2144718 Woodwinds/Flute/susvib/LDFlute_susvib_E4_v1_1.wav
+// fetch 1828944 Woodwinds/Flute/susvib/LDFlute_susvib_E4_v1_2.wav
+// fetch 1586118 Woodwinds/Flute/susvib/LDFlute_susvib_E5_v1_1.wav
+// fetch 1858836 Woodwinds/Flute/susvib/LDFlute_susvib_E5_v1_2.wav
+
+<control> default_path=samples/
+
+<region> sample=LDFlute_susvib_C3_v1_1.wav lokey=0 hikey=62 pitch_keycenter=60 tune=-1 volume=9.2 offset=4444 loop_mode=loop_continuous loop_start=88455 loop_end=251615 loop_crossfade=0.250
+<region> sample=LDFlute_susvib_E3_v1_1.wav lokey=63 hikey=66 pitch_keycenter=64 volume=6.5 offset=352 loop_mode=loop_continuous loop_start=146217 loop_end=337442 loop_crossfade=0.250
+<region> sample=LDFlute_susvib_A3_v1_1.wav lokey=67 hikey=70 pitch_keycenter=69 tune=-8 volume=6.0 offset=880 loop_mode=loop_continuous loop_start=97998 loop_end=235664 loop_crossfade=0.250
+<region> sample=LDFlute_susvib_C4_v1_1.wav lokey=71 hikey=74 pitch_keycenter=72 tune=-1 lovel=1 hivel=62 volume=-0.2 offset=352 loop_mode=loop_continuous loop_start=94879 loop_end=232352 loop_crossfade=0.250
+<region> sample=LDFlute_susvib_C4_v1_2.wav lokey=71 hikey=74 pitch_keycenter=72 tune=-1 lovel=63 hivel=127 volume=4.2 offset=616 loop_mode=loop_continuous loop_start=23151 loop_end=274316 loop_crossfade=0.250
+<region> sample=LDFlute_susvib_E4_v1_1.wav lokey=75 hikey=78 pitch_keycenter=76 lovel=1 hivel=62 volume=-2.6 offset=528 loop_mode=loop_continuous loop_start=109098 loop_end=245636 loop_crossfade=0.250
+<region> sample=LDFlute_susvib_E4_v1_2.wav lokey=75 hikey=78 pitch_keycenter=76 tune=2 lovel=63 hivel=127 volume=1.2 offset=1320 loop_mode=loop_continuous loop_start=92277 loop_end=261899 loop_crossfade=0.250
+<region> sample=LDFlute_susvib_A4_v1_1.wav lokey=79 hikey=82 pitch_keycenter=81 volume=-1.2 offset=308 loop_mode=loop_continuous loop_start=31125 loop_end=236219 loop_crossfade=0.250
+<region> sample=LDFlute_susvib_C5_v1_1.wav lokey=83 hikey=86 pitch_keycenter=84 tune=10 volume=-6.2 offset=1452 loop_mode=loop_continuous loop_start=75882 loop_end=198137 loop_crossfade=0.250
+<region> sample=LDFlute_susvib_E5_v1_1.wav lokey=87 hikey=90 pitch_keycenter=88 tune=-2 lovel=1 hivel=62 volume=-9.8 offset=132 loop_mode=loop_continuous loop_start=29388 loop_end=189773 loop_crossfade=0.250
+<region> sample=LDFlute_susvib_E5_v1_2.wav lokey=87 hikey=90 pitch_keycenter=88 tune=-3 lovel=63 hivel=127 volume=-7.7 offset=1276 loop_mode=loop_continuous loop_start=99831 loop_end=200834 loop_crossfade=0.250
+<region> sample=LDFlute_susvib_A5_v1_1.wav lokey=91 hikey=94 pitch_keycenter=93 tune=-4 volume=-10.6 offset=572 loop_mode=loop_continuous loop_start=84264 loop_end=159173 loop_crossfade=0.250
+<region> sample=LDFlute_susvib_C6_v1_1.wav lokey=95 hikey=127 pitch_keycenter=96 volume=-13.5 offset=1100 loop_mode=loop_continuous loop_start=39981 loop_end=129623 loop_crossfade=0.250

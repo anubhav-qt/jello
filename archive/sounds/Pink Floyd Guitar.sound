@@ -1,0 +1,63 @@
+# A Jello sound. Any value left out takes a new song's.
+# A long singing guitar lead: neck pickup, smooth and dark.
+role = "guitar"
+
+tuning_hz = 440
+glide_ms = 100
+
+[[oscillators]]
+kind = "string"
+level = 100
+string_decay_ms = 26000
+string_tone = 76
+string_pick = 18
+string_pickup = 30
+string_pickup_tone = 48
+string_body = 0
+
+[[oscillators]]
+kind = "triangle"
+level = 0
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[[oscillators]]
+kind = "triangle"
+level = 0
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[loudness]
+attack_ms = 1
+decay_ms = 1
+sustain = 100
+release_ms = 90
+
+[amp]
+on = true
+gain = 64
+bass = 50
+middle = 72
+treble = 52
+presence = 50
+speaker = 42
+volume = 62
+
+[[lfos]]
+shape = "sine"
+per_note = true
+speed = "hz"
+hz = 5.5
+
+[[connections]]
+index = 1
+source = "lfo 1"
+target = "pitch"
+amount = 30
+one_way = false
+snap = false
+scaled_by = "vibrato key"

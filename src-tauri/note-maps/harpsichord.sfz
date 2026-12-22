@@ -1,0 +1,61 @@
+// name Harpsichord
+// role keys
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 150
+// fetch 3740708 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_A#0_rr1.wav
+// fetch 2003834 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_A#1_rr1.wav
+// fetch 2369348 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_A#2_rr1.wav
+// fetch 1407110 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_A#3_rr1.wav
+// fetch 1080356 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_A#4_rr1.wav
+// fetch 3496484 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_C1_rr1.wav
+// fetch 2244512 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_C3_rr1.wav
+// fetch 1709120 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_C4_rr1.wav
+// fetch 910394 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_C5_rr1.wav
+// fetch 3760598 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_D1_rr1.wav
+// fetch 2101592 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_D2_rr1.wav
+// fetch 1671722 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_D3_rr1.wav
+// fetch 1242452 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_D4_rr1.wav
+// fetch 3395984 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_E1_rr1.wav
+// fetch 1586030 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_E2_rr1.wav
+// fetch 1914404 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_E3_rr1.wav
+// fetch 1288454 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_E4_rr1.wav
+// fetch 753974 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_E5_rr1.wav
+// fetch 3155936 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_F#1_rr1.wav
+// fetch 2583416 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_F#2_rr1.wav
+// fetch 1424126 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_F#3_rr1.wav
+// fetch 1068482 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_F#4_rr1.wav
+// fetch 2495552 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_G#1_rr1.wav
+// fetch 1695602 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_G#2_rr1.wav
+// fetch 1217090 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_G#3_rr1.wav
+// fetch 1083392 Chordophones/Zithers/Harpsichord, English/Sustains/Normal/ZuckermannKitHarpsi_Normal_Sus_G#4_rr1.wav
+
+<control> default_path=samples/
+
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_A#0_rr1.wav lokey=0 hikey=35 pitch_keycenter=34 tune=6 volume=5.7 offset=308 end=529507
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_C1_rr1.wav lokey=36 hikey=37 pitch_keycenter=36 tune=1 volume=5.6 offset=132 end=524039
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_D1_rr1.wav lokey=38 hikey=39 pitch_keycenter=38 tune=1 volume=2.5 end=529287
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_E1_rr1.wav lokey=40 hikey=41 pitch_keycenter=40 tune=2 offset=308 end=510103
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_F#1_rr1.wav lokey=42 hikey=43 pitch_keycenter=42 volume=0.8 offset=264 end=451847
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_G#1_rr1.wav lokey=44 hikey=45 pitch_keycenter=44 tune=4 volume=2.0 end=374011
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_A#1_rr1.wav lokey=46 hikey=48 pitch_keycenter=46 tune=4 volume=-1.7 offset=484 end=315357
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_D2_rr1.wav lokey=49 hikey=51 pitch_keycenter=50 tune=2 volume=1.1 offset=924 end=318443
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_E2_rr1.wav lokey=52 hikey=53 pitch_keycenter=52 tune=-4 volume=2.2 offset=748 end=241533
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_F#2_rr1.wav lokey=54 hikey=55 pitch_keycenter=54 volume=-3.5 end=339613
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_G#2_rr1.wav lokey=56 hikey=57 pitch_keycenter=56 tune=-2 volume=7.4 offset=176 end=248899
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_A#2_rr1.wav lokey=58 hikey=59 pitch_keycenter=58 tune=-2 volume=-0.8 offset=132 end=337055
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_C3_rr1.wav lokey=60 hikey=61 pitch_keycenter=60 volume=-2.6 offset=220 end=297453
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_D3_rr1.wav lokey=62 hikey=63 pitch_keycenter=62 volume=-3.7 offset=484 end=245679
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_E3_rr1.wav lokey=64 hikey=65 pitch_keycenter=64 tune=-1 volume=-1.0 end=284929
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_F#3_rr1.wav lokey=66 hikey=67 pitch_keycenter=66 end=209915
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_G#3_rr1.wav lokey=68 hikey=69 pitch_keycenter=68 volume=0.4 end=179971
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_A#3_rr1.wav lokey=70 hikey=71 pitch_keycenter=70 volume=-5.1 end=185263
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_C4_rr1.wav lokey=72 hikey=73 pitch_keycenter=72 tune=-3 volume=-0.7 end=200213
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_D4_rr1.wav lokey=74 hikey=75 pitch_keycenter=74 tune=2 volume=-0.9 end=179045
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_E4_rr1.wav lokey=76 hikey=77 pitch_keycenter=76 volume=-2.0 end=166697
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_F#4_rr1.wav lokey=78 hikey=79 pitch_keycenter=78 tune=5 volume=-2.3 end=161405
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_G#4_rr1.wav lokey=80 hikey=81 pitch_keycenter=80 tune=9 volume=3.5 end=139355
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_A#4_rr1.wav lokey=82 hikey=83 pitch_keycenter=82 tune=8 volume=0.6 end=158759
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_C5_rr1.wav lokey=84 hikey=86 pitch_keycenter=84 tune=3 volume=-1.9 end=121715
+<region> sample=ZuckermannKitHarpsi_Normal_Sus_E5_rr1.wav lokey=87 hikey=127 pitch_keycenter=88 tune=5 volume=9.6 end=118187

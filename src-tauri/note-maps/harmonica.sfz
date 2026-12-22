@@ -1,0 +1,35 @@
+// name Harmonica
+// role leads
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 120
+// fetch 642042 Aerophones/Free Aerophones/Harmonica-Hohner-Super64/Sustains/Vib/Hohner-Super64_Vib_C2.wav
+// fetch 562884 Aerophones/Free Aerophones/Harmonica-Hohner-Super64/Sustains/Vib/Hohner-Super64_Vib_C3.wav
+// fetch 790394 Aerophones/Free Aerophones/Harmonica-Hohner-Super64/Sustains/Vib/Hohner-Super64_Vib_C4.wav
+// fetch 887820 Aerophones/Free Aerophones/Harmonica-Hohner-Super64/Sustains/Vib/Hohner-Super64_Vib_C5.wav
+// fetch 806756 Aerophones/Free Aerophones/Harmonica-Hohner-Super64/Sustains/Vib/Hohner-Super64_Vib_C6.wav
+// fetch 699516 Aerophones/Free Aerophones/Harmonica-Hohner-Super64/Sustains/Vib/Hohner-Super64_Vib_E2.wav
+// fetch 735596 Aerophones/Free Aerophones/Harmonica-Hohner-Super64/Sustains/Vib/Hohner-Super64_Vib_E3.wav
+// fetch 796470 Aerophones/Free Aerophones/Harmonica-Hohner-Super64/Sustains/Vib/Hohner-Super64_Vib_E4.wav
+// fetch 937094 Aerophones/Free Aerophones/Harmonica-Hohner-Super64/Sustains/Vib/Hohner-Super64_Vib_E5.wav
+// fetch 923492 Aerophones/Free Aerophones/Harmonica-Hohner-Super64/Sustains/Vib/Hohner-Super64_Vib_G2.wav
+// fetch 726254 Aerophones/Free Aerophones/Harmonica-Hohner-Super64/Sustains/Vib/Hohner-Super64_Vib_G3.wav
+// fetch 750762 Aerophones/Free Aerophones/Harmonica-Hohner-Super64/Sustains/Vib/Hohner-Super64_Vib_G4.wav
+// fetch 823674 Aerophones/Free Aerophones/Harmonica-Hohner-Super64/Sustains/Vib/Hohner-Super64_Vib_G5.wav
+
+<control> default_path=samples/
+
+<region> sample=Hohner-Super64_Vib_C2.wav lokey=0 hikey=50 pitch_keycenter=48 tune=2 volume=4.6 loop_mode=loop_continuous loop_start=72198 loop_end=144992 loop_crossfade=0.250
+<region> sample=Hohner-Super64_Vib_E2.wav lokey=51 hikey=53 pitch_keycenter=52 tune=9 volume=3.0 loop_mode=loop_continuous loop_start=26649 loop_end=180116 loop_crossfade=0.250
+<region> sample=Hohner-Super64_Vib_G2.wav lokey=54 hikey=57 pitch_keycenter=55 tune=11 volume=5.3 loop_mode=loop_continuous loop_start=104556 loop_end=206210 loop_crossfade=0.250
+<region> sample=Hohner-Super64_Vib_C3.wav lokey=58 hikey=62 pitch_keycenter=60 volume=5.8 loop_mode=loop_continuous loop_start=53832 loop_end=124490 loop_crossfade=0.250
+<region> sample=Hohner-Super64_Vib_E3.wav lokey=63 hikey=65 pitch_keycenter=64 tune=2 volume=3.0 loop_mode=loop_continuous loop_start=25068 loop_end=209378 loop_crossfade=0.250
+<region> sample=Hohner-Super64_Vib_G3.wav lokey=66 hikey=69 pitch_keycenter=67 loop_mode=loop_continuous loop_start=33864 loop_end=175469 loop_crossfade=0.250
+<region> sample=Hohner-Super64_Vib_C4.wav lokey=70 hikey=74 pitch_keycenter=72 loop_mode=loop_continuous loop_start=92778 loop_end=211424 loop_crossfade=0.250
+<region> sample=Hohner-Super64_Vib_E4.wav lokey=75 hikey=77 pitch_keycenter=76 tune=2 volume=-3.4 offset=836 loop_mode=loop_continuous loop_start=88308 loop_end=185213 loop_crossfade=0.250
+<region> sample=Hohner-Super64_Vib_G4.wav lokey=78 hikey=81 pitch_keycenter=79 volume=-4.4 loop_mode=loop_continuous loop_start=32091 loop_end=181307 loop_crossfade=0.250
+<region> sample=Hohner-Super64_Vib_C5.wav lokey=82 hikey=86 pitch_keycenter=84 tune=4 volume=-3.4 offset=308 loop_mode=loop_continuous loop_start=65361 loop_end=220673 loop_crossfade=0.250
+<region> sample=Hohner-Super64_Vib_E5.wav lokey=87 hikey=89 pitch_keycenter=88 tune=-3 volume=-3.5 offset=1804 loop_mode=loop_continuous loop_start=83265 loop_end=256421 loop_crossfade=0.250
+<region> sample=Hohner-Super64_Vib_G5.wav lokey=90 hikey=93 pitch_keycenter=91 tune=-1 volume=-2.5 offset=1320 loop_mode=loop_continuous loop_start=66576 loop_end=186890 loop_crossfade=0.250
+<region> sample=Hohner-Super64_Vib_C6.wav lokey=94 hikey=127 pitch_keycenter=96 tune=-2 volume=-0.6 loop_mode=loop_continuous loop_start=55929 loop_end=244709 loop_crossfade=0.250

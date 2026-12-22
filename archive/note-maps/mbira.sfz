@@ -1,0 +1,58 @@
+// name Mbira
+// family plucked
+// role leads
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 700
+// fetch 614610 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_A#1_14_50_100_rr1.wav
+// fetch 922032 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_A2_4_50_100_rr2.wav
+// fetch 1113324 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_A3_5_50_100_rr1.wav
+// fetch 648708 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_A4_22_50_100_rr3.wav
+// fetch 1299984 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_B2_13_50_100_rr3.wav
+// fetch 1197978 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_B3_16_50_100_rr2.wav
+// fetch 1004700 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_B3_3_50_100_rr2.wav
+// fetch 614736 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_B4_23_50_100_rr3.wav
+// fetch 982926 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_C#3_2_50_100_rr5.wav
+// fetch 1376196 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_C#4_17_50_100_rr1.wav
+// fetch 1403898 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_C#4_1_50_100_rr1.wav
+// fetch 554868 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_C#5_24_50_100_rr5.wav
+// fetch 1039992 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_D#2_12_50_100_rr2.wav
+// fetch 1495824 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_D#3_15_50_100_rr1.wav
+// fetch 882264 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_D#4_18_50_100_rr5.wav
+// fetch 1178076 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_E2_10_50_100_rr3.wav
+// fetch 1980516 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_E3_9_50_100_rr4.wav
+// fetch 961704 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_E4_19_50_100_rr2.wav
+// fetch 855708 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_F#2_8_50_100_rr2.wav
+// fetch 1332450 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_F#3_11_50_100_rr2.wav
+// fetch 795132 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_F#4_20_50_100_rr3.wav
+// fetch 1091628 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_G#2_6_50_100_rr1.wav
+// fetch 1077744 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_G#3_7_50_100_rr2.wav
+// fetch 679428 Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_G#4_21_50_100_rr3.wav
+
+<control> default_path=samples/
+
+<region> sample=MBira4_pluck_Main_A#1_14_50_100_rr1.wav lokey=0 hikey=49 pitch_keycenter=47 tune=-20 volume=1.7 offset=4656 end=83375
+<region> sample=MBira4_pluck_Main_D#2_12_50_100_rr2.wav lokey=50 hikey=51 pitch_keycenter=51 tune=20 volume=-2.1 offset=4656 end=110255
+<region> sample=MBira4_pluck_Main_E2_10_50_100_rr3.wav lokey=52 hikey=53 pitch_keycenter=52 tune=-23 volume=1.5 offset=4704 end=141023
+<region> sample=MBira4_pluck_Main_F#2_8_50_100_rr2.wav lokey=54 hikey=55 pitch_keycenter=54 tune=-11 volume=-2.5 offset=4704 end=97823
+<region> sample=MBira4_pluck_Main_G#2_6_50_100_rr1.wav lokey=56 hikey=56 pitch_keycenter=56 tune=6 volume=-2.2 offset=4704 end=138143
+<region> sample=MBira4_pluck_Main_A2_4_50_100_rr2.wav lokey=57 hikey=58 pitch_keycenter=57 tune=-20 volume=2.9 offset=4512 end=117791
+<region> sample=MBira4_pluck_Main_B2_13_50_100_rr3.wav lokey=59 hikey=60 pitch_keycenter=59 tune=-30 offset=4704 end=177503
+<region> sample=MBira4_pluck_Main_C#3_2_50_100_rr5.wav lokey=61 hikey=62 pitch_keycenter=61 tune=7 volume=0.5 offset=4704 end=118943
+<region> sample=MBira4_pluck_Main_D#3_15_50_100_rr1.wav lokey=63 hikey=63 pitch_keycenter=63 tune=-8 volume=-1.6 offset=4656 end=192815
+<region> sample=MBira4_pluck_Main_E3_9_50_100_rr4.wav lokey=64 hikey=65 pitch_keycenter=64 tune=-11 volume=-3.0 offset=4656 end=243695
+<region> sample=MBira4_pluck_Main_F#3_11_50_100_rr2.wav lokey=66 hikey=67 pitch_keycenter=66 tune=-15 volume=2.5 offset=4704 end=163103
+<region> sample=MBira4_pluck_Main_G#3_7_50_100_rr2.wav lokey=68 hikey=68 pitch_keycenter=68 tune=-12 offset=3792 end=131471
+<region> sample=MBira4_pluck_Main_A3_5_50_100_rr1.wav lokey=69 hikey=70 pitch_keycenter=69 tune=-19 volume=-1.9 offset=4704 end=141023
+<region> sample=MBira4_pluck_Main_B3_3_50_100_rr2.wav lokey=71 hikey=72 pitch_keycenter=71 tune=-12 volume=-0.8 offset=4704 end=111263
+<region> sample=MBira4_pluck_Main_B3_16_50_100_rr2.wav lokey=71 hikey=72 pitch_keycenter=71 tune=-21 seq_position=2 volume=-1.5 offset=4656 end=139055
+<region> sample=MBira4_pluck_Main_C#4_17_50_100_rr1.wav lokey=73 hikey=74 pitch_keycenter=73 tune=-3 volume=-3.9 offset=4656 end=177455
+<region> sample=MBira4_pluck_Main_C#4_1_50_100_rr1.wav lokey=73 hikey=74 pitch_keycenter=73 tune=-2 seq_position=2 volume=-5.1 offset=4416 end=160895
+<region> sample=MBira4_pluck_Main_D#4_18_50_100_rr5.wav lokey=75 hikey=75 pitch_keycenter=75 tune=-7 volume=0.6 offset=4656 end=110255
+<region> sample=MBira4_pluck_Main_E4_19_50_100_rr2.wav lokey=76 hikey=77 pitch_keycenter=76 tune=-10 offset=4656 end=118895
+<region> sample=MBira4_pluck_Main_F#4_20_50_100_rr3.wav lokey=78 hikey=79 pitch_keycenter=78 tune=-5 volume=-2.0 offset=4656 end=94895
+<region> sample=MBira4_pluck_Main_G#4_21_50_100_rr3.wav lokey=80 hikey=80 pitch_keycenter=80 tune=-54 volume=4.1 offset=4704 end=70943
+<region> sample=MBira4_pluck_Main_A4_22_50_100_rr3.wav lokey=81 hikey=82 pitch_keycenter=81 tune=-46 volume=4.2 offset=4656 end=69935
+<region> sample=MBira4_pluck_Main_B4_23_50_100_rr3.wav lokey=83 hikey=84 pitch_keycenter=83 tune=-33 volume=0.7 offset=4656 end=58415
+<region> sample=MBira4_pluck_Main_C#5_24_50_100_rr5.wav lokey=85 hikey=127 pitch_keycenter=85 tune=-50 volume=-3.9 offset=4704 end=53663

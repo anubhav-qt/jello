@@ -16,6 +16,8 @@ mod drum_changes;
 mod drums;
 mod effects;
 mod engine;
+mod feels;
+mod flute;
 mod harmony;
 mod hum;
 mod instruments;
@@ -40,6 +42,7 @@ mod mix_commands;
 mod mix_file;
 mod mix_tool;
 mod modulation;
+mod note_maps;
 mod path;
 mod path_tool;
 mod phrases;
@@ -52,6 +55,11 @@ mod quiet;
 mod scales;
 mod scoring;
 mod sections;
+mod roles;
+mod sketch;
+mod sketch_flavors;
+mod sketch_phrases;
+mod sketch_tracks;
 mod skills;
 mod song_skills;
 mod song_file;
@@ -60,6 +68,7 @@ mod songs;
 mod sound_changes;
 mod sound_file;
 mod sound_packs;
+mod sound_picks;
 mod sound_profile;
 mod starters;
 mod theory;
@@ -151,11 +160,13 @@ pub fn run() {
             if let Ok(folder) = commands::instruments_folder(app.handle()) {
                 instruments::set_folder(folder);
             }
-            // The guitars and the sound packs need no download, so their
-            // presets are always there.
+            // The guitars need no download, so their presets are always
+            // there. A sound pack's are once what they play is.
             if let Ok(folder) = commands::sounds_folder(app.handle()) {
                 let _ = guitar::save_presets(&folder);
-                let _ = sound_packs::save_presets(&folder);
+                if let Ok(instruments) = commands::instruments_folder(app.handle()) {
+                    let _ = sound_packs::save_presets(&folder, &instruments);
+                }
             }
             let loaded = app.handle().clone();
             instruments::on_loaded(move || play_loaded_instruments(&loaded));
@@ -259,8 +270,8 @@ pub fn run() {
             commands::set_connection,
             commands::set_vibrato_key_times,
             commands::set_glide_time,
-            commands::preset_list,
-            commands::load_preset,
+            sound_picks::sound_picks,
+            sound_picks::pick_sound,
             commands::save_preset,
             commands::preset_name_problem,
             commands::mark_starting_preset,
@@ -268,6 +279,13 @@ pub fn run() {
             commands::show_loop_keys,
             song_session::song_list,
             song_session::open_song,
+            sketch::open_sketch,
+            sketch::close_sketch,
+            sketch::sketch_sounds,
+            sketch::sketch_view,
+            sketch::pick_sketch_sound,
+            sketch::set_sketch_flavor,
+            sketch::sketch_to_song,
             song_session::make_new_song,
             song_session::rename_song,
             song_session::song_name_problem,
@@ -346,11 +364,13 @@ fn folders_of(app: &AppHandle) -> Option<Folders> {
     let sounds = commands::sounds_folder(app).ok()?;
     let settings = commands::settings_folder(app).ok()?;
     let renders = commands::renders_folder(app).ok()?;
+    let sketches = commands::sketches_folder(app).ok()?;
     Some(Folders {
         songs,
         sounds,
         settings,
         renders,
+        sketches,
     })
 }
 
@@ -402,12 +422,20 @@ fn keep_saving(app: AppHandle) {
 // Keeps the sections playing (src/arrange.rs): every ARRANGE_CHECK, sends
 // the sequencer what is due soon, tells the page each time another section
 // starts, and once they have played.
-// Plays each strum's plucks as they come due (src/strums.rs).
+// Plays each strum's plucks as they come due (src/strums.rs), and a flute's
+// open note once its wait is up (src/flute.rs).
 fn keep_strumming(app: AppHandle) {
     loop {
         thread::sleep(STRUM_CHECK);
+        let key_map = app.state::<Mutex<KeyMap>>();
         let engine = app.state::<Mutex<Engine>>();
-        engine.lock().unwrap().play_due_plucks(Instant::now());
+        let mut key_map = key_map.lock().unwrap();
+        let mut engine = engine.lock().unwrap();
+        let now = Instant::now();
+        engine.play_due_plucks(now);
+        if let Some(moved) = key_map.take_due_flute(now) {
+            commands::play_flute(&mut engine, moved);
+        }
     }
 }
 

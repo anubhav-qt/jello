@@ -1038,6 +1038,7 @@ mod tests {
             section_layers.push(SectionLayer { track, layer });
         }
         SongSection {
+            words: String::new(),
             keys: None,
             name: String::from(name),
             bars,

@@ -3,13 +3,14 @@
      row (section, track, the tempo ladder, tries, the loop), a bar ruler,
      then a lane per hand moving past a white now line. Each note is a block
      with its key letter and what it plays; once played it says how many ms
-     off it was, or "missed". The hard bar is framed lavender as the loop,
+     off it was, or a cross if missed. The hard bar is framed lavender as the loop,
      and the bars after it stay dim until it is clean. Rust plays and scores
      each try (src-tauri/src/practice_run.rs, practice_song.rs). -->
 <script lang="ts">
   import { onDestroy, onMount } from "svelte";
   import { invoke } from "@tauri-apps/api/core";
   import { listen, type UnlistenFn } from "@tauri-apps/api/event";
+  import Icon from "./Icon.svelte";
   import { colorForNote } from "./note-colors";
   import {
     keyLetter,
@@ -191,70 +192,56 @@
     return keyLetter(key);
   }
 
-  // What a played note says: how far off it was, or "missed".
-  function playedWords(note: PracticeNote): string {
+  function isMissed(note: PracticeNote): boolean {
     if (missed.includes(note.index)) {
-      return "missed";
+      return true;
     }
-    if (running && hit.includes(note.index)) {
-      return "hit";
+    if (running) {
+      return false;
     }
+    const result = results.get(note.index);
+    return result !== undefined && !result.hit;
+  }
+
+  function isHit(note: PracticeNote): boolean {
+    return running && hit.includes(note.index);
+  }
+
+  // How far off a played note was in ms, late above zero, or "".
+  function playedWords(note: PracticeNote): string {
     if (running) {
       return "";
     }
-    const result = results.get(note.index);
-    if (result === undefined) {
+    const offset = results.get(note.index)?.offset_ms;
+    if (offset === undefined || offset === null) {
       return "";
     }
-    if (!result.hit) {
-      return "missed";
+    const rounded = Math.round(offset);
+    if (rounded > 0) {
+      return `+${rounded}`;
     }
-    if (result.offset_ms === null) {
-      return "";
-    }
-    const offset = Math.round(result.offset_ms);
-    if (offset > 0) {
-      return `${offset} ms late`;
-    }
-    if (offset < 0) {
-      return `${-offset} ms early`;
-    }
-    return "on time";
+    return String(rounded);
   }
 
-  function isMissed(note: PracticeNote): boolean {
-    return playedWords(note) === "missed";
-  }
-
-  function handName(part: PracticePart): string {
+  function handLetter(part: PracticePart): string {
     if (part.hand === "left") {
-      return "Left";
+      return "L";
     }
-    return "Right";
+    return "R";
   }
 
-  // A hand's last try, like "12/14 · 8 ms late".
-  function handWords(part: PracticePart): string {
-    let tally: Tally | null | undefined = null;
+  function handTip(part: PracticePart): string {
     if (part.hand === "left") {
-      tally = lastTry?.left;
-    } else {
-      tally = lastTry?.right;
+      return "Left hand";
     }
-    if (tally === null || tally === undefined) {
-      if (part.notes.length === 1) {
-        return "1 note";
-      }
-      return `${part.notes.length} notes`;
-    }
-    return `${tally.hits}/${tally.notes} · ${offsetWords(tally.mean_offset_ms)}`;
+    return "Right hand";
   }
 
-  function loopWords(): string {
-    if (loopBar === null) {
-      return "Whole section";
+  function tallyOf(part: PracticePart): Tally | null {
+    if (part.hand === "left") {
+      return lastTry?.left ?? null;
     }
-    return `Bar ${loopBar}`;
+    return lastTry?.right ?? null;
   }
 
   async function start() {
@@ -301,27 +288,39 @@
       <h2>{song?.section ?? view.piece?.name}</h2>
       <span class="practice-quiet">{song?.track}</span>
     </div>
-    <div class="lanes-ladder" aria-label="Tempo ladder">
+    <div class="lanes-ladder" aria-label="Tempo ladder" data-tip="Tempo climbs when clean">
+      <Icon name="tempo" size="15px" />
       {#each steps as tempo, place (place)}
         <span class:is-now={tempo === view.tempo_now}>{tempo}</span>
       {/each}
-      <span class="practice-quiet">bpm</span>
     </div>
-    <span class="lanes-tries">
-      Tries {tries.length} · clean {cleanTries}
+    <span class="lanes-tries" data-tip="Clean tries">
+      <Icon name="check" size="15px" />
+      {cleanTries}/{tries.length}
     </span>
-    <span class="lanes-loop" class:is-on={loopBar !== null}>Loop {loopWords()}</span>
-    <div class="practice-buttons">
-      {#if loopBar !== null}
-        <button type="button" class="practice-button" disabled={running} onclick={playWhole}>Whole</button>
-      {/if}
-      {#if running}
-        <button type="button" class="practice-button is-live" onclick={stop}>Stop</button>
-      {:else}
-        <button type="button" class="practice-button" onclick={start}>Start</button>
-      {/if}
-      <button type="button" class="practice-button" disabled={running} onclick={close}>Close</button>
-    </div>
+    {#if loopBar !== null}
+      <button
+        type="button"
+        class="practice-measure is-button is-on"
+        aria-label="Whole section"
+        data-tip="Play the whole section"
+        disabled={running}
+        onclick={playWhole}><Icon name="loop" size="15px" /> {loopBar}</button
+      >
+    {/if}
+    <span class="agent-grow"></span>
+    {#if running}
+      <button type="button" class="icon-button is-framed is-main" aria-label="Stop" data-tip="Stop" onclick={stop}
+        ><Icon name="stop" size="14px" /></button
+      >
+    {:else}
+      <button type="button" class="icon-button is-framed is-main" aria-label="Start" data-tip="Start" onclick={start}
+        ><Icon name="play" size="14px" /></button
+      >
+    {/if}
+    <button type="button" class="icon-button" aria-label="Close" data-tip="Close" disabled={running} onclick={close}
+      ><Icon name="close" /></button
+    >
   </header>
 
   <div class="lanes-ruler" aria-hidden="true">
@@ -334,17 +333,20 @@
           class:is-loop={bar === loopBar}
           class:is-dim={isDim(bar)}
           style:left="{placeOf(from)}%"
-          style:width="{widthOf(BEATS_PER_BAR)}%">Bar {bar}</span
+          style:width="{widthOf(BEATS_PER_BAR)}%">{bar}</span
         >
       {/if}
     {/each}
   </div>
 
   {#each handParts() as part (part.hand)}
+    {@const tally = tallyOf(part)}
     <div class="lanes-lane">
       <div class="lanes-label">
-        <span class="lanes-hand">{handName(part)}</span>
-        <span class="practice-quiet">{handWords(part)}</span>
+        <span class="lanes-hand" data-tip={handTip(part)}>{handLetter(part)}</span>
+        {#if tally !== null}
+          <span class="practice-quiet" data-tip={offsetWords(tally.mean_offset_ms)}>{tally.hits}/{tally.notes}</span>
+        {/if}
       </div>
       <div class="lanes-track">
         {#each part.notes as note (note.index)}
@@ -360,7 +362,13 @@
             >
               <span class="lanes-key">{keyOf(note)}</span>
               <span class="lanes-plays">{note.label}</span>
-              <span class="lanes-played">{playedWords(note)}</span>
+              {#if isMissed(note)}
+                <span class="lanes-played" data-tip="Missed"><Icon name="close" size="10px" /></span>
+              {:else if isHit(note)}
+                <span class="lanes-played"><Icon name="check" size="10px" /></span>
+              {:else}
+                <span class="lanes-played" data-tip="ms off, + is late">{playedWords(note)}</span>
+              {/if}
             </div>
           {/if}
         {/each}

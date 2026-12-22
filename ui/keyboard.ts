@@ -14,6 +14,9 @@ export interface LayoutChord {
 // What each key does, as Rust's `key_layout` command answers.
 export interface KeyLayout {
   octave: number;
+  // Whether one more octave up, or down, still keeps every note in range.
+  octave_up_fits: boolean;
+  octave_down_fits: boolean;
   // The scale the Play tab's keys follow, or null until one is picked, and
   // whether the Play tab's keys are showing.
   play_scale: string | null;
@@ -55,6 +58,12 @@ export interface KeyLayout {
   strum_keys: Record<string, string>;
   guitar_strings: string[];
   guitar_shapes: string[];
+  // Whether the keys play a flute (docs/adr/0052-the-keyboard-flute.md), the
+  // keys that blow it, and the open note blowing with no finger plays, or
+  // null. Its fingers' notes are in `notes`.
+  flute_mode: boolean;
+  breath_keys: string[];
+  open_note: number | null;
 }
 
 // What a key that runs the beat does.
@@ -88,7 +97,7 @@ export interface KeyRow {
 
 // What a key is for, which decides how it is drawn. A "vibrato" key is held
 // for vibrato, a "glide" key to glide, a "pedal" key holds the sustain pedal,
-// a "beat" key runs the beat, a
+// a "breath" key blows a flute, a "beat" key runs the beat, a
 // "drum" key hits a drum, the "drum mode" key switches drum mode, a "next
 // drums" key picks the next drums track, and an
 // "action" key does something on the open tab, like Compose's Return.
@@ -101,6 +110,7 @@ export type KeyKind =
   | "pedal"
   | "damp"
   | "strum"
+  | "breath"
   | "beat"
   | "drum"
   | "drum mode"
@@ -295,6 +305,26 @@ function windowsRows(): KeyRow[] {
   ];
 }
 
+// What is printed on key `code`, short enough for a small keycap, like "Q",
+// "[" or "Ctrl".
+export function keyLabel(code: string): string {
+  const printed: Record<string, string> = {
+    Quote: "'",
+    BracketLeft: "[",
+    BracketRight: "]",
+    Backslash: "\\",
+    Comma: ",",
+    Period: ".",
+    Slash: "/",
+    Semicolon: ";",
+    Backquote: "`",
+    Minus: "-",
+    Equal: "=",
+    ControlLeft: "Ctrl",
+  };
+  return printed[code] ?? code.replace("Key", "").replace("Digit", "");
+}
+
 export function kindOf(code: string, layout: KeyLayout): KeyKind {
   if (code === "") {
     return "blank";
@@ -322,6 +352,9 @@ export function kindOf(code: string, layout: KeyLayout): KeyKind {
   }
   if (layout.strum_keys[code] !== undefined) {
     return "strum";
+  }
+  if (layout.breath_keys.includes(code)) {
+    return "breath";
   }
   if (layout.beat_keys[code] !== undefined) {
     return "beat";

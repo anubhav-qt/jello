@@ -15,8 +15,8 @@
   let { value, lowest, highest, label, disabled = false, onSet }: Props =
     $props();
 
-  // As many digits wide as the highest value.
-  let digits = $derived(String(highest).length);
+  // As wide as the longest value, a minus counted.
+  let digits = $derived(Math.max(String(lowest).length, String(highest).length));
 
   function typed(event: Event) {
     const field = event.currentTarget as HTMLInputElement;
@@ -81,9 +81,12 @@
 />
 
 <style>
-  /* Its own font is 1.31 times its row's, so its em here is that size. */
+  /* Its own font is 1.31 times its row's, so its em here is that size. Every
+     Doto digit is 0.6em wide; a ch would be measured before Doto loads. */
   .digit-field {
-    width: calc(var(--digits) * 1ch + 0.35em);
+    box-sizing: content-box;
+    flex: none;
+    width: calc(var(--digits) * 0.6em + 1px);
     padding: 0.12em 0.18em;
     color: rgba(var(--ink), 0.92);
     text-shadow: 0 0 10px rgba(var(--ink), 0.25);

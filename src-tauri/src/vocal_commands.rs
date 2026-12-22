@@ -496,6 +496,7 @@ mod tests {
 
     fn section(name: &str) -> SongSection {
         SongSection {
+            words: String::new(),
             keys: None,
             name: String::from(name),
             bars: 1,
@@ -513,6 +514,7 @@ mod tests {
             sounds: test_folder(&format!("{label}-vocal-sounds")),
             settings: test_folder(&format!("{label}-vocal-settings")),
             renders: test_folder(&format!("{label}-vocal-renders")),
+            sketches: test_folder(&format!("{label}-vocal-sketches")),
         };
         let mut open = OpenSong::new(Some(folders));
         let mut composer = Composer::new();

@@ -36,6 +36,9 @@ struct DrumPad {
     float pan = 0.0f;
     // Its choke group, from 0 (none) to drum_most_group.
     int group = 0;
+    // How hard it is hit, from 1 to 127: which of its recordings plays, as
+    // OscillatorSettings::touch does for notes.
+    int touch = 80;
 };
 
 class DrumKit {
@@ -96,6 +99,8 @@ private:
 
     const SampleSet* kit_ = nullptr;
     std::array<DrumPad, drum_pad_count> pads_{};
+    // How many times each pad has been hit, so its repeats take turns.
+    std::array<std::uint32_t, drum_pad_count> turns_{};
     std::array<Hit, voice_count> hits_{};
     std::uint64_t hit_count_ = 0;
     int fade_samples_;

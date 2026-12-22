@@ -1,0 +1,62 @@
+// name Upright Bass Bowed
+// family basses
+// role bass
+// license CC0 1.0
+// credit Versilian Studios, VSCO 2 Community Edition, Sam Gossner
+// from https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/
+// release 250
+// fetch 1336820 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A#0_v1_rr1.wav
+// fetch 2193316 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A#0_v3_rr1.wav
+// fetch 2131692 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A1_v1_rr1.wav
+// fetch 1975160 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A1_v3_rr1.wav
+// fetch 1246160 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_B2_v1_rr1.wav
+// fetch 1633420 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_B2_v3_rr1.wav
+// fetch 1349416 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C#2_v1_rr1.wav
+// fetch 1860096 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C#2_v3_rr1.wav
+// fetch 1835940 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C1_v1_rr1.wav
+// fetch 2479908 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C1_v3_rr1.wav
+// fetch 3057536 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_D1_v1_rr1.wav
+// fetch 2450408 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_D1_v3_rr1.wav
+// fetch 2429548 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_E1_v1_rr1.wav
+// fetch 2051084 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_E1_v3_rr1.wav
+// fetch 1533524 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_E2_v1_rr1.wav
+// fetch 1874324 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_E2_v3_rr1.wav
+// fetch 1597380 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#0_v1_rr1.wav
+// fetch 2177272 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#0_v3_rr1.wav
+// fetch 1153568 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#1_v1_rr1.wav
+// fetch 1710912 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#1_v3_rr1.wav
+// fetch 1256636 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G#1_v1_rr1.wav
+// fetch 1874712 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G#1_v3_rr1.wav
+// fetch 1352760 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G#2_v1_rr1.wav
+// fetch 1821888 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G#2_v3_rr1.wav
+// fetch 1583696 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G0_v1_rr1.wav
+// fetch 1990464 Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G0_v3_rr1.wav
+
+<control> default_path=samples/
+
+<region> sample=BKCtbss_SusVib_F#0_v1_rr1.wav lokey=0 hikey=30 pitch_keycenter=30 lovel=1 hivel=62 volume=5.5 loop_mode=loop_continuous loop_start=122267 loop_end=344426 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_F#0_v3_rr1.wav lokey=0 hikey=30 pitch_keycenter=30 lovel=63 hivel=127 loop_mode=loop_continuous loop_start=175938 loop_end=386597 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_G0_v1_rr1.wav lokey=31 hikey=32 pitch_keycenter=31 tune=4 lovel=1 hivel=62 volume=12.2 loop_mode=loop_continuous loop_start=33515 loop_end=271214 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_G0_v3_rr1.wav lokey=31 hikey=32 pitch_keycenter=31 lovel=63 hivel=127 volume=5.1 loop_mode=loop_continuous loop_start=134466 loop_end=362024 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_A#0_v1_rr1.wav lokey=33 hikey=35 pitch_keycenter=34 lovel=1 hivel=62 volume=-5.2 loop_mode=loop_continuous loop_start=89490 loop_end=203033 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_A#0_v3_rr1.wav lokey=33 hikey=35 pitch_keycenter=34 lovel=63 hivel=127 volume=-5.4 loop_mode=loop_continuous loop_start=134784 loop_end=361793 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_C1_v1_rr1.wav lokey=36 hikey=37 pitch_keycenter=36 tune=-1 lovel=1 hivel=62 volume=-0.6 loop_mode=loop_continuous loop_start=22456 loop_end=384686 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_C1_v3_rr1.wav lokey=36 hikey=37 pitch_keycenter=36 lovel=63 hivel=127 volume=-3.9 loop_mode=loop_continuous loop_start=209410 loop_end=485432 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_D1_v1_rr1.wav lokey=38 hikey=39 pitch_keycenter=38 lovel=1 hivel=62 volume=6.1 loop_mode=loop_continuous loop_start=38280 loop_end=582539 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_D1_v3_rr1.wav lokey=38 hikey=39 pitch_keycenter=38 lovel=63 hivel=127 volume=0.1 loop_mode=loop_continuous loop_start=110820 loop_end=339611 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_E1_v1_rr1.wav lokey=40 hikey=41 pitch_keycenter=40 lovel=1 hivel=62 volume=11.3 loop_mode=loop_continuous loop_start=161266 loop_end=426815 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_E1_v3_rr1.wav lokey=40 hikey=41 pitch_keycenter=40 lovel=63 hivel=127 volume=4.1 loop_mode=loop_continuous loop_start=140685 loop_end=323504 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_F#1_v1_rr1.wav lokey=42 hikey=43 pitch_keycenter=42 lovel=1 hivel=62 volume=6.2 loop_mode=loop_continuous loop_start=65577 loop_end=183338 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_F#1_v3_rr1.wav lokey=42 hikey=43 pitch_keycenter=42 tune=1 lovel=63 hivel=127 volume=2.0 loop_mode=loop_continuous loop_start=75117 loop_end=268169 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_G#1_v1_rr1.wav lokey=44 hikey=44 pitch_keycenter=44 lovel=1 hivel=62 volume=-2.4 loop_mode=loop_continuous loop_start=61735 loop_end=245201 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_G#1_v3_rr1.wav lokey=44 hikey=44 pitch_keycenter=44 tune=1 lovel=63 hivel=127 volume=-10.8 loop_mode=loop_continuous loop_start=81968 loop_end=289883 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_A1_v1_rr1.wav lokey=45 hikey=47 pitch_keycenter=45 tune=-2 lovel=1 hivel=62 volume=-10.0 offset=352 loop_mode=loop_continuous loop_start=37869 loop_end=257384 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_A1_v3_rr1.wav lokey=45 hikey=47 pitch_keycenter=45 tune=-2 lovel=63 hivel=127 volume=-9.9 loop_mode=loop_continuous loop_start=113610 loop_end=386702 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_C#2_v1_rr1.wav lokey=48 hikey=50 pitch_keycenter=49 tune=-3 lovel=1 hivel=62 volume=1.5 loop_mode=loop_continuous loop_start=76751 loop_end=222173 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_C#2_v3_rr1.wav lokey=48 hikey=50 pitch_keycenter=49 tune=1 lovel=63 hivel=127 volume=3.0 loop_mode=loop_continuous loop_start=141396 loop_end=332225 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_E2_v1_rr1.wav lokey=51 hikey=54 pitch_keycenter=52 tune=-1 lovel=1 hivel=62 volume=0.4 loop_mode=loop_continuous loop_start=79498 loop_end=262946 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_E2_v3_rr1.wav lokey=51 hikey=54 pitch_keycenter=52 tune=-1 lovel=63 hivel=127 volume=2.7 offset=440 loop_mode=loop_continuous loop_start=95832 loop_end=352178 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_G#2_v1_rr1.wav lokey=55 hikey=57 pitch_keycenter=56 tune=-3 lovel=1 hivel=62 volume=-2.2 offset=836 loop_mode=loop_continuous loop_start=60518 loop_end=203621 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_G#2_v3_rr1.wav lokey=55 hikey=57 pitch_keycenter=56 tune=-2 lovel=63 hivel=127 volume=-2.3 offset=132 loop_mode=loop_continuous loop_start=139932 loop_end=337478 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_B2_v1_rr1.wav lokey=58 hikey=127 pitch_keycenter=59 tune=1 lovel=1 hivel=62 volume=-3.9 loop_mode=loop_continuous loop_start=23643 loop_end=194714 loop_crossfade=0.250
+<region> sample=BKCtbss_SusVib_B2_v3_rr1.wav lokey=58 hikey=127 pitch_keycenter=59 lovel=63 hivel=127 volume=-8.8 offset=352 loop_mode=loop_continuous loop_start=52731 loop_end=252602 loop_crossfade=0.250

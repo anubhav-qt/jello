@@ -60,6 +60,7 @@ To change a decision, write a new ADR and mark the old one as
 | [0049](0049-the-keyboard-guitar.md) | The keyboard guitar | Accepted |
 | [0050](0050-ai-and-learning-rethought.md) | AI and learning, rethought | Accepted |
 | [0051](0051-vocals.md) | Vocals | Accepted |
+| [0052](0052-the-keyboard-flute.md) | The keyboard flute | Accepted |
 
 ## Template
 

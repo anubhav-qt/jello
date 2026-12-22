@@ -13,24 +13,26 @@ use crate::sections::{self, SectionEdit, SectionsView};
 use crate::compose::{ComposeView, Composer};
 use crate::engine::{
     Amp, BEATS_PER_BAR, Engine, Filter, FilterEnvelope, FilterType, GLIDE_KEY_NOTE, Kind, LoopLayer, LoopNote,
-    LooperState, LooperStatus, LoudnessEnvelope, OSCILLATOR_COUNT, Oscillator, StringSound, TRACK_COUNT, Unison,
+    FluteSound, LooperState, LooperStatus, LoudnessEnvelope, OSCILLATOR_COUNT, Oscillator, StringSound, TRACK_COUNT, Unison,
     PEDAL_KEY_NOTE, VIBRATO_KEY_NOTE, drum_note,
 };
 use crate::drums::{DRUM_PAD_COUNT, DrumPad, PAD_NAMES};
 use crate::harmony::{Key, Mode};
 use crate::instruments::{self, Status};
 use crate::kit_file;
+use crate::flute::FluteMove;
 use crate::key_map::{KeyAction, KeyMap, LAPTOP_VELOCITY, LayoutForUi, Pluck, StringChanges, layer_number_of};
 use crate::key_stats::KeyStats;
 use crate::modulation::{
     CONNECTION_COUNT, Connection, LFO_COUNT, LFO_MOST_STEPS, Lfo, LfoShape, LfoSpeed, Source, Target,
     VibratoKeyTimes,
 };
-use crate::presets::{self, PresetView};
+use crate::presets;
 use crate::song_session::OpenSong;
 use crate::sound_profile::SoundProfile;
 use crate::tracks::Track;
-use crate::starters::{StarterView, Starters, starter_views};
+use crate::sound_picks::{InstrumentGroup, instrument_groups};
+use crate::starters::{Starters, starter_views};
 use crate::wav::write_wav;
 
 // The test file holds middle C at velocity 100 for 2 seconds, then lets go.
@@ -162,6 +164,8 @@ pub struct PadView {
     pan: i32,
     // From 0 (none) to DRUM_MOST_GROUP.
     group: u32,
+    // How hard it is hit, from 1 to 127.
+    touch: u32,
 }
 
 fn drums_view_of(engine: &Engine, composer: &Composer) -> DrumsView {
@@ -176,6 +180,7 @@ fn drums_view_of(engine: &Engine, composer: &Composer) -> DrumsView {
             half_steps: settings.half_steps,
             pan: settings.pan,
             group: settings.group,
+            touch: settings.touch,
         });
     }
     DrumsView {
@@ -203,6 +208,8 @@ pub struct OscillatorView {
     touch: u32,
     // How a string kind sounds.
     string: StringSound,
+    // How a flute kind sounds.
+    flute: FluteSound,
 }
 
 fn oscillator_view_of(oscillator: &Oscillator, instrument: InstrumentView) -> OscillatorView {
@@ -216,6 +223,7 @@ fn oscillator_view_of(oscillator: &Oscillator, instrument: InstrumentView) -> Os
         width: oscillator.width,
         touch: oscillator.touch,
         string: oscillator.string,
+        flute: oscillator.flute,
     }
 }
 
@@ -775,6 +783,7 @@ pub fn set_oscillator(
     width: u32,
     touch: u32,
     string: StringSound,
+    flute: FluteSound,
 ) -> Result<SoundView, String> {
     let now = Instant::now();
     if index >= OSCILLATOR_COUNT {
@@ -789,6 +798,7 @@ pub fn set_oscillator(
         width,
         touch,
         string,
+        flute,
     };
 
     let mut composer = composer.lock().unwrap();
@@ -885,6 +895,7 @@ pub fn set_drum_pad(
     half_steps: i32,
     pan: i32,
     group: u32,
+    touch: u32,
 ) -> Result<SoundView, String> {
     let now = Instant::now();
     if pad >= DRUM_PAD_COUNT {
@@ -895,6 +906,7 @@ pub fn set_drum_pad(
         half_steps,
         pan,
         group,
+        touch,
     };
     let mut composer = composer.lock().unwrap();
     let mut engine = engine.lock().unwrap();
@@ -902,31 +914,17 @@ pub fn set_drum_pad(
     Ok(sound_view_of(&mut engine, &composer, now))
 }
 
-// What the instrument pickers show: the Instruments folder, the
-// instruments in it by name, and the starter instruments Jello can fetch.
-#[derive(Serialize)]
-pub struct InstrumentsView {
-    folder: Option<String>,
-    names: Vec<String>,
-    starters: Vec<StarterView>,
-}
-
+// What the instrument pickers show, by feel: the instruments in the
+// Instruments folder and the starters Jello can fetch, for the Drums page
+// (`drums`) or for an oscillator.
 #[tauri::command]
-pub fn list_instruments(starters: State<'_, Mutex<Starters>>) -> InstrumentsView {
-    let folder = instruments::folder();
-    let starters = starters.lock().unwrap();
+pub fn list_instruments(starters: State<'_, Mutex<Starters>>, drums: bool) -> Vec<InstrumentGroup> {
     // Opening a picker reads each kit's labels again, so a kit.toml the
     // player changed shows.
     kit_file::forget_all();
-    let mut shown_folder = None;
-    if let Some(folder) = &folder {
-        shown_folder = Some(folder.to_string_lossy().to_string());
-    }
-    InstrumentsView {
-        folder: shown_folder,
-        names: instruments::list(),
-        starters: starter_views(folder.as_deref(), &starters),
-    }
+    let folder = instruments::folder();
+    let views = starter_views(folder.as_deref(), &starters.lock().unwrap());
+    instrument_groups(&instruments::list(), &views, drums)
 }
 
 // Opens the Instruments folder in Finder or Explorer, making it first, so
@@ -1298,39 +1296,6 @@ pub fn set_glide_time(
     Ok(sound_view_of(&mut engine, &composer, now))
 }
 
-// Every preset in the Sounds folder, sorted by name, with whether each can
-// be read and which is the starting sound (docs/adr/0037-presets.md). The
-// Presets page asks each time it opens, so presets added, renamed or
-// removed in the folder show up.
-#[tauri::command]
-pub fn preset_list(app: AppHandle) -> Result<Vec<PresetView>, String> {
-    let sounds = sounds_folder(&app)?;
-    let settings = settings_folder(&app)?;
-    let starting = presets::starting_name(&settings);
-    Ok(presets::list(&sounds, starting.as_deref()))
-}
-
-// Copies preset `name` into the song's sound profile. Whatever the file
-// leaves out takes a new song's value. Fails, changing nothing, if the
-// file is missing or is not a sound file.
-#[tauri::command]
-pub fn load_preset(
-    app: AppHandle,
-    composer: State<'_, Mutex<Composer>>,
-    engine: State<'_, Mutex<Engine>>,
-    name: String,
-) -> Result<SoundView, String> {
-    let now = Instant::now();
-    let sounds = sounds_folder(&app)?;
-    let sound = presets::read(&sounds, &name, &SoundProfile::new())?;
-    let mut composer = composer.lock().unwrap();
-    let mut engine = engine.lock().unwrap();
-    composer.check_picked_routing(&sound.connections)?;
-    engine.start_audio()?;
-    composer.take_preset(&mut engine, &name, &sound)?;
-    Ok(sound_view_of(&mut engine, &composer, now))
-}
-
 // Saves the song's sound profile as preset `name`, replacing one already
 // called that, with upper and lower case taken as the same.
 #[tauri::command]
@@ -1483,8 +1448,21 @@ pub(crate) fn press_key_on(key_map: &mut KeyMap, composer: &mut Composer, engine
 pub(crate) fn follow_picked_track(key_map: &mut KeyMap, composer: &Composer) {
     let on = composer.tracks().picked_track().is_drums();
     key_map.set_drum_mode(on);
-    key_map.set_guitar_mode(!on && plays_a_string(composer));
+    let guitar = !on && plays_a_string(composer);
+    key_map.set_guitar_mode(guitar);
+    key_map.set_flute_mode(!on && !guitar && plays_a_flute(composer));
     key_map.follow(composer.keys_now());
+}
+
+// Whether the picked track's sound plays a flute, which makes its keys a
+// flute (docs/adr/0052-the-keyboard-flute.md).
+pub(crate) fn plays_a_flute(composer: &Composer) -> bool {
+    for oscillator in composer.sound_profile().oscillators() {
+        if oscillator.kind == Kind::Flute && oscillator.level > 0 {
+            return true;
+        }
+    }
+    false
 }
 
 // Whether the picked track's sound plays a string, which makes its keys a
@@ -1572,6 +1550,9 @@ fn take_key_action(engine: &mut Engine, composer: &mut Composer, action: KeyActi
             engine.finish_strums();
             change_strings(engine, changes);
         }
+        KeyAction::Flute(moved) => {
+            play_flute(engine, moved);
+        }
         KeyAction::StopNotes(notes) => {
             engine.finish_strums();
             for note in notes {
@@ -1656,6 +1637,15 @@ fn let_go(engine: &mut Engine, notes: Vec<u8>, changes: StringChanges) {
         engine.note_off(note);
     }
     change_strings(engine, changes);
+}
+
+// Blows or slurs the picked track's flute. A slur carries the note on as a
+// moved string does, without starting it again.
+pub(crate) fn play_flute(engine: &mut Engine, moved: FluteMove) {
+    match moved {
+        FluteMove::Blow { note, velocity } => engine.note_on(note, velocity),
+        FluteMove::Slur { from, to } => engine.move_string(from, to),
+    }
 }
 
 fn change_strings(engine: &mut Engine, changes: StringChanges) {
@@ -2164,6 +2154,13 @@ pub fn renders_folder(app: &AppHandle) -> Result<PathBuf, String> {
     Ok(jello.join("Renders"))
 }
 
+// The folder the sketch is kept in: Sketches, in the Jello folder in Music
+// (docs/design.md#sketch).
+pub fn sketches_folder(app: &AppHandle) -> Result<PathBuf, String> {
+    let jello = jello_music_folder(app)?;
+    Ok(jello.join("Sketches"))
+}
+
 // The folder the agent's chats are kept in: Chats, in the Jello folder in
 // Music.
 pub fn chats_folder(app: &AppHandle) -> Result<PathBuf, String> {
@@ -2384,7 +2381,7 @@ mod tests {
 
     #[test]
     fn the_ui_reads_the_lit_preset_by_this_name() {
-        // ui/SoundPresets.svelte lights the tile `preset` names.
+        // ui/sound-picks.ts lights the tile `preset` names.
         let mut engine = Engine::new().unwrap();
         let mut composer = Composer::new();
         let json = serde_json::to_value(sound_view_of(&mut engine, &composer, Instant::now())).unwrap();
@@ -2476,6 +2473,7 @@ mod tests {
             width: 30,
             touch: 110,
             string: crate::engine::START_STRING,
+            flute: crate::engine::START_FLUTE,
         };
         profile.set_oscillator(&mut engine, 2, third);
         profile.set_loudness_envelope(
@@ -3458,6 +3456,7 @@ mod track_tests {
             sounds: presets::test_folder(&format!("{label}-sounds")),
             settings: presets::test_folder(&format!("{label}-settings")),
             renders: presets::test_folder(&format!("{label}-renders")),
+            sketches: presets::test_folder(&format!("{label}-sketches")),
         };
         let mut sound = SoundProfile::new().sound();
         sound.oscillators[0].kind = Kind::Saw;

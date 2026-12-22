@@ -15,12 +15,13 @@
      button that pauses the whole loop or plays it from beat 1. -->
 <script lang="ts">
   import { clickThenLetGo } from "./dom";
+  import Icon from "./Icon.svelte";
+  import type { IconName } from "./icons";
   import { colorForNote } from "./note-colors";
   import {
     BEATS_PER_BAR,
     barNow,
     hasLoop,
-    isLoopPlaying,
     litBeat,
     loopBeats,
     type LayerView,
@@ -314,45 +315,24 @@
     return lines;
   });
 
-  // What the right end says: the tempo until recording starts, then the
-  // bar being recorded, then how long the loop is, and whether it is
-  // paused. While a knob turns, its layer's volume, and while Esc waits,
-  // which layer it removes.
-  let sideLabel = $derived.by(() => {
+  // What the right end reads, as an icon and a number: the tempo until
+  // recording starts, then the bar being recorded, then how long the loop
+  // is. While a knob turns, its layer's volume, and while Esc waits, which
+  // layer it removes.
+  let reading: { icon: IconName; value: string; tip: string } = $derived.by(() => {
     if (looper.removing !== null) {
-      return "Remove";
+      return { icon: "trash", value: `${looper.removing}`, tip: "Layer that goes" };
     }
     if (turning !== 0) {
-      return `Vol ${turning}`;
+      return { icon: "volume", value: `${turnedVolume}`, tip: `Layer ${turning}'s volume` };
     }
     if (looperState === "recording") {
-      return "Bar";
-    }
-    if (loopPaused) {
-      return "Paused";
-    }
-    if (isLoopPlaying(looper)) {
-      return "Loop";
-    }
-    return "Tempo";
-  });
-  let sideValue = $derived.by(() => {
-    if (looper.removing !== null) {
-      return `layer ${looper.removing}`;
-    }
-    if (turning !== 0) {
-      return `${turnedVolume}%`;
-    }
-    if (looperState === "recording") {
-      return String(barNow(beats));
+      return { icon: "record", value: `${barNow(beats)}`, tip: "Bar recording" };
     }
     if (hasLoop(looper)) {
-      if (looper.number === 1) {
-        return "1 bar";
-      }
-      return `${looper.number} bars`;
+      return { icon: "loop", value: `${looper.number}`, tip: "Loop, in bars" };
     }
-    return `${sound.tempo} bpm`;
+    return { icon: "tempo", value: `${sound.tempo}`, tip: "Tempo" };
   });
 
   // What the play and pause buttons say when hovered.
@@ -364,31 +344,11 @@
   }
   let loopPlayTitle = $derived.by(() => {
     if (loopPaused) {
-      return "Play the loop from beat 1 (right Shift)";
+      return "Play";
     }
-    return "Pause the loop";
-  });
-
-  // What the Keys switch says.
-  let loopKeysValue = $derived.by(() => {
-    if (showLoopKeys) {
-      return "on";
-    }
-    return "off";
+    return "Pause";
   });
 </script>
-
-<!-- What a play and pause button shows: two bars while it plays, so a
-     click pauses it, and a triangle while paused, so a click plays it. -->
-{#snippet playOrPause(playing: boolean)}
-  <svg viewBox="0 0 10 10" aria-hidden="true">
-    {#if playing}
-      <path d="M2.5 1.5h1.8v7H2.5zM5.7 1.5h1.8v7H5.7z" />
-    {:else}
-      <path d="M2.5 1.2L8.6 5L2.5 8.8z" />
-    {/if}
-  </svg>
-{/snippet}
 
 <div class="looper-lane" style:left={`${left}px`} style:top={`${top}px`} style:width={`${width}px`}>
   {#if looperState === "counting in"}
@@ -417,7 +377,8 @@
             type="button"
             class="lane-knob"
             data-layer={number}
-            title={`Layer ${number}'s volume: drag, scroll, or double-click for full`}
+            aria-label={`Layer ${number}'s volume`}
+            data-tip={`Volume ${volume}`}
             style:width={`${ringSize}px`}
             style:height={`${ringSize}px`}
             onpointerdown={(event) => startDrag(event, number, layer)}
@@ -444,7 +405,7 @@
           {#if !layer.recording}
             <input class="layer-bars" type="number" min="1" max="64" step="1"
               aria-label={`Layer ${number} length in bars`}
-              title="This layer repeats independently; changing length restarts playback"
+              data-tip="Bars"
               value={layer.bars || looper.number}
               disabled={looperState === "layering"}
               onchange={(event) => onLayerBarsChange(number, event.currentTarget.valueAsNumber)} />
@@ -453,10 +414,11 @@
               class="lane-play is-layer"
               class:is-paused={!layer.playing}
               data-layer={number}
-              title={layerPlayTitle(number, layer)}
+              aria-label={layerPlayTitle(number, layer)}
+              data-tip={layerPlayTitle(number, layer)}
               onclick={(event) => clickThenLetGo(event, () => switchLayer(number, layer))}
             >
-              {@render playOrPause(layer.playing)}
+              <Icon name={layer.playing ? "pause" : "play"} size="100%" />
             </button>
           {/if}
         </span>
@@ -492,37 +454,60 @@
   {/if}
 
   <div class="lane-side">
-    <p class="lane-side-line">
-      <span class="lane-label">{sideLabel}</span>
-      <span class="lane-value">{sideValue}</span>
+    <p class="lane-reading" class:is-recording={looperState === "recording"} data-tip={reading.tip}>
+      <Icon name={reading.icon} size="14px" />
+      <span class="lane-value">{reading.value}</span>
     </p>
     <div class="lane-side-buttons">
       {#if hasLoop(looper)}
         <button
           type="button"
-          class="lane-play is-loop"
-          class:is-paused={loopPaused}
-          title={loopPlayTitle}
+          class="icon-button is-framed"
+          aria-label={loopPlayTitle}
+          data-tip={loopPlayTitle}
           onclick={(event) => clickThenLetGo(event, switchLoop)}
         >
-          {@render playOrPause(!loopPaused)}
+          <Icon name={loopPaused ? "play" : "pause"} size="13px" />
         </button>
       {/if}
       <button
         type="button"
-        class="lane-switch"
-        class:is-off={!showLoopKeys}
+        class="icon-button is-framed"
+        class:is-on={showLoopKeys}
+        aria-label="Light the keys"
         aria-pressed={showLoopKeys}
-        title="Light the keys the picked track plays, in the loop or the song"
+        data-tip="Light the keys"
         onclick={(event) => clickThenLetGo(event, onLoopKeysClick)}
       >
-        <span class="lane-switch-label">Keys</span>
-        <span class="lane-switch-value">{loopKeysValue}</span>
+        <Icon name="lights" />
       </button>
     </div>
   </div>
 </div>
 
 <style>
-  .layer-bars { width: 35px; padding: 1px 2px; background: var(--panel-bg); color: var(--text-2); border: 1px solid rgba(var(--accent), .3); border-radius: 2px; font-size: 10px; }
+  /* A layer's own length: digits alone until the pointer is on them. */
+  .layer-bars {
+    width: 24px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: none;
+    color: var(--text-2);
+    font-family: "Doto", monospace;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 12px;
+    text-align: center;
+    appearance: textfield;
+  }
+  .layer-bars::-webkit-inner-spin-button {
+    display: none;
+  }
+  .layer-bars:hover:not(:disabled),
+  .layer-bars:focus {
+    border-color: rgba(var(--accent), 0.6);
+    color: var(--text);
+    outline: none;
+  }
 </style>

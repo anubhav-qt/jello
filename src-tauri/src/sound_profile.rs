@@ -368,6 +368,7 @@ mod tests {
             width: 20,
             touch: crate::engine::START_TOUCH,
             string: crate::engine::START_STRING,
+            flute: crate::engine::START_FLUTE,
         };
         profile.set_oscillator(engine, 1, square_below);
         profile.set_loudness_envelope(
@@ -668,6 +669,7 @@ mod tests {
             width: SQUARE_WIDTH_PERCENT,
             touch: crate::engine::START_TOUCH,
             string: crate::engine::START_STRING,
+            flute: crate::engine::START_FLUTE,
         };
         profile.set_oscillator(&mut engine, 2, fifth_up);
         assert_eq!(profile.oscillators()[2], fifth_up);
@@ -730,6 +732,7 @@ mod tests {
             width: 99,
             touch: crate::engine::START_TOUCH,
             string: crate::engine::START_STRING,
+            flute: crate::engine::START_FLUTE,
         };
         profile.set_oscillator(&mut engine, 1, too_far_off);
         let too_fast = Lfo {
@@ -792,6 +795,7 @@ mod tests {
             width: PULSE_WIDEST_PERCENT,
             touch: crate::engine::START_TOUCH,
             string: crate::engine::START_STRING,
+            flute: crate::engine::START_FLUTE,
         };
         assert_eq!(profile.oscillators()[1], at_the_edges);
         let at_the_top = Lfo {

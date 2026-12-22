@@ -7,6 +7,8 @@
 <script lang="ts">
   import { onDestroy, onMount } from "svelte";
   import { invoke } from "@tauri-apps/api/core";
+  import Icon from "./Icon.svelte";
+  import type { IconName } from "./icons";
 
   interface DrillView {
     kind: string;
@@ -18,10 +20,10 @@
     closeness: number | null;
   }
 
-  const KINDS = [
-    { kind: "chord", label: "Chord" },
-    { kind: "interval", label: "Interval" },
-    { kind: "sound", label: "Sound" },
+  const KINDS: { kind: string; label: string; icon: IconName }[] = [
+    { kind: "chord", label: "Chord", icon: "chords" },
+    { kind: "interval", label: "Interval", icon: "interval" },
+    { kind: "sound", label: "Sound", icon: "sound" },
   ];
   // How long after the last key goes up a play-back is checked, in ms.
   const CHECK_AFTER_MS = 900;
@@ -163,67 +165,101 @@
     await invoke("end_drill");
   }
 
-  function labelOf(kind: string): string {
-    for (const known of KINDS) {
-      if (known.kind === kind) {
-        return known.label;
-      }
+  // The answer picked wrong, or the right one once the drill is over.
+  function isAnswer(choice: string): boolean {
+    return over && drill !== null && drill.said === choice;
+  }
+
+  function isWrongPick(choice: string): boolean {
+    return drill !== null && drill.state === "wrong" && drill.said === choice;
+  }
+
+  // What a sound still needs. A chord's answer is lit on its own tile.
+  function stillNeeds(view: DrillView): string {
+    if (view.state === "far") {
+      return view.said;
     }
-    return kind;
+    return "";
   }
 </script>
 
 <div class="agent-jam">
   <div class="agent-jam-top">
-    <span class="agent-jam-title">Drill</span>
+    <span class="icon-label" data-tip="Ear drills"><Icon name="ear" size="18px" /></span>
+    {#each KINDS as known (known.kind)}
+      <button
+        type="button"
+        class="icon-button"
+        class:is-on={drill !== null && drill.kind === known.kind}
+        aria-label={known.label}
+        data-tip={known.label}
+        disabled={busy}
+        onclick={() => start(known.kind)}><Icon name={known.icon} size="18px" /></button
+      >
+    {/each}
+    <span class="agent-grow"></span>
     {#if drill !== null}
-      <span class="agent-quiet">{labelOf(drill.kind)}</span>
-      <button type="button" class="agent-button-plain" onclick={stop}>Stop</button>
-    {/if}
-  </div>
-  {#if drill === null}
-    <span class="agent-quiet">From your own song and presets.</span>
-    <span class="agent-drill-buttons">
-      {#each KINDS as known (known.kind)}
-        <button type="button" class="agent-button-plain" disabled={busy} onclick={() => start(known.kind)}
-          >{known.label}</button
-        >
-      {/each}
-    </span>
-  {:else}
-    <p class="agent-practice-try">{drill.prompt}</p>
-    {#if drill.choices.length > 0}
-      <span class="agent-drill-choices">
-        {#each drill.choices as choice (choice)}
-          <button
-            type="button"
-            class="agent-button-plain"
-            disabled={busy || over}
-            onclick={() => answer(choice)}>{choice}</button
-          >
-        {/each}
-      </span>
-    {/if}
-    {#if drill.said !== ""}
-      <span class="agent-drill-said" class:is-right={drill.state === "right" || drill.state === "close"}
-        >{drill.said}</span
+      <button type="button" class="icon-button is-small" aria-label="Stop" data-tip="Stop" onclick={stop}
+        ><Icon name="close" size="14px" /></button
       >
     {/if}
-    <span class="agent-drill-buttons">
-      <button type="button" class="agent-button-plain" disabled={hearing} onclick={hear}>Hear</button>
-      {#if drill.kind === "sound" && !over}
-        <button type="button" class="agent-button-plain" disabled={busy} onclick={check}>
-          {#if busy}
-            Measuring
-          {:else}
-            Measure
+  </div>
+  {#if drill !== null}
+    <div class="agent-drill">
+      <button
+        type="button"
+        class="agent-mic-button"
+        class:is-breathing={hearing}
+        aria-label="Hear it"
+        data-tip="Hear it"
+        disabled={hearing}
+        onclick={hear}><Icon name="play" size="18px" /></button
+      >
+      {#if drill.choices.length > 0}
+        <div class="agent-drill-choices">
+          {#each drill.choices as choice (choice)}
+            <button
+              type="button"
+              class="agent-drill-choice"
+              class:is-right={isAnswer(choice)}
+              class:is-wrong={isWrongPick(choice)}
+              disabled={busy || over}
+              onclick={() => answer(choice)}>{choice}</button
+            >
+          {/each}
+        </div>
+      {:else}
+        <div class="agent-drill-match">
+          <span class="agent-drill-target" data-tip="Match this sound">{drill.prompt}</span>
+          <span class="agent-drill-close" data-tip="How close">
+            <i style:width={`${drill.closeness ?? 0}%`}></i>
+          </span>
+          {#if stillNeeds(drill) !== ""}
+            <span class="agent-quiet">{stillNeeds(drill)}</span>
           {/if}
-        </button>
+        </div>
       {/if}
       {#if over}
-        <button type="button" class="agent-button-plain" disabled={busy} onclick={next}>Next</button>
+        <button
+          type="button"
+          class="icon-button is-framed is-main"
+          aria-label="Next"
+          data-tip="Next"
+          disabled={busy}
+          onclick={next}><Icon name="right" /></button
+        >
+      {:else if drill.kind === "sound"}
+        <button
+          type="button"
+          class="icon-button is-framed is-main"
+          class:is-breathing={busy}
+          aria-label="Measure"
+          data-tip="Check"
+          disabled={busy}
+          onclick={check}><Icon name="check" /></button
+        >
       {/if}
-    </span>
+    </div>
   {/if}
   {#if problem !== ""}
     <p class="agent-error">{problem}</p>

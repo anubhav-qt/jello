@@ -1,15 +1,13 @@
 # Jello
 
-Jello is a desktop synthesizer and music studio, played on computer keyboards
-only, no MIDI, so step 3 is dropped (0027). Later: vocals, learning, AI music.
+Desktop synthesizer and music studio, computer keyboards only, no MIDI (0027).
 
 ## Stack
 
 - **Webview UI** (TypeScript, Tauri 2): only draws and forwards laptop keys.
 - **Rust core** (Tauri backend): commands, input, song files, scoring, file I/O.
 - **C++ engine**: all sound, sequencer, instruments, effects, mixer and WAV.
-- macOS and Windows from day one. GPL-3.0, public (anubhav-qt/jello): only
-  GPL-3.0-compatible dependencies (ADR 0007).
+- macOS and Windows. GPL-3.0, public: only GPL-3.0-compatible dependencies (0007).
 - Run: `nvm use`, `npm install`, `npm run tauri dev` (restart it after
   `engine/` edits). Tests: `npm run check` (agent and UI tests, UI build,
   `cargo test`; needs cmake for whisper.cpp). Build the app: `npm run app`
@@ -17,9 +15,10 @@ only, no MIDI, so step 3 is dropped (0027). Later: vocals, learning, AI music.
 
 ## Status
 
-- v1.0.0. Built through roadmap step 5 ([details](docs/design.md)); Windows sound unheard;
-  Produce is hidden until designed. Fullscreen only (0039), panels fixed, no scroll bars;
-  Sound and Mix hide the track row and record bar while open.
+- v1.0.0, built through step 5 ([details](docs/design.md)); Windows sound unheard; Produce hidden.
+  Fullscreen only (0039), no scroll bars; Sound and Mix hide the track row and record bar.
+- UI is icons, no helper text, no icon beside a word saying the same, nothing for decoration: `data-tip` hover labels (32 letters at most) plus `aria-label`; `ui/icons.ts`, `Icon.svelte`, `tip.ts`, `controls.css`. [Design](docs/design.md#icons-not-words-2026-12-22).
+- Sketch tab (built): the sketch is a song in `Sketches/` swapped into the open-song slot; `sketch*.rs`, `roles.rs`, `ui/Sketch*.svelte`. [Design](docs/design.md#sketch-built-2026-11-12).
 - Keys: bare arrows shift octaves; left Cmd+arrows edit sound values (left
   Alt Windows); Shift vibrato, Option glide (right Alt Windows), Space sustain
   pedal; F12 steps the wave in Sound. Left Cmd+1..9 picks or makes a track, +Return saves a
@@ -30,12 +29,11 @@ only, no MIDI, so step 3 is dropped (0027). Later: vocals, learning, AI music.
   (`jam.rs`, `jam_partner.rs`), the path (`path.rs`, `TopicMap.svelte`), section
   practice (`practice_song.rs`), `song_skills.rs`, `drills.rs`.
   [Decisions](docs/design.md#ai-and-learning-rethought-2026-11-03), [tasks](docs/tasks.md).
-- Sampler (0044, 0048): `instruments.rs`, `drums.rs`, `starters.rs` (download on click),
-  `kit_file.rs` (kit.toml labels); engine `sample_set.*`, `drum_kit.*`, `release_sounds.*`.
+- Sampler (0044, 0048): `instruments.rs`, `drums.rs`, `starters.rs` (download on click), `note_maps.rs`
+  + `src-tauri/note-maps/*.sfz` ([53 instruments](docs/design.md#note-maps), the unpicked in `archive/`), `kit_file.rs`; engine `sample_set.*`, `drum_kit.*`, `release_sounds.*`.
   [Drum families](docs/design.md#drum-families): one drums track each, Tab steps between them.
-- Sound packs: 15 artist presets in `src-tauri/sounds/` (`sound_packs.rs`).
-- Tracks and sections (0045): built. `tracks.rs`, `sections.rs`,
-  `arrange.rs`, `automation.rs`; engine `tracks.*`, `sequencer.*`. Agent:
+- Picking a sound: the Instruments page (`ui/SoundPicks.svelte`, `sound_picks.rs`), columns by feel (`feels.rs`: every new sound needs one), downloads in place. [Design](docs/design.md#instruments-page). 5 artist presets in `src-tauri/sounds/` (`sound_packs.rs`).
+- Tracks and sections (0045): `tracks.rs`, `sections.rs`, `arrange.rs`, `automation.rs`; engine `tracks.*`, `sequencer.*`. Agent:
   `jello_tracks`, `jello_arrange`, `track` on the other tools. The lane's Keys
   switch lights the picked track's keys in the loop and while sections play.
 - Mix (0046, step 6): engine `mixer.*`, `limiter.*`, `chain.*`, `effect.*`,
@@ -45,6 +43,7 @@ only, no MIDI, so step 3 is dropped (0027). Later: vocals, learning, AI music.
 - Guitar (0049): oscillator kind `string` (`plucked_string.*`), amp per track
   (`amp.*`), `guitar.rs`, `strums.rs`. U I O P [ ] are strings, 1QAZ to 5TGB
   hold shapes, J and K strum; looped strings slide on the loop's glide key. [Design](docs/design.md#guitar).
+- Flute (0052): kind `flute` (`flute_tube.*`), `flute.rs`; Space blows, A to ; climb the scale, Q to P an octave up. [Design](docs/design.md#flute).
 - Song key mappings (0047): built, replacing the fixed layout. A key plays any
   note set; no scale means keys play nothing. `scales.rs`, `key_mapping.rs`,
   `key_stats.rs`, `key_optimizer.rs`, `keys_tool.rs` (`jello_keys`),
@@ -56,8 +55,7 @@ only, no MIDI, so step 3 is dropped (0027). Later: vocals, learning, AI music.
   (a section loops, each pass a take), `line_up.rs`, `line_ups.rs`,
   `vocal_commands.rs`. Not built: lyrics, the screen; not heard on a mic yet.
   [Decisions](docs/design.md#vocal-decisions-2026-11-06).
-- Layers (0042): own lengths on a common cycle (`layer_cycles.rs`), 64 bars
-  each, 16,384 notes.
+- Layers (0042): own lengths on a common cycle (`layer_cycles.rs`), 64 bars each, 16,384 notes.
 
 ## Repo layout
 
@@ -78,5 +76,5 @@ only, no MIDI, so step 3 is dropped (0027). Later: vocals, learning, AI music.
 - Discuss product and design decisions one topic at a time. Approved designs
   authorize their full implementation; do not reopen settled decisions.
 - Keep code simple; use plain if/else and avoid multi-step one-liners.
-- Check UI changes in the real app and exercise controls and input edge cases.
+- Check UI changes in the real app and test input edges. [Play mocks](docs/design.md#ui-design-process) keep the keyboard.
 - Single-line conventional commits, no attribution and no em dash anywhere.

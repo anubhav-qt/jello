@@ -1,9 +1,10 @@
 <!-- A track's or a bus's Out, open on the Mix panel's right (docs/design.md#mix):
      where the sound leaves. A track's reads its volume, its pan and a send
-     to each bus; a bus's its volume and pan, its name and a way to remove
-     it. "+ Bus" adds a bus, up to 4. -->
+     to each bus; a bus's its volume, its pan and its name. The dashed tile
+     adds a bus, up to 4. -->
 <script lang="ts">
-  import { clickThenLetGo } from "./dom";
+  import { clickOnceThenLetGo, clickThenLetGo } from "./dom";
+  import Icon from "./Icon.svelte";
   import { MOST_BUSES, PAN, type MixSender, type MixView } from "./mix";
   import { PERCENT, type Picked, type Setting } from "./sound-scales";
   import SoundValue from "./SoundValue.svelte";
@@ -59,7 +60,7 @@
       const track = number;
       settings.push({
         id: `mix ${place} send ${bus}`,
-        name: `Send B${bus} ${view.buses[bus - 1].name}`,
+        name: `B${bus} ${view.buses[bus - 1].name}`,
         scale: PERCENT,
         now: () => view.tracks[track - 1]?.sends[bus - 1] ?? 0,
         set: (amount) => send.setSend(track, bus, amount),
@@ -104,7 +105,6 @@
   <SoundValue setting={panSetting} dots={13} {picked} {onPick} bipolar />
   {#if isBus}
     <div class="mix-bus-name">
-      <div class="sound-value-name">Name</div>
       {#if editing}
         <!-- svelte-ignore a11y_autofocus -->
         <input
@@ -120,10 +120,11 @@
         <button
           type="button"
           class="mix-name"
-          title="Click to rename"
+          data-tip="Rename"
           onclick={(event) => clickThenLetGo(event, startEditing)}
         >
-          {view.buses[number - 1]?.name ?? ""}
+          <span>{view.buses[number - 1]?.name ?? ""}</span>
+          <Icon name="edit" size="13px" />
         </button>
       {/if}
     </div>
@@ -132,25 +133,14 @@
     <SoundValue {setting} dots={13} {picked} {onPick} />
   {/each}
   {#if view.buses.length < MOST_BUSES}
-    <div class="mix-add-bus">
-      <div class="sound-value-name">New bus</div>
-      <div class="sound-choice">
-        <button type="button" onclick={(event) => clickThenLetGo(event, send.addBus)}>+ Bus</button>
-      </div>
-    </div>
-  {/if}
-</div>
-{#if isBus}
-  <p class="mix-note">
-    Tracks send to it from their Out. Removing it removes their sends.
     <button
       type="button"
-      class="sound-hint-button mix-remove-bus"
-      onclick={(event) => clickThenLetGo(event, () => send.removeBus(number))}
+      class="mix-add-bus"
+      aria-label="New bus"
+      data-tip="New bus"
+      onclick={(event) => clickOnceThenLetGo(event, send.addBus)}
     >
-      Remove bus
+      <Icon name="plus" />
     </button>
-  </p>
-{:else}
-  <p class="mix-note">Sends leave after the volume and pan, so a quieter track sends less.</p>
-{/if}
+  {/if}
+</div>

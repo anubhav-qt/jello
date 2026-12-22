@@ -11,9 +11,9 @@ centered layout descriptions below. Panels fill the available workspace;
 the compact keyboard and looper remain visible beneath it. Keys, Sound, Mix
 and Render WAV share the top action row in every mode, each a squircle icon
 with no outline, lit faintly under the pointer and in lavender while its
-panel is open (2026-11-15); the name, the scale and oscillator 1's kind are
-in each button's hint, and F12 steps the kind. The agent's button, Jello AI,
-is the same kind of icon. The agent's button at the right end of the
+panel is open (2026-11-15), named on hover
+([icons](#icons-not-words-2026-12-22)); F12 steps oscillator 1's kind. The
+agent's button, Jello AI, is the same kind of icon. The agent's button at the right end of the
 tabs is named for its job, Tutor in Play, Composer in Compose and Producer
 in Produce, one width in every tab; only Play's opens a panel until the
 agent's panel is built, so it is dimmed in the other two. Escape dismisses
@@ -888,7 +888,7 @@ jumping.
 sixth kind, and a drum kit beside the synth.
 
 - **Instruments.** Folders in Music/Jello/Instruments, each one
-  instrument: an SFZ file, or WAV and FLAC files named by note (C4.wav,
+  instrument: an SFZ file, or WAV, FLAC and OGG files named by note (C4.wav,
   F#2.flac) or by drum (kick.wav, closed hat.wav). Of SFZ Jello reads
   regions, groups, masters, globals, control's default_path and offsets,
   #define, #include (anywhere on a line, beside the file or the first SFZ
@@ -896,13 +896,23 @@ sixth kind, and a drum kit beside the synth.
   velocities, locc and hicc at the control heading's values, a lead-in on a
   controller labelled "offset", releases with rt_decay and amp_veltrack, and
   the pedal's on_locc64 sounds. It keeps at most 6 velocity layers of each
-  note, spread evenly and meeting with no gaps, the first round robin and a
-  keyswitch's default. An SFZ drum kit's notes are matched to pads by the
-  General MIDI drum map, its pads playing the layer for velocity 80. Rust
+  note, spread evenly and meeting with no gaps, leaving out one that starts no
+  harder than the one before, and a keyswitch's default. An SFZ drum kit's
+  notes are matched to pads by the General MIDI drum map. Rust
   (`instruments.rs`) reads every recording on a thread per core, turns it into
   48 kHz, cuts one-shots at 15 seconds with a 1 second fade, and makes each
-  instrument as loud as the others by its velocity 80 notes. Every engine
-  shares the one read.
+  instrument as loud as the others by its velocity 80 notes. A one-shot cut
+  off while it still sounds fades over its last quarter, and what comes after a
+  loop isn't kept. Every engine shares the one read. OGG is read with lewton
+  (MIT or Apache 2.0).
+- **Round robin.** Up to 6 recordings of one note at one touch are kept
+  (`seq_position` and `lorand`) and take turns, on notes and on drum pads, so a
+  note played again isn't the very same sound. The turns count from the start of a
+  render, so a render is the same every time.
+- **Microphones.** One hit recorded by several microphones is mixed into one
+  recording as it is read, each at its own volume, so it costs one voice.
+- **Memory.** Zones that play the same frames share them. A loop's crossfade
+  is baked in as the instrument is read.
 - **Loading.** Picking an instrument never holds up the keys: until it is
   ready the oscillator stays silent and the screen says "loading". Once
   read, the live engine gets it (`send_loaded_instruments`) and the screen
@@ -949,14 +959,12 @@ sixth kind, and a drum kit beside the synth.
   index keys hit one drum each per hand: open hat T Y, rim G H, clap B N,
   ride bell 5 6. Crash 1, china 2, tambourine 9, crash 2 0, pedal hat '.
   The other keys (vibrato, glide, looper, arrows) keep working.
-- **Starters.** Nothing comes with Jello. The sound panel offers two free
-  starters, each fetched only by its own Download button, which says its
-  size: Salamander Grand Piano (748 MB from GitHub, CC BY 3.0, Alexander Holm) on a
-  sample oscillator and AVL Black Pearl (14 MB, CC BY-SA 3.0, Glen
-  MacArthur) on the Drums page. `starters.rs` fetches with curl, checks the
+- **Starters.** Nothing comes with Jello. The
+  [Instruments page](#instruments-page) offers free starters by feel, each
+  fetched only by a click on its own tile, which says its size. Most are [note maps](#note-maps). The first was AVL Black Pearl
+  (14 MB, CC BY-SA 3.0, Glen MacArthur) on the Drums page. `starters.rs` fetches with curl, checks the
   size, unpacks with tar (both come with macOS and Windows) and keeps the
-  folder holding the SFZ file with its license. The piano adds a Grand Piano
-  preset, unless one has that name: full level, 1 ms attack, a 400 ms release.
+  folder holding the SFZ file with its license.
 - **Screens.** A sample oscillator shows its instrument in the drawing's
   place; clicking it lists the instruments over that oscillator, with
   None, the starters and Open Instruments folder, until one is picked. The
@@ -966,7 +974,7 @@ sixth kind, and a drum kit beside the synth.
   `jello_drums` picks the kit and sets pads by name; `jello_notes` writes
   drums by pad name; `jello_look` reads "drums" and "instruments". The
   agent never downloads: the player clicks.
-- **Todo.** Round robin, half pedal, sympathetic resonance, a routing target
+- **Todo.** Half pedal, sympathetic resonance, a routing target
   for touch, slicing loops, recording from the mic, and the memory doubling:
   Rust and C++ each keep a copy of every recording, so the piano holds about
   1.8 GB.
@@ -979,6 +987,36 @@ sixth kind, and a drum kit beside the synth.
   lifting notes, its recordings, the looper keeping it, which voice a new note
   takes, touch picking the recording, release recordings fading and waiting for
   the pedal, thinning layers and the piano's preset.
+
+#### Note maps
+
+Built 2026-12-22, heard only by measuring so far. A note map is how Jello
+knows an instrument it doesn't carry: one SFZ file in `src-tauri/note-maps`,
+built into the app (`note_maps.rs`), written for Jello rather than copied.
+
+- **What it says.** Its first lines give the name, role, license and
+  credit, where the recordings are, and each recording's size. The rest is a
+  region per recording: its keys and touches, measured tuning, a volume that
+  evens the notes out, its true start, and its loop.
+- **Where from.** Either one address every path comes after, pinned to a
+  commit where there is one, or whole archives the paths are inside. The app
+  checks every size and keeps all or nothing. A preset called the same is
+  saved with it, coming in and fading as the map says.
+- **What is there.** 53 instruments, picked by ear by the
+  player from 84 on 2026-12-22, each with a license that
+  allows music for sale (CC0, CC BY or public domain); the
+  [sources](real-instruments.md#sources) are listed. The drum maps carry up to
+  4 touches and 4 repeats a pad. The guitars stay engine-built.
+- **The archive.** What the player didn't pick is kept, but not in Jello: 31
+  maps and 26 pack sounds in [archive](../archive/README.md), and 34
+  instruments and their presets in `Music/Jello/Archive`. Nothing lists them,
+  but a song that plays one still finds it there (`place_of` in
+  `instruments.rs`), like the Salamander Grand Piano in jellybean.
+- **The choir** leaves its loudest takes out: opera voices, up to three quarters of a half step apart.
+- **Adding one.** Write the SFZ file, name it in `TEXTS` and its feel in
+  `feels.rs`, and run the tests; they check every line. The ignored test
+  `every_note_map_fetches_from_its_real_address` downloads each for real into
+  the folders `JELLO_INSTRUMENTS` and `JELLO_SOUNDS` name.
 
 #### Drum families
 
@@ -1020,8 +1058,8 @@ the fast tick on the hat keys, tuned drums on the tom keys.
 
 Which file sits on which pad is in `starters.rs`; Taiko's pads were placed
 by measuring each hit, lowest on the kick keys. Not found with a clear free
-license: tabla, dhol, Chinese drums, a real 808 or 909. Limits: one
-recording per pad (no layers, no round robin), 16 voices per kit, so long
+license: dhol, Chinese drums, a real 808 or 909. The played kits came
+later as [note maps](#note-maps). Limits: these five have one recording per pad (no layers, no round robin), 16 voices per kit, so long
 big-drum tails can cut the oldest hit, and each family uses one of the nine
 tracks. Not heard in Jello yet.
 
@@ -1091,6 +1129,66 @@ Guitars play on laptop keys with no recordings
   scale's shapes, keys, palm and strums, a looped string bending, sliding in and
   never sliding a chord, song files keeping a guitar, every amp knob,
   and each electric differing from the others at about the acoustic's level.
+
+### Flute
+
+A flute plays on laptop keys with no recordings, following a real flute
+([ADR 0052](adr/0052-the-keyboard-flute.md)). Settled with the user and
+built on 2026-11-26; driven in the real app, not heard yet.
+
+- **Not a game sound.** Listeners hear Jello's made-up sounds as an old game's
+  music: one wave, the same every time, starting at once. The flute is air in a
+  tube instead, with breath noise, a soft start, vibrato that breathes and a
+  little drift, so no two notes match.
+- **Keys.** A track whose sound plays a flute turns the keys into a flute.
+  Space is the breath; the pedal is gone on that track. A S D F G H J K L ;
+  climb the song's scale one step a key from its home note in octave 4, and
+  Q to P play the key under each an octave up, like blowing harder. Bare arrows
+  shift octaves. With no scale, the keys play nothing.
+- **Breath.** A note key alone makes no sound; it is a finger on the flute.
+  Space blows the note the newest held key gives. A key pressed while blowing
+  slurs: the breath goes on and only the note changes. Letting go of the newest
+  key goes back to the one still held. Lifting Space ends the note; blowing
+  again tongues a fresh one.
+- **The open note.** Blowing with no note key plays the scale step above ;,
+  thin and airy, like a real flute's
+  open C sharp. A move between two keys gets 40 ms before the open note sounds,
+  so a quick finger change never blips through it.
+- **One note at a time.** A flute track is mono: a note starting while its
+  player's flute still sounds slurs into it, so loops and sections play slurs
+  back as slurs and a note started after a gap is tongued.
+- **The engine.** Oscillator kind `flute`
+  (`engine/src/flute_tube.*`): a delay line one period long is the tube; a
+  shorter one is the jet of air across the mouth hole, bent by a soft curve,
+  which is what makes the tube sing. Breath pressure, not a volume envelope,
+  drives it, so the start has a short breathy "chiff" before the tone settles.
+  Breath noise rides on the pressure, a slow random drift keeps it alive, and
+  vibrato comes from the breath (louder and softer, a little pitch), fading in
+  after the note starts. A slur always slides the tube to its new length over
+  the track's glide time (100 ms to start), glide key or not, as a player's
+  fingers bend one note into the next (2026-11-26: a slur over a few ms
+  sounded like a new note). The open note blows with more air and less tone.
+- **Tone, matched to a bansuri (2026-11-26).** The first clips were too
+  bright. The target is the bansuri in the Mahabharat Krishna flute theme,
+  measured on a held note in 60 ms windows (long windows hide harmonics
+  whenever the pitch moves): 2nd and 3rd harmonics about 17 dB under the
+  1st, 4th and 5th about 33, 6th and up about 40. The tube now goes through
+  a gentle cut that follows the note (1.25 to 5 times its pitch by Tone, 2.5
+  at the middle), outside the tube so the tuning holds; the breath's hiss
+  sits beside it unsoftened and louder. Heard 2026-11-26: too noisy, so
+  every noise (the hiss, the breath in the tube, the chiff's burst) is now
+  scaled by Breath, 0 means none at all, and a new flute starts at 0. At the middle tone it measures 2nd
+  -20, 3rd -15, 4th and 5th -28, 6th to 10th -36 to -43, against -19, -10,
+  -20, -16 and -21 to -26 before. Next: the pitch. The bansuri bends into
+  notes from about a half step and wavers 15 to 30 cents; ours wavers 3.
+- **Settings.** Each song's own, on the oscillator in Sound: Breath (air
+  noise, none at 0), Tone (dark wood to bright metal), Chiff (how slow a
+  tongued start is, breathy as far as Breath is), Vibrato depth, and its Speed from 3 to 8 Hz, kept in tenths.
+  No flute presets yet.
+- **Code.** Engine `flute_tube.*`; Rust `flute.rs` (the keys, the hands, the
+  40 ms open note), flute mode in `key_map.rs`, `play_flute` in
+  `commands.rs`; UI `SoundOscillators.svelte`, Space's "blow" label in
+  `keyboard.ts` and `Key.svelte`.
 
 ## Input
 
@@ -1724,9 +1822,9 @@ song, and the song built from sections in order. Roadmap step 5.
 - **Compose screen.** Under the progression lane, a sections lane: one
   block per use of a section, in order, with its name, bars, and tempo or
   key shift when they differ, and a play button for the arrangement. With
-  no sections, a dashed lane says how to save one; with some, a dashed
-  "+ Save layers as section" button follows the last block. Clicking a
-  section opens its details in the progression's and Tried row's place:
+  a dashed plus after the last block saves the loop as a section, off while
+  there is no loop. Clicking a section opens its details in a rail on the
+  left (2026-12-22):
   each track with its layers on or off, its bars, tempo and key shift, and
   its automation; clicking it again, or Esc, brings them back. The lane reorders, reuses and
   removes sections by clicking, like the progression's blocks. Just above
@@ -1979,6 +2077,17 @@ you turn it up; delay, reverb and chorus start fully wet on a bus and at
   32 beats), depth (0 to 100%), delay (1 to 40 ms; short with feedback is
   a flanger), feedback (0 to 95%), spread (how wide the copies sit, 0 to
   100%), mix.
+- **Phaser** (2026-12-22). 2 to 12 stages, every two carving one notch; speed
+  as the chorus's; depth (all of it is two octaves either way), center (50 Hz
+  to 10 kHz), feedback (0 to 95%), spread, mix. Starts at 4 stages, 0.5 Hz,
+  half deep, 800 Hz and half mixed, on a bus too, where the notches are
+  deepest.
+- **Flanger** (2026-12-22). Speed as the chorus's, depth, delay (0.1 to 20 ms),
+  feedback (-95 to 95%, hollow below 0), through zero, spread, mix. Through
+  zero makes the dry sound as late as the middle of the swing, so the copy
+  overtakes it as two tape machines do: the one setting that breaks "no
+  delay on tracks", by at most 20 ms and only when switched on. Starts at
+  0.2 Hz, 70% deep, 3 ms, 30% feedback and half mixed.
 - **Delay.** Time for left and right, each 1 to 8,000 ms or 1/16 to 16
   beats (dotted and triplet values too), linked or apart; ping-pong;
   feedback (0 to 100%); low cut and high cut on the repeats (each repeat
@@ -2352,29 +2461,21 @@ Use our own recordings or licensed sample packs.
   or out-of-range indices are refused. Connections whose source or target
   Jello does not know are left out, and none listed means none. Text that
   is not TOML can't be read.
-- **Sound packs (2026-11-11).** Jello comes with 15 presets, five each in
-  the spirit of YOASOBI (Keys, Lead, Pluck, Bass, Guitar), Pink Floyd
-  (Organ, Strings, Lead, Bass, Guitar) and Arctic Monkeys (Guitar, Riff,
-  Bass, Organ, Keys). Each is a plain `.sound` file in `src-tauri/sounds/`,
+- **Sound packs (2026-12-22).** Jello comes with the 5 presets the player
+  picked by ear from 31: YOASOBI Grand and Keys, Pink Floyd Organ and Bass,
+  and Tame Impala Keys. The rest are in `archive/sounds`. Each is a plain `.sound` file in `src-tauri/sounds/`,
   built into the app by `src-tauri/src/sound_packs.rs` and saved into the
   Sounds folder at start unless the player has a preset of that name. A
   preset is one track's sound, so echoes and reverb stay in Mix. Tests
-  check every value is in range and every connection reads. Not heard yet.
+  check every value is in range and every connection reads.
 - **Names.** Spaces at the ends are left off. Letters, numbers, spaces, `-`
   and `_`, 1 to 40 of them; never CON, PRN, AUX, NUL, COM1 to 9 or LPT1
   to 9 in any case. Saving under a name that differs only in case replaces
   that preset and keeps its name.
-- **Page.** Presets, the sound panel's sixth page
-  (`ui/SoundPresets.svelte`). Tiles sorted by name, upper and lower case
-  together, scrolling. Clicking one loads it; a file that can't be read is
-  a dimmed tile saying so. The tile the song sounds exactly like is lit:
-  Compose remembers the profile right after loading or saving and compares
-  (`Composer::lit_preset`), so changing a value back lights it again. Each
-  tile's START mark, faint until hovered, white when marked, makes it the
-  starting sound; clicking it again unmarks it. At the right, a name field
-  and Save, which reads Replace over an existing name; the hint under it
-  gives Rust's reason a name is refused, what it saves over, or where
-  presets are kept. The page lists the folder again each time it opens.
+- **Page.** The [Instruments page](#instruments-page) shows them beside the
+  recordings. The one the song sounds exactly like is lit: Compose remembers
+  the profile right after loading or saving and compares
+  (`Composer::lit_preset`), so changing a value back lights it again.
 - **Typing.** While a text field has the focus, keys go to it and play
   nothing (`ui/main.ts`). Esc and Return leave the field. Let-gos still
   reach Rust, which ignores keys that started nothing.
@@ -2384,8 +2485,8 @@ Use our own recordings or licensed sample packs.
   ([song files](#song-files)); with none marked, or it gone or unreadable,
   it keeps a new song's sound. If the folders can't be found, Jello still
   opens.
-- **Commands.** `preset_list`, `load_preset`, `save_preset`,
-  `preset_name_problem` and `mark_starting_preset`; the files themselves in
+- **Commands.** `save_preset`, `preset_name_problem` and
+  `mark_starting_preset`; the files themselves in
   `src-tauri/src/presets.rs`. `SoundView.preset` names the lit tile.
 - **Later.** Renaming and removing on the page. Song files write their
   sound the same way, under `[sound]`.
@@ -2397,6 +2498,42 @@ Use our own recordings or licensed sample packs.
   mark (one at a time, other settings kept, broken settings), the lit tile
   and its name reaching the screen, and the starting sound reaching the engine, or a new song's when its
   preset is gone, unreadable or unmarked.
+
+### Instruments page
+
+Built 2026-12-22: one place to pick any sound, `ui/SoundPicks.svelte`, the
+sound panel's first page and the one it opens on.
+
+- **Grouped by feel.** Ten columns side by side, all in view: deep, warm,
+  dreamy, breathy, bold, bright, plucky, sparkly, punchy (the drums) and
+  yours. `feels.rs` names the sounds of each. The order runs from dark to
+  bright, by how sharp each one measured. A name it doesn't know is the
+  player's own, under yours.
+- **A tile each.** Saved sounds, kits and starters, and an instrument from the
+  folder only when no saved sound has its name (`sound_picks.rs`).
+- **A click plays it** on the picked track. Drums can't play on a notes track
+  or notes on a drums track, so then it picks the track already called that,
+  or makes one. A kit brings its choke groups, unless the player changed them.
+- **Download in place.** A starter not fetched yet is dashed, in the place it
+  will have. A click fetches it and the tile fills from the left; more clicked
+  meanwhile wait their turn (`Starters` in `starters.rs`). Once there it is a
+  tile like any other: a click picks it. Its size, license and credit show on
+  hover. If it fails, the top bar says why in a few words, like "no
+  connection", and the tile waits for another click.
+- **Lit** is what the picked track plays (`ui/sound-picks.ts`). It breathes
+  while it loads and turns red, saying why, when it can't be read. A file that
+  is no sound file is dimmed.
+- **Star.** On hover, it makes a saved sound the one new songs start with;
+  again unmarks it.
+- **Yours.** The first tile takes a name and saves the song's sound under it,
+  replacing one called the same, and shows Rust's reason when a name is
+  refused. The folder icon opens the Instruments folder.
+- **The small lists** over an oscillator and on the Drums page use the same
+  feels as words along the top (`ui/SoundInstruments.svelte`). The Drums page
+  has only punchy and yours.
+- **Commands.** `sound_picks`, `pick_sound`, `list_instruments`,
+  `download_starter`; events `starter-download`, `starter-done` and
+  `instruments-changed`.
 
 ## Song files
 
@@ -2470,15 +2607,14 @@ changes.
   copy meanwhile.
 - **Locks.** Commands lock the open song, the key map, Compose and the
   engine, in that order, so two can never wait on each other.
-- **Title and panel.** The top bar reads `JELLO / <SONG NAME>`. Clicking
-  the name opens the Songs panel (`ui/SongsPanel.svelte`) in the tape's
+- **Title and panel.** The top bar shows the song's name in its middle.
+  Clicking it opens the Songs panel (`ui/SongsPanel.svelte`) in the tape's
   place, from any tab, and lights the name; the sound panel and the Songs
   panel close each other, and another tab closes it. Tiles sorted by name:
-  "+ New song" first, the open song lit, a file that can't be read dimmed.
-  Clicking a song opens it, then the page asks again for the sound and
-  Compose. At the right, the open song's name in a field: Rename, or
-  Return, renames it, and the hint gives Rust's reason a name is refused,
-  or where songs are kept. The panel lists the folder again each time it
+  a dashed new song first, the open song lit, a file that can't be read
+  dimmed. Clicking a song opens it, then the page asks again for the sound and
+  Compose. The open song's pencil renames it in place: Return keeps the name,
+  Escape puts it back, and a refused name shows Rust's reason. The panel lists the folder again each time it
   opens.
 - **Commands.** `song_list`, `open_song`, `make_new_song`, `rename_song`
   and `song_name_problem`; the files themselves in `src-tauri/src/songs.rs`.
@@ -2857,7 +2993,7 @@ attachments stay underneath.
   Learn is on. Chord: one of the song's held chords. Interval: two notes
   in a row from the loop's instrument layers. Answered by four choices or
   by playing back (checked 0.9 s after the last key goes up); three wrong
-  tries say the answer. Sound: another preset, heard on the picked track
+  tries light the answer. Sound: another preset, heard on the picked track
   and measured against it (brightness, bands, loudness), close at 85%.
 - **Jam partner** (built 2026-11-03, `jam_partner.rs`). A bar of count
   in, then a 2 bar call; the call goes to the model in words and its
@@ -3305,6 +3441,78 @@ the real app.
 
 The Producer is designed after these, asking first.
 
+## Sketch (built 2026-11-12)
+
+A new tab between Play and Compose: Play, Sketch, Compose. Sketch shows
+every sound Jello has, lets the player hear each one, describe a song, and
+have the agent make its first version. Decided one topic at a time:
+
+- **No song needed.** Sketch opens without a song and never touches the open
+  one. Once the player is satisfied, Open in Compose makes a new song
+  through the harness and opens it in Compose.
+- **A click on a sound** plays a short phrase that suits it (a bass line for
+  a bass, chords for keys, a beat for a kit) in the picked scale and octave.
+  The sound stays picked, and the typing keys play it until another is
+  picked.
+- **Describing.** First one big narration, typed or spoken. The agent splits
+  it into part cards (Intro, Verse, Chorus and so on), each with its bars,
+  its sounds and its words. Each part can then be played, edited and
+  removed, and new parts added.
+- **Mixing.** A simple strip per sound in the sketch (volume and left or
+  right, as dot rows) and effect flavors heard on the picked sound (Room,
+  Hall, Echo, Warm, Punch, Wide: working names). They carry into the new
+  song. The full Mix panel stays in Compose.
+- **Layout B** (picked from
+  [three layouts](https://claude.ai/artifact/1XinzMAJwZikWGzfbhqqgV)). One
+  column left of the keyboard (changed 2026-11-12): the Mix in the top half
+  (the strips, then the flavors), every sound by role in the bottom half
+  (Keys, Organs and pads, Leads, Bass, Guitar, Drums), each half moving on
+  its own. The stage takes the rest of the row; only the Jello AI rail
+  narrows it. Above the keyboard: the Story box (the narration, Speak,
+  Split into parts), the row of part cards with + Part, then a strip with
+  Scale, Octave, Tempo and the picked sound, as wide as the keyboard; with
+  the rail open the strip drops the picked sound and the scale picker wraps
+  to two lines. The band under the keys that waits for the looper lane is
+  used by the column and stage until the lane shows. The
+  octave steps dim where the keys' notes would leave the range. The Story
+  box takes the height the 180px row of part cards leaves. Open in Compose
+  sits in the top bar where the song buttons are, dimmed while the sketch
+  is empty (no scale, chords, parts or notes; `is_empty_sketch`); the
+  song name's place is empty.
+- **Where a sketch lives** (settled 2026-11-12): a song file in
+  `Music/Jello/Sketches`. Opening Sketch saves the open song and sets it
+  aside; leaving Sketch opens it again. Sounds, mix, parts and the agent
+  reuse what songs already do. Open in Compose turns it into a new song in
+  Songs.
+- **Roles** (settled 2026-11-12, `roles.rs`): a `.sound` file may say
+  `role = "bass"` (or keys, pads, leads, guitar); the pack sounds do. Others
+  are guessed from their name's words, else Keys. Kits are Drums; an
+  instrument a preset plays is left out, other instruments are Keys.
+- **Phrases** (settled 2026-11-12): one per role, about 2 seconds, in the
+  picked scale and octave. Keys: three chords. Pads: two long chords.
+  Leads: a quick run up and down. Bass: root, root, fifth, octave, low.
+  Guitar: a strummed chord twice. Drums: one bar of kick, hat, snare, hat.
+- **Flavors** (settled 2026-11-12): on/off, several at once, on the picked
+  sound's track, made of Mix's own effects. Room: small reverb. Hall: big
+  reverb. Echo: delay on the beat. Warm: tape saturation and softer highs.
+  Punch: compressor. Wide: chorus. In Compose they are plain Mix effects.
+- **Parts** (settled 2026-11-12): a part card is one of the sketch's
+  sections, with a `words` line saying what happens in it. + Part adds an
+  empty one (8 bars), Edit changes its name, bars and words, x removes it,
+  and Play opens it in the loop. Split into parts sends the agent "Split
+  into parts:" and the story; it adds the parts with `jello_arrange add` and
+  drafts each one (`agent-host/instructions.mjs`, Sketch).
+- **Built** (2026-11-12): Rust `sketch.rs` (commands), `roles.rs`,
+  `sketch_phrases.rs`, `sketch_tracks.rs` (a click picks the sound's track,
+  made if needed; an untouched one is dropped for the next), `sketch_flavors.rs`;
+  page `ui/SketchSounds.svelte`, `SketchPage.svelte` (Story, parts, tune
+  strip), `SketchParts.svelte`, `SketchStory.svelte`, `SketchMix.svelte`,
+  `SketchDots.svelte`, `sketch.ts`, `sketch.css`. Leaving Sketch, or the
+  page loading again, opens the song set aside.
+- Previews today borrow the picked track's sound and give it back
+  (`cards.rs` `play_choice`, `drills.rs` `hear_target`): a starting point
+  for hearing a sound without changing a song.
+
 ## Performance and system check
 
 **The CPU makes the sound, the GPU does the visuals and AI.** Live audio must
@@ -3342,6 +3550,13 @@ cannot hear anything: sound still gets checked by ear on each machine.
 
 ## UI design process
 
+**Play mockups (2026-12-22).** Keep the local December 22 keyboard, including
+its size, lettering, note colors and lighting. Change the typography around
+it and leave the Jello wordmark out. The repeated dots across the rest of
+the UI feel too close to Breader. Keep the controls quiet and let the notes
+move. Ribbon draws a strand per pitch, Roll lines up the layers by bar, and
+Deck puts a green pitch display above the keys. The choice is still open.
+
 The user is very particular about UI, so UI is its own long, iterative track,
 not a side task of each feature.
 
@@ -3357,9 +3572,9 @@ themes and saved theme selection are removed. Development and packaged
 builds use the same colors, with no palette name shown in the app.
 
 Still to design: the Produce screen (a dev panel for now,
-[ADR 0016](adr/0016-play-compose-and-produce-tabs.md)) and the tab icons (a
-pencil for Compose, faders for Produce). Compose's tape, its chord guidance
-and the sound panel (below) are built.
+[ADR 0016](adr/0016-play-compose-and-produce-tabs.md)). Compose's tape, its
+chord guidance and the sound panel (below) are built. The tabs are words;
+every other button is an icon ([below](#icons-not-words-2026-12-22)).
 
 Until 2026-10-22, each screen was explored with mockups and built only
 after approval. Since then, UI is built straight in the settled look
@@ -3367,6 +3582,67 @@ after approval. Since then, UI is built straight in the settled look
 pills) and checked in the real app; the user asks for changes while using
 Jello. Until a screen is built, it is a plain "dev panel" placeholder that
 only exposes the feature for testing.
+
+### Icons, not words (2026-12-22)
+
+The user asked for UI instead of text: no helper text anywhere, and every
+icon says what it is when hovered, in as little as possible. Where an older
+passage here quotes a button's words or a line of help, this section wins.
+
+- **Hover labels.** Anything with a `data-tip` shows one small label right by
+  it once the pointer rests 220 ms, and the next one at once while moving
+  along a row (`ui/tip.ts`, `ui/Tips.svelte`). A label is at most 32 letters,
+  never a sentence; `data-keys` adds the key caps that do the same. A press
+  hides it. Every icon button also has an `aria-label`.
+  `tools/tests/ui-icons.test.mjs` fails when one is missing or too long.
+- **Shared pieces.** `ui/icons.ts` and `Icon.svelte` (one set of line icons,
+  and which one an instrument, effect, role or flavor gets),
+  `ui/controls.css` (icon buttons, dashed tiles, fields), `Stepper.svelte`
+  (an icon and a number, stepped or typed), `DigitField.svelte`,
+  `ui/key-face.ts` (what each key draws).
+- **Nothing for decoration.** An icon stands alone, or beside a number or a
+  value it explains, or is an action (download, rename, open a list). It never
+  stands beside a word that says the same, and nothing is drawn that means
+  nothing. The user asked for this on 2026-12-22, and it took the icons off
+  instrument, preset, effect and track names and the made-up tunes off the
+  song tiles.
+- **Same meaning, same look.** A dashed tile with a plus adds one. Lavender is
+  what is picked or on. A breathing icon is busy. A shake says no.
+- **Top bar.** Tabs in words; the open song's name in the middle opens Songs;
+  Keys, Sound, Mix, Render WAV and Jello AI are icons at the right.
+- **Tracks and looper.** A track is its number and its name; past four
+  tracks only the picked one has room for its name, and the others show their
+  instrument's icon instead. The recording length is 16 bars to click, lit up to it, with a loop
+  icon for any length; vibrato, glide and pedal are icons lit while held.
+- **Compose.** Every tape row is headed by an icon and ends in a dashed plus.
+  A picked section opens its details in a rail on the left, its moves drawn
+  as ramps. Play and Save are off while there is no loop.
+- **Sound.** Eight pages as icons, the open one its name instead. An icon at the top
+  right says whether changes move sounding notes or wait for the next one.
+  Every sound is a tile on the [Instruments page](#instruments-page).
+- **Mix.** Strips by icon and number, effects by name; `+` opens every effect
+  as a tile.
+- **Songs.** A tile each; the open song's pencil renames it in place.
+- **Keys.** Press a key and it shows as a keycap with its notes beside it over
+  a drawn piano (or a guitar neck); an empty keycap breathes until one is
+  pressed. The scale picker is one octave of piano and a tile per kind drawn
+  as twelve dots.
+- **Sketch.** An empty Story is two big icons, say it or write it. Roles and
+  flavors are icons; a part card shows its sounds' icons.
+- **Agent rail.** Icons for Learn, Chats, Memory, New chat, Type, Speak, Hum
+  and Attach; thinking is one icon with its seconds; a take is its number with
+  swap, check and bin.
+- **Practice and drills.** Settings are one row of icons and results are dots
+  and numbers. A drill shows only its choices, or the sound to match and how
+  close it is (`drills.rs` sends just the answer, no sentence).
+- **Limits on typing.** Song, preset, track and section names stop at 40
+  letters, and an empty section name puts the old one back. Double clicks
+  never add, remove or open twice.
+- **Checked** (2026-12-22): every button double clicked fast, text fields
+  tried empty, with spaces, odd characters and 200 letters, and every screen
+  looked at in the app's own WebKit window. The clicking found one engine
+  crash: a silent voice read the freed instrument it last played, fixed in
+  `Voice::start` (`engine/src/voice.cpp`).
 
 ### Compose screen
 
@@ -3379,8 +3655,9 @@ room above and below, and it still fits at 1000x640.
 
 - **Lean rows** (mockup C, picked 2026-10-25, when the taller track row
   and transport left the guidance panels 11 px). Under the top row, each
-  row has a 92 px Doto label column: Progression (or Key while the picker
-  is open), Sections, then Tried. Tried holds the chords tried as chips,
+  row is headed by an icon (words until 2026-12-22): the progression (or
+  the key while the picker is open), the sections, then the tried chords.
+  Tried holds the chords tried as chips,
   newest at the right, and Next says the chord numbered 1 on the keys, its
   key and why. A picked chord or section swaps that row for its buttons.
   The guidance columns and the hint line are gone: the keys show the
@@ -3427,9 +3704,8 @@ room above and below, and it still fits at 1000x640.
   own length, with a playhead sweeping across. The play button plays every
   chord in turn, and the keyboard lights them as they come
   ([chord guidance](#chord-guidance)).
-- **Empty song.** A dashed lane: "Your song shows up here. Play a chord,
-  then press return to add it." The play button comes with the first
-  chord.
+- **Empty song.** A dashed tile with a plus, which adds the chord tried
+  last. The play button comes with the first chord.
 - **Timing.** Rust times each chord (`src-tauri/src/compose.rs`): from its
   key going down to it coming up, read as each command starts, so waiting
   for a lock never counts. Losing the window's focus ends every held chord.
@@ -3452,13 +3728,16 @@ room above and below, and it still fits at 1000x640.
 panel. The mockups were approved one decision and one page at a time
 (2026-10-22).
 
-- **Where.** A Sound button in the top action row (a small wave, "Sound"
-  and oscillator 1's kind, lavender while open) opens it in the tape's
+- **Where.** The Sound icon in the top action row (a small wave, lavender
+  while open) opens it in the tape's
   place: 16 px under the tabs, as wide as the keyboard's panel and 320 px
   tall at fullscreen. The keyboard and the looper's lane stay in view, and
-  every key keeps playing. Page tabs along its top: Oscillators, Notes,
-  Filter, LFOs, Connections and Presets ([presets](#presets)). It opens on Oscillators, and a note at the
-  right end says when changes are heard.
+  every key keeps playing. Page tabs along its top, icons with the open one
+  named: Instruments ([its page](#instruments-page)), Oscillators, Notes,
+  Filter, LFOs, Connections and Amp (and Drums on a drums track). It opens on
+  Instruments, and an
+  icon at the right end says when changes are heard; the notes and hints
+  quoted for each page below are now that icon and hover labels.
 - **Values.** Each one is a name in small capitals, its number in Doto with
   the unit dimmer, and a row of dots lit from the first up to the value.
   Drag along the dots, or click one to jump there. A row lights
@@ -3489,7 +3768,9 @@ panel. The mockups were approved one decision and one page at a time
   octave up (from 0.5 to 16), so the tuning shows too; noise draws a fixed
   scribble. Its square, at the right end, drags the level; a square's
   drawing has a second one on its fall, which drags the width sideways.
-  Under it, 5 kind tiles. Then level and width, the width dimmed unless
+  Under it, the kind tiles in one row (eight since the flute, 2026-11-26).
+  A string and a flute draw nothing: their extra row of values takes the
+  drawing's room so the panel fits. Then level and width, the width dimmed unless
   the kind is a square. On the row below, octaves, half steps and cents
   with dots growing either way from a middle zero, written as bare
   numbers since their names say the unit (with units, "-12 half steps"

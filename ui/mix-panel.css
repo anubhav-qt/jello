@@ -62,15 +62,21 @@
   background-repeat: repeat-y;
 }
 
+.mix-strip > .icon {
+  color: var(--text-2);
+}
+
 .mix-strip-name {
+  height: 18px;
+  margin: 4px 0 8px;
   font-family: "Doto", monospace;
   font-size: 13px;
   font-weight: 800;
   color: var(--text-2);
-  margin-bottom: 8px;
 }
 
-.mix-strip.is-picked .mix-strip-name {
+.mix-strip.is-picked .mix-strip-name,
+.mix-strip.is-picked > .icon {
   color: rgb(var(--accent));
 }
 
@@ -152,22 +158,41 @@
   background: rgba(var(--ink), 0.9);
 }
 
-/* The chain: 8 slots, then Out, short enough to fit a laptop screen. */
+/* The song's loudness now, under the strips. */
+.mix-loudness {
+  flex: none;
+  margin-top: 10px;
+  text-align: center;
+  font-family: "Doto", monospace;
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(var(--ink), 0.9);
+}
+
+.mix-loudness small {
+  font-size: 10px;
+  color: var(--text-3);
+}
+
+/* The chain: its effects, a plus, then Out. Eight and Out still fit a
+   laptop screen, a little shorter each. */
 .mix-chain {
+  flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .mix-slot {
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 22px;
-  flex: none;
-  padding: 0 10px;
+  flex: 0 1 34px;
+  min-height: 22px;
+  padding: 0 11px;
   border: 1px solid rgba(var(--ink), 0.1);
-  border-radius: 4px;
+  border-radius: 8px;
   font-size: 12.5px;
   color: rgba(var(--ink), 0.92);
   transition: border-color 600ms ease-out;
@@ -179,9 +204,13 @@
 }
 
 .mix-slot.is-empty {
+  justify-content: center;
   border-style: dashed;
-  border-color: rgba(var(--ink), 0.06);
   color: var(--text-3);
+}
+
+.mix-slot.is-empty:hover {
+  color: var(--text);
 }
 
 .mix-slot.is-open {
@@ -205,14 +234,6 @@
   cursor: grabbing;
 }
 
-.mix-slot-number {
-  width: 10px;
-  font-family: "Doto", monospace;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--text-3);
-}
-
 .mix-slot-name {
   flex: 1 1 auto;
   min-width: 0;
@@ -226,10 +247,6 @@
   font-size: 11px;
   font-weight: 800;
   color: rgba(var(--ink), 0.7);
-}
-
-.mix-slot-add {
-  color: var(--text-3);
 }
 
 /* An effect's on dot: lit while on. */
@@ -260,22 +277,21 @@
   margin-top: 6px;
 }
 
-.mix-out-words {
-  font-family: "Doto", monospace;
-  font-size: 11px;
-  font-weight: 800;
-  white-space: nowrap;
-  color: rgba(var(--ink), 0.7);
-}
-
-.mix-out.is-open .mix-out-words {
-  color: rgb(var(--accent));
-}
-
 /* The open effect: its drawing on the left, its values on the right. */
 .mix-open {
   flex: 1 1 auto;
   min-height: 0;
+}
+
+.mix-open-module {
+  position: relative;
+}
+
+.mix-remove {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  z-index: 1;
 }
 
 .mix-effect {
@@ -294,12 +310,12 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  width: 240px;
+  width: 360px;
 }
 
 .mix-drawing {
-  width: 240px;
-  height: 150px;
+  width: 360px;
+  height: 225px;
 }
 
 .mix-drawing path,
@@ -323,7 +339,13 @@
   margin-top: 6px;
 }
 
+/* A value that does nothing now leaves its place to the next. */
+.mix-fields .sound-value.is-dim {
+  display: none;
+}
+
 /* Tiles that take the whole row of values. */
+.mix-listens,
 .mix-wide {
   grid-column: 1 / -1;
 }
@@ -333,45 +355,33 @@
   margin-top: 6px;
 }
 
-.mix-note {
-  margin: 14px 0 0;
-  font-size: 12px;
-  color: var(--text-3);
-}
-
-.mix-drawing-column .mix-note {
-  margin-top: 0;
-}
-
-.mix-remove-bus {
-  margin-left: 10px;
-}
-
 /* Tiles: one chosen, or switches lit while on. */
-.mix-choice-group.is-dim {
-  opacity: 0.32;
-}
-
 .mix-tiles {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 4px;
-  margin-top: 4px;
+}
+
+.mix-tiles-icon {
+  margin-right: 4px;
 }
 
 .mix-tile-rows {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .mix-tile {
   display: flex;
   align-items: center;
-  height: 22px;
+  justify-content: center;
+  min-width: 34px;
+  height: 28px;
   padding: 0 8px;
   border: 1px solid rgba(var(--ink), 0.1);
-  border-radius: 4px;
+  border-radius: 7px;
   font-size: 11.5px;
   white-space: nowrap;
   color: var(--text-2);
@@ -405,7 +415,7 @@
 }
 
 .mix-band-tiles .mix-tile {
-  justify-content: center;
+  min-width: 0;
   padding: 0;
   font-family: "Doto", monospace;
   font-weight: 800;
@@ -446,20 +456,13 @@
   color: rgba(var(--ink), 0.9);
 }
 
-.mix-reduction-unit {
-  font-size: 10px;
-  color: var(--text-3);
-}
-
 /* The gate's dot, lit while it is open. */
 .mix-gate-state {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  width: 44px;
-  font-size: 11px;
-  color: var(--text-3);
+  width: 28px;
 }
 
 .mix-gate-state i {
@@ -494,10 +497,23 @@
 
 /* A long bus name ends in "…" rather than running into the next field. */
 .mix-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mix-name span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  text-align: left;
+}
+
+.mix-name .icon {
+  color: var(--text-3);
+}
+
+.mix-name:hover .icon {
+  color: var(--text);
 }
 
 .mix-out-fields .sound-value,
@@ -518,34 +534,59 @@
   outline: none;
 }
 
-/* "+ Add effect": every kind, in a list of two columns. */
+.mix-add-bus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 46px;
+  border: 1px dashed rgba(var(--ink), 0.2);
+  border-radius: 8px;
+  color: var(--text-3);
+}
+
+.mix-add-bus:hover {
+  border-color: rgba(var(--accent), 0.6);
+  color: rgb(var(--accent));
+}
+
+/* The effects to add: a tile each. */
 .mix-add-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
 }
 
 .mix-add-kind {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 7px 10px;
+  height: 44px;
+  padding: 0 14px;
   border: 1px solid rgba(var(--ink), 0.1);
-  border-radius: 4px;
-  transition: border-color 600ms ease-out;
+  border-radius: 9px;
+  font-size: 13px;
+  color: rgba(var(--ink), 0.8);
+  transition:
+    border-color 600ms ease-out,
+    color 600ms ease-out;
 }
 
 .mix-add-kind:hover {
   border-color: rgba(var(--accent), 0.6);
-  transition: border-color 40ms;
+  color: rgb(var(--accent));
+  transition:
+    border-color 40ms,
+    color 40ms;
 }
 
-.mix-add-name {
-  font-size: 13px;
-  color: rgba(var(--ink), 0.92);
-}
+@supports (corner-shape: squircle) {
+  .mix-slot,
+  .mix-tile,
+  .mix-add-bus {
+    border-radius: 13px;
+    corner-shape: squircle;
+  }
 
-.mix-add-words {
-  font-size: 11px;
-  color: var(--text-3);
+  .mix-add-kind {
+    border-radius: 22px;
+    corner-shape: squircle;
+  }
 }

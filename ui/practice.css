@@ -4,12 +4,12 @@
 .practice {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   height: 100%;
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 4px 4px 12px;
+  padding: 4px 4px 0;
 }
 .practice > * {
   flex: none;
@@ -18,16 +18,9 @@
 .practice-top {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 14px;
 }
-.practice-title {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  flex: 1;
-  min-width: 0;
-}
-.practice-title h2 {
+.practice-top h2 {
   margin: 0;
   font-size: 17px;
   font-weight: 600;
@@ -38,92 +31,104 @@
   color: var(--text-2);
 }
 .practice-phase {
-  font:
-    800 15px Doto,
-    monospace;
-  color: var(--text);
-}
-.practice-phase.is-live {
-  color: rgb(var(--accent));
-}
-.practice-buttons {
-  display: flex;
-  gap: 8px;
-}
-.practice-button {
-  font: inherit;
-  font-size: 13px;
-  padding: 5px 14px;
-  border: 1px solid rgba(var(--ink), 0.25);
-  border-radius: 3px;
-  background: transparent;
-  color: #fff;
-}
-.practice-button.is-live {
-  border-color: rgb(var(--accent));
-}
-.practice-button.is-open {
-  border-color: rgb(var(--accent));
-  color: rgb(var(--accent));
-}
-.practice-summary {
-  margin: 0;
-  font-size: 12px;
-  color: var(--text-2);
-}
-.practice-summary::first-letter {
-  text-transform: uppercase;
-}
-.practice-button:disabled {
-  opacity: 0.35;
-}
-
-.practice-tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
-  gap: 6px;
-}
-.practice-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 5px 8px;
-  border: 1px solid rgba(var(--ink), 0.12);
-  border-radius: 3px;
-  background: rgba(var(--ink), 0.02);
-  color: inherit;
-  font: inherit;
-  text-align: left;
-}
-button.practice-tile:hover:not(:disabled) {
-  border-color: rgba(var(--ink), 0.3);
-}
-.practice-tile:disabled {
-  opacity: 0.5;
-}
-.practice-tile-name {
-  font-size: 10px;
-  color: var(--text-2);
-}
-.practice-tile-value {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   font:
+    800 18px Doto,
+    monospace;
+  color: rgb(var(--accent));
+}
+
+/* An icon and its value; as a button, it steps to the next value. */
+.practice-measure {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font:
     800 13px Doto,
     monospace;
-  color: #fff;
+  white-space: nowrap;
 }
-.practice-step {
-  width: 18px;
-  height: 18px;
-  padding: 0;
-  border: 1px solid rgba(var(--ink), 0.2);
-  border-radius: 2px;
+.practice-measure .icon {
+  color: var(--text-3);
+}
+.practice-measure.is-button {
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid rgba(var(--ink), 0.12);
+  border-radius: 9px;
   background: transparent;
-  color: #fff;
-  font: 600 12px / 16px sans-serif;
+}
+.practice-measure.is-button:hover:not(:disabled) {
+  border-color: rgba(var(--ink), 0.4);
+}
+.practice-measure.is-button:disabled {
+  opacity: 0.35;
+}
+.practice-measure.is-on,
+.practice-measure.is-on .icon {
+  color: rgb(var(--accent));
+}
+
+.practice-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 13px;
+}
+.practice-hand {
+  font:
+    800 12px Doto,
+    monospace;
+}
+/* The six levels as a stair, filled up to the one picked. */
+.practice-levels {
+  display: flex;
+  align-items: flex-end;
+  height: 24px;
+}
+.practice-levels button {
+  display: flex;
+  align-items: flex-end;
+  width: 11px;
+  height: 100%;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+}
+.practice-levels button::before {
+  content: "";
+  width: 7px;
+  height: 100%;
+  border-radius: 2px;
+  background: rgba(var(--ink), 0.16);
+}
+.practice-levels button:nth-child(1)::before {
+  height: 28%;
+}
+.practice-levels button:nth-child(2)::before {
+  height: 42%;
+}
+.practice-levels button:nth-child(3)::before {
+  height: 56%;
+}
+.practice-levels button:nth-child(4)::before {
+  height: 70%;
+}
+.practice-levels button:nth-child(5)::before {
+  height: 85%;
+}
+.practice-levels button.is-on::before {
+  background: #fff;
+}
+.practice-levels button:hover:not(:disabled)::before {
+  background: rgba(var(--ink), 0.6);
+}
+.practice-levels.is-off {
+  opacity: 0.35;
 }
 
 /* The lane grows into the height left over and never shrinks below its
@@ -140,6 +145,11 @@ button.practice-tile:hover:not(:disabled) {
   margin-bottom: 4px;
   font-size: 11px;
   color: var(--text);
+}
+.practice-parts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 .practice-parts .is-jello {
   color: var(--text-2);
@@ -191,11 +201,9 @@ button.practice-tile:hover:not(:disabled) {
 }
 .practice-hidden {
   flex: 1;
-  margin: 0;
-  padding: 56px 0;
-  text-align: center;
-  font-size: 13px;
-  color: var(--text-2);
+  display: grid;
+  place-items: center;
+  color: var(--text-3);
   background: rgba(var(--ink), 0.03);
 }
 .practice-problem {
@@ -214,15 +222,10 @@ button.practice-tile:hover:not(:disabled) {
   column-gap: 24px;
   row-gap: 6px;
   flex: 0 1 auto;
-  min-height: 44px;
+  min-height: 30px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
-}
-.practice-headline {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
 }
 .practice-big {
   font:
@@ -230,35 +233,21 @@ button.practice-tile:hover:not(:disabled) {
     monospace;
   color: #fff;
 }
-.practice-measures {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  margin: 0;
+.practice-big.is-clean {
+  color: rgb(var(--accent));
 }
-.practice-measures div {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.practice-measures dt {
-  font-size: 10px;
-  color: var(--text-2);
-}
-.practice-measures dd {
-  margin: 0;
-  font:
-    800 13px Doto,
-    monospace;
+.practice-tally {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   color: #fff;
+  font:
+    800 12px Doto,
+    monospace;
 }
-.practice-row {
-  display: grid;
-  flex-basis: 100%;
-  grid-template-columns: 120px 60px 120px 1fr;
-  margin: 0;
-  font-size: 12px;
-  color: var(--text);
+.practice-tally .agent-try-bar {
+  flex: none;
+  width: 70px;
 }
 .practice-history {
   display: flex;
@@ -269,11 +258,9 @@ button.practice-tile:hover:not(:disabled) {
   list-style: none;
 }
 .practice-history li {
-  display: flex;
-  gap: 8px;
   padding: 3px 8px;
   border: 1px solid rgba(var(--ink), 0.1);
-  border-radius: 3px;
+  border-radius: 7px;
   font:
     700 11px Doto,
     monospace;
@@ -340,7 +327,7 @@ button.practice-tile:hover:not(:disabled) {
 }
 .lanes-ladder {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
   font:
     800 13px Doto,
@@ -350,21 +337,20 @@ button.practice-tile:hover:not(:disabled) {
 .lanes-ladder .is-now {
   color: rgb(var(--accent));
 }
-.lanes-tries,
-.lanes-loop {
+.lanes-tries {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font:
     800 13px Doto,
     monospace;
   color: #fff;
   white-space: nowrap;
 }
-.lanes-loop.is-on {
-  color: rgb(var(--accent));
-}
 .lanes-ruler {
   position: relative;
   height: 20px;
-  margin-left: 110px;
+  margin-left: 80px;
   overflow: hidden;
   border-bottom: 1px solid rgba(var(--ink), 0.15);
 }
@@ -392,7 +378,7 @@ button.practice-tile:hover:not(:disabled) {
   height: 62px;
 }
 .lanes-label {
-  flex: 0 0 100px;
+  flex: 0 0 70px;
   display: flex;
   flex-direction: column;
   justify-content: center;

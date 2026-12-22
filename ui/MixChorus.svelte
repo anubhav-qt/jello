@@ -81,7 +81,6 @@
         {#each lines as line, copy (copy)}
           <path class="sound-lit is-fine" d={line} />
         {/each}
-        <text class="sound-axis" x={EDGE + 4} y={HEIGHT - 6}>each line is a copy's delay swinging</text>
       </svg>
     </div>
     <MixChoice tiles={speedTiles} />

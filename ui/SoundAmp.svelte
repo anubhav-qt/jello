@@ -4,6 +4,8 @@
 <script lang="ts">
   import { PERCENT, type Picked, type Setting } from "./sound-scales";
   import type { Amp, SoundSender, SoundView } from "./sound";
+  import { clickThenLetGo } from "./dom";
+  import Icon from "./Icon.svelte";
   import SoundValue from "./SoundValue.svelte";
 
   interface Props {
@@ -42,17 +44,69 @@
   }
 </script>
 
-<div class="sound-fields" style:grid-template-columns="repeat(8, 1fr)">
-  <button type="button" class="keys-button amp-switch" class:is-picked={sound.amp.on} onclick={switchAmp}>
-    {sound.amp.on ? "Amp on" : "Amp off"}
+<div class="amp-page">
+  <button
+    type="button"
+    class="amp-switch"
+    class:is-on={sound.amp.on}
+    aria-label="Amp"
+    aria-pressed={sound.amp.on}
+    data-tip={sound.amp.on ? "Turn off" : "Turn on"}
+    onclick={(event) => clickThenLetGo(event, switchAmp)}
+  >
+    <Icon name="power" size="26px" />
   </button>
-  {#each knobs as setting (setting.id)}
-    <SoundValue {setting} dots={11} {picked} {onPick} dim={!sound.amp.on} />
-  {/each}
+  {#if sound.amp.on}
+    <div class="sound-fields amp-knobs">
+      {#each knobs as setting (setting.id)}
+        <SoundValue {setting} dots={11} {picked} {onPick} />
+      {/each}
+    </div>
+  {/if}
 </div>
 
 <style>
+  .amp-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 44px;
+    height: 100%;
+    padding: 0 32px;
+  }
+  /* A lamp that is lit while the amp is on. */
   .amp-switch {
-    align-self: start;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    border: 1px solid rgba(var(--ink), 0.16);
+    border-radius: 20px;
+    color: var(--text-2);
+    transition:
+      color 300ms ease-out,
+      box-shadow 300ms ease-out;
+  }
+  .amp-switch:hover {
+    border-color: rgba(var(--ink), 0.4);
+    color: var(--text);
+  }
+  .amp-switch.is-on {
+    border-color: rgba(var(--accent), 0.7);
+    box-shadow: 0 0 26px rgba(var(--accent), 0.22);
+    color: rgb(var(--accent));
+  }
+  .amp-knobs {
+    flex: 1 1 0;
+    grid-template-columns: repeat(7, 1fr);
+    margin: 0;
+  }
+  @supports (corner-shape: squircle) {
+    .amp-switch {
+      border-radius: 34px;
+      corner-shape: squircle;
+    }
   }
 </style>

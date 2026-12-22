@@ -10,6 +10,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use serde::Serialize;
 
+use crate::flute::FluteMapping;
 use crate::guitar::GuitarMapping;
 use crate::harmony::Quality;
 use crate::scales::Scale;
@@ -68,6 +69,8 @@ pub struct KeyMapping {
     pub locked: BTreeSet<String>,
     // What the same keys play on a guitar's track (src/guitar.rs).
     pub guitar: GuitarMapping,
+    // What they play on a flute's track (src/flute.rs).
+    pub flute: FluteMapping,
 }
 
 impl KeyMapping {
@@ -81,6 +84,7 @@ impl KeyMapping {
         mapping.place_chords(scale);
         mapping.place_melody(scale);
         mapping.guitar = GuitarMapping::default_for(scale);
+        mapping.flute = FluteMapping::default_for(scale);
         mapping
     }
 

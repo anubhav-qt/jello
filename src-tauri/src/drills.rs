@@ -116,11 +116,14 @@ impl Drills {
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct DrillView {
     pub kind: String,
+    // The name of the preset to match, or empty for a chord or interval.
     pub prompt: String,
     pub choices: Vec<String>,
     // "asking", "right", "wrong", "told" (the answer after MOST_WRONG
     // tries), or for the sound drill "far" and "close".
     pub state: String,
+    // The answer once the drill is over, the wrong pick, or what the sound
+    // still needs.
     pub said: String,
     pub wrong: u32,
     pub closeness: Option<u32>,
@@ -128,9 +131,8 @@ pub struct DrillView {
 
 fn view_of(drill: &Drill) -> DrillView {
     let prompt = match &drill.question {
-        Question::Chord(_) => String::from("Which chord is this? Play it back, or pick it."),
-        Question::Interval(_, _) => String::from("Which step is this? Play the two notes, or pick it."),
-        Question::Sound(name, _) => format!("Match {name} on the picked track, then Measure."),
+        Question::Chord(_) | Question::Interval(_, _) => String::new(),
+        Question::Sound(name, _) => name.clone(),
     };
     DrillView {
         kind: drill.kind.clone(),
@@ -352,7 +354,7 @@ fn note_wrong(drill: &mut Drill, said: String) {
     drill.wrong += 1;
     if drill.wrong >= MOST_WRONG {
         drill.state = String::from("told");
-        drill.said = format!("It was {}.", drill.answer);
+        drill.said = drill.answer.clone();
     } else {
         drill.state = String::from("wrong");
         drill.said = said;
@@ -598,9 +600,9 @@ pub fn answer_drill(drills: State<'_, Mutex<Drills>>, choice: String) -> Result<
     }
     if choice == drill.answer {
         drill.state = String::from("right");
-        drill.said = format!("Right: {}.", drill.answer);
+        drill.said = drill.answer.clone();
     } else {
-        note_wrong(drill, format!("Not {choice}. Hear it again?"));
+        note_wrong(drill, choice);
     }
     Ok(view_of(drill))
 }
@@ -624,10 +626,10 @@ pub fn check_drill(composer: State<'_, Mutex<Composer>>, drills: State<'_, Mutex
         drill.closeness = Some(close);
         if close >= CLOSE_ENOUGH {
             drill.state = String::from("close");
-            drill.said = format!("{close}% close: that's {}.", drill.answer);
+            drill.said = drill.answer.clone();
         } else {
             drill.state = String::from("far");
-            drill.said = format!("{close}% close: {hint}.");
+            drill.said = hint;
         }
         return Ok(view_of(drill));
     }
@@ -635,12 +637,12 @@ pub fn check_drill(composer: State<'_, Mutex<Composer>>, drills: State<'_, Mutex
     let played = played_back(&drill.question, &presses);
     if played == Some(true) {
         drill.state = String::from("right");
-        drill.said = format!("Right: {}.", drill.answer);
+        drill.said = drill.answer.clone();
     }
     if played == Some(false) {
         let next = composer.lock().unwrap().next_press_id();
         drill.first_press = next;
-        note_wrong(drill, String::from("Not quite. Hear it again and play it back."));
+        note_wrong(drill, String::new());
     }
     Ok(view_of(drill))
 }
@@ -758,12 +760,12 @@ mod tests {
             said: String::new(),
             closeness: None,
         };
-        note_wrong(&mut drill, String::from("Not G."));
+        note_wrong(&mut drill, String::from("G"));
         assert_eq!(drill.state, "wrong");
-        note_wrong(&mut drill, String::from("Not G."));
-        note_wrong(&mut drill, String::from("Not G."));
+        note_wrong(&mut drill, String::from("G"));
+        note_wrong(&mut drill, String::from("G"));
         assert_eq!(drill.state, "told");
-        assert_eq!(drill.said, "It was C.");
+        assert_eq!(drill.said, "C");
         assert!(is_over(&drill));
     }
 

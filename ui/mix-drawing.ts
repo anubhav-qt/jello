@@ -1,6 +1,6 @@
 // The maths behind the Mix panel's drawings (docs/design.md#mix): where a
 // frequency or a level sits in a drawing, and the curves the EQ, the
-// filter and saturation draw.
+// filter, the phaser, the flanger and saturation draw.
 
 // A drawing's size in its own units, with room at the edges for squares.
 export const WIDTH = 240;
@@ -74,7 +74,7 @@ export function curveHz(count: number): number[] {
   return all;
 }
 
-// A complex number, for the EQ's shelves.
+// A complex number, for the EQ's shelves and the phaser and flanger.
 interface Complex {
   re: number;
   im: number;
@@ -130,6 +130,37 @@ export function eqBandDb(shape: string, hz: number, frequency: number, gainDb: n
   }
   const gain = times({ re: a, im: 0 }, top);
   return 20 * Math.log10(size(gain) / size(bottom));
+}
+
+// How loud the sound mixed with a copy of itself is, in dB. The copy comes
+// round `copyTurn` radians behind, fed back into itself by `feedback`, from
+// -1 to 1, and turned down for how much that makes it ring; the sound beside
+// it is `soundTurn` behind. `mix`, from 0 to 1, is how much is the copy.
+function besideCopyDb(copyTurn: number, soundTurn: number, feedback: number, mix: number): number {
+  const level = Math.sqrt(1 - feedback * feedback);
+  const copy = { re: Math.cos(copyTurn), im: -Math.sin(copyTurn) };
+  const ring = { re: 1 - feedback * copy.re, im: -feedback * copy.im };
+  const shrink = (level * mix) / (ring.re * ring.re + ring.im * ring.im);
+  const wet = times(copy, { re: ring.re * shrink, im: -ring.im * shrink });
+  const both = {
+    re: (1 - mix) * Math.cos(soundTurn) + wet.re,
+    im: -(1 - mix) * Math.sin(soundTurn) + wet.im,
+  };
+  return 20 * Math.log10(Math.max(size(both), 0.000001));
+}
+
+// How far a phaser of `stages` stages lifts or cuts `hz`, in dB, while its
+// swing is at `turnHz`.
+export function phaserDb(hz: number, stages: number, turnHz: number, feedback: number, mix: number): number {
+  const turn = stages * 2 * Math.atan(hz / turnHz);
+  return besideCopyDb(turn, 0, feedback, mix);
+}
+
+// How far a flanger lifts or cuts `hz`, in dB, while its copy is
+// `copyMs` late and the sound beside it `soundMs`.
+export function flangerDb(hz: number, copyMs: number, soundMs: number, feedback: number, mix: number): number {
+  const turns = (2 * Math.PI * hz) / 1000;
+  return besideCopyDb(turns * copyMs, turns * soundMs, feedback, mix);
 }
 
 // How saturation of curve `curve` at `driveDb` turns `input`, from -1 to

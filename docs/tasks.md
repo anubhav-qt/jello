@@ -1,5 +1,11 @@
 # Active tasks
 
+## Play screen mockups (2026-12-22)
+
+Choose a direction to refine from Ribbon, Roll and Deck. All three use the
+current keyboard. The [design brief](design.md#ui-design-process) applies to
+the mockups only. The shipping UI is unchanged.
+
 ## Order (2026-11-03)
 
 1. **Mix UI.** Built 2026-11-03 (`ui/MixPanel.svelte` and the `Mix*`
@@ -68,14 +74,48 @@
    sing-along screen (board C); then sing on a real mic.
 4. **v1 (2026-11-11).** Version 1.0.0, the window opens fullscreen, the
    built app carries the agent (`npm run app`), and three sound packs
-   (YOASOBI, Pink Floyd, Arctic Monkeys: `src-tauri/sounds/`). Open: the
-   sound packs are not heard yet. The agent rail opens in the built app
+   (YOASOBI, Pink Floyd, Arctic Monkeys), cut to five sounds by ear on
+   2026-12-22. The agent rail opens in the built app
    (driven 2026-11-11). The Produce tab is hidden until it is designed. Icon: the jelly dome of dots
    (`src-tauri/icons/icon.svg`). The Mac build makes only the `.app`, no DMG.
    Strings in loops and sections slide on the loop's glide key (2026-11-12,
    tested, not heard yet). The song "jellybean" (guitar, piano, drums) is
    written as text in Songs; not heard yet.
-5. **Later:** Produce (after everything else is final), Windows checks, and the
+5. **Sketch tab (2026-11-12).** Built and driven in the dev app: the sound
+   column, the click phrase, the Story box (Speak, Split into parts through
+   the agent), part cards, the tune strip, the Mix and sounds sharing the
+   left column, and Open in Compose, dimmed while the sketch is empty
+   ([design](design.md#sketch-built-2026-11-12)). Not heard yet: the
+   phrases and flavors by ear. Not seen yet: the keys moving up when the
+   looper lane shows. Open: the story lives only while the app is open (not
+   in the sketch file).
+6. **Flute (2026-11-26).** Built ([ADR 0052](adr/0052-the-keyboard-flute.md),
+   [design](design.md#flute)) and driven in the real app: picking flute, every
+   value at both ends, Space's "blow" label, A and Q while blowing, octave
+   arrows. The kind tiles sit in one row of eight, and string and flute have
+   no wave drawing, so their values fit the Sound panel (driven 2026-11-26).
+   Heard 2026-11-26: rejected, it does not sound like a flute. Target: a
+   bansuri. Measured: ours is far too bright (3rd to 10th harmonics only 11
+   to 29 dB down, a real one 21 to 60), has too little breath, a flat pitch
+   and instant note jumps. Tone changed (approved 2026-11-26): a cut that
+   follows the note, louder hiss; it now measures close to the bansuri
+   (clips in `Renders/Flute test/Darker tone`). Heard: too much noise and
+   slurs that jump. Now Breath 0 means no noise (the start), and a slur
+   always slides over the glide time (clips in `No noise, sliding slurs`),
+   not heard yet. Next: the pitch waver, approved first.
+7. **UI with icons, not words (2026-12-22).** Built and checked on every
+   screen: icons with short hover labels, no helper text
+   ([design](design.md#icons-not-words-2026-12-22)). Not committed yet.
+8. **Real instruments (2026-12-22).** Built, not committed: 53 instruments as
+   [note maps](design.md#note-maps) that download on click, round robin and
+   microphones in the sampler, touch and repeats on drum pads, phaser and
+   flanger in Mix, and five artist sounds. Each was fetched from its real
+   address, played through the engine and measured: tuning, loops, level and
+   memory. The player heard clips of all 84 and the older ones and picked;
+   the rest are in [the archive](../archive/README.md). Picking them is one
+   page, by feel ([design](design.md#instruments-page)). Next: play them in
+   Jello.
+9. **Later:** Produce (after everything else is final), Windows checks, and the
    finish line song.
 
 Heard and approved by ear: guitar presets (electrics too), guitar strums,

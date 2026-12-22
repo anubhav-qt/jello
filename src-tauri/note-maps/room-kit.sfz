@@ -1,0 +1,977 @@
+// name Room Kit
+// role drums
+// license CC0 1.0
+// credit Versilian Studios and Virtuosity Musical Instruments, played by Austin McMahon
+// from https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/9f04cf9a734527edfbb0a4eee1f674e45bbf71bc/
+// label clap = flam
+// label crash 2 = sizzle crash
+// label china = flat crash
+// label tambourine = rimshot
+// fetch 90094 Samples/kickmic/kick/kickmic_kick_snoff_vl2_rr1.flac
+// fetch 88184 Samples/kickmic/kick/kickmic_kick_snoff_vl2_rr2.flac
+// fetch 83489 Samples/kickmic/kick/kickmic_kick_snoff_vl2_rr3.flac
+// fetch 75860 Samples/kickmic/kick/kickmic_kick_snoff_vl2_rr4.flac
+// fetch 97631 Samples/kickmic/kick/kickmic_kick_snoff_vl3_rr1.flac
+// fetch 95182 Samples/kickmic/kick/kickmic_kick_snoff_vl3_rr2.flac
+// fetch 99899 Samples/kickmic/kick/kickmic_kick_snoff_vl3_rr3.flac
+// fetch 106444 Samples/kickmic/kick/kickmic_kick_snoff_vl3_rr4.flac
+// fetch 140891 Samples/kickmic/kick/kickmic_kick_snoff_vl4_rr1.flac
+// fetch 134265 Samples/kickmic/kick/kickmic_kick_snoff_vl4_rr2.flac
+// fetch 139628 Samples/kickmic/kick/kickmic_kick_snoff_vl4_rr3.flac
+// fetch 125594 Samples/kickmic/kick/kickmic_kick_snoff_vl4_rr4.flac
+// fetch 1264401 Samples/oh/crash/oh_crash_crash_vl1_rr1.flac
+// fetch 1312381 Samples/oh/crash/oh_crash_crash_vl1_rr2.flac
+// fetch 1217885 Samples/oh/crash/oh_crash_crash_vl1_rr3.flac
+// fetch 1311159 Samples/oh/crash/oh_crash_crash_vl1_rr4.flac
+// fetch 1426940 Samples/oh/crash/oh_crash_crash_vl2_rr1.flac
+// fetch 1311650 Samples/oh/crash/oh_crash_crash_vl2_rr2.flac
+// fetch 1253370 Samples/oh/crash/oh_crash_crash_vl2_rr3.flac
+// fetch 1456525 Samples/oh/crash/oh_crash_crash_vl2_rr4.flac
+// fetch 1628049 Samples/oh/crash/oh_crash_crash_vl3_rr1.flac
+// fetch 1585868 Samples/oh/crash/oh_crash_crash_vl3_rr2.flac
+// fetch 1511281 Samples/oh/crash/oh_crash_crash_vl3_rr3.flac
+// fetch 1547110 Samples/oh/crash/oh_crash_crash_vl3_rr4.flac
+// fetch 1077501 Samples/oh/crash/oh_crash_sizzle_vl1_rr1.flac
+// fetch 1213815 Samples/oh/crash/oh_crash_sizzle_vl1_rr2.flac
+// fetch 1174068 Samples/oh/crash/oh_crash_sizzle_vl1_rr3.flac
+// fetch 1198917 Samples/oh/crash/oh_crash_sizzle_vl1_rr4.flac
+// fetch 1245947 Samples/oh/crash/oh_crash_sizzle_vl2_rr1.flac
+// fetch 1237211 Samples/oh/crash/oh_crash_sizzle_vl2_rr2.flac
+// fetch 1305624 Samples/oh/crash/oh_crash_sizzle_vl2_rr3.flac
+// fetch 1225921 Samples/oh/crash/oh_crash_sizzle_vl2_rr4.flac
+// fetch 1504314 Samples/oh/crash/oh_crash_sizzle_vl3_rr1.flac
+// fetch 1286732 Samples/oh/crash/oh_crash_sizzle_vl3_rr2.flac
+// fetch 1464584 Samples/oh/crash/oh_crash_sizzle_vl3_rr3.flac
+// fetch 1436929 Samples/oh/crash/oh_crash_sizzle_vl3_rr4.flac
+// fetch 2325722 Samples/oh/flatride/oh_flatride_crash_vl1.flac
+// fetch 2268046 Samples/oh/flatride/oh_flatride_crash_vl2.flac
+// fetch 2219200 Samples/oh/flatride/oh_flatride_crash_vl3.flac
+// fetch 2220157 Samples/oh/flatride/oh_flatride_crash_vl4.flac
+// fetch 79433 Samples/oh/hh/oh_hh_closed_vl1_rr1.flac
+// fetch 60762 Samples/oh/hh/oh_hh_closed_vl1_rr2.flac
+// fetch 69966 Samples/oh/hh/oh_hh_closed_vl1_rr3.flac
+// fetch 66375 Samples/oh/hh/oh_hh_closed_vl1_rr4.flac
+// fetch 73755 Samples/oh/hh/oh_hh_closed_vl2_rr1.flac
+// fetch 69306 Samples/oh/hh/oh_hh_closed_vl2_rr2.flac
+// fetch 83231 Samples/oh/hh/oh_hh_closed_vl2_rr3.flac
+// fetch 77734 Samples/oh/hh/oh_hh_closed_vl2_rr4.flac
+// fetch 85639 Samples/oh/hh/oh_hh_closed_vl3_rr1.flac
+// fetch 85482 Samples/oh/hh/oh_hh_closed_vl3_rr2.flac
+// fetch 88975 Samples/oh/hh/oh_hh_closed_vl3_rr3.flac
+// fetch 90049 Samples/oh/hh/oh_hh_closed_vl3_rr4.flac
+// fetch 111711 Samples/oh/hh/oh_hh_closed_vl4_rr1.flac
+// fetch 109478 Samples/oh/hh/oh_hh_closed_vl4_rr2.flac
+// fetch 105145 Samples/oh/hh/oh_hh_closed_vl4_rr3.flac
+// fetch 109289 Samples/oh/hh/oh_hh_closed_vl4_rr4.flac
+// fetch 911893 Samples/oh/hh/oh_hh_open_vl1_rr1.flac
+// fetch 786585 Samples/oh/hh/oh_hh_open_vl1_rr2.flac
+// fetch 808310 Samples/oh/hh/oh_hh_open_vl1_rr3.flac
+// fetch 851427 Samples/oh/hh/oh_hh_open_vl2_rr1.flac
+// fetch 787826 Samples/oh/hh/oh_hh_open_vl2_rr2.flac
+// fetch 876441 Samples/oh/hh/oh_hh_open_vl2_rr3.flac
+// fetch 1050271 Samples/oh/hh/oh_hh_open_vl3_rr1.flac
+// fetch 1124639 Samples/oh/hh/oh_hh_open_vl3_rr2.flac
+// fetch 1130101 Samples/oh/hh/oh_hh_open_vl3_rr3.flac
+// fetch 1350021 Samples/oh/hh/oh_hh_open_vl4_rr1.flac
+// fetch 1446299 Samples/oh/hh/oh_hh_open_vl4_rr2.flac
+// fetch 1371912 Samples/oh/hh/oh_hh_open_vl4_rr3.flac
+// fetch 198789 Samples/oh/hh/oh_hh_pedal_vl1_rr1.flac
+// fetch 181345 Samples/oh/hh/oh_hh_pedal_vl1_rr2.flac
+// fetch 185905 Samples/oh/hh/oh_hh_pedal_vl1_rr3.flac
+// fetch 213849 Samples/oh/hh/oh_hh_pedal_vl1_rr4.flac
+// fetch 210256 Samples/oh/hh/oh_hh_pedal_vl2_rr1.flac
+// fetch 195030 Samples/oh/hh/oh_hh_pedal_vl2_rr2.flac
+// fetch 205504 Samples/oh/hh/oh_hh_pedal_vl2_rr3.flac
+// fetch 215852 Samples/oh/hh/oh_hh_pedal_vl2_rr4.flac
+// fetch 245386 Samples/oh/hh/oh_hh_pedal_vl3_rr1.flac
+// fetch 254347 Samples/oh/hh/oh_hh_pedal_vl3_rr2.flac
+// fetch 259018 Samples/oh/hh/oh_hh_pedal_vl3_rr3.flac
+// fetch 257397 Samples/oh/hh/oh_hh_pedal_vl3_rr4.flac
+// fetch 198825 Samples/oh/htom/oh_htom_center_vl1.flac
+// fetch 214464 Samples/oh/htom/oh_htom_center_vl10.flac
+// fetch 206510 Samples/oh/htom/oh_htom_center_vl11.flac
+// fetch 194373 Samples/oh/htom/oh_htom_center_vl12.flac
+// fetch 208696 Samples/oh/htom/oh_htom_center_vl13.flac
+// fetch 225790 Samples/oh/htom/oh_htom_center_vl14.flac
+// fetch 234029 Samples/oh/htom/oh_htom_center_vl15.flac
+// fetch 246151 Samples/oh/htom/oh_htom_center_vl16.flac
+// fetch 173207 Samples/oh/htom/oh_htom_center_vl2.flac
+// fetch 221612 Samples/oh/htom/oh_htom_center_vl3.flac
+// fetch 186999 Samples/oh/htom/oh_htom_center_vl4.flac
+// fetch 204850 Samples/oh/htom/oh_htom_center_vl5.flac
+// fetch 226627 Samples/oh/htom/oh_htom_center_vl6.flac
+// fetch 230323 Samples/oh/htom/oh_htom_center_vl7.flac
+// fetch 206749 Samples/oh/htom/oh_htom_center_vl8.flac
+// fetch 172417 Samples/oh/htom/oh_htom_center_vl9.flac
+// fetch 198857 Samples/oh/kick/oh_kick_snoff_vl2_rr1.flac
+// fetch 194136 Samples/oh/kick/oh_kick_snoff_vl2_rr2.flac
+// fetch 183022 Samples/oh/kick/oh_kick_snoff_vl2_rr3.flac
+// fetch 166482 Samples/oh/kick/oh_kick_snoff_vl2_rr4.flac
+// fetch 211589 Samples/oh/kick/oh_kick_snoff_vl3_rr1.flac
+// fetch 208095 Samples/oh/kick/oh_kick_snoff_vl3_rr2.flac
+// fetch 216634 Samples/oh/kick/oh_kick_snoff_vl3_rr3.flac
+// fetch 232787 Samples/oh/kick/oh_kick_snoff_vl3_rr4.flac
+// fetch 313491 Samples/oh/kick/oh_kick_snoff_vl4_rr1.flac
+// fetch 299344 Samples/oh/kick/oh_kick_snoff_vl4_rr2.flac
+// fetch 310607 Samples/oh/kick/oh_kick_snoff_vl4_rr3.flac
+// fetch 277278 Samples/oh/kick/oh_kick_snoff_vl4_rr4.flac
+// fetch 301471 Samples/oh/ltom/oh_ltom_center_vl1.flac
+// fetch 392718 Samples/oh/ltom/oh_ltom_center_vl10.flac
+// fetch 441301 Samples/oh/ltom/oh_ltom_center_vl11.flac
+// fetch 485609 Samples/oh/ltom/oh_ltom_center_vl12.flac
+// fetch 449402 Samples/oh/ltom/oh_ltom_center_vl13.flac
+// fetch 498526 Samples/oh/ltom/oh_ltom_center_vl14.flac
+// fetch 482861 Samples/oh/ltom/oh_ltom_center_vl15.flac
+// fetch 435742 Samples/oh/ltom/oh_ltom_center_vl16.flac
+// fetch 281857 Samples/oh/ltom/oh_ltom_center_vl2.flac
+// fetch 291139 Samples/oh/ltom/oh_ltom_center_vl3.flac
+// fetch 240008 Samples/oh/ltom/oh_ltom_center_vl4.flac
+// fetch 348893 Samples/oh/ltom/oh_ltom_center_vl5.flac
+// fetch 430968 Samples/oh/ltom/oh_ltom_center_vl6.flac
+// fetch 420377 Samples/oh/ltom/oh_ltom_center_vl7.flac
+// fetch 488698 Samples/oh/ltom/oh_ltom_center_vl8.flac
+// fetch 352181 Samples/oh/ltom/oh_ltom_center_vl9.flac
+// fetch 600750 Samples/oh/ride/oh_ride_bell_vl1_rr1.flac
+// fetch 508042 Samples/oh/ride/oh_ride_bell_vl1_rr2.flac
+// fetch 575149 Samples/oh/ride/oh_ride_bell_vl1_rr3.flac
+// fetch 659602 Samples/oh/ride/oh_ride_bell_vl2_rr1.flac
+// fetch 690283 Samples/oh/ride/oh_ride_bell_vl2_rr2.flac
+// fetch 686494 Samples/oh/ride/oh_ride_bell_vl2_rr3.flac
+// fetch 938303 Samples/oh/ride/oh_ride_bell_vl3_rr1.flac
+// fetch 969328 Samples/oh/ride/oh_ride_bell_vl3_rr2.flac
+// fetch 1029946 Samples/oh/ride/oh_ride_bell_vl3_rr3.flac
+// fetch 1107361 Samples/oh/ride/oh_ride_ride_vl1_rr1.flac
+// fetch 862504 Samples/oh/ride/oh_ride_ride_vl1_rr2.flac
+// fetch 926629 Samples/oh/ride/oh_ride_ride_vl1_rr3.flac
+// fetch 808421 Samples/oh/ride/oh_ride_ride_vl1_rr4.flac
+// fetch 961942 Samples/oh/ride/oh_ride_ride_vl2_rr1.flac
+// fetch 967228 Samples/oh/ride/oh_ride_ride_vl2_rr2.flac
+// fetch 934994 Samples/oh/ride/oh_ride_ride_vl2_rr3.flac
+// fetch 882832 Samples/oh/ride/oh_ride_ride_vl2_rr4.flac
+// fetch 945050 Samples/oh/ride/oh_ride_ride_vl3_rr1.flac
+// fetch 803470 Samples/oh/ride/oh_ride_ride_vl3_rr2.flac
+// fetch 924938 Samples/oh/ride/oh_ride_ride_vl3_rr3.flac
+// fetch 987388 Samples/oh/ride/oh_ride_ride_vl3_rr4.flac
+// fetch 192483 Samples/oh/snare/oh_snare_center_vl1.flac
+// fetch 200657 Samples/oh/snare/oh_snare_center_vl10.flac
+// fetch 177896 Samples/oh/snare/oh_snare_center_vl13.flac
+// fetch 181608 Samples/oh/snare/oh_snare_center_vl15.flac
+// fetch 186566 Samples/oh/snare/oh_snare_center_vl18.flac
+// fetch 182186 Samples/oh/snare/oh_snare_center_vl19.flac
+// fetch 195187 Samples/oh/snare/oh_snare_center_vl22.flac
+// fetch 188744 Samples/oh/snare/oh_snare_center_vl24.flac
+// fetch 179794 Samples/oh/snare/oh_snare_center_vl27.flac
+// fetch 214082 Samples/oh/snare/oh_snare_center_vl28.flac
+// fetch 222623 Samples/oh/snare/oh_snare_center_vl31.flac
+// fetch 237081 Samples/oh/snare/oh_snare_center_vl33.flac
+// fetch 223974 Samples/oh/snare/oh_snare_center_vl36.flac
+// fetch 155769 Samples/oh/snare/oh_snare_center_vl4.flac
+// fetch 157180 Samples/oh/snare/oh_snare_center_vl6.flac
+// fetch 174373 Samples/oh/snare/oh_snare_center_vl9.flac
+// fetch 239706 Samples/oh/snare/oh_snare_crossstick_vl1.flac
+// fetch 274284 Samples/oh/snare/oh_snare_crossstick_vl10.flac
+// fetch 298926 Samples/oh/snare/oh_snare_crossstick_vl11.flac
+// fetch 294292 Samples/oh/snare/oh_snare_crossstick_vl12.flac
+// fetch 291648 Samples/oh/snare/oh_snare_crossstick_vl13.flac
+// fetch 288622 Samples/oh/snare/oh_snare_crossstick_vl14.flac
+// fetch 280434 Samples/oh/snare/oh_snare_crossstick_vl15.flac
+// fetch 269396 Samples/oh/snare/oh_snare_crossstick_vl16.flac
+// fetch 231242 Samples/oh/snare/oh_snare_crossstick_vl2.flac
+// fetch 242316 Samples/oh/snare/oh_snare_crossstick_vl3.flac
+// fetch 284850 Samples/oh/snare/oh_snare_crossstick_vl4.flac
+// fetch 275858 Samples/oh/snare/oh_snare_crossstick_vl5.flac
+// fetch 244566 Samples/oh/snare/oh_snare_crossstick_vl6.flac
+// fetch 267306 Samples/oh/snare/oh_snare_crossstick_vl7.flac
+// fetch 275184 Samples/oh/snare/oh_snare_crossstick_vl8.flac
+// fetch 260304 Samples/oh/snare/oh_snare_crossstick_vl9.flac
+// fetch 168783 Samples/oh/snare/oh_snare_flam_vl1.flac
+// fetch 261592 Samples/oh/snare/oh_snare_flam_vl10.flac
+// fetch 268329 Samples/oh/snare/oh_snare_flam_vl11.flac
+// fetch 268927 Samples/oh/snare/oh_snare_flam_vl12.flac
+// fetch 178186 Samples/oh/snare/oh_snare_flam_vl2.flac
+// fetch 242619 Samples/oh/snare/oh_snare_flam_vl3.flac
+// fetch 209318 Samples/oh/snare/oh_snare_flam_vl4.flac
+// fetch 284045 Samples/oh/snare/oh_snare_flam_vl5.flac
+// fetch 252601 Samples/oh/snare/oh_snare_flam_vl6.flac
+// fetch 286747 Samples/oh/snare/oh_snare_flam_vl7.flac
+// fetch 222791 Samples/oh/snare/oh_snare_flam_vl8.flac
+// fetch 235943 Samples/oh/snare/oh_snare_flam_vl9.flac
+// fetch 294895 Samples/oh/snare/oh_snare_rimshot_vl1.flac
+// fetch 251469 Samples/oh/snare/oh_snare_rimshot_vl2.flac
+// fetch 319189 Samples/oh/snare/oh_snare_rimshot_vl3.flac
+// fetch 248720 Samples/oh/snare/oh_snare_rimshot_vl4.flac
+// fetch 303153 Samples/oh/snare/oh_snare_rimshot_vl5.flac
+// fetch 254746 Samples/oh/snare/oh_snare_rimshot_vl6.flac
+// fetch 275751 Samples/oh/snare/oh_snare_rimshot_vl7.flac
+// fetch 276917 Samples/oh/snare/oh_snare_rimshot_vl8.flac
+// fetch 247172 Samples/oh/snare/oh_snare_rimshot_vl9.flac
+// fetch 1407561 Samples/room/crash/room_crash_crash_vl1_rr1.flac
+// fetch 1460098 Samples/room/crash/room_crash_crash_vl1_rr2.flac
+// fetch 1352563 Samples/room/crash/room_crash_crash_vl1_rr3.flac
+// fetch 1459699 Samples/room/crash/room_crash_crash_vl1_rr4.flac
+// fetch 1585590 Samples/room/crash/room_crash_crash_vl2_rr1.flac
+// fetch 1458230 Samples/room/crash/room_crash_crash_vl2_rr2.flac
+// fetch 1389010 Samples/room/crash/room_crash_crash_vl2_rr3.flac
+// fetch 1616971 Samples/room/crash/room_crash_crash_vl2_rr4.flac
+// fetch 1809699 Samples/room/crash/room_crash_crash_vl3_rr1.flac
+// fetch 1761094 Samples/room/crash/room_crash_crash_vl3_rr2.flac
+// fetch 1675206 Samples/room/crash/room_crash_crash_vl3_rr3.flac
+// fetch 1717239 Samples/room/crash/room_crash_crash_vl3_rr4.flac
+// fetch 1207547 Samples/room/crash/room_crash_sizzle_vl1_rr1.flac
+// fetch 1358418 Samples/room/crash/room_crash_sizzle_vl1_rr2.flac
+// fetch 1314378 Samples/room/crash/room_crash_sizzle_vl1_rr3.flac
+// fetch 1346425 Samples/room/crash/room_crash_sizzle_vl1_rr4.flac
+// fetch 1392818 Samples/room/crash/room_crash_sizzle_vl2_rr1.flac
+// fetch 1383401 Samples/room/crash/room_crash_sizzle_vl2_rr2.flac
+// fetch 1463122 Samples/room/crash/room_crash_sizzle_vl2_rr3.flac
+// fetch 1373230 Samples/room/crash/room_crash_sizzle_vl2_rr4.flac
+// fetch 1685225 Samples/room/crash/room_crash_sizzle_vl3_rr1.flac
+// fetch 1435661 Samples/room/crash/room_crash_sizzle_vl3_rr2.flac
+// fetch 1638115 Samples/room/crash/room_crash_sizzle_vl3_rr3.flac
+// fetch 1607474 Samples/room/crash/room_crash_sizzle_vl3_rr4.flac
+// fetch 2536925 Samples/room/flatride/room_flatride_crash_vl1.flac
+// fetch 2486140 Samples/room/flatride/room_flatride_crash_vl2.flac
+// fetch 2431035 Samples/room/flatride/room_flatride_crash_vl3.flac
+// fetch 2427016 Samples/room/flatride/room_flatride_crash_vl4.flac
+// fetch 91812 Samples/room/hh/room_hh_closed_vl1_rr1.flac
+// fetch 70542 Samples/room/hh/room_hh_closed_vl1_rr2.flac
+// fetch 80927 Samples/room/hh/room_hh_closed_vl1_rr3.flac
+// fetch 76824 Samples/room/hh/room_hh_closed_vl1_rr4.flac
+// fetch 85362 Samples/room/hh/room_hh_closed_vl2_rr1.flac
+// fetch 80319 Samples/room/hh/room_hh_closed_vl2_rr2.flac
+// fetch 96025 Samples/room/hh/room_hh_closed_vl2_rr3.flac
+// fetch 89880 Samples/room/hh/room_hh_closed_vl2_rr4.flac
+// fetch 98599 Samples/room/hh/room_hh_closed_vl3_rr1.flac
+// fetch 98602 Samples/room/hh/room_hh_closed_vl3_rr2.flac
+// fetch 102307 Samples/room/hh/room_hh_closed_vl3_rr3.flac
+// fetch 103452 Samples/room/hh/room_hh_closed_vl3_rr4.flac
+// fetch 126289 Samples/room/hh/room_hh_closed_vl4_rr1.flac
+// fetch 124193 Samples/room/hh/room_hh_closed_vl4_rr2.flac
+// fetch 119119 Samples/room/hh/room_hh_closed_vl4_rr3.flac
+// fetch 123820 Samples/room/hh/room_hh_closed_vl4_rr4.flac
+// fetch 1016043 Samples/room/hh/room_hh_open_vl1_rr1.flac
+// fetch 871640 Samples/room/hh/room_hh_open_vl1_rr2.flac
+// fetch 895568 Samples/room/hh/room_hh_open_vl1_rr3.flac
+// fetch 938818 Samples/room/hh/room_hh_open_vl2_rr1.flac
+// fetch 867309 Samples/room/hh/room_hh_open_vl2_rr2.flac
+// fetch 966309 Samples/room/hh/room_hh_open_vl2_rr3.flac
+// fetch 1166258 Samples/room/hh/room_hh_open_vl3_rr1.flac
+// fetch 1237128 Samples/room/hh/room_hh_open_vl3_rr2.flac
+// fetch 1252439 Samples/room/hh/room_hh_open_vl3_rr3.flac
+// fetch 1474903 Samples/room/hh/room_hh_open_vl4_rr1.flac
+// fetch 1577090 Samples/room/hh/room_hh_open_vl4_rr2.flac
+// fetch 1496168 Samples/room/hh/room_hh_open_vl4_rr3.flac
+// fetch 227274 Samples/room/hh/room_hh_pedal_vl1_rr1.flac
+// fetch 207627 Samples/room/hh/room_hh_pedal_vl1_rr2.flac
+// fetch 212252 Samples/room/hh/room_hh_pedal_vl1_rr3.flac
+// fetch 244185 Samples/room/hh/room_hh_pedal_vl1_rr4.flac
+// fetch 239410 Samples/room/hh/room_hh_pedal_vl2_rr1.flac
+// fetch 222672 Samples/room/hh/room_hh_pedal_vl2_rr2.flac
+// fetch 234451 Samples/room/hh/room_hh_pedal_vl2_rr3.flac
+// fetch 246065 Samples/room/hh/room_hh_pedal_vl2_rr4.flac
+// fetch 279777 Samples/room/hh/room_hh_pedal_vl3_rr1.flac
+// fetch 289832 Samples/room/hh/room_hh_pedal_vl3_rr2.flac
+// fetch 295175 Samples/room/hh/room_hh_pedal_vl3_rr3.flac
+// fetch 292550 Samples/room/hh/room_hh_pedal_vl3_rr4.flac
+// fetch 225690 Samples/room/htom/room_htom_center_vl1.flac
+// fetch 241919 Samples/room/htom/room_htom_center_vl10.flac
+// fetch 232082 Samples/room/htom/room_htom_center_vl11.flac
+// fetch 217147 Samples/room/htom/room_htom_center_vl12.flac
+// fetch 233603 Samples/room/htom/room_htom_center_vl13.flac
+// fetch 251657 Samples/room/htom/room_htom_center_vl14.flac
+// fetch 262785 Samples/room/htom/room_htom_center_vl15.flac
+// fetch 272770 Samples/room/htom/room_htom_center_vl16.flac
+// fetch 195543 Samples/room/htom/room_htom_center_vl2.flac
+// fetch 251111 Samples/room/htom/room_htom_center_vl3.flac
+// fetch 211287 Samples/room/htom/room_htom_center_vl4.flac
+// fetch 231267 Samples/room/htom/room_htom_center_vl5.flac
+// fetch 257706 Samples/room/htom/room_htom_center_vl6.flac
+// fetch 261060 Samples/room/htom/room_htom_center_vl7.flac
+// fetch 232011 Samples/room/htom/room_htom_center_vl8.flac
+// fetch 194793 Samples/room/htom/room_htom_center_vl9.flac
+// fetch 225589 Samples/room/kick/room_kick_snoff_vl2_rr1.flac
+// fetch 220002 Samples/room/kick/room_kick_snoff_vl2_rr2.flac
+// fetch 207270 Samples/room/kick/room_kick_snoff_vl2_rr3.flac
+// fetch 188371 Samples/room/kick/room_kick_snoff_vl2_rr4.flac
+// fetch 239613 Samples/room/kick/room_kick_snoff_vl3_rr1.flac
+// fetch 235868 Samples/room/kick/room_kick_snoff_vl3_rr2.flac
+// fetch 244955 Samples/room/kick/room_kick_snoff_vl3_rr3.flac
+// fetch 263830 Samples/room/kick/room_kick_snoff_vl3_rr4.flac
+// fetch 354716 Samples/room/kick/room_kick_snoff_vl4_rr1.flac
+// fetch 338160 Samples/room/kick/room_kick_snoff_vl4_rr2.flac
+// fetch 351375 Samples/room/kick/room_kick_snoff_vl4_rr3.flac
+// fetch 312955 Samples/room/kick/room_kick_snoff_vl4_rr4.flac
+// fetch 339968 Samples/room/ltom/room_ltom_center_vl1.flac
+// fetch 441293 Samples/room/ltom/room_ltom_center_vl10.flac
+// fetch 495692 Samples/room/ltom/room_ltom_center_vl11.flac
+// fetch 543022 Samples/room/ltom/room_ltom_center_vl12.flac
+// fetch 502657 Samples/room/ltom/room_ltom_center_vl13.flac
+// fetch 558294 Samples/room/ltom/room_ltom_center_vl14.flac
+// fetch 539651 Samples/room/ltom/room_ltom_center_vl15.flac
+// fetch 486736 Samples/room/ltom/room_ltom_center_vl16.flac
+// fetch 317341 Samples/room/ltom/room_ltom_center_vl2.flac
+// fetch 326435 Samples/room/ltom/room_ltom_center_vl3.flac
+// fetch 267742 Samples/room/ltom/room_ltom_center_vl4.flac
+// fetch 391964 Samples/room/ltom/room_ltom_center_vl5.flac
+// fetch 485159 Samples/room/ltom/room_ltom_center_vl6.flac
+// fetch 473091 Samples/room/ltom/room_ltom_center_vl7.flac
+// fetch 549618 Samples/room/ltom/room_ltom_center_vl8.flac
+// fetch 392279 Samples/room/ltom/room_ltom_center_vl9.flac
+// fetch 680640 Samples/room/ride/room_ride_bell_vl1_rr1.flac
+// fetch 574461 Samples/room/ride/room_ride_bell_vl1_rr2.flac
+// fetch 654158 Samples/room/ride/room_ride_bell_vl1_rr3.flac
+// fetch 741661 Samples/room/ride/room_ride_bell_vl2_rr1.flac
+// fetch 774123 Samples/room/ride/room_ride_bell_vl2_rr2.flac
+// fetch 770824 Samples/room/ride/room_ride_bell_vl2_rr3.flac
+// fetch 1051390 Samples/room/ride/room_ride_bell_vl3_rr1.flac
+// fetch 1086136 Samples/room/ride/room_ride_bell_vl3_rr2.flac
+// fetch 1157471 Samples/room/ride/room_ride_bell_vl3_rr3.flac
+// fetch 1259155 Samples/room/ride/room_ride_ride_vl1_rr1.flac
+// fetch 972305 Samples/room/ride/room_ride_ride_vl1_rr2.flac
+// fetch 1050585 Samples/room/ride/room_ride_ride_vl1_rr3.flac
+// fetch 913808 Samples/room/ride/room_ride_ride_vl1_rr4.flac
+// fetch 1090289 Samples/room/ride/room_ride_ride_vl2_rr1.flac
+// fetch 1090511 Samples/room/ride/room_ride_ride_vl2_rr2.flac
+// fetch 1054425 Samples/room/ride/room_ride_ride_vl2_rr3.flac
+// fetch 994889 Samples/room/ride/room_ride_ride_vl2_rr4.flac
+// fetch 1069881 Samples/room/ride/room_ride_ride_vl3_rr1.flac
+// fetch 904948 Samples/room/ride/room_ride_ride_vl3_rr2.flac
+// fetch 1040990 Samples/room/ride/room_ride_ride_vl3_rr3.flac
+// fetch 1111541 Samples/room/ride/room_ride_ride_vl3_rr4.flac
+// fetch 220248 Samples/room/snare/room_snare_center_vl1.flac
+// fetch 226444 Samples/room/snare/room_snare_center_vl10.flac
+// fetch 201127 Samples/room/snare/room_snare_center_vl13.flac
+// fetch 204578 Samples/room/snare/room_snare_center_vl15.flac
+// fetch 209716 Samples/room/snare/room_snare_center_vl18.flac
+// fetch 204339 Samples/room/snare/room_snare_center_vl19.flac
+// fetch 219316 Samples/room/snare/room_snare_center_vl22.flac
+// fetch 210772 Samples/room/snare/room_snare_center_vl24.flac
+// fetch 200962 Samples/room/snare/room_snare_center_vl27.flac
+// fetch 240027 Samples/room/snare/room_snare_center_vl28.flac
+// fetch 247064 Samples/room/snare/room_snare_center_vl31.flac
+// fetch 264685 Samples/room/snare/room_snare_center_vl33.flac
+// fetch 249837 Samples/room/snare/room_snare_center_vl36.flac
+// fetch 177588 Samples/room/snare/room_snare_center_vl4.flac
+// fetch 177603 Samples/room/snare/room_snare_center_vl6.flac
+// fetch 196560 Samples/room/snare/room_snare_center_vl9.flac
+// fetch 273728 Samples/room/snare/room_snare_crossstick_vl1.flac
+// fetch 311887 Samples/room/snare/room_snare_crossstick_vl10.flac
+// fetch 338181 Samples/room/snare/room_snare_crossstick_vl11.flac
+// fetch 333872 Samples/room/snare/room_snare_crossstick_vl12.flac
+// fetch 328514 Samples/room/snare/room_snare_crossstick_vl13.flac
+// fetch 325843 Samples/room/snare/room_snare_crossstick_vl14.flac
+// fetch 315356 Samples/room/snare/room_snare_crossstick_vl15.flac
+// fetch 303116 Samples/room/snare/room_snare_crossstick_vl16.flac
+// fetch 264950 Samples/room/snare/room_snare_crossstick_vl2.flac
+// fetch 276822 Samples/room/snare/room_snare_crossstick_vl3.flac
+// fetch 323912 Samples/room/snare/room_snare_crossstick_vl4.flac
+// fetch 313141 Samples/room/snare/room_snare_crossstick_vl5.flac
+// fetch 277511 Samples/room/snare/room_snare_crossstick_vl6.flac
+// fetch 303633 Samples/room/snare/room_snare_crossstick_vl7.flac
+// fetch 314199 Samples/room/snare/room_snare_crossstick_vl8.flac
+// fetch 296086 Samples/room/snare/room_snare_crossstick_vl9.flac
+// fetch 192196 Samples/room/snare/room_snare_flam_vl1.flac
+// fetch 290479 Samples/room/snare/room_snare_flam_vl10.flac
+// fetch 301019 Samples/room/snare/room_snare_flam_vl11.flac
+// fetch 297834 Samples/room/snare/room_snare_flam_vl12.flac
+// fetch 201959 Samples/room/snare/room_snare_flam_vl2.flac
+// fetch 275355 Samples/room/snare/room_snare_flam_vl3.flac
+// fetch 236456 Samples/room/snare/room_snare_flam_vl4.flac
+// fetch 321557 Samples/room/snare/room_snare_flam_vl5.flac
+// fetch 282665 Samples/room/snare/room_snare_flam_vl6.flac
+// fetch 321560 Samples/room/snare/room_snare_flam_vl7.flac
+// fetch 248454 Samples/room/snare/room_snare_flam_vl8.flac
+// fetch 262620 Samples/room/snare/room_snare_flam_vl9.flac
+// fetch 326678 Samples/room/snare/room_snare_rimshot_vl1.flac
+// fetch 280049 Samples/room/snare/room_snare_rimshot_vl2.flac
+// fetch 354187 Samples/room/snare/room_snare_rimshot_vl3.flac
+// fetch 273792 Samples/room/snare/room_snare_rimshot_vl4.flac
+// fetch 333066 Samples/room/snare/room_snare_rimshot_vl5.flac
+// fetch 281158 Samples/room/snare/room_snare_rimshot_vl6.flac
+// fetch 304494 Samples/room/snare/room_snare_rimshot_vl7.flac
+// fetch 305436 Samples/room/snare/room_snare_rimshot_vl8.flac
+// fetch 270524 Samples/room/snare/room_snare_rimshot_vl9.flac
+// fetch 83559 Samples/snaremic/snare/snaremic_snare_center_vl1.flac
+// fetch 88281 Samples/snaremic/snare/snaremic_snare_center_vl10.flac
+// fetch 78489 Samples/snaremic/snare/snaremic_snare_center_vl13.flac
+// fetch 80270 Samples/snaremic/snare/snaremic_snare_center_vl15.flac
+// fetch 82576 Samples/snaremic/snare/snaremic_snare_center_vl18.flac
+// fetch 82969 Samples/snaremic/snare/snaremic_snare_center_vl19.flac
+// fetch 86829 Samples/snaremic/snare/snaremic_snare_center_vl22.flac
+// fetch 84754 Samples/snaremic/snare/snaremic_snare_center_vl24.flac
+// fetch 80992 Samples/snaremic/snare/snaremic_snare_center_vl27.flac
+// fetch 96707 Samples/snaremic/snare/snaremic_snare_center_vl28.flac
+// fetch 100793 Samples/snaremic/snare/snaremic_snare_center_vl31.flac
+// fetch 106992 Samples/snaremic/snare/snaremic_snare_center_vl33.flac
+// fetch 101557 Samples/snaremic/snare/snaremic_snare_center_vl36.flac
+// fetch 68180 Samples/snaremic/snare/snaremic_snare_center_vl4.flac
+// fetch 68923 Samples/snaremic/snare/snaremic_snare_center_vl6.flac
+// fetch 76605 Samples/snaremic/snare/snaremic_snare_center_vl9.flac
+// fetch 102519 Samples/snaremic/snare/snaremic_snare_crossstick_vl1.flac
+// fetch 118184 Samples/snaremic/snare/snaremic_snare_crossstick_vl10.flac
+// fetch 128072 Samples/snaremic/snare/snaremic_snare_crossstick_vl11.flac
+// fetch 126901 Samples/snaremic/snare/snaremic_snare_crossstick_vl12.flac
+// fetch 125780 Samples/snaremic/snare/snaremic_snare_crossstick_vl13.flac
+// fetch 124416 Samples/snaremic/snare/snaremic_snare_crossstick_vl14.flac
+// fetch 121359 Samples/snaremic/snare/snaremic_snare_crossstick_vl15.flac
+// fetch 116223 Samples/snaremic/snare/snaremic_snare_crossstick_vl16.flac
+// fetch 98875 Samples/snaremic/snare/snaremic_snare_crossstick_vl2.flac
+// fetch 103541 Samples/snaremic/snare/snaremic_snare_crossstick_vl3.flac
+// fetch 122022 Samples/snaremic/snare/snaremic_snare_crossstick_vl4.flac
+// fetch 117749 Samples/snaremic/snare/snaremic_snare_crossstick_vl5.flac
+// fetch 105399 Samples/snaremic/snare/snaremic_snare_crossstick_vl6.flac
+// fetch 114290 Samples/snaremic/snare/snaremic_snare_crossstick_vl7.flac
+// fetch 117773 Samples/snaremic/snare/snaremic_snare_crossstick_vl8.flac
+// fetch 111813 Samples/snaremic/snare/snaremic_snare_crossstick_vl9.flac
+// fetch 72264 Samples/snaremic/snare/snaremic_snare_flam_vl1.flac
+// fetch 115689 Samples/snaremic/snare/snaremic_snare_flam_vl10.flac
+// fetch 118290 Samples/snaremic/snare/snaremic_snare_flam_vl11.flac
+// fetch 119324 Samples/snaremic/snare/snaremic_snare_flam_vl12.flac
+// fetch 76453 Samples/snaremic/snare/snaremic_snare_flam_vl2.flac
+// fetch 104726 Samples/snaremic/snare/snaremic_snare_flam_vl3.flac
+// fetch 91143 Samples/snaremic/snare/snaremic_snare_flam_vl4.flac
+// fetch 123916 Samples/snaremic/snare/snaremic_snare_flam_vl5.flac
+// fetch 110277 Samples/snaremic/snare/snaremic_snare_flam_vl6.flac
+// fetch 125511 Samples/snaremic/snare/snaremic_snare_flam_vl7.flac
+// fetch 98389 Samples/snaremic/snare/snaremic_snare_flam_vl8.flac
+// fetch 104025 Samples/snaremic/snare/snaremic_snare_flam_vl9.flac
+// fetch 132822 Samples/snaremic/snare/snaremic_snare_rimshot_vl1.flac
+// fetch 116004 Samples/snaremic/snare/snaremic_snare_rimshot_vl2.flac
+// fetch 148260 Samples/snaremic/snare/snaremic_snare_rimshot_vl3.flac
+// fetch 117758 Samples/snaremic/snare/snaremic_snare_rimshot_vl4.flac
+// fetch 143005 Samples/snaremic/snare/snaremic_snare_rimshot_vl5.flac
+// fetch 119190 Samples/snaremic/snare/snaremic_snare_rimshot_vl6.flac
+// fetch 127034 Samples/snaremic/snare/snaremic_snare_rimshot_vl7.flac
+// fetch 130817 Samples/snaremic/snare/snaremic_snare_rimshot_vl8.flac
+// fetch 118668 Samples/snaremic/snare/snaremic_snare_rimshot_vl9.flac
+
+<control> default_path=samples/
+
+<region> sample=kickmic_kick_snoff_vl4_rr1.flac key=36 lovel=105 hivel=127 volume=-5.3 end=114335
+<region> sample=oh_kick_snoff_vl4_rr1.flac key=36 lovel=105 hivel=127 volume=-9.3 end=114335
+<region> sample=room_kick_snoff_vl4_rr1.flac key=36 lovel=105 hivel=127 volume=-6.3 end=114335
+<region> sample=kickmic_kick_snoff_vl4_rr2.flac key=36 lovel=105 hivel=127 seq_position=2 volume=-5.4 end=96095
+<region> sample=oh_kick_snoff_vl4_rr2.flac key=36 lovel=105 hivel=127 seq_position=2 volume=-9.4 end=96095
+<region> sample=room_kick_snoff_vl4_rr2.flac key=36 lovel=105 hivel=127 seq_position=2 volume=-6.4 end=96095
+<region> sample=kickmic_kick_snoff_vl4_rr3.flac key=36 lovel=105 hivel=127 seq_position=3 volume=-5.0 offset=144 end=115343
+<region> sample=oh_kick_snoff_vl4_rr3.flac key=36 lovel=105 hivel=127 seq_position=3 volume=-9.0 offset=144 end=115343
+<region> sample=room_kick_snoff_vl4_rr3.flac key=36 lovel=105 hivel=127 seq_position=3 volume=-6.0 offset=144 end=115343
+<region> sample=kickmic_kick_snoff_vl4_rr4.flac key=36 lovel=105 hivel=127 seq_position=4 volume=-5.3 offset=144 end=114383
+<region> sample=oh_kick_snoff_vl4_rr4.flac key=36 lovel=105 hivel=127 seq_position=4 volume=-9.3 offset=144 end=114383
+<region> sample=room_kick_snoff_vl4_rr4.flac key=36 lovel=105 hivel=127 seq_position=4 volume=-6.3 offset=144 end=114383
+<region> sample=kickmic_kick_snoff_vl4_rr1.flac key=36 lovel=70 hivel=104 volume=-9.3 end=114335
+<region> sample=oh_kick_snoff_vl4_rr1.flac key=36 lovel=70 hivel=104 volume=-13.3 end=114335
+<region> sample=room_kick_snoff_vl4_rr1.flac key=36 lovel=70 hivel=104 volume=-10.3 end=114335
+<region> sample=kickmic_kick_snoff_vl4_rr2.flac key=36 lovel=70 hivel=104 seq_position=2 volume=-9.4 end=96095
+<region> sample=oh_kick_snoff_vl4_rr2.flac key=36 lovel=70 hivel=104 seq_position=2 volume=-13.4 end=96095
+<region> sample=room_kick_snoff_vl4_rr2.flac key=36 lovel=70 hivel=104 seq_position=2 volume=-10.4 end=96095
+<region> sample=kickmic_kick_snoff_vl4_rr3.flac key=36 lovel=70 hivel=104 seq_position=3 volume=-9.0 offset=144 end=115343
+<region> sample=oh_kick_snoff_vl4_rr3.flac key=36 lovel=70 hivel=104 seq_position=3 volume=-13.0 offset=144 end=115343
+<region> sample=room_kick_snoff_vl4_rr3.flac key=36 lovel=70 hivel=104 seq_position=3 volume=-10.0 offset=144 end=115343
+<region> sample=kickmic_kick_snoff_vl4_rr4.flac key=36 lovel=70 hivel=104 seq_position=4 volume=-9.3 offset=144 end=114383
+<region> sample=oh_kick_snoff_vl4_rr4.flac key=36 lovel=70 hivel=104 seq_position=4 volume=-13.3 offset=144 end=114383
+<region> sample=room_kick_snoff_vl4_rr4.flac key=36 lovel=70 hivel=104 seq_position=4 volume=-10.3 offset=144 end=114383
+<region> sample=kickmic_kick_snoff_vl3_rr1.flac key=36 lovel=40 hivel=69 volume=-7.3 end=99935
+<region> sample=oh_kick_snoff_vl3_rr1.flac key=36 lovel=40 hivel=69 volume=-11.3 end=99935
+<region> sample=room_kick_snoff_vl3_rr1.flac key=36 lovel=40 hivel=69 volume=-8.3 end=99935
+<region> sample=kickmic_kick_snoff_vl3_rr2.flac key=36 lovel=40 hivel=69 seq_position=2 volume=-6.2 end=97055
+<region> sample=oh_kick_snoff_vl3_rr2.flac key=36 lovel=40 hivel=69 seq_position=2 volume=-10.2 end=97055
+<region> sample=room_kick_snoff_vl3_rr2.flac key=36 lovel=40 hivel=69 seq_position=2 volume=-7.2 end=97055
+<region> sample=kickmic_kick_snoff_vl3_rr3.flac key=36 lovel=40 hivel=69 seq_position=3 volume=-7.3 end=99887
+<region> sample=oh_kick_snoff_vl3_rr3.flac key=36 lovel=40 hivel=69 seq_position=3 volume=-11.3 end=99887
+<region> sample=room_kick_snoff_vl3_rr3.flac key=36 lovel=40 hivel=69 seq_position=3 volume=-8.3 end=99887
+<region> sample=kickmic_kick_snoff_vl3_rr4.flac key=36 lovel=40 hivel=69 seq_position=4 volume=-7.1 end=105695
+<region> sample=oh_kick_snoff_vl3_rr4.flac key=36 lovel=40 hivel=69 seq_position=4 volume=-11.1 end=105695
+<region> sample=room_kick_snoff_vl3_rr4.flac key=36 lovel=40 hivel=69 seq_position=4 volume=-8.1 end=105695
+<region> sample=kickmic_kick_snoff_vl2_rr1.flac key=36 lovel=1 hivel=39 volume=-6.5 end=97055
+<region> sample=oh_kick_snoff_vl2_rr1.flac key=36 lovel=1 hivel=39 volume=-10.5 end=97055
+<region> sample=room_kick_snoff_vl2_rr1.flac key=36 lovel=1 hivel=39 volume=-7.5 end=97055
+<region> sample=kickmic_kick_snoff_vl2_rr2.flac key=36 lovel=1 hivel=39 seq_position=2 volume=-7.2 end=95135
+<region> sample=oh_kick_snoff_vl2_rr2.flac key=36 lovel=1 hivel=39 seq_position=2 volume=-11.2 end=95135
+<region> sample=room_kick_snoff_vl2_rr2.flac key=36 lovel=1 hivel=39 seq_position=2 volume=-8.2 end=95135
+<region> sample=kickmic_kick_snoff_vl2_rr3.flac key=36 lovel=1 hivel=39 seq_position=3 volume=-7.1 end=89375
+<region> sample=oh_kick_snoff_vl2_rr3.flac key=36 lovel=1 hivel=39 seq_position=3 volume=-11.1 end=89375
+<region> sample=room_kick_snoff_vl2_rr3.flac key=36 lovel=1 hivel=39 seq_position=3 volume=-8.1 end=89375
+<region> sample=kickmic_kick_snoff_vl2_rr4.flac key=36 lovel=1 hivel=39 seq_position=4 volume=-6.5 end=81695
+<region> sample=oh_kick_snoff_vl2_rr4.flac key=36 lovel=1 hivel=39 seq_position=4 volume=-10.5 end=81695
+<region> sample=room_kick_snoff_vl2_rr4.flac key=36 lovel=1 hivel=39 seq_position=4 volume=-7.5 end=81695
+<region> sample=snaremic_snare_crossstick_vl13.flac key=37 lovel=105 hivel=127 volume=3.4 end=123887
+<region> sample=oh_snare_crossstick_vl13.flac key=37 lovel=105 hivel=127 volume=3.4 end=123887
+<region> sample=room_snare_crossstick_vl13.flac key=37 lovel=105 hivel=127 volume=5.4 end=123887
+<region> sample=snaremic_snare_crossstick_vl14.flac key=37 lovel=105 hivel=127 seq_position=2 volume=3.3 end=123887
+<region> sample=oh_snare_crossstick_vl14.flac key=37 lovel=105 hivel=127 seq_position=2 volume=3.3 end=123887
+<region> sample=room_snare_crossstick_vl14.flac key=37 lovel=105 hivel=127 seq_position=2 volume=5.3 end=123887
+<region> sample=snaremic_snare_crossstick_vl15.flac key=37 lovel=105 hivel=127 seq_position=3 volume=3.3 end=117167
+<region> sample=oh_snare_crossstick_vl15.flac key=37 lovel=105 hivel=127 seq_position=3 volume=3.3 end=117167
+<region> sample=room_snare_crossstick_vl15.flac key=37 lovel=105 hivel=127 seq_position=3 volume=5.3 end=117167
+<region> sample=snaremic_snare_crossstick_vl16.flac key=37 lovel=105 hivel=127 seq_position=4 volume=3.2 end=110447
+<region> sample=oh_snare_crossstick_vl16.flac key=37 lovel=105 hivel=127 seq_position=4 volume=3.2 end=110447
+<region> sample=room_snare_crossstick_vl16.flac key=37 lovel=105 hivel=127 seq_position=4 volume=5.2 end=110447
+<region> sample=snaremic_snare_crossstick_vl9.flac key=37 lovel=70 hivel=104 volume=4.4 end=115247
+<region> sample=oh_snare_crossstick_vl9.flac key=37 lovel=70 hivel=104 volume=4.4 end=115247
+<region> sample=room_snare_crossstick_vl9.flac key=37 lovel=70 hivel=104 volume=6.4 end=115247
+<region> sample=snaremic_snare_crossstick_vl10.flac key=37 lovel=70 hivel=104 seq_position=2 volume=2.8 end=119087
+<region> sample=oh_snare_crossstick_vl10.flac key=37 lovel=70 hivel=104 seq_position=2 volume=2.8 end=119087
+<region> sample=room_snare_crossstick_vl10.flac key=37 lovel=70 hivel=104 seq_position=2 volume=4.8 end=119087
+<region> sample=snaremic_snare_crossstick_vl11.flac key=37 lovel=70 hivel=104 seq_position=3 volume=3.6 end=134447
+<region> sample=oh_snare_crossstick_vl11.flac key=37 lovel=70 hivel=104 seq_position=3 volume=3.6 end=134447
+<region> sample=room_snare_crossstick_vl11.flac key=37 lovel=70 hivel=104 seq_position=3 volume=5.6 end=134447
+<region> sample=snaremic_snare_crossstick_vl12.flac key=37 lovel=70 hivel=104 seq_position=4 volume=2.7 end=129647
+<region> sample=oh_snare_crossstick_vl12.flac key=37 lovel=70 hivel=104 seq_position=4 volume=2.7 end=129647
+<region> sample=room_snare_crossstick_vl12.flac key=37 lovel=70 hivel=104 seq_position=4 volume=4.7 end=129647
+<region> sample=snaremic_snare_crossstick_vl5.flac key=37 lovel=40 hivel=69 volume=8.6 end=132527
+<region> sample=oh_snare_crossstick_vl5.flac key=37 lovel=40 hivel=69 volume=8.6 end=132527
+<region> sample=room_snare_crossstick_vl5.flac key=37 lovel=40 hivel=69 volume=10.6 end=132527
+<region> sample=snaremic_snare_crossstick_vl6.flac key=37 lovel=40 hivel=69 seq_position=2 volume=6.6 end=115247
+<region> sample=oh_snare_crossstick_vl6.flac key=37 lovel=40 hivel=69 seq_position=2 volume=6.6 end=115247
+<region> sample=room_snare_crossstick_vl6.flac key=37 lovel=40 hivel=69 seq_position=2 volume=8.6 end=115247
+<region> sample=snaremic_snare_crossstick_vl7.flac key=37 lovel=40 hivel=69 seq_position=3 volume=5.9 end=126767
+<region> sample=oh_snare_crossstick_vl7.flac key=37 lovel=40 hivel=69 seq_position=3 volume=5.9 end=126767
+<region> sample=room_snare_crossstick_vl7.flac key=37 lovel=40 hivel=69 seq_position=3 volume=7.9 end=126767
+<region> sample=snaremic_snare_crossstick_vl8.flac key=37 lovel=40 hivel=69 seq_position=4 volume=4.6 end=125807
+<region> sample=oh_snare_crossstick_vl8.flac key=37 lovel=40 hivel=69 seq_position=4 volume=4.6 end=125807
+<region> sample=room_snare_crossstick_vl8.flac key=37 lovel=40 hivel=69 seq_position=4 volume=6.6 end=125807
+<region> sample=snaremic_snare_crossstick_vl1.flac key=37 lovel=1 hivel=39 volume=15.5
+<region> sample=oh_snare_crossstick_vl1.flac key=37 lovel=1 hivel=39 volume=15.5
+<region> sample=room_snare_crossstick_vl1.flac key=37 lovel=1 hivel=39 volume=17.5
+<region> sample=snaremic_snare_crossstick_vl2.flac key=37 lovel=1 hivel=39 seq_position=2 volume=15.0
+<region> sample=oh_snare_crossstick_vl2.flac key=37 lovel=1 hivel=39 seq_position=2 volume=15.0
+<region> sample=room_snare_crossstick_vl2.flac key=37 lovel=1 hivel=39 seq_position=2 volume=17.0
+<region> sample=snaremic_snare_crossstick_vl3.flac key=37 lovel=1 hivel=39 seq_position=3 volume=12.4
+<region> sample=oh_snare_crossstick_vl3.flac key=37 lovel=1 hivel=39 seq_position=3 volume=12.4
+<region> sample=room_snare_crossstick_vl3.flac key=37 lovel=1 hivel=39 seq_position=3 volume=14.4
+<region> sample=snaremic_snare_crossstick_vl4.flac key=37 lovel=1 hivel=39 seq_position=4 volume=9.6 end=138239
+<region> sample=oh_snare_crossstick_vl4.flac key=37 lovel=1 hivel=39 seq_position=4 volume=9.6 end=138239
+<region> sample=room_snare_crossstick_vl4.flac key=37 lovel=1 hivel=39 seq_position=4 volume=11.6 end=138239
+<region> sample=snaremic_snare_center_vl28.flac key=38 lovel=105 hivel=127 volume=3.6 offset=144 end=81743
+<region> sample=oh_snare_center_vl28.flac key=38 lovel=105 hivel=127 volume=3.6 offset=144 end=81743
+<region> sample=room_snare_center_vl28.flac key=38 lovel=105 hivel=127 volume=5.6 offset=144 end=81743
+<region> sample=snaremic_snare_center_vl31.flac key=38 lovel=105 hivel=127 seq_position=2 volume=2.5 end=81695
+<region> sample=oh_snare_center_vl31.flac key=38 lovel=105 hivel=127 seq_position=2 volume=2.5 end=81695
+<region> sample=room_snare_center_vl31.flac key=38 lovel=105 hivel=127 seq_position=2 volume=4.5 end=81695
+<region> sample=snaremic_snare_center_vl33.flac key=38 lovel=105 hivel=127 seq_position=3 volume=0.7 offset=144 end=84623
+<region> sample=oh_snare_center_vl33.flac key=38 lovel=105 hivel=127 seq_position=3 volume=0.7 offset=144 end=84623
+<region> sample=room_snare_center_vl33.flac key=38 lovel=105 hivel=127 seq_position=3 volume=2.7 offset=144 end=84623
+<region> sample=snaremic_snare_center_vl36.flac key=38 lovel=105 hivel=127 seq_position=4 end=74975
+<region> sample=oh_snare_center_vl36.flac key=38 lovel=105 hivel=127 seq_position=4 end=74975
+<region> sample=room_snare_center_vl36.flac key=38 lovel=105 hivel=127 seq_position=4 volume=2.0 end=74975
+<region> sample=snaremic_snare_center_vl19.flac key=38 lovel=70 hivel=104 volume=6.3 offset=144 end=73103
+<region> sample=oh_snare_center_vl19.flac key=38 lovel=70 hivel=104 volume=6.3 offset=144 end=73103
+<region> sample=room_snare_center_vl19.flac key=38 lovel=70 hivel=104 volume=8.3 offset=144 end=73103
+<region> sample=snaremic_snare_center_vl22.flac key=38 lovel=70 hivel=104 seq_position=2 volume=5.2 offset=144 end=77903
+<region> sample=oh_snare_center_vl22.flac key=38 lovel=70 hivel=104 seq_position=2 volume=5.2 offset=144 end=77903
+<region> sample=room_snare_center_vl22.flac key=38 lovel=70 hivel=104 seq_position=2 volume=7.2 offset=144 end=77903
+<region> sample=snaremic_snare_center_vl24.flac key=38 lovel=70 hivel=104 seq_position=3 volume=4.1 offset=144 end=71183
+<region> sample=oh_snare_center_vl24.flac key=38 lovel=70 hivel=104 seq_position=3 volume=4.1 offset=144 end=71183
+<region> sample=room_snare_center_vl24.flac key=38 lovel=70 hivel=104 seq_position=3 volume=6.1 offset=144 end=71183
+<region> sample=snaremic_snare_center_vl27.flac key=38 lovel=70 hivel=104 seq_position=4 volume=2.9 offset=144 end=67343
+<region> sample=oh_snare_center_vl27.flac key=38 lovel=70 hivel=104 seq_position=4 volume=2.9 offset=144 end=67343
+<region> sample=room_snare_center_vl27.flac key=38 lovel=70 hivel=104 seq_position=4 volume=4.9 offset=144 end=67343
+<region> sample=snaremic_snare_center_vl10.flac key=38 lovel=40 hivel=69 volume=4.9 end=87455
+<region> sample=oh_snare_center_vl10.flac key=38 lovel=40 hivel=69 volume=4.9 end=87455
+<region> sample=room_snare_center_vl10.flac key=38 lovel=40 hivel=69 volume=6.9 end=87455
+<region> sample=snaremic_snare_center_vl13.flac key=38 lovel=40 hivel=69 seq_position=2 volume=4.7 offset=144 end=75023
+<region> sample=oh_snare_center_vl13.flac key=38 lovel=40 hivel=69 seq_position=2 volume=4.7 offset=144 end=75023
+<region> sample=room_snare_center_vl13.flac key=38 lovel=40 hivel=69 seq_position=2 volume=6.7 offset=144 end=75023
+<region> sample=snaremic_snare_center_vl15.flac key=38 lovel=40 hivel=69 seq_position=3 volume=3.8 offset=144 end=77903
+<region> sample=oh_snare_center_vl15.flac key=38 lovel=40 hivel=69 seq_position=3 volume=3.8 offset=144 end=77903
+<region> sample=room_snare_center_vl15.flac key=38 lovel=40 hivel=69 seq_position=3 volume=5.8 offset=144 end=77903
+<region> sample=snaremic_snare_center_vl18.flac key=38 lovel=40 hivel=69 seq_position=4 volume=2.2 offset=144 end=78863
+<region> sample=oh_snare_center_vl18.flac key=38 lovel=40 hivel=69 seq_position=4 volume=2.2 offset=144 end=78863
+<region> sample=room_snare_center_vl18.flac key=38 lovel=40 hivel=69 seq_position=4 volume=4.2 offset=144 end=78863
+<region> sample=snaremic_snare_center_vl1.flac key=38 lovel=1 hivel=39 volume=10.2
+<region> sample=oh_snare_center_vl1.flac key=38 lovel=1 hivel=39 volume=10.2
+<region> sample=room_snare_center_vl1.flac key=38 lovel=1 hivel=39 volume=12.2
+<region> sample=snaremic_snare_center_vl4.flac key=38 lovel=1 hivel=39 seq_position=2 volume=7.3 end=72095
+<region> sample=oh_snare_center_vl4.flac key=38 lovel=1 hivel=39 seq_position=2 volume=7.3 end=72095
+<region> sample=room_snare_center_vl4.flac key=38 lovel=1 hivel=39 seq_position=2 volume=9.3 end=72095
+<region> sample=snaremic_snare_center_vl6.flac key=38 lovel=1 hivel=39 seq_position=3 volume=4.9 end=69215
+<region> sample=oh_snare_center_vl6.flac key=38 lovel=1 hivel=39 seq_position=3 volume=4.9 end=69215
+<region> sample=room_snare_center_vl6.flac key=38 lovel=1 hivel=39 seq_position=3 volume=6.9 end=69215
+<region> sample=snaremic_snare_center_vl9.flac key=38 lovel=1 hivel=39 seq_position=4 volume=3.2 end=76895
+<region> sample=oh_snare_center_vl9.flac key=38 lovel=1 hivel=39 seq_position=4 volume=3.2 end=76895
+<region> sample=room_snare_center_vl9.flac key=38 lovel=1 hivel=39 seq_position=4 volume=5.2 end=76895
+<region> sample=snaremic_snare_flam_vl10.flac key=39 lovel=105 hivel=127 volume=2.1 end=99935
+<region> sample=oh_snare_flam_vl10.flac key=39 lovel=105 hivel=127 volume=2.1 end=99935
+<region> sample=room_snare_flam_vl10.flac key=39 lovel=105 hivel=127 volume=4.1 end=99935
+<region> sample=snaremic_snare_flam_vl11.flac key=39 lovel=105 hivel=127 seq_position=2 volume=1.7 end=100847
+<region> sample=oh_snare_flam_vl11.flac key=39 lovel=105 hivel=127 seq_position=2 volume=1.7 end=100847
+<region> sample=room_snare_flam_vl11.flac key=39 lovel=105 hivel=127 seq_position=2 volume=3.7 end=100847
+<region> sample=snaremic_snare_flam_vl12.flac key=39 lovel=105 hivel=127 seq_position=3 volume=0.4 end=95135
+<region> sample=oh_snare_flam_vl12.flac key=39 lovel=105 hivel=127 seq_position=3 volume=0.4 end=95135
+<region> sample=room_snare_flam_vl12.flac key=39 lovel=105 hivel=127 seq_position=3 volume=2.4 end=95135
+<region> sample=snaremic_snare_flam_vl7.flac key=39 lovel=70 hivel=104 volume=2.2 end=116255
+<region> sample=oh_snare_flam_vl7.flac key=39 lovel=70 hivel=104 volume=2.2 end=116255
+<region> sample=room_snare_flam_vl7.flac key=39 lovel=70 hivel=104 volume=4.2 end=116255
+<region> sample=snaremic_snare_flam_vl8.flac key=39 lovel=70 hivel=104 seq_position=2 volume=1.3 end=85487
+<region> sample=oh_snare_flam_vl8.flac key=39 lovel=70 hivel=104 seq_position=2 volume=1.3 end=85487
+<region> sample=room_snare_flam_vl8.flac key=39 lovel=70 hivel=104 seq_position=2 volume=3.3 end=85487
+<region> sample=snaremic_snare_flam_vl9.flac key=39 lovel=70 hivel=104 seq_position=3 volume=1.2 end=93215
+<region> sample=oh_snare_flam_vl9.flac key=39 lovel=70 hivel=104 seq_position=3 volume=1.2 end=93215
+<region> sample=room_snare_flam_vl9.flac key=39 lovel=70 hivel=104 seq_position=3 volume=3.2 end=93215
+<region> sample=snaremic_snare_flam_vl4.flac key=39 lovel=40 hivel=69 volume=2.1 end=91295
+<region> sample=oh_snare_flam_vl4.flac key=39 lovel=40 hivel=69 volume=2.1 end=91295
+<region> sample=room_snare_flam_vl4.flac key=39 lovel=40 hivel=69 volume=4.1 end=91295
+<region> sample=snaremic_snare_flam_vl5.flac key=39 lovel=40 hivel=69 seq_position=2 volume=0.2 end=123935
+<region> sample=oh_snare_flam_vl5.flac key=39 lovel=40 hivel=69 seq_position=2 volume=0.2 end=123935
+<region> sample=room_snare_flam_vl5.flac key=39 lovel=40 hivel=69 seq_position=2 volume=2.2 end=123935
+<region> sample=snaremic_snare_flam_vl6.flac key=39 lovel=40 hivel=69 seq_position=3 volume=-1.4 end=104687
+<region> sample=oh_snare_flam_vl6.flac key=39 lovel=40 hivel=69 seq_position=3 volume=-1.4 end=104687
+<region> sample=room_snare_flam_vl6.flac key=39 lovel=40 hivel=69 seq_position=3 volume=0.6 end=104687
+<region> sample=snaremic_snare_flam_vl1.flac key=39 lovel=1 hivel=39 volume=11.9
+<region> sample=oh_snare_flam_vl1.flac key=39 lovel=1 hivel=39 volume=11.9
+<region> sample=room_snare_flam_vl1.flac key=39 lovel=1 hivel=39 volume=13.9
+<region> sample=snaremic_snare_flam_vl2.flac key=39 lovel=1 hivel=39 seq_position=2 volume=9.9 offset=144
+<region> sample=oh_snare_flam_vl2.flac key=39 lovel=1 hivel=39 seq_position=2 volume=9.9 offset=144
+<region> sample=room_snare_flam_vl2.flac key=39 lovel=1 hivel=39 seq_position=2 volume=11.9 offset=144
+<region> sample=snaremic_snare_flam_vl3.flac key=39 lovel=1 hivel=39 seq_position=3 volume=6.1 offset=144 end=111503
+<region> sample=oh_snare_flam_vl3.flac key=39 lovel=1 hivel=39 seq_position=3 volume=6.1 offset=144 end=111503
+<region> sample=room_snare_flam_vl3.flac key=39 lovel=1 hivel=39 seq_position=3 volume=8.1 offset=144 end=111503
+<region> sample=oh_ltom_center_vl13.flac key=41 lovel=105 hivel=127 offset=144 end=197903
+<region> sample=room_ltom_center_vl13.flac key=41 lovel=105 hivel=127 volume=-1.0 offset=144 end=197903
+<region> sample=oh_ltom_center_vl14.flac key=41 lovel=105 hivel=127 seq_position=2 volume=-0.8 end=216095
+<region> sample=room_ltom_center_vl14.flac key=41 lovel=105 hivel=127 seq_position=2 volume=-1.8 end=216095
+<region> sample=oh_ltom_center_vl15.flac key=41 lovel=105 hivel=127 seq_position=3 volume=-0.8 end=209375
+<region> sample=room_ltom_center_vl15.flac key=41 lovel=105 hivel=127 seq_position=3 volume=-1.8 end=209375
+<region> sample=oh_ltom_center_vl16.flac key=41 lovel=105 hivel=127 seq_position=4 volume=-1.3 end=182495
+<region> sample=room_ltom_center_vl16.flac key=41 lovel=105 hivel=127 seq_position=4 volume=-2.3 end=182495
+<region> sample=oh_ltom_center_vl9.flac key=41 lovel=70 hivel=104 volume=0.1 offset=144 end=156623
+<region> sample=room_ltom_center_vl9.flac key=41 lovel=70 hivel=104 volume=-0.9 offset=144 end=156623
+<region> sample=oh_ltom_center_vl10.flac key=41 lovel=70 hivel=104 seq_position=2 volume=-0.5 offset=144 end=176783
+<region> sample=room_ltom_center_vl10.flac key=41 lovel=70 hivel=104 seq_position=2 volume=-1.5 offset=144 end=176783
+<region> sample=oh_ltom_center_vl11.flac key=41 lovel=70 hivel=104 seq_position=3 volume=-0.7 end=195935
+<region> sample=room_ltom_center_vl11.flac key=41 lovel=70 hivel=104 seq_position=3 volume=-1.7 end=195935
+<region> sample=oh_ltom_center_vl12.flac key=41 lovel=70 hivel=104 seq_position=4 volume=-1.6 end=211295
+<region> sample=room_ltom_center_vl12.flac key=41 lovel=70 hivel=104 seq_position=4 volume=-2.6 end=211295
+<region> sample=oh_ltom_center_vl5.flac key=41 lovel=40 hivel=69 volume=1.8 offset=144 end=166223
+<region> sample=room_ltom_center_vl5.flac key=41 lovel=40 hivel=69 volume=0.8 offset=144 end=166223
+<region> sample=oh_ltom_center_vl6.flac key=41 lovel=40 hivel=69 seq_position=2 volume=0.6 offset=144 end=203663
+<region> sample=room_ltom_center_vl6.flac key=41 lovel=40 hivel=69 seq_position=2 volume=-0.4 offset=144 end=203663
+<region> sample=oh_ltom_center_vl7.flac key=41 lovel=40 hivel=69 seq_position=3 volume=-1.6 end=194015
+<region> sample=room_ltom_center_vl7.flac key=41 lovel=40 hivel=69 seq_position=3 volume=-2.6 end=194015
+<region> sample=oh_ltom_center_vl8.flac key=41 lovel=40 hivel=69 seq_position=4 volume=-1.9 end=228575
+<region> sample=room_ltom_center_vl8.flac key=41 lovel=40 hivel=69 seq_position=4 volume=-2.9 end=228575
+<region> sample=oh_ltom_center_vl1.flac key=41 lovel=1 hivel=39 volume=8.3
+<region> sample=room_ltom_center_vl1.flac key=41 lovel=1 hivel=39 volume=7.3
+<region> sample=oh_ltom_center_vl2.flac key=41 lovel=1 hivel=39 seq_position=2 volume=5.6 offset=144
+<region> sample=room_ltom_center_vl2.flac key=41 lovel=1 hivel=39 seq_position=2 volume=4.6 offset=144
+<region> sample=oh_ltom_center_vl3.flac key=41 lovel=1 hivel=39 seq_position=3 volume=4.2 offset=144 end=140303
+<region> sample=room_ltom_center_vl3.flac key=41 lovel=1 hivel=39 seq_position=3 volume=3.2 offset=144 end=140303
+<region> sample=oh_ltom_center_vl4.flac key=41 lovel=1 hivel=39 seq_position=4 volume=3.1 offset=144 end=113423
+<region> sample=room_ltom_center_vl4.flac key=41 lovel=1 hivel=39 seq_position=4 volume=2.1 offset=144 end=113423
+<region> sample=oh_hh_closed_vl4_rr1.flac key=42 lovel=105 hivel=127 volume=-1.9 end=33647
+<region> sample=room_hh_closed_vl4_rr1.flac key=42 lovel=105 hivel=127 volume=-2.9 end=33647
+<region> sample=oh_hh_closed_vl4_rr2.flac key=42 lovel=105 hivel=127 seq_position=2 volume=-1.8 end=31727
+<region> sample=room_hh_closed_vl4_rr2.flac key=42 lovel=105 hivel=127 seq_position=2 volume=-2.8 end=31727
+<region> sample=oh_hh_closed_vl4_rr3.flac key=42 lovel=105 hivel=127 seq_position=3 volume=-1.6 end=28895
+<region> sample=room_hh_closed_vl4_rr3.flac key=42 lovel=105 hivel=127 seq_position=3 volume=-2.6 end=28895
+<region> sample=oh_hh_closed_vl4_rr4.flac key=42 lovel=105 hivel=127 seq_position=4 volume=-1.8 end=31775
+<region> sample=room_hh_closed_vl4_rr4.flac key=42 lovel=105 hivel=127 seq_position=4 volume=-2.8 end=31775
+<region> sample=oh_hh_closed_vl3_rr1.flac key=42 lovel=70 hivel=104 volume=8.3 end=32735
+<region> sample=room_hh_closed_vl3_rr1.flac key=42 lovel=70 hivel=104 volume=7.3 end=32735
+<region> sample=oh_hh_closed_vl3_rr2.flac key=42 lovel=70 hivel=104 seq_position=2 volume=8.3 end=32735
+<region> sample=room_hh_closed_vl3_rr2.flac key=42 lovel=70 hivel=104 seq_position=2 volume=7.3 end=32735
+<region> sample=oh_hh_closed_vl3_rr3.flac key=42 lovel=70 hivel=104 seq_position=3 volume=7.8 end=33695
+<region> sample=room_hh_closed_vl3_rr3.flac key=42 lovel=70 hivel=104 seq_position=3 volume=6.8 end=33695
+<region> sample=oh_hh_closed_vl3_rr4.flac key=42 lovel=70 hivel=104 seq_position=4 volume=7.4 end=34607
+<region> sample=room_hh_closed_vl3_rr4.flac key=42 lovel=70 hivel=104 seq_position=4 volume=6.4 end=34607
+<region> sample=oh_hh_closed_vl2_rr1.flac key=42 lovel=40 hivel=69 volume=7.4
+<region> sample=room_hh_closed_vl2_rr1.flac key=42 lovel=40 hivel=69 volume=6.4
+<region> sample=oh_hh_closed_vl2_rr2.flac key=42 lovel=40 hivel=69 seq_position=2 volume=7.7 end=27935
+<region> sample=room_hh_closed_vl2_rr2.flac key=42 lovel=40 hivel=69 seq_position=2 volume=6.7 end=27935
+<region> sample=oh_hh_closed_vl2_rr3.flac key=42 lovel=40 hivel=69 seq_position=3 volume=6.3 end=33695
+<region> sample=room_hh_closed_vl2_rr3.flac key=42 lovel=40 hivel=69 seq_position=3 volume=5.3 end=33695
+<region> sample=oh_hh_closed_vl2_rr4.flac key=42 lovel=40 hivel=69 seq_position=4 volume=7.0
+<region> sample=room_hh_closed_vl2_rr4.flac key=42 lovel=40 hivel=69 seq_position=4 volume=6.0
+<region> sample=oh_hh_closed_vl1_rr1.flac key=42 lovel=1 hivel=39 volume=11.3 offset=144
+<region> sample=room_hh_closed_vl1_rr1.flac key=42 lovel=1 hivel=39 volume=10.3 offset=144
+<region> sample=oh_hh_closed_vl1_rr2.flac key=42 lovel=1 hivel=39 seq_position=2 volume=10.4
+<region> sample=room_hh_closed_vl1_rr2.flac key=42 lovel=1 hivel=39 seq_position=2 volume=9.4
+<region> sample=oh_hh_closed_vl1_rr3.flac key=42 lovel=1 hivel=39 seq_position=3 volume=11.0
+<region> sample=room_hh_closed_vl1_rr3.flac key=42 lovel=1 hivel=39 seq_position=3 volume=10.0
+<region> sample=oh_hh_closed_vl1_rr4.flac key=42 lovel=1 hivel=39 seq_position=4 volume=10.8 offset=144
+<region> sample=room_hh_closed_vl1_rr4.flac key=42 lovel=1 hivel=39 seq_position=4 volume=9.8 offset=144
+<region> sample=oh_hh_pedal_vl3_rr1.flac key=44 lovel=105 hivel=127 volume=1.9 offset=1200 end=108719
+<region> sample=room_hh_pedal_vl3_rr1.flac key=44 lovel=105 hivel=127 volume=0.9 offset=1200 end=108719
+<region> sample=oh_hh_pedal_vl3_rr2.flac key=44 lovel=105 hivel=127 seq_position=2 volume=2.2 offset=1104 end=113423
+<region> sample=room_hh_pedal_vl3_rr2.flac key=44 lovel=105 hivel=127 seq_position=2 volume=1.2 offset=1104 end=113423
+<region> sample=oh_hh_pedal_vl3_rr3.flac key=44 lovel=105 hivel=127 seq_position=3 volume=2.1 offset=1008 end=115247
+<region> sample=room_hh_pedal_vl3_rr3.flac key=44 lovel=105 hivel=127 seq_position=3 volume=1.1 offset=1008 end=115247
+<region> sample=oh_hh_pedal_vl3_rr4.flac key=44 lovel=105 hivel=127 seq_position=4 volume=1.9 offset=1296 end=112655
+<region> sample=room_hh_pedal_vl3_rr4.flac key=44 lovel=105 hivel=127 seq_position=4 volume=0.9 offset=1296 end=112655
+<region> sample=oh_hh_pedal_vl2_rr1.flac key=44 lovel=70 hivel=104 volume=2.1 offset=1968 end=92207
+<region> sample=room_hh_pedal_vl2_rr1.flac key=44 lovel=70 hivel=104 volume=1.1 offset=1968 end=92207
+<region> sample=oh_hh_pedal_vl2_rr2.flac key=44 lovel=70 hivel=104 seq_position=2 volume=2.8 offset=2064 end=84623
+<region> sample=room_hh_pedal_vl2_rr2.flac key=44 lovel=70 hivel=104 seq_position=2 volume=1.8 offset=2064 end=84623
+<region> sample=oh_hh_pedal_vl2_rr3.flac key=44 lovel=70 hivel=104 seq_position=3 volume=2.1 offset=2208 end=90527
+<region> sample=room_hh_pedal_vl2_rr3.flac key=44 lovel=70 hivel=104 seq_position=3 volume=1.1 offset=2208 end=90527
+<region> sample=oh_hh_pedal_vl2_rr4.flac key=44 lovel=70 hivel=104 seq_position=4 volume=1.4 offset=1008 end=92207
+<region> sample=room_hh_pedal_vl2_rr4.flac key=44 lovel=70 hivel=104 seq_position=4 volume=0.4 offset=1008 end=92207
+<region> sample=oh_hh_pedal_vl1_rr1.flac key=44 lovel=40 hivel=69 volume=4.4 offset=1200 end=92399
+<region> sample=room_hh_pedal_vl1_rr1.flac key=44 lovel=40 hivel=69 volume=3.4 offset=1200 end=92399
+<region> sample=oh_hh_pedal_vl1_rr2.flac key=44 lovel=40 hivel=69 seq_position=2 volume=3.6 offset=816
+<region> sample=room_hh_pedal_vl1_rr2.flac key=44 lovel=40 hivel=69 seq_position=2 volume=2.6 offset=816
+<region> sample=oh_hh_pedal_vl1_rr3.flac key=44 lovel=40 hivel=69 seq_position=3 volume=3.9 offset=864 end=84383
+<region> sample=room_hh_pedal_vl1_rr3.flac key=44 lovel=40 hivel=69 seq_position=3 volume=2.9 offset=864 end=84383
+<region> sample=oh_hh_pedal_vl1_rr4.flac key=44 lovel=40 hivel=69 seq_position=4 volume=3.3 offset=960
+<region> sample=room_hh_pedal_vl1_rr4.flac key=44 lovel=40 hivel=69 seq_position=4 volume=2.3 offset=960
+<region> sample=oh_hh_pedal_vl1_rr1.flac key=44 lovel=1 hivel=39 volume=-2.6 offset=1200 end=92399
+<region> sample=room_hh_pedal_vl1_rr1.flac key=44 lovel=1 hivel=39 volume=-3.6 offset=1200 end=92399
+<region> sample=oh_hh_pedal_vl1_rr2.flac key=44 lovel=1 hivel=39 seq_position=2 volume=-3.4 offset=816
+<region> sample=room_hh_pedal_vl1_rr2.flac key=44 lovel=1 hivel=39 seq_position=2 volume=-4.4 offset=816
+<region> sample=oh_hh_pedal_vl1_rr3.flac key=44 lovel=1 hivel=39 seq_position=3 volume=-3.1 offset=864 end=84383
+<region> sample=room_hh_pedal_vl1_rr3.flac key=44 lovel=1 hivel=39 seq_position=3 volume=-4.1 offset=864 end=84383
+<region> sample=oh_hh_pedal_vl1_rr4.flac key=44 lovel=1 hivel=39 seq_position=4 volume=-3.7 offset=960
+<region> sample=room_hh_pedal_vl1_rr4.flac key=44 lovel=1 hivel=39 seq_position=4 volume=-4.7 offset=960
+<region> sample=oh_hh_open_vl4_rr1.flac key=46 lovel=105 hivel=127 volume=-5.1 end=384047
+<region> sample=room_hh_open_vl4_rr1.flac key=46 lovel=105 hivel=127 volume=-6.1 end=384047
+<region> sample=oh_hh_open_vl4_rr2.flac key=46 lovel=105 hivel=127 seq_position=2 volume=-5.2 end=384047
+<region> sample=room_hh_open_vl4_rr2.flac key=46 lovel=105 hivel=127 seq_position=2 volume=-6.2 end=384047
+<region> sample=oh_hh_open_vl4_rr3.flac key=46 lovel=105 hivel=127 seq_position=3 volume=-5.3 end=384095
+<region> sample=room_hh_open_vl4_rr3.flac key=46 lovel=105 hivel=127 seq_position=3 volume=-6.3 end=384095
+<region> sample=oh_hh_open_vl3_rr1.flac key=46 lovel=70 hivel=104 volume=6.8 end=384095
+<region> sample=room_hh_open_vl3_rr1.flac key=46 lovel=70 hivel=104 volume=5.8 end=384095
+<region> sample=oh_hh_open_vl3_rr2.flac key=46 lovel=70 hivel=104 seq_position=2 volume=6.1 end=384095
+<region> sample=room_hh_open_vl3_rr2.flac key=46 lovel=70 hivel=104 seq_position=2 volume=5.1 end=384095
+<region> sample=oh_hh_open_vl3_rr3.flac key=46 lovel=70 hivel=104 seq_position=3 volume=6.0 end=384047
+<region> sample=room_hh_open_vl3_rr3.flac key=46 lovel=70 hivel=104 seq_position=3 volume=5.0 end=384047
+<region> sample=oh_hh_open_vl2_rr1.flac key=46 lovel=40 hivel=69 volume=4.8 end=361055
+<region> sample=room_hh_open_vl2_rr1.flac key=46 lovel=40 hivel=69 volume=3.8 end=361055
+<region> sample=oh_hh_open_vl2_rr2.flac key=46 lovel=40 hivel=69 seq_position=2 volume=4.8 end=338015
+<region> sample=room_hh_open_vl2_rr2.flac key=46 lovel=40 hivel=69 seq_position=2 volume=3.8 end=338015
+<region> sample=oh_hh_open_vl2_rr3.flac key=46 lovel=40 hivel=69 seq_position=3 volume=4.4 end=376415
+<region> sample=room_hh_open_vl2_rr3.flac key=46 lovel=40 hivel=69 seq_position=3 volume=3.4 end=376415
+<region> sample=oh_hh_open_vl1_rr1.flac key=46 lovel=1 hivel=39 volume=5.4 end=384095
+<region> sample=room_hh_open_vl1_rr1.flac key=46 lovel=1 hivel=39 volume=4.4 end=384095
+<region> sample=oh_hh_open_vl1_rr2.flac key=46 lovel=1 hivel=39 seq_position=2 volume=5.1 end=354335
+<region> sample=room_hh_open_vl1_rr2.flac key=46 lovel=1 hivel=39 seq_position=2 volume=4.1 end=354335
+<region> sample=oh_hh_open_vl1_rr3.flac key=46 lovel=1 hivel=39 seq_position=3 volume=5.0 end=361055
+<region> sample=room_hh_open_vl1_rr3.flac key=46 lovel=1 hivel=39 seq_position=3 volume=4.0 end=361055
+<region> sample=oh_ltom_center_vl13.flac key=47 lovel=105 hivel=127 tune=350 offset=144 end=197903
+<region> sample=room_ltom_center_vl13.flac key=47 lovel=105 hivel=127 tune=350 volume=-1.0 offset=144 end=197903
+<region> sample=oh_ltom_center_vl14.flac key=47 lovel=105 hivel=127 tune=350 seq_position=2 volume=-0.8 end=216095
+<region> sample=room_ltom_center_vl14.flac key=47 lovel=105 hivel=127 tune=350 seq_position=2 volume=-1.8 end=216095
+<region> sample=oh_ltom_center_vl15.flac key=47 lovel=105 hivel=127 tune=350 seq_position=3 volume=-0.8 end=209375
+<region> sample=room_ltom_center_vl15.flac key=47 lovel=105 hivel=127 tune=350 seq_position=3 volume=-1.8 end=209375
+<region> sample=oh_ltom_center_vl16.flac key=47 lovel=105 hivel=127 tune=350 seq_position=4 volume=-1.3 end=182495
+<region> sample=room_ltom_center_vl16.flac key=47 lovel=105 hivel=127 tune=350 seq_position=4 volume=-2.3 end=182495
+<region> sample=oh_ltom_center_vl9.flac key=47 lovel=70 hivel=104 tune=350 volume=0.1 offset=144 end=156623
+<region> sample=room_ltom_center_vl9.flac key=47 lovel=70 hivel=104 tune=350 volume=-0.9 offset=144 end=156623
+<region> sample=oh_ltom_center_vl10.flac key=47 lovel=70 hivel=104 tune=350 seq_position=2 volume=-0.5 offset=144 end=176783
+<region> sample=room_ltom_center_vl10.flac key=47 lovel=70 hivel=104 tune=350 seq_position=2 volume=-1.5 offset=144 end=176783
+<region> sample=oh_ltom_center_vl11.flac key=47 lovel=70 hivel=104 tune=350 seq_position=3 volume=-0.7 end=195935
+<region> sample=room_ltom_center_vl11.flac key=47 lovel=70 hivel=104 tune=350 seq_position=3 volume=-1.7 end=195935
+<region> sample=oh_ltom_center_vl12.flac key=47 lovel=70 hivel=104 tune=350 seq_position=4 volume=-1.6 end=211295
+<region> sample=room_ltom_center_vl12.flac key=47 lovel=70 hivel=104 tune=350 seq_position=4 volume=-2.6 end=211295
+<region> sample=oh_ltom_center_vl5.flac key=47 lovel=40 hivel=69 tune=350 volume=1.8 offset=144 end=166223
+<region> sample=room_ltom_center_vl5.flac key=47 lovel=40 hivel=69 tune=350 volume=0.8 offset=144 end=166223
+<region> sample=oh_ltom_center_vl6.flac key=47 lovel=40 hivel=69 tune=350 seq_position=2 volume=0.6 offset=144 end=203663
+<region> sample=room_ltom_center_vl6.flac key=47 lovel=40 hivel=69 tune=350 seq_position=2 volume=-0.4 offset=144 end=203663
+<region> sample=oh_ltom_center_vl7.flac key=47 lovel=40 hivel=69 tune=350 seq_position=3 volume=-1.6 end=194015
+<region> sample=room_ltom_center_vl7.flac key=47 lovel=40 hivel=69 tune=350 seq_position=3 volume=-2.6 end=194015
+<region> sample=oh_ltom_center_vl8.flac key=47 lovel=40 hivel=69 tune=350 seq_position=4 volume=-1.9 end=228575
+<region> sample=room_ltom_center_vl8.flac key=47 lovel=40 hivel=69 tune=350 seq_position=4 volume=-2.9 end=228575
+<region> sample=oh_ltom_center_vl1.flac key=47 lovel=1 hivel=39 tune=350 volume=8.3
+<region> sample=room_ltom_center_vl1.flac key=47 lovel=1 hivel=39 tune=350 volume=7.3
+<region> sample=oh_ltom_center_vl2.flac key=47 lovel=1 hivel=39 tune=350 seq_position=2 volume=5.6 offset=144
+<region> sample=room_ltom_center_vl2.flac key=47 lovel=1 hivel=39 tune=350 seq_position=2 volume=4.6 offset=144
+<region> sample=oh_ltom_center_vl3.flac key=47 lovel=1 hivel=39 tune=350 seq_position=3 volume=4.2 offset=144 end=140303
+<region> sample=room_ltom_center_vl3.flac key=47 lovel=1 hivel=39 tune=350 seq_position=3 volume=3.2 offset=144 end=140303
+<region> sample=oh_ltom_center_vl4.flac key=47 lovel=1 hivel=39 tune=350 seq_position=4 volume=3.1 offset=144 end=113423
+<region> sample=room_ltom_center_vl4.flac key=47 lovel=1 hivel=39 tune=350 seq_position=4 volume=2.1 offset=144 end=113423
+<region> sample=oh_crash_crash_vl3_rr1.flac key=49 lovel=105 hivel=127 volume=3.6 end=384047
+<region> sample=room_crash_crash_vl3_rr1.flac key=49 lovel=105 hivel=127 volume=2.6 end=384047
+<region> sample=oh_crash_crash_vl3_rr2.flac key=49 lovel=105 hivel=127 seq_position=2 volume=4.4 end=384047
+<region> sample=room_crash_crash_vl3_rr2.flac key=49 lovel=105 hivel=127 seq_position=2 volume=3.4 end=384047
+<region> sample=oh_crash_crash_vl3_rr3.flac key=49 lovel=105 hivel=127 seq_position=3 volume=4.6 end=384047
+<region> sample=room_crash_crash_vl3_rr3.flac key=49 lovel=105 hivel=127 seq_position=3 volume=3.6 end=384047
+<region> sample=oh_crash_crash_vl3_rr4.flac key=49 lovel=105 hivel=127 seq_position=4 volume=5.5 end=384047
+<region> sample=room_crash_crash_vl3_rr4.flac key=49 lovel=105 hivel=127 seq_position=4 volume=4.5 end=384047
+<region> sample=oh_crash_crash_vl2_rr1.flac key=49 lovel=70 hivel=104 volume=6.5 end=384047
+<region> sample=room_crash_crash_vl2_rr1.flac key=49 lovel=70 hivel=104 volume=5.5 end=384047
+<region> sample=oh_crash_crash_vl2_rr2.flac key=49 lovel=70 hivel=104 seq_position=2 volume=7.4 end=383999
+<region> sample=room_crash_crash_vl2_rr2.flac key=49 lovel=70 hivel=104 seq_position=2 volume=6.4 end=383999
+<region> sample=oh_crash_crash_vl2_rr3.flac key=49 lovel=70 hivel=104 seq_position=3 volume=6.5 end=384047
+<region> sample=room_crash_crash_vl2_rr3.flac key=49 lovel=70 hivel=104 seq_position=3 volume=5.5 end=384047
+<region> sample=oh_crash_crash_vl2_rr4.flac key=49 lovel=70 hivel=104 seq_position=4 volume=6.4 end=384047
+<region> sample=room_crash_crash_vl2_rr4.flac key=49 lovel=70 hivel=104 seq_position=4 volume=5.4 end=384047
+<region> sample=oh_crash_crash_vl1_rr1.flac key=49 lovel=40 hivel=69 volume=4.5 end=384047
+<region> sample=room_crash_crash_vl1_rr1.flac key=49 lovel=40 hivel=69 volume=3.5 end=384047
+<region> sample=oh_crash_crash_vl1_rr2.flac key=49 lovel=40 hivel=69 seq_position=2 volume=4.8 end=384047
+<region> sample=room_crash_crash_vl1_rr2.flac key=49 lovel=40 hivel=69 seq_position=2 volume=3.8 end=384047
+<region> sample=oh_crash_crash_vl1_rr3.flac key=49 lovel=40 hivel=69 seq_position=3 volume=4.4 end=384047
+<region> sample=room_crash_crash_vl1_rr3.flac key=49 lovel=40 hivel=69 seq_position=3 volume=3.4 end=384047
+<region> sample=oh_crash_crash_vl1_rr4.flac key=49 lovel=40 hivel=69 seq_position=4 volume=6.0 end=384047
+<region> sample=room_crash_crash_vl1_rr4.flac key=49 lovel=40 hivel=69 seq_position=4 volume=5.0 end=384047
+<region> sample=oh_crash_crash_vl1_rr1.flac key=49 lovel=1 hivel=39 volume=-2.5 end=384047
+<region> sample=room_crash_crash_vl1_rr1.flac key=49 lovel=1 hivel=39 volume=-3.5 end=384047
+<region> sample=oh_crash_crash_vl1_rr2.flac key=49 lovel=1 hivel=39 seq_position=2 volume=-2.2 end=384047
+<region> sample=room_crash_crash_vl1_rr2.flac key=49 lovel=1 hivel=39 seq_position=2 volume=-3.2 end=384047
+<region> sample=oh_crash_crash_vl1_rr3.flac key=49 lovel=1 hivel=39 seq_position=3 volume=-2.6 end=384047
+<region> sample=room_crash_crash_vl1_rr3.flac key=49 lovel=1 hivel=39 seq_position=3 volume=-3.6 end=384047
+<region> sample=oh_crash_crash_vl1_rr4.flac key=49 lovel=1 hivel=39 seq_position=4 volume=-1.0 end=384047
+<region> sample=room_crash_crash_vl1_rr4.flac key=49 lovel=1 hivel=39 seq_position=4 volume=-2.0 end=384047
+<region> sample=oh_htom_center_vl13.flac key=50 lovel=105 hivel=127 volume=-1.9 end=77855
+<region> sample=room_htom_center_vl13.flac key=50 lovel=105 hivel=127 volume=-2.9 end=77855
+<region> sample=oh_htom_center_vl14.flac key=50 lovel=105 hivel=127 seq_position=2 volume=-1.8 end=86495
+<region> sample=room_htom_center_vl14.flac key=50 lovel=105 hivel=127 seq_position=2 volume=-2.8 end=86495
+<region> sample=oh_htom_center_vl15.flac key=50 lovel=105 hivel=127 seq_position=3 volume=-2.5 offset=144 end=83663
+<region> sample=room_htom_center_vl15.flac key=50 lovel=105 hivel=127 seq_position=3 volume=-3.5 offset=144 end=83663
+<region> sample=oh_htom_center_vl16.flac key=50 lovel=105 hivel=127 seq_position=4 volume=-2.7 offset=144 end=81743
+<region> sample=room_htom_center_vl16.flac key=50 lovel=105 hivel=127 seq_position=4 volume=-3.7 offset=144 end=81743
+<region> sample=oh_htom_center_vl9.flac key=50 lovel=70 hivel=104 volume=-1.7 offset=144 end=71183
+<region> sample=room_htom_center_vl9.flac key=50 lovel=70 hivel=104 volume=-2.7 offset=144 end=71183
+<region> sample=oh_htom_center_vl10.flac key=50 lovel=70 hivel=104 seq_position=2 volume=-1.9 offset=144 end=88463
+<region> sample=room_htom_center_vl10.flac key=50 lovel=70 hivel=104 seq_position=2 volume=-2.9 offset=144 end=88463
+<region> sample=oh_htom_center_vl11.flac key=50 lovel=70 hivel=104 seq_position=3 volume=-2.9 offset=144 end=84623
+<region> sample=room_htom_center_vl11.flac key=50 lovel=70 hivel=104 seq_position=3 volume=-3.9 offset=144 end=84623
+<region> sample=oh_htom_center_vl12.flac key=50 lovel=70 hivel=104 seq_position=4 volume=-2.8 offset=144 end=76943
+<region> sample=room_htom_center_vl12.flac key=50 lovel=70 hivel=104 seq_position=4 volume=-3.8 offset=144 end=76943
+<region> sample=oh_htom_center_vl5.flac key=50 lovel=40 hivel=69 volume=-3.3 offset=144 end=93263
+<region> sample=room_htom_center_vl5.flac key=50 lovel=40 hivel=69 volume=-4.3 offset=144 end=93263
+<region> sample=oh_htom_center_vl6.flac key=50 lovel=40 hivel=69 seq_position=2 volume=-4.8 offset=144 end=102863
+<region> sample=room_htom_center_vl6.flac key=50 lovel=40 hivel=69 seq_position=2 volume=-5.8 offset=144 end=102863
+<region> sample=oh_htom_center_vl7.flac key=50 lovel=40 hivel=69 seq_position=3 volume=-5.4 offset=144 end=101903
+<region> sample=room_htom_center_vl7.flac key=50 lovel=40 hivel=69 seq_position=3 volume=-6.4 offset=144 end=101903
+<region> sample=oh_htom_center_vl8.flac key=50 lovel=40 hivel=69 seq_position=4 volume=-5.7 offset=144 end=89423
+<region> sample=room_htom_center_vl8.flac key=50 lovel=40 hivel=69 seq_position=4 volume=-6.7 offset=144 end=89423
+<region> sample=oh_htom_center_vl1.flac key=50 lovel=1 hivel=39 volume=2.8 offset=144
+<region> sample=room_htom_center_vl1.flac key=50 lovel=1 hivel=39 volume=1.8 offset=144
+<region> sample=oh_htom_center_vl2.flac key=50 lovel=1 hivel=39 seq_position=2 volume=-1.2 offset=144
+<region> sample=room_htom_center_vl2.flac key=50 lovel=1 hivel=39 seq_position=2 volume=-2.2 offset=144
+<region> sample=oh_htom_center_vl3.flac key=50 lovel=1 hivel=39 seq_position=3 volume=-1.5 offset=144 end=105743
+<region> sample=room_htom_center_vl3.flac key=50 lovel=1 hivel=39 seq_position=3 volume=-2.5 offset=144 end=105743
+<region> sample=oh_htom_center_vl4.flac key=50 lovel=1 hivel=39 seq_position=4 volume=-3.6 offset=144 end=85583
+<region> sample=room_htom_center_vl4.flac key=50 lovel=1 hivel=39 seq_position=4 volume=-4.6 offset=144 end=85583
+<region> sample=oh_ride_ride_vl3_rr1.flac key=51 lovel=105 hivel=127 volume=6.4 end=350447
+<region> sample=room_ride_ride_vl3_rr1.flac key=51 lovel=105 hivel=127 volume=5.4 end=350447
+<region> sample=oh_ride_ride_vl3_rr2.flac key=51 lovel=105 hivel=127 seq_position=2 volume=6.2 end=273647
+<region> sample=room_ride_ride_vl3_rr2.flac key=51 lovel=105 hivel=127 seq_position=2 volume=5.2 end=273647
+<region> sample=oh_ride_ride_vl3_rr3.flac key=51 lovel=105 hivel=127 seq_position=3 volume=6.1 end=332207
+<region> sample=room_ride_ride_vl3_rr3.flac key=51 lovel=105 hivel=127 seq_position=3 volume=5.1 end=332207
+<region> sample=oh_ride_ride_vl3_rr4.flac key=51 lovel=105 hivel=127 seq_position=4 volume=5.5 end=353327
+<region> sample=room_ride_ride_vl3_rr4.flac key=51 lovel=105 hivel=127 seq_position=4 volume=4.5 end=353327
+<region> sample=oh_ride_ride_vl2_rr1.flac key=51 lovel=70 hivel=104 volume=7.6 end=384047
+<region> sample=room_ride_ride_vl2_rr1.flac key=51 lovel=70 hivel=104 volume=6.6 end=384047
+<region> sample=oh_ride_ride_vl2_rr2.flac key=51 lovel=70 hivel=104 seq_position=2 volume=6.9 end=384047
+<region> sample=room_ride_ride_vl2_rr2.flac key=51 lovel=70 hivel=104 seq_position=2 volume=5.9 end=384047
+<region> sample=oh_ride_ride_vl2_rr3.flac key=51 lovel=70 hivel=104 seq_position=3 volume=6.4 end=366767
+<region> sample=room_ride_ride_vl2_rr3.flac key=51 lovel=70 hivel=104 seq_position=3 volume=5.4 end=366767
+<region> sample=oh_ride_ride_vl2_rr4.flac key=51 lovel=70 hivel=104 seq_position=4 volume=7.0 end=353327
+<region> sample=room_ride_ride_vl2_rr4.flac key=51 lovel=70 hivel=104 seq_position=4 volume=6.0 end=353327
+<region> sample=oh_ride_ride_vl1_rr1.flac key=51 lovel=40 hivel=69 volume=14.2 end=384047
+<region> sample=room_ride_ride_vl1_rr1.flac key=51 lovel=40 hivel=69 volume=13.2 end=384047
+<region> sample=oh_ride_ride_vl1_rr2.flac key=51 lovel=40 hivel=69 seq_position=2 volume=12.3 end=384047
+<region> sample=room_ride_ride_vl1_rr2.flac key=51 lovel=40 hivel=69 seq_position=2 volume=11.3 end=384047
+<region> sample=oh_ride_ride_vl1_rr3.flac key=51 lovel=40 hivel=69 seq_position=3 volume=11.9 end=384047
+<region> sample=room_ride_ride_vl1_rr3.flac key=51 lovel=40 hivel=69 seq_position=3 volume=10.9 end=384047
+<region> sample=oh_ride_ride_vl1_rr4.flac key=51 lovel=40 hivel=69 seq_position=4 volume=12.1 end=359087
+<region> sample=room_ride_ride_vl1_rr4.flac key=51 lovel=40 hivel=69 seq_position=4 volume=11.1 end=359087
+<region> sample=oh_ride_ride_vl1_rr1.flac key=51 lovel=1 hivel=39 volume=7.2 end=384047
+<region> sample=room_ride_ride_vl1_rr1.flac key=51 lovel=1 hivel=39 volume=6.2 end=384047
+<region> sample=oh_ride_ride_vl1_rr2.flac key=51 lovel=1 hivel=39 seq_position=2 volume=5.3 end=384047
+<region> sample=room_ride_ride_vl1_rr2.flac key=51 lovel=1 hivel=39 seq_position=2 volume=4.3 end=384047
+<region> sample=oh_ride_ride_vl1_rr3.flac key=51 lovel=1 hivel=39 seq_position=3 volume=4.9 end=384047
+<region> sample=room_ride_ride_vl1_rr3.flac key=51 lovel=1 hivel=39 seq_position=3 volume=3.9 end=384047
+<region> sample=oh_ride_ride_vl1_rr4.flac key=51 lovel=1 hivel=39 seq_position=4 volume=5.1 end=359087
+<region> sample=room_ride_ride_vl1_rr4.flac key=51 lovel=1 hivel=39 seq_position=4 volume=4.1 end=359087
+<region> sample=oh_flatride_crash_vl4.flac key=52 lovel=105 hivel=127 volume=2.2 end=384095
+<region> sample=room_flatride_crash_vl4.flac key=52 lovel=105 hivel=127 volume=1.2 end=384095
+<region> sample=oh_flatride_crash_vl3.flac key=52 lovel=70 hivel=104 volume=-2.0 end=384095
+<region> sample=room_flatride_crash_vl3.flac key=52 lovel=70 hivel=104 volume=-3.0 end=384095
+<region> sample=oh_flatride_crash_vl2.flac key=52 lovel=40 hivel=69 volume=-5.8 end=384095
+<region> sample=room_flatride_crash_vl2.flac key=52 lovel=40 hivel=69 volume=-6.8 end=384095
+<region> sample=oh_flatride_crash_vl1.flac key=52 lovel=1 hivel=39 volume=-14.6 end=384095
+<region> sample=room_flatride_crash_vl1.flac key=52 lovel=1 hivel=39 volume=-15.6 end=384095
+<region> sample=oh_ride_bell_vl3_rr1.flac key=53 lovel=105 hivel=127 volume=5.1 end=329327
+<region> sample=room_ride_bell_vl3_rr1.flac key=53 lovel=105 hivel=127 volume=4.1 end=329327
+<region> sample=oh_ride_bell_vl3_rr2.flac key=53 lovel=105 hivel=127 seq_position=2 volume=4.8 end=349487
+<region> sample=room_ride_bell_vl3_rr2.flac key=53 lovel=105 hivel=127 seq_position=2 volume=3.8 end=349487
+<region> sample=oh_ride_bell_vl3_rr3.flac key=53 lovel=105 hivel=127 seq_position=3 volume=5.0 end=369647
+<region> sample=room_ride_bell_vl3_rr3.flac key=53 lovel=105 hivel=127 seq_position=3 volume=4.0 end=369647
+<region> sample=oh_ride_bell_vl2_rr1.flac key=53 lovel=70 hivel=104 volume=9.3 end=272687
+<region> sample=room_ride_bell_vl2_rr1.flac key=53 lovel=70 hivel=104 volume=8.3 end=272687
+<region> sample=oh_ride_bell_vl2_rr2.flac key=53 lovel=70 hivel=104 seq_position=2 volume=8.6 end=264047
+<region> sample=room_ride_bell_vl2_rr2.flac key=53 lovel=70 hivel=104 seq_position=2 volume=7.6 end=264047
+<region> sample=oh_ride_bell_vl2_rr3.flac key=53 lovel=70 hivel=104 seq_position=3 volume=8.8 end=275567
+<region> sample=room_ride_bell_vl2_rr3.flac key=53 lovel=70 hivel=104 seq_position=3 volume=7.8 end=275567
+<region> sample=oh_ride_bell_vl1_rr1.flac key=53 lovel=40 hivel=69 volume=13.5 end=269855
+<region> sample=room_ride_bell_vl1_rr1.flac key=53 lovel=40 hivel=69 volume=12.5 end=269855
+<region> sample=oh_ride_bell_vl1_rr2.flac key=53 lovel=40 hivel=69 seq_position=2 volume=13.2 end=223775
+<region> sample=room_ride_bell_vl1_rr2.flac key=53 lovel=40 hivel=69 seq_position=2 volume=12.2 end=223775
+<region> sample=oh_ride_bell_vl1_rr3.flac key=53 lovel=40 hivel=69 seq_position=3 volume=13.5 end=255455
+<region> sample=room_ride_bell_vl1_rr3.flac key=53 lovel=40 hivel=69 seq_position=3 volume=12.5 end=255455
+<region> sample=oh_ride_bell_vl1_rr1.flac key=53 lovel=1 hivel=39 volume=6.5 end=269855
+<region> sample=room_ride_bell_vl1_rr1.flac key=53 lovel=1 hivel=39 volume=5.5 end=269855
+<region> sample=oh_ride_bell_vl1_rr2.flac key=53 lovel=1 hivel=39 seq_position=2 volume=6.2 end=223775
+<region> sample=room_ride_bell_vl1_rr2.flac key=53 lovel=1 hivel=39 seq_position=2 volume=5.2 end=223775
+<region> sample=oh_ride_bell_vl1_rr3.flac key=53 lovel=1 hivel=39 seq_position=3 volume=6.5 end=255455
+<region> sample=room_ride_bell_vl1_rr3.flac key=53 lovel=1 hivel=39 seq_position=3 volume=5.5 end=255455
+<region> sample=snaremic_snare_rimshot_vl7.flac key=54 lovel=105 hivel=127 volume=1.0 end=95039
+<region> sample=oh_snare_rimshot_vl7.flac key=54 lovel=105 hivel=127 volume=1.0 end=95039
+<region> sample=room_snare_rimshot_vl7.flac key=54 lovel=105 hivel=127 volume=3.0 end=95039
+<region> sample=snaremic_snare_rimshot_vl8.flac key=54 lovel=105 hivel=127 seq_position=2 volume=2.9 end=98927
+<region> sample=oh_snare_rimshot_vl8.flac key=54 lovel=105 hivel=127 seq_position=2 volume=2.9 end=98927
+<region> sample=room_snare_rimshot_vl8.flac key=54 lovel=105 hivel=127 seq_position=2 volume=4.9 end=98927
+<region> sample=snaremic_snare_rimshot_vl9.flac key=54 lovel=105 hivel=127 seq_position=3 volume=2.2 end=81599
+<region> sample=oh_snare_rimshot_vl9.flac key=54 lovel=105 hivel=127 seq_position=3 volume=2.2 end=81599
+<region> sample=room_snare_rimshot_vl9.flac key=54 lovel=105 hivel=127 seq_position=3 volume=4.2 end=81599
+<region> sample=snaremic_snare_rimshot_vl4.flac key=54 lovel=70 hivel=104 volume=1.6 end=86447
+<region> sample=oh_snare_rimshot_vl4.flac key=54 lovel=70 hivel=104 volume=1.6 end=86447
+<region> sample=room_snare_rimshot_vl4.flac key=54 lovel=70 hivel=104 volume=3.6 end=86447
+<region> sample=snaremic_snare_rimshot_vl5.flac key=54 lovel=70 hivel=104 seq_position=2 volume=0.8 end=103775
+<region> sample=oh_snare_rimshot_vl5.flac key=54 lovel=70 hivel=104 seq_position=2 volume=0.8 end=103775
+<region> sample=room_snare_rimshot_vl5.flac key=54 lovel=70 hivel=104 seq_position=2 volume=2.8 end=103775
+<region> sample=snaremic_snare_rimshot_vl6.flac key=54 lovel=70 hivel=104 seq_position=3 volume=-0.9 end=86447
+<region> sample=oh_snare_rimshot_vl6.flac key=54 lovel=70 hivel=104 seq_position=3 volume=-0.9 end=86447
+<region> sample=room_snare_rimshot_vl6.flac key=54 lovel=70 hivel=104 seq_position=3 volume=1.1 end=86447
+<region> sample=snaremic_snare_rimshot_vl1.flac key=54 lovel=40 hivel=69 volume=7.5 end=126767
+<region> sample=oh_snare_rimshot_vl1.flac key=54 lovel=40 hivel=69 volume=7.5 end=126767
+<region> sample=room_snare_rimshot_vl1.flac key=54 lovel=40 hivel=69 volume=9.5 end=126767
+<region> sample=snaremic_snare_rimshot_vl2.flac key=54 lovel=40 hivel=69 seq_position=2 volume=4.9 end=104687
+<region> sample=oh_snare_rimshot_vl2.flac key=54 lovel=40 hivel=69 seq_position=2 volume=4.9 end=104687
+<region> sample=room_snare_rimshot_vl2.flac key=54 lovel=40 hivel=69 seq_position=2 volume=6.9 end=104687
+<region> sample=snaremic_snare_rimshot_vl3.flac key=54 lovel=40 hivel=69 seq_position=3 volume=2.6 end=126767
+<region> sample=oh_snare_rimshot_vl3.flac key=54 lovel=40 hivel=69 seq_position=3 volume=2.6 end=126767
+<region> sample=room_snare_rimshot_vl3.flac key=54 lovel=40 hivel=69 seq_position=3 volume=4.6 end=126767
+<region> sample=snaremic_snare_rimshot_vl1.flac key=54 lovel=1 hivel=39 volume=0.5 end=126767
+<region> sample=oh_snare_rimshot_vl1.flac key=54 lovel=1 hivel=39 volume=0.5 end=126767
+<region> sample=room_snare_rimshot_vl1.flac key=54 lovel=1 hivel=39 volume=2.5 end=126767
+<region> sample=snaremic_snare_rimshot_vl2.flac key=54 lovel=1 hivel=39 seq_position=2 volume=-2.1 end=104687
+<region> sample=oh_snare_rimshot_vl2.flac key=54 lovel=1 hivel=39 seq_position=2 volume=-2.1 end=104687
+<region> sample=room_snare_rimshot_vl2.flac key=54 lovel=1 hivel=39 seq_position=2 end=104687
+<region> sample=snaremic_snare_rimshot_vl3.flac key=54 lovel=1 hivel=39 seq_position=3 volume=-4.4 end=126767
+<region> sample=oh_snare_rimshot_vl3.flac key=54 lovel=1 hivel=39 seq_position=3 volume=-4.4 end=126767
+<region> sample=room_snare_rimshot_vl3.flac key=54 lovel=1 hivel=39 seq_position=3 volume=-2.4 end=126767
+<region> sample=oh_crash_sizzle_vl3_rr1.flac key=57 lovel=105 hivel=127 volume=2.7 end=384095
+<region> sample=room_crash_sizzle_vl3_rr1.flac key=57 lovel=105 hivel=127 volume=1.7 end=384095
+<region> sample=oh_crash_sizzle_vl3_rr2.flac key=57 lovel=105 hivel=127 seq_position=2 volume=3.9 end=384047
+<region> sample=room_crash_sizzle_vl3_rr2.flac key=57 lovel=105 hivel=127 seq_position=2 volume=2.9 end=384047
+<region> sample=oh_crash_sizzle_vl3_rr3.flac key=57 lovel=105 hivel=127 seq_position=3 volume=3.2 end=384047
+<region> sample=room_crash_sizzle_vl3_rr3.flac key=57 lovel=105 hivel=127 seq_position=3 volume=2.2 end=384047
+<region> sample=oh_crash_sizzle_vl3_rr4.flac key=57 lovel=105 hivel=127 seq_position=4 volume=3.7 end=384095
+<region> sample=room_crash_sizzle_vl3_rr4.flac key=57 lovel=105 hivel=127 seq_position=4 volume=2.7 end=384095
+<region> sample=oh_crash_sizzle_vl2_rr1.flac key=57 lovel=70 hivel=104 volume=7.9 end=384095
+<region> sample=room_crash_sizzle_vl2_rr1.flac key=57 lovel=70 hivel=104 volume=6.9 end=384095
+<region> sample=oh_crash_sizzle_vl2_rr2.flac key=57 lovel=70 hivel=104 seq_position=2 volume=7.5 end=384095
+<region> sample=room_crash_sizzle_vl2_rr2.flac key=57 lovel=70 hivel=104 seq_position=2 volume=6.5 end=384095
+<region> sample=oh_crash_sizzle_vl2_rr3.flac key=57 lovel=70 hivel=104 seq_position=3 volume=7.6 end=384095
+<region> sample=room_crash_sizzle_vl2_rr3.flac key=57 lovel=70 hivel=104 seq_position=3 volume=6.6 end=384095
+<region> sample=oh_crash_sizzle_vl2_rr4.flac key=57 lovel=70 hivel=104 seq_position=4 volume=7.6 end=384095
+<region> sample=room_crash_sizzle_vl2_rr4.flac key=57 lovel=70 hivel=104 seq_position=4 volume=6.6 end=384095
+<region> sample=oh_crash_sizzle_vl1_rr1.flac key=57 lovel=40 hivel=69 volume=5.0 end=384095
+<region> sample=room_crash_sizzle_vl1_rr1.flac key=57 lovel=40 hivel=69 volume=4.0 end=384095
+<region> sample=oh_crash_sizzle_vl1_rr2.flac key=57 lovel=40 hivel=69 seq_position=2 volume=5.4 end=384095
+<region> sample=room_crash_sizzle_vl1_rr2.flac key=57 lovel=40 hivel=69 seq_position=2 volume=4.4 end=384095
+<region> sample=oh_crash_sizzle_vl1_rr3.flac key=57 lovel=40 hivel=69 seq_position=3 volume=5.0 end=384095
+<region> sample=room_crash_sizzle_vl1_rr3.flac key=57 lovel=40 hivel=69 seq_position=3 volume=4.0 end=384095
+<region> sample=oh_crash_sizzle_vl1_rr4.flac key=57 lovel=40 hivel=69 seq_position=4 volume=7.6 end=384095
+<region> sample=room_crash_sizzle_vl1_rr4.flac key=57 lovel=40 hivel=69 seq_position=4 volume=6.6 end=384095
+<region> sample=oh_crash_sizzle_vl1_rr1.flac key=57 lovel=1 hivel=39 volume=-2.0 end=384095
+<region> sample=room_crash_sizzle_vl1_rr1.flac key=57 lovel=1 hivel=39 volume=-3.0 end=384095
+<region> sample=oh_crash_sizzle_vl1_rr2.flac key=57 lovel=1 hivel=39 seq_position=2 volume=-1.6 end=384095
+<region> sample=room_crash_sizzle_vl1_rr2.flac key=57 lovel=1 hivel=39 seq_position=2 volume=-2.6 end=384095
+<region> sample=oh_crash_sizzle_vl1_rr3.flac key=57 lovel=1 hivel=39 seq_position=3 volume=-2.0 end=384095
+<region> sample=room_crash_sizzle_vl1_rr3.flac key=57 lovel=1 hivel=39 seq_position=3 volume=-3.0 end=384095
+<region> sample=oh_crash_sizzle_vl1_rr4.flac key=57 lovel=1 hivel=39 seq_position=4 volume=0.6 end=384095
+<region> sample=room_crash_sizzle_vl1_rr4.flac key=57 lovel=1 hivel=39 seq_position=4 volume=-0.4 end=384095

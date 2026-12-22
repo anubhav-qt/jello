@@ -1,0 +1,69 @@
+// name Marimba
+// role keys
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 500
+// fetch 1585778 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_B2_loud_01.wav
+// fetch 1495616 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_B2_med_01.wav
+// fetch 1406594 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_B2_soft_01.wav
+// fetch 694454 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_B4_loud_01.wav
+// fetch 433802 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_B4_med_01.wav
+// fetch 492602 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_B4_soft_01.wav
+// fetch 2236004 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C2_loud_01.wav
+// fetch 1785050 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C2_med_01.wav
+// fetch 1697402 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C2_soft_01.wav
+// fetch 1016564 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C4_loud_01.wav
+// fetch 655244 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav
+// fetch 915446 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C4_soft_01.wav
+// fetch 472142 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C6_loud_01.wav
+// fetch 451844 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C6_med_01.wav
+// fetch 663584 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C6_soft_01.wav
+// fetch 972392 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_F1_loud_01.wav
+// fetch 1027292 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_F1_med_01.wav
+// fetch 796046 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_F1_soft_01.wav
+// fetch 1589876 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_F3_loud_01.wav
+// fetch 1382924 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_F3_med_01.wav
+// fetch 1455272 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_F3_soft_01.wav
+// fetch 551306 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_F5_loud_01.wav
+// fetch 566924 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_F5_med_01.wav
+// fetch 373694 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_F5_soft_01.wav
+// fetch 1855448 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_G2_loud_01.wav
+// fetch 1513244 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_G2_med_01.wav
+// fetch 1699184 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_G2_soft_01.wav
+// fetch 800102 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_G4_loud_01.wav
+// fetch 580262 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_G4_med_01.wav
+// fetch 860570 Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_G4_soft_01.wav
+
+<control> default_path=samples/
+
+<region> sample=Marimba_hit_Outrigger_F1_soft_01.wav lokey=0 hikey=44 pitch_keycenter=41 lovel=1 hivel=59 volume=3.4 end=105839
+<region> sample=Marimba_hit_Outrigger_F1_med_01.wav lokey=0 hikey=44 pitch_keycenter=41 tune=1 lovel=60 hivel=104 volume=1.3 end=164051
+<region> sample=Marimba_hit_Outrigger_F1_loud_01.wav lokey=0 hikey=44 pitch_keycenter=41 tune=1 lovel=105 hivel=127 volume=2.1 end=160523
+<region> sample=Marimba_hit_Outrigger_C2_soft_01.wav lokey=45 hikey=51 pitch_keycenter=48 tune=-2 lovel=1 hivel=59 volume=3.8 end=238183
+<region> sample=Marimba_hit_Outrigger_C2_med_01.wav lokey=45 hikey=51 pitch_keycenter=48 tune=-2 lovel=60 hivel=104 volume=0.8 end=292867
+<region> sample=Marimba_hit_Outrigger_C2_loud_01.wav lokey=45 hikey=51 pitch_keycenter=48 tune=-2 lovel=105 hivel=127 volume=-7.3 end=284003
+<region> sample=Marimba_hit_Outrigger_G2_soft_01.wav lokey=52 hikey=57 pitch_keycenter=55 lovel=1 hivel=59 volume=4.2 offset=132 end=192407
+<region> sample=Marimba_hit_Outrigger_G2_med_01.wav lokey=52 hikey=57 pitch_keycenter=55 lovel=60 hivel=104 volume=1.1 end=224115
+<region> sample=Marimba_hit_Outrigger_G2_loud_01.wav lokey=52 hikey=57 pitch_keycenter=55 lovel=105 hivel=127 volume=-4.7 end=209959
+<region> sample=Marimba_hit_Outrigger_B2_soft_01.wav lokey=58 hikey=62 pitch_keycenter=59 tune=-3 lovel=1 hivel=59 volume=1.7 offset=132 end=160655
+<region> sample=Marimba_hit_Outrigger_B2_med_01.wav lokey=58 hikey=62 pitch_keycenter=59 tune=-3 lovel=60 hivel=104 volume=-0.8 offset=132 end=176531
+<region> sample=Marimba_hit_Outrigger_B2_loud_01.wav lokey=58 hikey=62 pitch_keycenter=59 tune=-2 lovel=105 hivel=127 volume=-3.3 end=190599
+<region> sample=Marimba_hit_Outrigger_F3_soft_01.wav lokey=63 hikey=68 pitch_keycenter=65 lovel=1 hivel=59 volume=-9.2 offset=132 end=147425
+<region> sample=Marimba_hit_Outrigger_F3_med_01.wav lokey=63 hikey=68 pitch_keycenter=65 lovel=60 hivel=104 volume=-5.6 offset=176 end=151879
+<region> sample=Marimba_hit_Outrigger_F3_loud_01.wav lokey=63 hikey=68 pitch_keycenter=65 lovel=105 hivel=127 volume=-10.2 end=149145
+<region> sample=Marimba_hit_Outrigger_C4_soft_01.wav lokey=69 hikey=75 pitch_keycenter=72 tune=-5 lovel=1 hivel=59 volume=0.4 offset=132 end=95387
+<region> sample=Marimba_hit_Outrigger_C4_med_01.wav lokey=69 hikey=75 pitch_keycenter=72 tune=-4 lovel=60 hivel=104 volume=-3.1 end=105045
+<region> sample=Marimba_hit_Outrigger_C4_loud_01.wav lokey=69 hikey=75 pitch_keycenter=72 tune=-4 lovel=105 hivel=127 volume=-7.9 end=90051
+<region> sample=Marimba_hit_Outrigger_G4_soft_01.wav lokey=76 hikey=81 pitch_keycenter=79 tune=2 lovel=1 hivel=59 volume=-4.8 end=55653
+<region> sample=Marimba_hit_Outrigger_G4_med_01.wav lokey=76 hikey=81 pitch_keycenter=79 tune=2 lovel=60 hivel=104 volume=-5.3 end=56491
+<region> sample=Marimba_hit_Outrigger_G4_loud_01.wav lokey=76 hikey=81 pitch_keycenter=79 tune=2 lovel=105 hivel=127 volume=-9.4 end=55609
+<region> sample=Marimba_hit_Outrigger_B4_soft_01.wav lokey=82 hikey=86 pitch_keycenter=83 lovel=1 hivel=59 volume=6.0 end=46789
+<region> sample=Marimba_hit_Outrigger_B4_med_01.wav lokey=82 hikey=86 pitch_keycenter=83 lovel=60 hivel=104 volume=-1.5 end=58255
+<region> sample=Marimba_hit_Outrigger_B4_loud_01.wav lokey=82 hikey=86 pitch_keycenter=83 lovel=105 hivel=127 volume=-8.1 end=50317
+<region> sample=Marimba_hit_Outrigger_F5_soft_01.wav lokey=87 hikey=92 pitch_keycenter=89 tune=2 lovel=1 hivel=59 volume=24.0 end=44981
+<region> sample=Marimba_hit_Outrigger_F5_med_01.wav lokey=87 hikey=92 pitch_keycenter=89 tune=2 lovel=60 hivel=104 volume=5.8 end=59093
+<region> sample=Marimba_hit_Outrigger_F5_loud_01.wav lokey=87 hikey=92 pitch_keycenter=89 tune=2 lovel=105 hivel=127 volume=-5.4 end=57329
+<region> sample=Marimba_hit_Outrigger_C6_soft_01.wav lokey=93 hikey=127 pitch_keycenter=96 tune=1 lovel=1 hivel=59 volume=20.7 end=45863
+<region> sample=Marimba_hit_Outrigger_C6_med_01.wav lokey=93 hikey=127 pitch_keycenter=96 lovel=60 hivel=104 volume=3.2 end=58211
+<region> sample=Marimba_hit_Outrigger_C6_loud_01.wav lokey=93 hikey=127 pitch_keycenter=96 lovel=105 hivel=127 volume=-7.8 end=52037

@@ -2,6 +2,7 @@
 
 #include <array>
 
+#include "flute_tube.h"
 #include "plucked_string.h"
 #include "wave.h"
 
@@ -23,14 +24,15 @@ enum class Kind {
     noise,   // a new random height every sample: every pitch at once, a hiss
     sample,  // a sampled instrument's recording (docs/design.md#sampler)
     string,  // a plucked string, made as it plays (docs/design.md#guitar)
+    flute,   // a blown flute, made as it plays (docs/design.md#flute)
 };
 
 // How many kinds there are.
-constexpr int kind_count = 7;
+constexpr int kind_count = 8;
 
 // How many kinds the routing list steps through: the waves and noise. A
-// sample needs its instrument and a string is plucked once, so they are only
-// ever picked, never stepped to.
+// sample needs its instrument, a string is plucked once and a flute is blown,
+// so they are only ever picked, never stepped to.
 constexpr int stepped_kind_count = 5;
 
 // How far an oscillator can be tuned from the note, either way: in whole
@@ -66,6 +68,8 @@ struct OscillatorSettings {
     int touch = 80;
     // How a string kind sounds. Only a string uses it.
     StringSettings string{};
+    // How a flute kind sounds. Only a flute uses it.
+    FluteSettings flute{};
 };
 
 // Where a new song's oscillators start: the first a triangle at full level,

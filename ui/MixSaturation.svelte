@@ -3,6 +3,7 @@
      curve, drive, tone and mix, and its output: matched to the input's
      loudness, or set. -->
 <script lang="ts">
+  import type { IconName } from "./icons";
   import {
     effectSetting,
     linearScale,
@@ -29,11 +30,11 @@
 
   let { place, slot, effect, picked, onPick, send }: Props = $props();
 
-  const CURVES = [
-    { word: "tape", name: "Tape" },
-    { word: "tube", name: "Tube" },
-    { word: "hard", name: "Hard clip" },
-    { word: "fold", name: "Fold" },
+  const CURVES: { word: string; name: string; icon: IconName }[] = [
+    { word: "tape", name: "Tape", icon: "tape" },
+    { word: "tube", name: "Tube", icon: "tube" },
+    { word: "hard", name: "Hard clip", icon: "hardClip" },
+    { word: "fold", name: "Fold", icon: "fold" },
   ];
   // Where along the input the square sits.
   const SQUARE_INPUT = 0.5;
@@ -49,7 +50,7 @@
 
   let drive = $derived(setting("drive_db", "Drive", linearScale(0, MOST_DRIVE_DB, 0.5, "dB")));
   let tone = $derived(setting("tone", "Tone", SIGNED_SHARE));
-  let output = $derived(setting("output_db", "Set level", linearScale(-24, 24, 0.5, "dB", true)));
+  let output = $derived(setting("output_db", "Level", linearScale(-24, 24, 0.5, "dB", true)));
   let mix = $derived(setting("mix", "Mix", percentScale(100)));
 
   let curveWord = $derived(String(effect.values.curve));
@@ -81,6 +82,7 @@
   let curveTiles = $derived(
     CURVES.map((each) => ({
       name: each.name,
+      icon: each.icon,
       chosen: curveWord === each.word,
       onClick: () => send.setEffectValue(place, slot, "curve", each.word),
     })),
@@ -88,15 +90,15 @@
 
   let outputTiles = $derived([
     {
-      name: "Matched",
+      name: "Auto",
       chosen: matched,
-      title: "Keeps the input's loudness",
+      tip: "Keeps the loudness",
       onClick: () => send.setEffectValue(place, slot, "match", true),
     },
     {
       name: "Set",
       chosen: !matched,
-      title: "Turned by the output below",
+      tip: "Set it yourself",
       onClick: () => send.setEffectValue(place, slot, "match", false),
     },
   ]);
@@ -112,12 +114,12 @@
           x={squareX}
           y={squareY}
           ringed={isPicked(picked, drive.id)}
+          tip="Drive"
           onGrab={() => onPick(pickedOf(drive))}
           onMove={moveSquare}
         />
       </svg>
     </div>
-    <p class="mix-note">Input across, output up</p>
   </div>
   <div class="mix-fields">
     <div class="mix-wide">
@@ -126,7 +128,7 @@
     <SoundValue setting={drive} dots={9} {picked} {onPick} />
     <SoundValue setting={tone} dots={9} {picked} {onPick} />
     <SoundValue setting={mix} dots={9} {picked} {onPick} />
-    <MixChoice tiles={outputTiles} label="Output" />
+    <MixChoice tiles={outputTiles} icon="output" tip="Output level" />
     <SoundValue setting={output} dots={9} {picked} {onPick} dim={matched} />
   </div>
 </div>

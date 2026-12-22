@@ -1,6 +1,8 @@
 // What the Play tab shows of practice (src-tauri/src/practice.rs): the
 // piece set, its settings, the lane and every try's results.
 
+import type { IconName } from "./icons";
+
 export interface PracticeNote {
   index: number;
   label: string;
@@ -189,6 +191,23 @@ export const MODE_WORDS: Record<string, string> = {
   ear: "By ear",
   improvise: "Improvise",
   memory: "From memory",
+};
+
+export const MODE_ICONS: Record<string, IconName> = {
+  along: "play",
+  ear: "ear",
+  improvise: "spark",
+  memory: "memory",
+};
+
+// What a running try is doing, by what Rust says it is doing.
+export const PHASE_ICONS: Record<string, IconName> = {
+  Starting: "wait",
+  Again: "loop",
+  Listen: "ear",
+  "Counting in": "tempo",
+  Playing: "play",
+  "Your turn": "hands",
 };
 
 // The value after `value` in `values`, round again after the last.

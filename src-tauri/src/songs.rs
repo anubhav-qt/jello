@@ -113,6 +113,18 @@ pub fn save_text(folder: &Path, name: &str, text: &str) -> Result<(), String> {
     Ok(())
 }
 
+// Removes song `name` from `folder`. A song that isn't there is fine.
+pub fn remove(folder: &Path, name: &str) -> Result<(), String> {
+    let path = path_of(folder, name)?;
+    if !path.exists() {
+        return Ok(());
+    }
+    if let Err(error) = fs::remove_file(&path) {
+        return Err(error.to_string());
+    }
+    Ok(())
+}
+
 // True if a song in `folder` is called `name`, with upper and lower case
 // taken as the same: on a Mac both would be the same file.
 fn is_taken(folder: &Path, name: &str) -> bool {

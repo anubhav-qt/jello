@@ -47,9 +47,10 @@ public:
     // Lets go of `note`, so it fades out. A drum plays to its end anyway,
     // so letting go of one does nothing.
     void note_off(int note, Source source);
-    // A live guitar string (docs/design.md#guitar). It moves from note `from`
-    // to `to` with nothing plucked, what is left of it carrying on, sliding
-    // while the glide key is held. Nothing happens if `from` has fallen silent.
+    // A live guitar string (docs/design.md#guitar) or a flute's slur. It moves
+    // from note `from` to `to` with nothing plucked or tongued, what is left
+    // of it carrying on, sliding while the glide key is held; a flute always
+    // slides. Nothing happens if `from` has fallen silent.
     void move_string(int from, int to);
     // It is plucked on `to` while ringing `from`, so `from` stops. While the
     // glide key is held, the pluck slides in from `from`.
@@ -363,6 +364,9 @@ private:
     // Which players hold their pedal, and which of its recordings is next.
     std::array<bool, player_count> pedals_{};
     int pedal_turn_ = 0;
+    // How many times each note has been played, for the repeats of a
+    // recorded instrument.
+    std::array<std::uint32_t, 128> note_turns_{};
 
     // The drums, and the sounds around the notes, beside the voices.
     DrumKit drums_;

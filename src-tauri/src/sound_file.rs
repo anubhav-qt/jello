@@ -21,7 +21,7 @@
 use toml::{Table, Value};
 
 use crate::engine::{
-    Amp, Filter, FilterEnvelope, FilterType, Kind, LoudnessEnvelope, OSCILLATOR_COUNT, Oscillator, StringSound, Unison,
+    Amp, Filter, FilterEnvelope, FilterType, FluteSound, Kind, LoudnessEnvelope, OSCILLATOR_COUNT, Oscillator, StringSound, Unison,
 };
 use crate::modulation::{
     CONNECTION_COUNT, Connection, LFO_COUNT, Lfo, LfoShape, LfoSpeed, NO_CONNECTION, Source,
@@ -96,6 +96,11 @@ pub fn write_sound(text: &mut String, sound: &Sound, under: &str) {
         write_number(text, "string_pickup", oscillator.string.pickup);
         write_number(text, "string_pickup_tone", oscillator.string.pickup_tone);
         write_number(text, "string_body", oscillator.string.body);
+        write_number(text, "flute_breath", oscillator.flute.breath);
+        write_number(text, "flute_tone", oscillator.flute.tone);
+        write_number(text, "flute_chiff", oscillator.flute.chiff);
+        write_number(text, "flute_vibrato", oscillator.flute.vibrato);
+        write_number(text, "flute_vibrato_tenths_hz", oscillator.flute.vibrato_tenths_hz);
     }
 
     let loudness = sound.loudness_envelope;
@@ -389,6 +394,13 @@ fn read_oscillator(group: &Table, missing: Oscillator) -> Oscillator {
             pickup: read_count(group, "string_pickup", missing.string.pickup),
             pickup_tone: read_count(group, "string_pickup_tone", missing.string.pickup_tone),
             body: read_count(group, "string_body", missing.string.body),
+        },
+        flute: FluteSound {
+            breath: read_count(group, "flute_breath", missing.flute.breath),
+            tone: read_count(group, "flute_tone", missing.flute.tone),
+            chiff: read_count(group, "flute_chiff", missing.flute.chiff),
+            vibrato: read_count(group, "flute_vibrato", missing.flute.vibrato),
+            vibrato_tenths_hz: read_count(group, "flute_vibrato_tenths_hz", missing.flute.vibrato_tenths_hz),
         },
     }
 }

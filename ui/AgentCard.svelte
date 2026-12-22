@@ -17,6 +17,8 @@
     type SoundSketch,
   } from "./agent";
   import { invoke } from "@tauri-apps/api/core";
+  import Icon from "./Icon.svelte";
+  import type { IconName } from "./icons";
   import { colorForNote } from "./note-colors";
 
   interface Props {
@@ -43,6 +45,19 @@
     remember: "Remembered",
     change: "Changed",
     forget: "Forgot",
+  };
+
+  const MEMORY_ICONS: Record<string, IconName> = {
+    remember: "memory",
+    change: "edit",
+    forget: "trash",
+  };
+
+  const FILTER_ICONS: Record<string, IconName> = {
+    "low-pass": "lowPass",
+    "high-pass": "highPass",
+    "band-pass": "bandPass",
+    notch: "notch",
   };
 
   // An optimized mapping's card: Try plays it unsaved, Use saves it.
@@ -207,7 +222,7 @@
         {/if}
         <path d={envelopePath(after.loudness, SKETCH_WIDTH, SKETCH_HEIGHT, span)} />
       </svg>
-      <figcaption>Loudness</figcaption>
+      <figcaption class="icon-label" data-tip="Loudness"><Icon name="volume" size="13px" /></figcaption>
     </figure>
     <figure>
       <svg viewBox={`0 0 ${SKETCH_WIDTH} ${SKETCH_HEIGHT}`} aria-hidden="true">
@@ -216,7 +231,10 @@
         {/if}
         <path d={filterPath(after.filter, SKETCH_WIDTH, SKETCH_HEIGHT)} />
       </svg>
-      <figcaption>{after.filter.type} {hertz(after.filter.cutoff_hz)}</figcaption>
+      <figcaption class="icon-label" data-tip="Filter">
+        <Icon name={FILTER_ICONS[after.filter.type] ?? "filter"} size="13px" />
+        {hertz(after.filter.cutoff_hz)}
+      </figcaption>
     </figure>
     <div class="agent-sketch-oscillators">
       {#each after.oscillators as oscillator, place (place)}
@@ -244,7 +262,6 @@
         </span>
       {/each}
     </div>
-    <p class="agent-quiet agent-card-note">Marked on the keyboard</p>
   {:else if card.kind === "lesson"}
     <p class="agent-lesson-topic">{stageName(card.stage)} · {card.topic}</p>
     <p class="agent-lesson-text">{card.text}</p>
@@ -263,7 +280,7 @@
       <p class="agent-lesson-reference">{card.reference}</p>
     {/if}
   {:else if card.kind === "task"}
-    <p class="agent-task-label">Your turn</p>
+    <span class="icon-label agent-task-label" data-tip="Your turn"><Icon name="hands" size="18px" /></span>
     <p class="agent-lesson-text">{card.text}</p>
     {#if card.keys !== undefined}
       <div class="agent-card-keys">
@@ -313,16 +330,15 @@
     </svg>
     <div class="agent-lane-beats agent-quiet">
       <span>1</span>
-      <span>{card.beats} beats</span>
+      <span data-tip="Beats">{card.beats}</span>
     </div>
   {:else if card.kind === "progression"}
     <p class="agent-quiet agent-card-note">{card.key}</p>
     <div class="agent-progression">
       {#each card.chords as chord, place (place)}
-        <div class="agent-chord" data-fit={chord.fit}>
+        <div class="agent-chord" data-fit={chord.fit} data-tip={FIT_WORDS[chord.fit]}>
           <span class="agent-chord-numeral">{chord.numeral}</span>
           <span class="agent-chord-name">{chord.name}</span>
-          <span class="agent-quiet">{FIT_WORDS[chord.fit]}</span>
         </div>
       {/each}
     </div>
@@ -354,13 +370,7 @@
     </div>
   {:else if card.kind === "sound"}
     {@render soundSketch(card.after, card.before)}
-    {#if card.before !== null && card.before !== undefined}
-      <p class="agent-quiet agent-card-note">Dashed: the sound before</p>
-    {/if}
   {:else if card.kind === "presses"}
-    {#if card.presses.length === 0}
-      <p class="agent-quiet agent-card-note">No presses yet</p>
-    {/if}
     <div class="agent-presses">
       {#each card.presses as press, place (place)}
         <span class="agent-press" style:--accent={color(press.pitch)}>
@@ -382,22 +392,22 @@
   {:else if card.kind === "listen"}
     <div class="agent-meters">
       <div class="agent-meter-row">
-        <span class="agent-meter-name">Loudness</span>
+        <span class="icon-label" data-tip="Loudness"><Icon name="volume" size="14px" /></span>
         <span class="agent-meter-bar"><span style:width={`${shareOf(card.whole.loudness_db, -60, 0) * 100}%`}></span></span>
         <span class="agent-meter-value">{decibels(card.whole.loudness_db)}</span>
       </div>
       <div class="agent-meter-row" class:is-over={card.whole.limiter_reached}>
-        <span class="agent-meter-name">Peak</span>
+        <span class="icon-label" data-tip="Peak"><Icon name="limiter" size="14px" /></span>
         <span class="agent-meter-bar"><span style:width={`${shareOf(card.whole.peak_db, -60, 0) * 100}%`}></span></span>
         <span class="agent-meter-value">{decibels(card.whole.peak_db)}</span>
       </div>
       <div class="agent-meter-row">
-        <span class="agent-meter-name">Brightness</span>
+        <span class="icon-label" data-tip="Brightness"><Icon name="lights" size="14px" /></span>
         <span class="agent-meter-bar"><span style:width={`${brightnessShare(card.whole.brightness_hz) * 100}%`}></span></span>
         <span class="agent-meter-value">{hertz(card.whole.brightness_hz)}</span>
       </div>
       <div class="agent-meter-row">
-        <span class="agent-meter-name">Bands</span>
+        <span class="icon-label" data-tip="Lows, mids, highs"><Icon name="eq" size="14px" /></span>
         <span class="agent-meter-bar agent-bands">
           <span style:width={barWidth(card.whole.lows_percent)}></span>
           <span style:width={barWidth(card.whole.mids_percent)}></span>
@@ -408,7 +418,7 @@
         >
       </div>
       <div class="agent-meter-row">
-        <span class="agent-meter-name">Width</span>
+        <span class="icon-label" data-tip="Width"><Icon name="wide" size="14px" /></span>
         <span class="agent-meter-bar"><span style:width={barWidth(card.whole.width_percent)}></span></span>
         <span class="agent-meter-value">{percent(card.whole.width_percent)}</span>
       </div>
@@ -416,31 +426,54 @@
     {#if card.loudness.length > 1}
       <div class="agent-beats" aria-label="Loudness beat by beat">
         {#each card.loudness as beat, place (place)}
-          <span style:height={`${Math.max(4, shareOf(beat, -60, 0) * 100)}%`} title={`Beat ${place + 1}: ${decibels(beat)}`}></span>
+          <span style:height={`${Math.max(4, shareOf(beat, -60, 0) * 100)}%`} data-tip={`Beat ${place + 1}: ${decibels(beat)}`}></span>
         {/each}
       </div>
     {/if}
     {#each card.silences as silence, place (place)}
-      <p class="agent-quiet agent-card-note">{silentBeats(silence)}</p>
+      <span class="agent-count-chip" data-tip={silentBeats(silence)}
+        ><Icon name="mute" size="12px" /> {silence.from_beat}-{silence.to_beat}</span
+      >
     {/each}
   {:else if card.kind === "practice"}
-    <p class="agent-card-note">{card.view.piece.name}, {card.view.piece.bars} bars</p>
+    <p class="agent-card-note">{card.view.piece.name}</p>
     <div class="agent-practice-tiles">
-      <span><span class="agent-quiet">Mode</span> {card.view.settings.mode}</span>
-      <span><span class="agent-quiet">Hands</span> {card.view.settings.hands}</span>
-      <span><span class="agent-quiet">Level</span> {card.view.settings.level}, {card.view.window_ms} ms</span>
-      <span><span class="agent-quiet">Tempo</span> {card.view.settings.tempo}</span>
+      <span data-tip="Bars"><Icon name="bars" size="13px" /> {card.view.piece.bars}</span>
+      <span data-tip="Tempo"><Icon name="tempo" size="13px" /> {card.view.settings.tempo}</span>
+      <span data-tip="Hands"><Icon name="hands" size="13px" /> {card.view.settings.hands}</span>
+      <span data-tip={`Counts within ${card.view.window_ms} ms`}><Icon name="target" size="13px" /> {card.view.settings.level}</span>
+      <span data-tip="Mode"><Icon name="learn" size="13px" /> {card.view.settings.mode}</span>
     </div>
-    <p class="agent-quiet agent-card-note">On the Play tab</p>
   {:else if card.kind === "mapping"}
-    <p class="agent-card-note">
-      {#if card.moves.length === 0}
-        These keys are already the most comfortable for this song.
-      {:else}
-        {card.gain_percent}% more comfortable, moving {card.moves.length}
-        {card.moves.length === 1 ? "key" : "keys"}.
+    <div class="agent-mapping-gain">
+      <span class="icon-label" data-tip={card.moves.length === 0 ? "Already the best" : "More comfortable"}
+        ><Icon name={card.moves.length === 0 ? "check" : "keys"} size="18px" /></span
+      >
+      {#if card.moves.length > 0}
+        <span class="agent-mapping-percent">+{card.gain_percent}%</span>
+        <span class="agent-grow"></span>
+        <button
+          type="button"
+          class="icon-button is-framed"
+          class:is-on={trying}
+          aria-label={trying ? "Stop trying" : "Try"}
+          data-tip={trying ? "Stop trying" : "Try it"}
+          disabled={used}
+          onclick={() => switchTrying(card.offer)}><Icon name={trying ? "stop" : "play"} size="13px" /></button
+        >
+        {#if used}
+          <span class="icon-label" data-tip="Used"><Icon name="check" /></span>
+        {:else}
+          <button
+            type="button"
+            class="icon-button is-framed is-main"
+            aria-label="Use"
+            data-tip="Use it"
+            onclick={() => useMapping(card.offer)}><Icon name="check" /></button
+          >
+        {/if}
       {/if}
-    </p>
+    </div>
     <div class="agent-mapping-moves">
       {#each card.moves as move (move.key)}
         <span class="agent-mapping-key">{move.key.replace("Key", "").replace("Digit", "")}</span>
@@ -449,31 +482,15 @@
       {/each}
     </div>
     {#if card.left_out.length > 0}
-      <p class="agent-quiet agent-card-note">No key left for: {card.left_out.join(", ")}</p>
-    {/if}
-    {#if card.moves.length > 0}
-      <span class="agent-mapping-actions">
-        <button
-          type="button"
-          class="agent-button-plain"
-          disabled={used}
-          onclick={() => switchTrying(card.offer)}>{trying ? "Stop trying" : "Try"}</button
-        >
-        <button
-          type="button"
-          class="agent-button-plain"
-          disabled={used}
-          onclick={() => useMapping(card.offer)}>{used ? "Used" : "Use"}</button
-        >
-      </span>
+      <span class="agent-count-chip" data-tip="No key left"><Icon name="none" size="12px" /> {card.left_out.join(", ")}</span>
     {/if}
     {#if mappingProblem !== ""}
-      <p class="agent-quiet agent-card-note">{mappingProblem}</p>
+      <p class="agent-error">{mappingProblem}</p>
     {/if}
   {:else if card.kind === "memory"}
     <p class="agent-memory-card-top">
-      <span>{MEMORY_WORDS[card.action]}</span>
-      <span class="agent-quiet">{noteKindWord(card.note.kind)} {card.note.id}</span>
+      <span class="icon-label" data-tip={MEMORY_WORDS[card.action]}><Icon name={MEMORY_ICONS[card.action] ?? "memory"} /></span>
+      <span class="agent-quiet">{noteKindWord(card.note.kind)}</span>
     </p>
     <p class="agent-memory-card-text" class:is-forgotten={card.action === "forget"}>{card.note.text}</p>
   {/if}

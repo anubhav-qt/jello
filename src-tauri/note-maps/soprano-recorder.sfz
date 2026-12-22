@@ -1,0 +1,35 @@
+// name Soprano Recorder
+// role leads
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 120
+// fetch 2148688 Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder/Sustain/SopRecorder_Sus_A#4_rr1_Main.wav
+// fetch 2064280 Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder/Sustain/SopRecorder_Sus_A#5_rr1_Main.wav
+// fetch 1992312 Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder/Sustain/SopRecorder_Sus_C4_rr1_Main.wav
+// fetch 2031908 Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder/Sustain/SopRecorder_Sus_C5_rr1_Main.wav
+// fetch 1979600 Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder/Sustain/SopRecorder_Sus_C6_rr1_Main.wav
+// fetch 2696024 Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder/Sustain/SopRecorder_Sus_D4_rr1_Main.wav
+// fetch 2393280 Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder/Sustain/SopRecorder_Sus_D5_rr1_Main.wav
+// fetch 2616636 Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder/Sustain/SopRecorder_Sus_E4_rr1_Main.wav
+// fetch 2747436 Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder/Sustain/SopRecorder_Sus_E5_rr1_Main.wav
+// fetch 2254524 Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder/Sustain/SopRecorder_Sus_F#4_rr1_Main.wav
+// fetch 2777292 Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder/Sustain/SopRecorder_Sus_F#5_rr1_Main.wav
+// fetch 1727644 Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder/Sustain/SopRecorder_Sus_G#4_rr1_Main.wav
+// fetch 2469240 Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder/Sustain/SopRecorder_Sus_G5_rr1_Main.wav
+
+<control> default_path=samples/
+
+<region> sample=SopRecorder_Sus_C4_rr1_Main.wav lokey=0 hikey=73 pitch_keycenter=72 tune=-1 volume=8.0 offset=1056 loop_mode=loop_continuous loop_start=51456 loop_end=371555 loop_crossfade=0.250
+<region> sample=SopRecorder_Sus_D4_rr1_Main.wav lokey=74 hikey=75 pitch_keycenter=74 tune=-3 volume=9.5 offset=480 loop_mode=loop_continuous loop_start=219340 loop_end=513195 loop_crossfade=0.250
+<region> sample=SopRecorder_Sus_E4_rr1_Main.wav lokey=76 hikey=77 pitch_keycenter=76 tune=-8 volume=3.7 offset=432 loop_mode=loop_continuous loop_start=182212 loop_end=458159 loop_crossfade=0.250
+<region> sample=SopRecorder_Sus_F#4_rr1_Main.wav lokey=78 hikey=79 pitch_keycenter=78 tune=-12 offset=240 loop_mode=loop_continuous loop_start=184288 loop_end=488343 loop_crossfade=0.250
+<region> sample=SopRecorder_Sus_G#4_rr1_Main.wav lokey=80 hikey=81 pitch_keycenter=80 tune=-2 volume=4.6 offset=384 loop_mode=loop_continuous loop_start=57172 loop_end=323819 loop_crossfade=0.250
+<region> sample=SopRecorder_Sus_A#4_rr1_Main.wav lokey=82 hikey=83 pitch_keycenter=82 tune=-3 volume=-7.6 offset=480 loop_mode=loop_continuous loop_start=153820 loop_end=376991 loop_crossfade=0.250
+<region> sample=SopRecorder_Sus_C5_rr1_Main.wav lokey=84 hikey=85 pitch_keycenter=84 volume=-9.9 offset=240 loop_mode=loop_continuous loop_start=47900 loop_end=354287 loop_crossfade=0.250
+<region> sample=SopRecorder_Sus_D5_rr1_Main.wav lokey=86 hikey=87 pitch_keycenter=86 tune=-3 volume=-11.0 offset=240 loop_mode=loop_continuous loop_start=118016 loop_end=424799 loop_crossfade=0.250
+<region> sample=SopRecorder_Sus_E5_rr1_Main.wav lokey=88 hikey=89 pitch_keycenter=88 tune=-5 volume=5.5 offset=192 loop_mode=loop_continuous loop_start=135320 loop_end=483839 loop_crossfade=0.250
+<region> sample=SopRecorder_Sus_F#5_rr1_Main.wav lokey=90 hikey=90 pitch_keycenter=90 tune=-4 volume=3.7 offset=240 loop_mode=loop_continuous loop_start=238820 loop_end=485615 loop_crossfade=0.250
+<region> sample=SopRecorder_Sus_G5_rr1_Main.wav lokey=91 hikey=92 pitch_keycenter=91 tune=-7 volume=-8.1 offset=480 loop_mode=loop_continuous loop_start=180040 loop_end=420191 loop_crossfade=0.250
+<region> sample=SopRecorder_Sus_A#5_rr1_Main.wav lokey=93 hikey=95 pitch_keycenter=94 tune=-11 volume=-5.2 offset=336 loop_mode=loop_continuous loop_start=135328 loop_end=488015 loop_crossfade=0.250
+<region> sample=SopRecorder_Sus_C6_rr1_Main.wav lokey=96 hikey=127 pitch_keycenter=96 tune=-9 volume=-4.9 offset=384 loop_mode=loop_continuous loop_start=164812 loop_end=347627 loop_crossfade=0.250

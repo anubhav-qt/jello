@@ -3,6 +3,7 @@
      ping-pong; a square on the first echo drags its time. Then its times
      in ms or beats, linked or apart, and its values. -->
 <script lang="ts">
+  import type { IconName } from "./icons";
   import {
     beatScale,
     curvedScale,
@@ -138,15 +139,18 @@
     left.set(left.scale.at(left.scale.share(Math.max(along, 0.0001))));
   }
 
-  function switchTile(word: string, name: string, on: boolean) {
-    return { name, chosen: on, onClick: () => send.setEffectValue(place, slot, word, !on) };
+  function switchTile(word: string, name: string, icon: IconName, on: boolean) {
+    return { name, icon, chosen: on, onClick: () => send.setEffectValue(place, slot, word, !on) };
   }
 
   let unitTiles = $derived([
     { name: "ms", chosen: !onBeat, onClick: () => send.setEffectValue(place, slot, "on_beat", false) },
     { name: "Beats", chosen: onBeat, onClick: () => send.setEffectValue(place, slot, "on_beat", true) },
   ]);
-  let switchTiles = $derived([switchTile("linked", "Linked", linked), switchTile("ping_pong", "Ping-pong", pingPong)]);
+  let switchTiles = $derived([
+    switchTile("linked", "Same both sides", "link", linked),
+    switchTile("ping_pong", "Ping-pong", "swap", pingPong),
+  ]);
 </script>
 
 <div class="mix-effect">
@@ -163,6 +167,7 @@
           x={squareX}
           y={squareY}
           ringed={isPicked(picked, left.id)}
+          tip="First echo"
           onGrab={grabFirst}
           onMove={moveFirst}
         />

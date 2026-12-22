@@ -1,0 +1,41 @@
+// name Trumpet Muted
+// role leads
+// license CC0 1.0
+// credit Versilian Studios, VSCO 2 Community Edition, Sam Gossner
+// from https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/
+// release 180
+// fetch 943416 Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_A#2_v1_rr1.wav
+// fetch 1054124 Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_A#2_v3_rr1.wav
+// fetch 1386848 Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_A#3_v1_rr1.wav
+// fetch 1312048 Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_A#3_v3_rr1.wav
+// fetch 1438656 Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_A4_v1_rr1.wav
+// fetch 895552 Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_A4_v3_rr1.wav
+// fetch 1132648 Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_C3_v1_rr1.wav
+// fetch 1059092 Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_C3_v3_rr1.wav
+// fetch 953588 Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_D#3_v1_rr1.wav
+// fetch 944328 Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_D#3_v3_rr1.wav
+// fetch 1608288 Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_D4_v1_rr1.wav
+// fetch 1239300 Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_D4_v3_rr1.wav
+// fetch 1326540 Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_F4_v1_rr1.wav
+// fetch 1222556 Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_F4_v3_rr1.wav
+// fetch 932212 Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_G#3_v1_rr1.wav
+// fetch 1047524 Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_G#3_v3_rr1.wav
+
+<control> default_path=samples/
+
+<region> sample=Sum_SHTrumpet_harmonM-sus_A#2_v1_rr1.wav lokey=0 hikey=59 pitch_keycenter=58 tune=3 lovel=1 hivel=62 volume=10.8 loop_mode=loop_continuous loop_start=22198 loop_end=195341 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_harmonM-sus_A#2_v3_rr1.wav lokey=0 hikey=59 pitch_keycenter=58 tune=4 lovel=63 hivel=127 volume=5.8 loop_mode=loop_continuous loop_start=75938 loop_end=198029 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_harmonM-sus_C3_v1_rr1.wav lokey=60 hikey=61 pitch_keycenter=60 lovel=1 hivel=62 volume=9.2 loop_mode=loop_continuous loop_start=101136 loop_end=215687 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_harmonM-sus_C3_v3_rr1.wav lokey=60 hikey=61 pitch_keycenter=60 tune=-5 lovel=63 hivel=127 volume=5.9 loop_mode=loop_continuous loop_start=92964 loop_end=195131 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_harmonM-sus_D#3_v1_rr1.wav lokey=62 hikey=65 pitch_keycenter=63 lovel=1 hivel=62 volume=10.3 loop_mode=loop_continuous loop_start=64275 loop_end=160169 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_harmonM-sus_D#3_v3_rr1.wav lokey=62 hikey=65 pitch_keycenter=63 lovel=63 hivel=127 volume=6.5 loop_mode=loop_continuous loop_start=82086 loop_end=151553 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_harmonM-sus_G#3_v1_rr1.wav lokey=66 hikey=69 pitch_keycenter=68 lovel=1 hivel=62 volume=11.0 loop_mode=loop_continuous loop_start=23322 loop_end=161756 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_harmonM-sus_G#3_v3_rr1.wav lokey=66 hikey=69 pitch_keycenter=68 lovel=63 hivel=127 volume=2.5 loop_mode=loop_continuous loop_start=48009 loop_end=149057 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_harmonM-sus_A#3_v1_rr1.wav lokey=70 hikey=72 pitch_keycenter=70 lovel=1 hivel=62 volume=9.4 loop_mode=loop_continuous loop_start=89949 loop_end=248942 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_harmonM-sus_A#3_v3_rr1.wav lokey=70 hikey=72 pitch_keycenter=70 lovel=63 hivel=127 volume=-2.5 loop_mode=loop_continuous loop_start=30645 loop_end=262991 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_harmonM-sus_D4_v1_rr1.wav lokey=73 hikey=75 pitch_keycenter=74 tune=4 lovel=1 hivel=62 volume=6.4 loop_mode=loop_continuous loop_start=94137 loop_end=353891 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_harmonM-sus_D4_v3_rr1.wav lokey=73 hikey=75 pitch_keycenter=74 tune=-1 lovel=63 hivel=127 volume=-4.1 loop_mode=loop_continuous loop_start=98328 loop_end=238709 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_harmonM-sus_F4_v1_rr1.wav lokey=76 hikey=79 pitch_keycenter=77 tune=-3 lovel=1 hivel=62 volume=2.8 loop_mode=loop_continuous loop_start=49932 loop_end=217205 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_harmonM-sus_F4_v3_rr1.wav lokey=76 hikey=79 pitch_keycenter=77 lovel=63 hivel=127 volume=-7.1 loop_mode=loop_continuous loop_start=39006 loop_end=242573 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_harmonM-sus_A4_v1_rr1.wav lokey=80 hikey=127 pitch_keycenter=81 tune=-6 lovel=1 hivel=62 volume=-2.7 loop_mode=loop_continuous loop_start=111396 loop_end=243782 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_harmonM-sus_A4_v3_rr1.wav lokey=80 hikey=127 pitch_keycenter=81 lovel=63 hivel=127 volume=-5.8 offset=220 loop_mode=loop_continuous loop_start=66801 loop_end=144212 loop_crossfade=0.250

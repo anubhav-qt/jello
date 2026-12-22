@@ -1,0 +1,123 @@
+// name Strumstick
+// role leads
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 400
+// fetch 2373956 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_D2_vl1_rr1.wav
+// fetch 3466544 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_D2_vl2_rr1.wav
+// fetch 3300848 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_D2_vl3_rr1.wav
+// fetch 1633730 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_E2_vl1_rr1.wav
+// fetch 1889636 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_E2_vl2_rr1.wav
+// fetch 1182272 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_E2_vl3_rr1.wav
+// fetch 750152 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_F#2_vl1_rr1.wav
+// fetch 1524986 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_F#2_vl2_rr1.wav
+// fetch 1549838 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_F#2_vl3_rr2.wav
+// fetch 1649696 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_G2_vl1_rr1.wav
+// fetch 1555622 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_G2_vl2_rr1.wav
+// fetch 2121968 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_G2_vl3_rr1.wav
+// fetch 1238996 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_A2_vl1_rr1.wav
+// fetch 2448434 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_A2_vl2_rr1.wav
+// fetch 2840030 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_A2_vl3_rr1.wav
+// fetch 1455998 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_B2_vl1_rr1.wav
+// fetch 1532882 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_B2_vl2_rr1.wav
+// fetch 1674452 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_B2_vl3_rr1.wav
+// fetch 1564484 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_C#3_vl1_rr1.wav
+// fetch 1948022 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_C#3_vl2_rr1.wav
+// fetch 1926350 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_C#3_vl3_rr1.wav
+// fetch 1125104 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_D3_vl1_rr2.wav
+// fetch 2256716 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_D3_vl2_rr1.wav
+// fetch 1703492 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_D3_vl3_rr1.wav
+// fetch 1909766 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_A3_vl1_rr1.wav
+// fetch 2144744 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_A3_vl2_rr1.wav
+// fetch 2101328 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_A3_vl3_rr1.wav
+// fetch 370190 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_A4_vl1_rr1.wav
+// fetch 339980 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_A4_vl2_rr1.wav
+// fetch 494714 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_A4_vl3_rr1.wav
+// fetch 1496834 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_B3_vl1_rr1.wav
+// fetch 2108888 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_B3_vl2_rr1.wav
+// fetch 1799858 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_B3_vl3_rr1.wav
+// fetch 1255706 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_C#4_vl1_rr1.wav
+// fetch 1825982 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_C#4_vl2_rr1.wav
+// fetch 1812314 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_C#4_vl3_rr1.wav
+// fetch 1640948 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_D4_vl1_rr1.wav
+// fetch 1729442 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_D4_vl2_rr1.wav
+// fetch 1698860 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_D4_vl3_rr1.wav
+// fetch 1601948 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_E3_vl1_rr1.wav
+// fetch 1592642 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_E3_vl2_rr1.wav
+// fetch 1364666 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_E3_vl3_rr1.wav
+// fetch 921230 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_E4_vl1_rr1.wav
+// fetch 1591118 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_E4_vl2_rr1.wav
+// fetch 1227914 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_E4_vl3_rr1.wav
+// fetch 1171676 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_F#3_vl1_rr1.wav
+// fetch 1143626 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_F#3_vl2_rr1.wav
+// fetch 1213304 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_F#3_vl3_rr1.wav
+// fetch 560678 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_F#4_vl1_rr1.wav
+// fetch 1035302 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_F#4_vl2_rr1.wav
+// fetch 1071926 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_F#4_vl3_rr1.wav
+// fetch 1813292 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_G3_vl1_rr1.wav
+// fetch 1750172 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_G3_vl2_rr1.wav
+// fetch 1875608 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_G3_vl3_rr1.wav
+// fetch 752930 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_G4_vl1_rr1.wav
+// fetch 628832 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_G4_vl2_rr2.wav
+// fetch 762200 Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_G4_vl3_rr1.wav
+
+<control> default_path=samples/
+
+<region> sample=Strumstick_Finger_Str1_Main_D2_vl1_rr1.wav lokey=0 hikey=51 pitch_keycenter=50 lovel=1 hivel=65 volume=6.0
+<region> sample=Strumstick_Finger_Str1_Main_D2_vl2_rr1.wav lokey=0 hikey=51 pitch_keycenter=50 tune=-3 lovel=66 hivel=99 volume=1.8 end=529199
+<region> sample=Strumstick_Finger_Str1_Main_D2_vl3_rr1.wav lokey=0 hikey=51 pitch_keycenter=50 tune=-2 lovel=100 hivel=127 end=529199
+<region> sample=Strumstick_Finger_Str1_Main_E2_vl1_rr1.wav lokey=52 hikey=53 pitch_keycenter=52 tune=1 lovel=1 hivel=65 volume=2.6
+<region> sample=Strumstick_Finger_Str1_Main_E2_vl2_rr1.wav lokey=52 hikey=53 pitch_keycenter=52 tune=-2 lovel=66 hivel=99 volume=3.9 end=314873
+<region> sample=Strumstick_Finger_Str1_Main_E2_vl3_rr1.wav lokey=52 hikey=53 pitch_keycenter=52 tune=-3 lovel=100 hivel=127 volume=4.3 end=179045
+<region> sample=Strumstick_Finger_Str1_Main_F#2_vl1_rr1.wav lokey=54 hikey=54 pitch_keycenter=54 lovel=1 hivel=65 volume=-4.5
+<region> sample=Strumstick_Finger_Str1_Main_F#2_vl2_rr1.wav lokey=54 hikey=54 pitch_keycenter=54 lovel=66 hivel=99 volume=-10.2 end=243431
+<region> sample=Strumstick_Finger_Str1_Main_F#2_vl3_rr2.wav lokey=54 hikey=54 pitch_keycenter=54 lovel=100 hivel=127 volume=-5.5 end=171107
+<region> sample=Strumstick_Finger_Str1_Main_G2_vl1_rr1.wav lokey=55 hikey=56 pitch_keycenter=55 tune=2 lovel=1 hivel=65 volume=-4.0 end=273419
+<region> sample=Strumstick_Finger_Str1_Main_G2_vl2_rr1.wav lokey=55 hikey=56 pitch_keycenter=55 tune=2 lovel=66 hivel=99 volume=-2.1
+<region> sample=Strumstick_Finger_Str1_Main_G2_vl3_rr1.wav lokey=55 hikey=56 pitch_keycenter=55 lovel=100 hivel=127 volume=-4.1 end=228437
+<region> sample=Strumstick_Finger_Str2_Main_A2_vl1_rr1.wav lokey=57 hikey=58 pitch_keycenter=57 tune=12 lovel=1 hivel=65 volume=11.4
+<region> sample=Strumstick_Finger_Str2_Main_A2_vl2_rr1.wav lokey=57 hikey=58 pitch_keycenter=57 lovel=66 hivel=99 volume=-2.2 end=403999
+<region> sample=Strumstick_Finger_Str2_Main_A2_vl3_rr1.wav lokey=57 hikey=58 pitch_keycenter=57 tune=-1 lovel=100 hivel=127 volume=-2.2 end=417185
+<region> sample=Strumstick_Finger_Str2_Main_B2_vl1_rr1.wav lokey=59 hikey=60 pitch_keycenter=59 tune=-3 lovel=1 hivel=65 volume=4.4
+<region> sample=Strumstick_Finger_Str2_Main_B2_vl2_rr1.wav lokey=59 hikey=60 pitch_keycenter=59 tune=2 lovel=66 hivel=99 volume=5.5
+<region> sample=Strumstick_Finger_Str2_Main_B2_vl3_rr1.wav lokey=59 hikey=60 pitch_keycenter=59 lovel=100 hivel=127 volume=-2.2 end=174635
+<region> sample=Strumstick_Finger_Str2_Main_C#3_vl1_rr1.wav lokey=61 hikey=61 pitch_keycenter=61 tune=-4 lovel=1 hivel=65 volume=4.7 end=258425
+<region> sample=Strumstick_Finger_Str2_Main_C#3_vl2_rr1.wav lokey=61 hikey=61 pitch_keycenter=61 tune=-2 lovel=66 hivel=99 volume=7.2 end=319283
+<region> sample=Strumstick_Finger_Str2_Main_C#3_vl3_rr1.wav lokey=61 hikey=61 pitch_keycenter=61 tune=-5 lovel=100 hivel=127 volume=3.8
+<region> sample=Strumstick_Finger_Str2_Main_D3_vl1_rr2.wav lokey=62 hikey=63 pitch_keycenter=62 lovel=1 hivel=65 volume=3.4 end=185219
+<region> sample=Strumstick_Finger_Str2_Main_D3_vl2_rr1.wav lokey=62 hikey=63 pitch_keycenter=62 lovel=66 hivel=99 volume=6.2 end=372203
+<region> sample=Strumstick_Finger_Str2_Main_D3_vl3_rr1.wav lokey=62 hikey=63 pitch_keycenter=62 lovel=100 hivel=127 volume=3.6 end=269009
+<region> sample=Strumstick_Finger_Str3_Main_E3_vl1_rr1.wav lokey=64 hikey=65 pitch_keycenter=64 lovel=1 hivel=65 volume=-3.1
+<region> sample=Strumstick_Finger_Str3_Main_E3_vl2_rr1.wav lokey=64 hikey=65 pitch_keycenter=64 tune=2 lovel=66 hivel=99 volume=-0.2 end=241667
+<region> sample=Strumstick_Finger_Str3_Main_E3_vl3_rr1.wav lokey=64 hikey=65 pitch_keycenter=64 tune=-1 lovel=100 hivel=127 volume=-2.8 end=178163
+<region> sample=Strumstick_Finger_Str3_Main_F#3_vl1_rr1.wav lokey=66 hikey=66 pitch_keycenter=66 lovel=1 hivel=65 volume=-7.1 end=193157
+<region> sample=Strumstick_Finger_Str3_Main_F#3_vl2_rr1.wav lokey=66 hikey=66 pitch_keycenter=66 lovel=66 hivel=99 volume=-10.2 end=187865
+<region> sample=Strumstick_Finger_Str3_Main_F#3_vl3_rr1.wav lokey=66 hikey=66 pitch_keycenter=66 tune=2 lovel=100 hivel=127 volume=-0.6 end=181691
+<region> sample=Strumstick_Finger_Str3_Main_G3_vl1_rr1.wav lokey=67 hikey=68 pitch_keycenter=67 tune=1 lovel=1 hivel=65 volume=0.7
+<region> sample=Strumstick_Finger_Str3_Main_G3_vl2_rr1.wav lokey=67 hikey=68 pitch_keycenter=67 tune=-1 lovel=66 hivel=99 volume=-3.2 end=289295
+<region> sample=Strumstick_Finger_Str3_Main_G3_vl3_rr1.wav lokey=67 hikey=68 pitch_keycenter=67 lovel=100 hivel=127 volume=-1.1 end=299879
+<region> sample=Strumstick_Finger_Str3_Main_A3_vl1_rr1.wav lokey=69 hikey=70 pitch_keycenter=69 lovel=1 hivel=65 volume=2.5
+<region> sample=Strumstick_Finger_Str3_Main_A3_vl2_rr1.wav lokey=69 hikey=70 pitch_keycenter=69 lovel=66 hivel=99 volume=1.1
+<region> sample=Strumstick_Finger_Str3_Main_A3_vl3_rr1.wav lokey=69 hikey=70 pitch_keycenter=69 lovel=100 hivel=127 volume=1.8 end=342215
+<region> sample=Strumstick_Finger_Str3_Main_B3_vl1_rr1.wav lokey=71 hikey=72 pitch_keycenter=71 tune=7 lovel=1 hivel=65 volume=5.4 end=246959
+<region> sample=Strumstick_Finger_Str3_Main_B3_vl2_rr1.wav lokey=71 hikey=72 pitch_keycenter=71 lovel=66 hivel=99 volume=1.6 end=339657
+<region> sample=Strumstick_Finger_Str3_Main_B3_vl3_rr1.wav lokey=71 hikey=72 pitch_keycenter=71 lovel=100 hivel=127 volume=0.9 end=256661
+<region> sample=Strumstick_Finger_Str3_Main_C#4_vl1_rr1.wav lokey=73 hikey=73 pitch_keycenter=73 tune=-1 lovel=1 hivel=65 volume=4.5
+<region> sample=Strumstick_Finger_Str3_Main_C#4_vl2_rr1.wav lokey=73 hikey=73 pitch_keycenter=73 lovel=66 hivel=99 volume=2.0 end=303495
+<region> sample=Strumstick_Finger_Str3_Main_C#4_vl3_rr1.wav lokey=73 hikey=73 pitch_keycenter=73 tune=-2 lovel=100 hivel=127 volume=3.9 end=272537
+<region> sample=Strumstick_Finger_Str3_Main_D4_vl1_rr1.wav lokey=74 hikey=75 pitch_keycenter=74 lovel=1 hivel=65 volume=-3.7
+<region> sample=Strumstick_Finger_Str3_Main_D4_vl2_rr1.wav lokey=74 hikey=75 pitch_keycenter=74 lovel=66 hivel=99 offset=132 end=271787
+<region> sample=Strumstick_Finger_Str3_Main_D4_vl3_rr1.wav lokey=74 hikey=75 pitch_keycenter=74 tune=1 lovel=100 hivel=127 volume=1.0 end=254015
+<region> sample=Strumstick_Finger_Str3_Main_E4_vl1_rr1.wav lokey=76 hikey=77 pitch_keycenter=76 tune=2 lovel=1 hivel=65 volume=7.1
+<region> sample=Strumstick_Finger_Str3_Main_E4_vl2_rr1.wav lokey=76 hikey=77 pitch_keycenter=76 lovel=66 hivel=99 volume=-2.5 end=255823
+<region> sample=Strumstick_Finger_Str3_Main_E4_vl3_rr1.wav lokey=76 hikey=77 pitch_keycenter=76 tune=-1 lovel=100 hivel=127 volume=3.5 end=185219
+<region> sample=Strumstick_Finger_Str3_Main_F#4_vl1_rr1.wav lokey=78 hikey=78 pitch_keycenter=78 lovel=1 hivel=65 volume=6.2
+<region> sample=Strumstick_Finger_Str3_Main_F#4_vl2_rr1.wav lokey=78 hikey=78 pitch_keycenter=78 lovel=66 hivel=99 volume=-3.8 end=171107
+<region> sample=Strumstick_Finger_Str3_Main_F#4_vl3_rr1.wav lokey=78 hikey=78 pitch_keycenter=78 lovel=100 hivel=127 volume=1.6 end=127889
+<region> sample=Strumstick_Finger_Str3_Main_G4_vl1_rr1.wav lokey=79 hikey=80 pitch_keycenter=79 lovel=1 hivel=65 volume=1.5
+<region> sample=Strumstick_Finger_Str3_Main_G4_vl2_rr2.wav lokey=79 hikey=80 pitch_keycenter=79 lovel=66 hivel=99 volume=1.9 end=99665
+<region> sample=Strumstick_Finger_Str3_Main_G4_vl3_rr1.wav lokey=79 hikey=80 pitch_keycenter=79 tune=2 lovel=100 hivel=127 volume=-0.3 end=55565
+<region> sample=Strumstick_Finger_Str3_Main_A4_vl1_rr1.wav lokey=81 hikey=127 pitch_keycenter=81 lovel=1 hivel=65 volume=-0.8
+<region> sample=Strumstick_Finger_Str3_Main_A4_vl2_rr1.wav lokey=81 hikey=127 pitch_keycenter=81 tune=5 lovel=66 hivel=99 volume=-0.5 end=50273
+<region> sample=Strumstick_Finger_Str3_Main_A4_vl3_rr1.wav lokey=81 hikey=127 pitch_keycenter=81 tune=2 lovel=100 hivel=127 volume=-1.7 end=38807

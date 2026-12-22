@@ -1,5 +1,6 @@
 # A Jello sound. Any value left out takes a new song's.
 # A round, soft bass that sits under everything.
+role = "bass"
 
 tuning_hz = 440
 glide_ms = 0

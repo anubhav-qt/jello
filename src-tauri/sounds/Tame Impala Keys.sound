@@ -1,0 +1,73 @@
+# A Jello sound. Any value left out takes a new song's.
+# A Rhodes through a worn tape, soft and wavy.
+role = "keys"
+
+tuning_hz = 440
+glide_ms = 0
+
+[[oscillators]]
+kind = "sample"
+instrument = "Rhodes Mark I"
+level = 100
+octaves = 0
+half_steps = 0
+cents = 0
+touch = 70
+
+[[oscillators]]
+kind = "triangle"
+level = 0
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[[oscillators]]
+kind = "triangle"
+level = 0
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[loudness]
+attack_ms = 1
+decay_ms = 1
+sustain = 100
+release_ms = 300
+
+[filter]
+type = "low-pass"
+cutoff_hz = 3600
+resonance = 4
+key_tracking = 35
+
+[[lfos]]
+shape = "sine"
+per_note = true
+speed = "hz"
+hz = 5.5
+
+[[connections]]
+index = 1
+source = "lfo 1"
+target = "pitch"
+amount = 30
+one_way = false
+snap = false
+scaled_by = "vibrato key"
+
+[[lfos]]
+shape = "smooth random"
+per_note = false
+speed = "hz"
+hz = 0.7
+
+[[connections]]
+index = 2
+source = "lfo 2"
+target = "pitch"
+amount = 9
+one_way = false
+snap = false
+scaled_by = "none"

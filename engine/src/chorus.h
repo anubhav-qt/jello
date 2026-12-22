@@ -5,6 +5,7 @@
 #include "delay_line.h"
 #include "effect.h"
 #include "filter.h"
+#include "swing.h"
 
 // The chorus's values, numbered.
 constexpr int chorus_copies = 0;    // 1 to chorus_most_copies
@@ -60,35 +61,21 @@ private:
         Glide pan;
     };
 
-    // Where a copy's swing is, from -1 to 1, at `turn` of the way round.
-    static double swing_at(double turn);
-
     int sample_rate_;
+    Swing swing_;
 
     int copies_ = 2;
-    double speed_hz_ = 0.8;
-    double cycle_ = 1.0;
-    double leaving_cycle_ = 1.0;
-    bool on_beat_ = false;
     double depth_ = 0.25;
     double delay_ms_ = 7.0;
     double feedback_ = 0.0;
     double spread_ = 1.0;
     double mix_;
 
-    Glide heard_speed_hz_;
     Glide heard_depth_;
     Glide heard_delay_ms_;
     Glide heard_feedback_;
     Glide heard_mix_;
-    // How much the swing follows the beat rather than the speed, and the
-    // new cycle rather than the one it is leaving, both crossfading.
-    Glide heard_on_beat_;
-    Glide heard_cycle_;
     std::vector<Copy> copy_;
-
-    // Where the swing at the speed is, as a share of a turn.
-    double turn_ = 0.0;
 
     // The copies all read one line of the sound, both speakers together,
     // with the feedback added in.

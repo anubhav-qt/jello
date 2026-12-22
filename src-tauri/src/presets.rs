@@ -14,6 +14,7 @@ use std::path::{Path, PathBuf};
 use serde::Serialize;
 use toml::{Table, Value};
 
+use crate::roles::{self, Role};
 use crate::sound_file::{Sound, sound_of, text_of};
 use crate::sound_profile::SoundProfile;
 
@@ -36,7 +37,7 @@ const SETTINGS_FILE: &str = "settings.toml";
 // The setting that names the starting sound.
 const STARTING_SOUND: &str = "starting_sound";
 
-// One preset, as the Presets page shows it.
+// One preset, as the Instruments page shows it.
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct PresetView {
     pub name: String,
@@ -45,9 +46,11 @@ pub struct PresetView {
     pub readable: bool,
     // Whether new songs start with it.
     pub starting: bool,
+    // What part of a band it plays, for the Sketch tab and the agent.
+    pub role: Role,
 }
 
-// Why `name` can't name a preset, in words for the Presets page, or None if
+// Why `name` can't name a preset, in words for the Instruments page, or None if
 // it can. Spaces at either end don't count: saving leaves them off. Only
 // letters, numbers, spaces, "-" and "_" are allowed, so a name never has a
 // character Windows or macOS refuses in file names, or one that could
@@ -87,12 +90,15 @@ pub fn list(folder: &Path, starting: Option<&str>) -> Vec<PresetView> {
         let Some(name) = preset_name_of(&path) else {
             continue;
         };
+        let text = fs::read_to_string(&path).unwrap_or_default();
         let readable = read_sound(&path, &SoundProfile::new()).is_ok();
+        let role = roles::preset_role(&name, &text);
         let is_starting = Some(name.as_str()) == starting;
         presets.push(PresetView {
             name,
             readable,
             starting: is_starting,
+            role,
         });
     }
     presets.sort_by_key(|preset| preset.name.to_lowercase());
@@ -142,7 +148,8 @@ fn read_sound(path: &Path, new_song: &SoundProfile) -> Result<Sound, String> {
 // returns the name it was saved as. Spaces at either end of `name` are left
 // off. A preset already called that is replaced, and so is one whose name
 // differs only in upper and lower case, which keeps its own name: on a Mac
-// both would be the same file. Fails on a name `name_problem` refuses.
+// both would be the same file. A replaced preset keeps its role line.
+// Fails on a name `name_problem` refuses.
 pub fn save(folder: &Path, name: &str, sound: &Sound) -> Result<String, String> {
     if let Some(problem) = name_problem(name) {
         return Err(problem);
@@ -158,7 +165,14 @@ pub fn save(folder: &Path, name: &str, sound: &Sound) -> Result<String, String> 
         return Err(error.to_string());
     }
     let path = path_of(folder, &name)?;
-    if let Err(error) = fs::write(&path, text_of(sound)) {
+    let mut text = text_of(sound);
+    // A role the replaced file named stays (src/roles.rs).
+    if let Ok(old_text) = fs::read_to_string(&path) {
+        if let Some(role) = roles::written_role(&old_text) {
+            text = roles::with_role_line(&text, role);
+        }
+    }
+    if let Err(error) = fs::write(&path, text) {
         return Err(error.to_string());
     }
     Ok(name)
@@ -306,8 +320,23 @@ mod tests {
             name: String::from("Glass lead"),
             readable: true,
             starting: false,
+            role: Role::Leads,
         };
         assert_eq!(presets, vec![expected]);
+    }
+
+    #[test]
+    fn a_listed_preset_has_the_role_its_file_says_or_its_name_tells() {
+        let folder = test_folder("listed roles");
+        save(&folder, "Night bass", &sound_on(Kind::Saw)).unwrap();
+        fs::write(folder.join("Broken pad.sound"), "not toml [").unwrap();
+        fs::write(folder.join("A bass.sound"), "role = \"guitar\"\n").unwrap();
+        let mut roles = Vec::new();
+        for preset in list(&folder, None) {
+            roles.push((preset.name, preset.role));
+        }
+        let expected = [("A bass", Role::Guitar), ("Broken pad", Role::Pads), ("Night bass", Role::Bass)];
+        assert_eq!(roles, expected.map(|(name, role)| (String::from(name), role)));
     }
 
     #[test]
@@ -349,6 +378,26 @@ mod tests {
         assert_eq!(names_in(&presets), vec!["Glass Lead"]);
         let read = read(&folder, "Glass Lead", &SoundProfile::new()).unwrap();
         assert_eq!(read.oscillators[0].kind, Kind::Square);
+    }
+
+    #[test]
+    fn saving_over_a_preset_keeps_its_role_line() {
+        let folder = test_folder("role");
+        save(&folder, "Low", &sound_on(Kind::Saw)).unwrap();
+        let path = folder.join("Low.sound");
+        let with_role = roles::with_role_line(&fs::read_to_string(&path).unwrap(), roles::Role::Bass);
+        fs::write(&path, with_role).unwrap();
+
+        save(&folder, "low", &sound_on(Kind::Square)).unwrap();
+        let text = fs::read_to_string(&path).unwrap();
+        assert_eq!(roles::written_role(&text), Some(roles::Role::Bass));
+        let read = read(&folder, "Low", &SoundProfile::new()).unwrap();
+        assert_eq!(read.oscillators[0].kind, Kind::Square);
+
+        // A new preset gets no role line: its name tells its role.
+        save(&folder, "Fresh", &sound_on(Kind::Saw)).unwrap();
+        let fresh = fs::read_to_string(folder.join("Fresh.sound")).unwrap();
+        assert_eq!(roles::written_role(&fresh), None);
     }
 
     #[test]

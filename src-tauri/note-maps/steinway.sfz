@@ -1,0 +1,459 @@
+// name Steinway Grand
+// role keys
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 400
+// fetch 234056 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_A#0_vl2_rr1.wav
+// fetch 337556 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_A#0_vl3_rr1.wav
+// fetch 344666 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_A#0_vl4_rr1.wav
+// fetch 209936 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_A#1_vl2_rr1.wav
+// fetch 510140 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_A#1_vl3_rr1.wav
+// fetch 504764 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_A#1_vl4_rr1.wav
+// fetch 205544 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_A#2_vl2_rr1.wav
+// fetch 346478 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_A#2_vl3_rr1.wav
+// fetch 294686 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_A#2_vl4_rr1.wav
+// fetch 203174 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_A#3_vl2_rr1.wav
+// fetch 385514 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_A#3_vl3_rr1.wav
+// fetch 287498 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_A#3_vl4_rr1.wav
+// fetch 152756 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_A#4_vl2_rr1.wav
+// fetch 387080 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_A#4_vl3_rr1.wav
+// fetch 282464 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_A#4_vl4_rr1.wav
+// fetch 145334 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_A#5_vl2_rr1.wav
+// fetch 296234 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_A#5_vl3_rr1.wav
+// fetch 377234 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_A#5_vl4_rr1.wav
+// fetch 222920 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_C1_vl2_rr1.wav
+// fetch 447296 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_C1_vl3_rr1.wav
+// fetch 392768 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_C1_vl4_rr1.wav
+// fetch 206576 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_C2_vl2_rr1.wav
+// fetch 455648 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_C2_vl3_rr1.wav
+// fetch 315116 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_C2_vl4_rr1.wav
+// fetch 136748 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_C3_vl2_rr1.wav
+// fetch 354170 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_C3_vl3_rr1.wav
+// fetch 417308 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_C3_vl4_rr1.wav
+// fetch 183044 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_C4_vl2_rr1.wav
+// fetch 381428 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_C4_vl3_rr1.wav
+// fetch 324620 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_C4_vl4_rr1.wav
+// fetch 143360 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_C5_vl2_rr1.wav
+// fetch 387044 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_C5_vl3_rr1.wav
+// fetch 264572 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_C5_vl4_rr1.wav
+// fetch 145712 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_C6_vl2_rr1.wav
+// fetch 317588 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_C6_vl3_rr1.wav
+// fetch 341198 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_C6_vl4_rr1.wav
+// fetch 247106 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_D1_vl2_rr1.wav
+// fetch 388730 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_D1_vl3_rr1.wav
+// fetch 408854 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_D1_vl4_rr1.wav
+// fetch 203858 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_D2_vl2_rr1.wav
+// fetch 453746 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_D2_vl3_rr1.wav
+// fetch 439622 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_D2_vl4_rr1.wav
+// fetch 171152 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_D3_vl2_rr1.wav
+// fetch 360422 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_D3_vl3_rr1.wav
+// fetch 323546 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_D3_vl4_rr1.wav
+// fetch 181142 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_D4_vl2_rr1.wav
+// fetch 380984 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_D4_vl3_rr1.wav
+// fetch 290756 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_D4_vl4_rr1.wav
+// fetch 137600 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_D5_vl2_rr1.wav
+// fetch 288020 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_D5_vl3_rr1.wav
+// fetch 282266 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_D5_vl4_rr1.wav
+// fetch 145208 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_D6_vl2_rr1.wav
+// fetch 331208 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_D6_vl3_rr1.wav
+// fetch 196214 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_D6_vl4_rr1.wav
+// fetch 222812 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_E1_vl2_rr1.wav
+// fetch 503834 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_E1_vl3_rr1.wav
+// fetch 408938 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_E1_vl4_rr1.wav
+// fetch 203756 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_E2_vl2_rr1.wav
+// fetch 354836 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_E2_vl3_rr1.wav
+// fetch 427190 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_E2_vl4_rr1.wav
+// fetch 202886 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_E3_vl2_rr1.wav
+// fetch 367850 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_E3_vl3_rr1.wav
+// fetch 290642 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_E3_vl4_rr1.wav
+// fetch 172880 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_E4_vl2_rr1.wav
+// fetch 380528 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_E4_vl3_rr1.wav
+// fetch 235850 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_E4_vl4_rr1.wav
+// fetch 136658 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_E5_vl2_rr1.wav
+// fetch 387884 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_E5_vl3_rr1.wav
+// fetch 276896 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_E5_vl4_rr1.wav
+// fetch 221684 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_F#1_vl2_rr1.wav
+// fetch 385004 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_F#1_vl3_rr1.wav
+// fetch 317780 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_F#1_vl4_rr1.wav
+// fetch 207560 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_F#2_vl2_rr1.wav
+// fetch 298922 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_F#2_vl3_rr1.wav
+// fetch 379904 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_F#2_vl4_rr1.wav
+// fetch 210800 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_F#3_vl2_rr1.wav
+// fetch 379016 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_F#3_vl3_rr1.wav
+// fetch 327668 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_F#3_vl4_rr1.wav
+// fetch 164102 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_F#4_vl2_rr1.wav
+// fetch 381386 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_F#4_vl3_rr1.wav
+// fetch 370478 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_F#4_vl4_rr1.wav
+// fetch 131678 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_F#5_vl2_rr1.wav
+// fetch 255770 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_F#5_vl3_rr1.wav
+// fetch 335342 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_F#5_vl4_rr1.wav
+// fetch 221360 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_G#1_vl2_rr1.wav
+// fetch 342842 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_G#1_vl3_rr1.wav
+// fetch 420818 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_G#1_vl4_rr1.wav
+// fetch 205304 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_G#2_vl2_rr1.wav
+// fetch 308576 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_G#2_vl3_rr1.wav
+// fetch 409076 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_G#2_vl4_rr1.wav
+// fetch 202490 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_G#3_vl2_rr1.wav
+// fetch 384512 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_G#3_vl3_rr1.wav
+// fetch 332282 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_G#3_vl4_rr1.wav
+// fetch 157220 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_G#4_vl2_rr1.wav
+// fetch 388292 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_G#4_vl3_rr1.wav
+// fetch 290054 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_G#4_vl4_rr1.wav
+// fetch 147398 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_G#5_vl2_rr1.wav
+// fetch 292598 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_G#5_vl3_rr1.wav
+// fetch 308324 Chordophones/Zithers/Grand Piano, Steinway B/Rel/JHPiano_NoSusRel_Close_G#5_vl4_rr1.wav
+// fetch 7443898 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#0_vl2_rr1.wav
+// fetch 8357980 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#0_vl3_rr1.wav
+// fetch 6845326 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#0_vl4_rr1.wav
+// fetch 9024280 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#1_vl2_rr1.wav
+// fetch 11013736 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#1_vl3_rr1.wav
+// fetch 9498304 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#1_vl4_rr1.wav
+// fetch 6974362 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#2_vl2_rr1.wav
+// fetch 7713166 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#2_vl3_rr1.wav
+// fetch 9651130 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#2_vl4_rr1.wav
+// fetch 6364090 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#3_vl2_rr1.wav
+// fetch 9503602 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#3_vl3_rr1.wav
+// fetch 8143678 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#3_vl4_rr1.wav
+// fetch 5635126 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#4_vl2_rr1.wav
+// fetch 6567808 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#4_vl3_rr1.wav
+// fetch 5958256 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#4_vl4_rr1.wav
+// fetch 4180576 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#5_vl2_rr1.wav
+// fetch 3816502 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#5_vl3_rr1.wav
+// fetch 4182400 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#5_vl4_rr1.wav
+// fetch 1974352 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#6_vl2_rr1.wav
+// fetch 2204386 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#6_vl3_rr1.wav
+// fetch 2220802 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_A#6_vl4_rr1.wav
+// fetch 7887388 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C1_vl2_rr1.wav
+// fetch 10566922 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C1_vl3_rr1.wav
+// fetch 6585616 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C1_vl4_rr1.wav
+// fetch 7731874 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C2_vl2_rr1.wav
+// fetch 8435152 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C2_vl3_rr1.wav
+// fetch 8113498 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C2_vl4_rr1.wav
+// fetch 8701120 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C3_vl2_rr1.wav
+// fetch 7464676 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C3_vl3_rr1.wav
+// fetch 8746504 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C3_vl4_rr1.wav
+// fetch 5857738 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C4_vl2_rr1.wav
+// fetch 8362948 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C4_vl3_rr1.wav
+// fetch 6387436 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C4_vl4_rr1.wav
+// fetch 6255076 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C5_vl2_rr1.wav
+// fetch 7638298 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C5_vl3_rr1.wav
+// fetch 6067780 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C5_vl4_rr1.wav
+// fetch 3483238 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C6_vl2_rr1.wav
+// fetch 4620946 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C6_vl3_rr1.wav
+// fetch 3418066 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C6_vl4_rr1.wav
+// fetch 1743454 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C7_vl2_rr1.wav
+// fetch 2307658 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C7_vl3_rr1.wav
+// fetch 2035018 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C7_vl4_rr1.wav
+// fetch 9060190 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D1_vl2_rr1.wav
+// fetch 9278392 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D1_vl3_rr1.wav
+// fetch 8777518 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D1_vl4_rr1.wav
+// fetch 9251578 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D2_vl2_rr1.wav
+// fetch 9092986 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D2_vl3_rr1.wav
+// fetch 10336846 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D2_vl4_rr1.wav
+// fetch 8354440 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D3_vl2_rr1.wav
+// fetch 8216098 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D3_vl3_rr1.wav
+// fetch 8400388 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D3_vl4_rr1.wav
+// fetch 7669036 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D4_vl2_rr1.wav
+// fetch 6815290 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D4_vl3_rr1.wav
+// fetch 7473460 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D4_vl4_rr1.wav
+// fetch 5639908 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D5_vl2_rr1.wav
+// fetch 5762050 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D5_vl3_rr1.wav
+// fetch 4859404 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D5_vl4_rr1.wav
+// fetch 3243886 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D6_vl2_rr1.wav
+// fetch 2995462 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D6_vl3_rr1.wav
+// fetch 3148474 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D6_vl4_rr1.wav
+// fetch 1717150 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D7_vl2_rr1.wav
+// fetch 1772254 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D7_vl3_rr1.wav
+// fetch 1934578 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_D7_vl4_rr1.wav
+// fetch 9164668 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E1_vl2_rr1.wav
+// fetch 10191142 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E1_vl3_rr1.wav
+// fetch 10517458 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E1_vl4_rr1.wav
+// fetch 7942474 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E2_vl2_rr1.wav
+// fetch 8694034 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E2_vl3_rr1.wav
+// fetch 10560262 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E2_vl4_rr1.wav
+// fetch 7061026 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E3_vl2_rr1.wav
+// fetch 7590154 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E3_vl3_rr1.wav
+// fetch 7614580 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E3_vl4_rr1.wav
+// fetch 6195784 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E4_vl2_rr1.wav
+// fetch 7459204 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E4_vl3_rr1.wav
+// fetch 7261246 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E4_vl4_rr1.wav
+// fetch 5052622 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E5_vl2_rr1.wav
+// fetch 5079244 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E5_vl3_rr1.wav
+// fetch 4530160 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E5_vl4_rr1.wav
+// fetch 2316334 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E6_vl2_rr1.wav
+// fetch 2939098 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E6_vl3_rr1.wav
+// fetch 2412688 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E6_vl4_rr1.wav
+// fetch 1707358 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E7_vl2_rr1.wav
+// fetch 1742272 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E7_vl3_rr1.wav
+// fetch 1855378 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_E7_vl4_rr1.wav
+// fetch 7683088 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#1_vl2_rr1.wav
+// fetch 10573882 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#1_vl3_rr1.wav
+// fetch 8954008 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#1_vl4_rr1.wav
+// fetch 7585270 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#2_vl2_rr1.wav
+// fetch 9579706 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#2_vl3_rr1.wav
+// fetch 8992918 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#2_vl4_rr1.wav
+// fetch 7220560 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#3_vl2_rr1.wav
+// fetch 8983726 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#3_vl3_rr1.wav
+// fetch 7328620 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#3_vl4_rr1.wav
+// fetch 6823336 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#4_vl2_rr1.wav
+// fetch 7360438 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#4_vl3_rr1.wav
+// fetch 8105710 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#4_vl4_rr1.wav
+// fetch 4894504 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#5_vl2_rr1.wav
+// fetch 4605910 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#5_vl3_rr1.wav
+// fetch 3873982 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#5_vl4_rr1.wav
+// fetch 2372878 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#6_vl2_rr1.wav
+// fetch 2373808 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#6_vl3_rr1.wav
+// fetch 2053114 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#6_vl4_rr1.wav
+// fetch 1255894 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#7_vl2_rr1.wav
+// fetch 1685494 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#7_vl3_rr1.wav
+// fetch 1645948 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_F#7_vl4_rr1.wav
+// fetch 7809976 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#1_vl2_rr1.wav
+// fetch 9450610 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#1_vl3_rr1.wav
+// fetch 9248452 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#1_vl4_rr1.wav
+// fetch 7271464 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#2_vl2_rr1.wav
+// fetch 8868796 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#2_vl3_rr1.wav
+// fetch 7894234 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#2_vl4_rr1.wav
+// fetch 6383020 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#3_vl2_rr1.wav
+// fetch 8390056 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#3_vl3_rr1.wav
+// fetch 7307572 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#3_vl4_rr1.wav
+// fetch 5126176 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#4_vl2_rr1.wav
+// fetch 6730624 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#4_vl3_rr1.wav
+// fetch 5896384 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#4_vl4_rr1.wav
+// fetch 5145286 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#5_vl2_rr1.wav
+// fetch 4346164 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#5_vl3_rr1.wav
+// fetch 3631192 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#5_vl4_rr1.wav
+// fetch 2293006 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#6_vl2_rr1.wav
+// fetch 2525860 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#6_vl3_rr1.wav
+// fetch 2105212 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#6_vl4_rr1.wav
+// fetch 1274542 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#7_vl2_rr1.wav
+// fetch 1458562 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#7_vl3_rr1.wav
+// fetch 1601308 Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_G#7_vl4_rr1.wav
+
+<control> default_path=samples/
+
+<region> sample=JHPiano_Sus_Close_A#0_vl2_rr1.wav lokey=0 hikey=23 pitch_keycenter=22 tune=12 lovel=1 hivel=65 volume=-4.5 end=705599
+<region> sample=JHPiano_Sus_Close_A#0_vl3_rr1.wav lokey=0 hikey=23 pitch_keycenter=22 tune=10 lovel=66 hivel=99 volume=3.2 end=705599
+<region> sample=JHPiano_Sus_Close_A#0_vl4_rr1.wav lokey=0 hikey=23 pitch_keycenter=22 tune=7 lovel=100 hivel=127 volume=8.1 end=705599
+<region> sample=JHPiano_Sus_Close_C1_vl2_rr1.wav lokey=24 hikey=25 pitch_keycenter=24 tune=1 lovel=1 hivel=65 volume=-5.0 end=705599
+<region> sample=JHPiano_Sus_Close_C1_vl3_rr1.wav lokey=24 hikey=25 pitch_keycenter=24 tune=-1 lovel=66 hivel=99 volume=2.8 end=705599
+<region> sample=JHPiano_Sus_Close_C1_vl4_rr1.wav lokey=24 hikey=25 pitch_keycenter=24 tune=-3 lovel=100 hivel=127 volume=8.1 end=705599
+<region> sample=JHPiano_Sus_Close_D1_vl2_rr1.wav lokey=26 hikey=27 pitch_keycenter=26 lovel=1 hivel=65 volume=-6.7 end=705599
+<region> sample=JHPiano_Sus_Close_D1_vl3_rr1.wav lokey=26 hikey=27 pitch_keycenter=26 tune=-2 lovel=66 hivel=99 volume=1.1 end=705599
+<region> sample=JHPiano_Sus_Close_D1_vl4_rr1.wav lokey=26 hikey=27 pitch_keycenter=26 tune=-3 lovel=100 hivel=127 volume=6.1 end=705599
+<region> sample=JHPiano_Sus_Close_E1_vl2_rr1.wav lokey=28 hikey=29 pitch_keycenter=28 tune=6 lovel=1 hivel=65 volume=-6.8 end=705599
+<region> sample=JHPiano_Sus_Close_E1_vl3_rr1.wav lokey=28 hikey=29 pitch_keycenter=28 tune=5 lovel=66 hivel=99 volume=0.9 end=705599
+<region> sample=JHPiano_Sus_Close_E1_vl4_rr1.wav lokey=28 hikey=29 pitch_keycenter=28 tune=4 lovel=100 hivel=127 volume=5.3 end=705599
+<region> sample=JHPiano_Sus_Close_F#1_vl2_rr1.wav lokey=30 hikey=31 pitch_keycenter=30 tune=2 lovel=1 hivel=65 volume=-7.8 end=705599
+<region> sample=JHPiano_Sus_Close_F#1_vl3_rr1.wav lokey=30 hikey=31 pitch_keycenter=30 tune=1 lovel=66 hivel=99 volume=0.2 end=705599
+<region> sample=JHPiano_Sus_Close_F#1_vl4_rr1.wav lokey=30 hikey=31 pitch_keycenter=30 lovel=100 hivel=127 volume=5.4 end=705599
+<region> sample=JHPiano_Sus_Close_G#1_vl2_rr1.wav lokey=32 hikey=33 pitch_keycenter=32 tune=3 lovel=1 hivel=65 volume=-8.0 end=705599
+<region> sample=JHPiano_Sus_Close_G#1_vl3_rr1.wav lokey=32 hikey=33 pitch_keycenter=32 tune=1 lovel=66 hivel=99 end=705599
+<region> sample=JHPiano_Sus_Close_G#1_vl4_rr1.wav lokey=32 hikey=33 pitch_keycenter=32 lovel=100 hivel=127 volume=5.3 end=705599
+<region> sample=JHPiano_Sus_Close_A#1_vl2_rr1.wav lokey=34 hikey=35 pitch_keycenter=34 lovel=1 hivel=65 volume=-8.8 end=705599
+<region> sample=JHPiano_Sus_Close_A#1_vl3_rr1.wav lokey=34 hikey=35 pitch_keycenter=34 lovel=66 hivel=99 volume=-1.0 end=705599
+<region> sample=JHPiano_Sus_Close_A#1_vl4_rr1.wav lokey=34 hikey=35 pitch_keycenter=34 tune=-1 lovel=100 hivel=127 volume=4.1 end=705599
+<region> sample=JHPiano_Sus_Close_C2_vl2_rr1.wav lokey=36 hikey=37 pitch_keycenter=36 tune=-2 lovel=1 hivel=65 volume=-7.0 end=705599
+<region> sample=JHPiano_Sus_Close_C2_vl3_rr1.wav lokey=36 hikey=37 pitch_keycenter=36 tune=-3 lovel=66 hivel=99 volume=1.0 end=705599
+<region> sample=JHPiano_Sus_Close_C2_vl4_rr1.wav lokey=36 hikey=37 pitch_keycenter=36 tune=-4 lovel=100 hivel=127 volume=5.8 end=705599
+<region> sample=JHPiano_Sus_Close_D2_vl2_rr1.wav lokey=38 hikey=39 pitch_keycenter=38 tune=2 lovel=1 hivel=65 volume=-8.0 end=705599
+<region> sample=JHPiano_Sus_Close_D2_vl3_rr1.wav lokey=38 hikey=39 pitch_keycenter=38 lovel=66 hivel=99 end=705599
+<region> sample=JHPiano_Sus_Close_D2_vl4_rr1.wav lokey=38 hikey=39 pitch_keycenter=38 lovel=100 hivel=127 volume=4.3 end=705599
+<region> sample=JHPiano_Sus_Close_E2_vl2_rr1.wav lokey=40 hikey=41 pitch_keycenter=40 tune=2 lovel=1 hivel=65 volume=-7.6 end=705599
+<region> sample=JHPiano_Sus_Close_E2_vl3_rr1.wav lokey=40 hikey=41 pitch_keycenter=40 lovel=66 hivel=99 end=705599
+<region> sample=JHPiano_Sus_Close_E2_vl4_rr1.wav lokey=40 hikey=41 pitch_keycenter=40 tune=-1 lovel=100 hivel=127 volume=4.5 end=705599
+<region> sample=JHPiano_Sus_Close_F#2_vl2_rr1.wav lokey=42 hikey=43 pitch_keycenter=42 tune=-2 lovel=1 hivel=65 volume=-9.3 end=705599
+<region> sample=JHPiano_Sus_Close_F#2_vl3_rr1.wav lokey=42 hikey=43 pitch_keycenter=42 tune=-4 lovel=66 hivel=99 volume=-1.3 end=705599
+<region> sample=JHPiano_Sus_Close_F#2_vl4_rr1.wav lokey=42 hikey=43 pitch_keycenter=42 tune=-5 lovel=100 hivel=127 volume=4.3 end=705599
+<region> sample=JHPiano_Sus_Close_G#2_vl2_rr1.wav lokey=44 hikey=45 pitch_keycenter=44 lovel=1 hivel=65 volume=-7.8 end=705599
+<region> sample=JHPiano_Sus_Close_G#2_vl3_rr1.wav lokey=44 hikey=45 pitch_keycenter=44 tune=-2 lovel=66 hivel=99 volume=0.4 end=705599
+<region> sample=JHPiano_Sus_Close_G#2_vl4_rr1.wav lokey=44 hikey=45 pitch_keycenter=44 tune=-3 lovel=100 hivel=127 volume=5.5 end=705599
+<region> sample=JHPiano_Sus_Close_A#2_vl2_rr1.wav lokey=46 hikey=47 pitch_keycenter=46 tune=2 lovel=1 hivel=65 volume=-7.8 end=705599
+<region> sample=JHPiano_Sus_Close_A#2_vl3_rr1.wav lokey=46 hikey=47 pitch_keycenter=46 lovel=66 hivel=99 volume=-0.8 end=705599
+<region> sample=JHPiano_Sus_Close_A#2_vl4_rr1.wav lokey=46 hikey=47 pitch_keycenter=46 lovel=100 hivel=127 volume=3.7 end=705599
+<region> sample=JHPiano_Sus_Close_C3_vl2_rr1.wav lokey=48 hikey=49 pitch_keycenter=48 lovel=1 hivel=65 volume=-8.1 end=705599
+<region> sample=JHPiano_Sus_Close_C3_vl3_rr1.wav lokey=48 hikey=49 pitch_keycenter=48 lovel=66 hivel=99 volume=-0.3 end=705599
+<region> sample=JHPiano_Sus_Close_C3_vl4_rr1.wav lokey=48 hikey=49 pitch_keycenter=48 lovel=100 hivel=127 volume=3.8 end=705599
+<region> sample=JHPiano_Sus_Close_D3_vl2_rr1.wav lokey=50 hikey=51 pitch_keycenter=50 lovel=1 hivel=65 volume=-6.9 end=705599
+<region> sample=JHPiano_Sus_Close_D3_vl3_rr1.wav lokey=50 hikey=51 pitch_keycenter=50 tune=-2 lovel=66 hivel=99 volume=0.2 end=705599
+<region> sample=JHPiano_Sus_Close_D3_vl4_rr1.wav lokey=50 hikey=51 pitch_keycenter=50 tune=-3 lovel=100 hivel=127 volume=5.9 end=705599
+<region> sample=JHPiano_Sus_Close_E3_vl2_rr1.wav lokey=52 hikey=53 pitch_keycenter=52 lovel=1 hivel=65 volume=-7.0 end=705599
+<region> sample=JHPiano_Sus_Close_E3_vl3_rr1.wav lokey=52 hikey=53 pitch_keycenter=52 lovel=66 hivel=99 volume=1.0 end=705599
+<region> sample=JHPiano_Sus_Close_E3_vl4_rr1.wav lokey=52 hikey=53 pitch_keycenter=52 lovel=100 hivel=127 volume=5.7 end=705599
+<region> sample=JHPiano_Sus_Close_F#3_vl2_rr1.wav lokey=54 hikey=55 pitch_keycenter=54 tune=2 lovel=1 hivel=65 volume=-7.9 end=705599
+<region> sample=JHPiano_Sus_Close_F#3_vl3_rr1.wav lokey=54 hikey=55 pitch_keycenter=54 tune=2 lovel=66 hivel=99 volume=-0.2 end=705599
+<region> sample=JHPiano_Sus_Close_F#3_vl4_rr1.wav lokey=54 hikey=55 pitch_keycenter=54 tune=1 lovel=100 hivel=127 volume=4.4 end=705599
+<region> sample=JHPiano_Sus_Close_G#3_vl2_rr1.wav lokey=56 hikey=57 pitch_keycenter=56 tune=2 lovel=1 hivel=65 volume=-8.2 end=705599
+<region> sample=JHPiano_Sus_Close_G#3_vl3_rr1.wav lokey=56 hikey=57 pitch_keycenter=56 tune=2 lovel=66 hivel=99 volume=-0.8 end=705599
+<region> sample=JHPiano_Sus_Close_G#3_vl4_rr1.wav lokey=56 hikey=57 pitch_keycenter=56 lovel=100 hivel=127 volume=4.9 end=705599
+<region> sample=JHPiano_Sus_Close_A#3_vl2_rr1.wav lokey=58 hikey=59 pitch_keycenter=58 lovel=1 hivel=65 volume=-3.9 end=705599
+<region> sample=JHPiano_Sus_Close_A#3_vl3_rr1.wav lokey=58 hikey=59 pitch_keycenter=58 lovel=66 hivel=99 volume=3.3 end=705599
+<region> sample=JHPiano_Sus_Close_A#3_vl4_rr1.wav lokey=58 hikey=59 pitch_keycenter=58 tune=-1 lovel=100 hivel=127 volume=6.9 end=705599
+<region> sample=JHPiano_Sus_Close_C4_vl2_rr1.wav lokey=60 hikey=61 pitch_keycenter=60 tune=3 lovel=1 hivel=65 volume=-9.7 end=705599
+<region> sample=JHPiano_Sus_Close_C4_vl3_rr1.wav lokey=60 hikey=61 pitch_keycenter=60 tune=2 lovel=66 hivel=99 volume=-2.6 end=705599
+<region> sample=JHPiano_Sus_Close_C4_vl4_rr1.wav lokey=60 hikey=61 pitch_keycenter=60 lovel=100 hivel=127 volume=2.9 end=705599
+<region> sample=JHPiano_Sus_Close_D4_vl2_rr1.wav lokey=62 hikey=63 pitch_keycenter=62 tune=4 lovel=1 hivel=65 volume=-10.2 end=705599
+<region> sample=JHPiano_Sus_Close_D4_vl3_rr1.wav lokey=62 hikey=63 pitch_keycenter=62 tune=4 lovel=66 hivel=99 volume=-2.7 end=705599
+<region> sample=JHPiano_Sus_Close_D4_vl4_rr1.wav lokey=62 hikey=63 pitch_keycenter=62 tune=1 lovel=100 hivel=127 volume=2.1 end=705599
+<region> sample=JHPiano_Sus_Close_E4_vl2_rr1.wav lokey=64 hikey=65 pitch_keycenter=64 tune=1 lovel=1 hivel=65 volume=-11.6 end=705599
+<region> sample=JHPiano_Sus_Close_E4_vl3_rr1.wav lokey=64 hikey=65 pitch_keycenter=64 tune=-2 lovel=66 hivel=99 volume=-3.9 end=705599
+<region> sample=JHPiano_Sus_Close_E4_vl4_rr1.wav lokey=64 hikey=65 pitch_keycenter=64 tune=-1 lovel=100 hivel=127 volume=1.4 end=705599
+<region> sample=JHPiano_Sus_Close_F#4_vl2_rr1.wav lokey=66 hikey=67 pitch_keycenter=66 tune=1 lovel=1 hivel=65 volume=-10.8 end=705599
+<region> sample=JHPiano_Sus_Close_F#4_vl3_rr1.wav lokey=66 hikey=67 pitch_keycenter=66 lovel=66 hivel=99 volume=-3.2 end=705599
+<region> sample=JHPiano_Sus_Close_F#4_vl4_rr1.wav lokey=66 hikey=67 pitch_keycenter=66 lovel=100 hivel=127 volume=1.7 end=705599
+<region> sample=JHPiano_Sus_Close_G#4_vl2_rr1.wav lokey=68 hikey=69 pitch_keycenter=68 tune=-1 lovel=1 hivel=65 volume=-8.3 end=705599
+<region> sample=JHPiano_Sus_Close_G#4_vl3_rr1.wav lokey=68 hikey=69 pitch_keycenter=68 lovel=66 hivel=99 volume=-1.9 end=705599
+<region> sample=JHPiano_Sus_Close_G#4_vl4_rr1.wav lokey=68 hikey=69 pitch_keycenter=68 lovel=100 hivel=127 volume=2.2 end=705599
+<region> sample=JHPiano_Sus_Close_A#4_vl2_rr1.wav lokey=70 hikey=71 pitch_keycenter=70 lovel=1 hivel=65 volume=-10.2 end=705599
+<region> sample=JHPiano_Sus_Close_A#4_vl3_rr1.wav lokey=70 hikey=71 pitch_keycenter=70 lovel=66 hivel=99 volume=-3.6 end=705599
+<region> sample=JHPiano_Sus_Close_A#4_vl4_rr1.wav lokey=70 hikey=71 pitch_keycenter=70 lovel=100 hivel=127 volume=0.9 end=705599
+<region> sample=JHPiano_Sus_Close_C5_vl2_rr1.wav lokey=72 hikey=73 pitch_keycenter=72 tune=1 lovel=1 hivel=65 volume=-9.2 end=705599
+<region> sample=JHPiano_Sus_Close_C5_vl3_rr1.wav lokey=72 hikey=73 pitch_keycenter=72 lovel=66 hivel=99 volume=-2.1 end=705599
+<region> sample=JHPiano_Sus_Close_C5_vl4_rr1.wav lokey=72 hikey=73 pitch_keycenter=72 tune=-1 lovel=100 hivel=127 volume=3.1 end=705599
+<region> sample=JHPiano_Sus_Close_D5_vl2_rr1.wav lokey=74 hikey=75 pitch_keycenter=74 lovel=1 hivel=65 volume=-7.7 end=705599
+<region> sample=JHPiano_Sus_Close_D5_vl3_rr1.wav lokey=74 hikey=75 pitch_keycenter=74 lovel=66 hivel=99 end=705599
+<region> sample=JHPiano_Sus_Close_D5_vl4_rr1.wav lokey=74 hikey=75 pitch_keycenter=74 tune=-2 lovel=100 hivel=127 volume=5.0 end=705599
+<region> sample=JHPiano_Sus_Close_E5_vl2_rr1.wav lokey=76 hikey=77 pitch_keycenter=76 lovel=1 hivel=65 volume=-7.9 end=705599
+<region> sample=JHPiano_Sus_Close_E5_vl3_rr1.wav lokey=76 hikey=77 pitch_keycenter=76 lovel=66 hivel=99 volume=-0.4 end=705599
+<region> sample=JHPiano_Sus_Close_E5_vl4_rr1.wav lokey=76 hikey=77 pitch_keycenter=76 lovel=100 hivel=127 volume=5.0 end=694133
+<region> sample=JHPiano_Sus_Close_F#5_vl2_rr1.wav lokey=78 hikey=79 pitch_keycenter=78 tune=2 lovel=1 hivel=65 volume=-6.2 end=705599
+<region> sample=JHPiano_Sus_Close_F#5_vl3_rr1.wav lokey=78 hikey=79 pitch_keycenter=78 tune=2 lovel=66 hivel=99 volume=0.9 end=705599
+<region> sample=JHPiano_Sus_Close_F#5_vl4_rr1.wav lokey=78 hikey=79 pitch_keycenter=78 lovel=100 hivel=127 volume=5.5 end=594467
+<region> sample=JHPiano_Sus_Close_G#5_vl2_rr1.wav lokey=80 hikey=81 pitch_keycenter=80 tune=2 lovel=1 hivel=65 volume=-11.1 end=705599
+<region> sample=JHPiano_Sus_Close_G#5_vl3_rr1.wav lokey=80 hikey=81 pitch_keycenter=80 tune=1 lovel=66 hivel=99 volume=-3.5 end=668555
+<region> sample=JHPiano_Sus_Close_G#5_vl4_rr1.wav lokey=80 hikey=81 pitch_keycenter=80 tune=1 lovel=100 hivel=127 volume=1.4 end=536255
+<region> sample=JHPiano_Sus_Close_A#5_vl2_rr1.wav lokey=82 hikey=83 pitch_keycenter=82 lovel=1 hivel=65 volume=-9.2 end=658853
+<region> sample=JHPiano_Sus_Close_A#5_vl3_rr1.wav lokey=82 hikey=83 pitch_keycenter=82 lovel=66 hivel=99 volume=-2.0 end=597995
+<region> sample=JHPiano_Sus_Close_A#5_vl4_rr1.wav lokey=82 hikey=83 pitch_keycenter=82 tune=-1 lovel=100 hivel=127 volume=3.4 end=627101
+<region> sample=JHPiano_Sus_Close_C6_vl2_rr1.wav lokey=84 hikey=85 pitch_keycenter=84 tune=-1 lovel=1 hivel=65 volume=-6.1 end=560069
+<region> sample=JHPiano_Sus_Close_C6_vl3_rr1.wav lokey=84 hikey=85 pitch_keycenter=84 tune=-2 lovel=66 hivel=99 volume=1.2 end=705599
+<region> sample=JHPiano_Sus_Close_C6_vl4_rr1.wav lokey=84 hikey=85 pitch_keycenter=84 tune=-2 lovel=100 hivel=127 volume=4.9 end=530081
+<region> sample=JHPiano_Sus_Close_D6_vl2_rr1.wav lokey=86 hikey=87 pitch_keycenter=86 tune=-3 lovel=1 hivel=65 volume=-5.0 end=506267
+<region> sample=JHPiano_Sus_Close_D6_vl3_rr1.wav lokey=86 hikey=87 pitch_keycenter=86 tune=-3 lovel=66 hivel=99 volume=2.9 end=490391
+<region> sample=JHPiano_Sus_Close_D6_vl4_rr1.wav lokey=86 hikey=87 pitch_keycenter=86 tune=-4 lovel=100 hivel=127 volume=8.3 end=486863
+<region> sample=JHPiano_Sus_Close_E6_vl2_rr1.wav lokey=88 hikey=89 pitch_keycenter=88 tune=-4 lovel=1 hivel=65 volume=-9.9 end=372203
+<region> sample=JHPiano_Sus_Close_E6_vl3_rr1.wav lokey=88 hikey=89 pitch_keycenter=88 tune=-4 lovel=66 hivel=99 volume=-2.2 end=426887
+<region> sample=JHPiano_Sus_Close_E6_vl4_rr1.wav lokey=88 hikey=89 pitch_keycenter=88 tune=-4 lovel=100 hivel=127 volume=2.5 end=357209
+<region> sample=JHPiano_Sus_Close_F#6_vl2_rr1.wav lokey=90 hikey=91 pitch_keycenter=90 tune=4 lovel=1 hivel=65 volume=-7.3 end=378377
+<region> sample=JHPiano_Sus_Close_F#6_vl3_rr1.wav lokey=90 hikey=91 pitch_keycenter=90 tune=3 lovel=66 hivel=99 volume=0.6 end=357209
+<region> sample=JHPiano_Sus_Close_F#6_vl4_rr1.wav lokey=90 hikey=91 pitch_keycenter=90 tune=3 lovel=100 hivel=127 volume=5.7 end=314873
+<region> sample=JHPiano_Sus_Close_G#6_vl2_rr1.wav lokey=92 hikey=93 pitch_keycenter=92 tune=-3 lovel=1 hivel=65 volume=0.2 end=369557
+<region> sample=JHPiano_Sus_Close_G#6_vl3_rr1.wav lokey=92 hikey=93 pitch_keycenter=92 tune=-3 lovel=66 hivel=99 volume=6.9 end=398663
+<region> sample=JHPiano_Sus_Close_G#6_vl4_rr1.wav lokey=92 hikey=93 pitch_keycenter=92 tune=-2 lovel=100 hivel=127 volume=11.6 end=324575
+<region> sample=JHPiano_Sus_Close_A#6_vl2_rr1.wav lokey=94 hikey=95 pitch_keycenter=94 tune=2 lovel=1 hivel=65 volume=1.6 end=324575
+<region> sample=JHPiano_Sus_Close_A#6_vl3_rr1.wav lokey=94 hikey=95 pitch_keycenter=94 lovel=66 hivel=99 volume=8.0 end=350153
+<region> sample=JHPiano_Sus_Close_A#6_vl4_rr1.wav lokey=94 hikey=95 pitch_keycenter=94 lovel=100 hivel=127 volume=12.7 end=342215
+<region> sample=JHPiano_Sus_Close_C7_vl2_rr1.wav lokey=96 hikey=97 pitch_keycenter=96 tune=-13 lovel=1 hivel=65 volume=-3.2 end=283121
+<region> sample=JHPiano_Sus_Close_C7_vl3_rr1.wav lokey=96 hikey=97 pitch_keycenter=96 tune=-14 lovel=66 hivel=99 volume=4.9 end=356327
+<region> sample=JHPiano_Sus_Close_C7_vl4_rr1.wav lokey=96 hikey=97 pitch_keycenter=96 tune=-14 lovel=100 hivel=127 volume=9.4 end=318401
+<region> sample=JHPiano_Sus_Close_D7_vl2_rr1.wav lokey=98 hikey=99 pitch_keycenter=98 tune=-11 lovel=1 hivel=65 volume=-7.5 end=270773
+<region> sample=JHPiano_Sus_Close_D7_vl3_rr1.wav lokey=98 hikey=99 pitch_keycenter=98 tune=-11 lovel=66 hivel=99 volume=-0.9 end=269891
+<region> sample=JHPiano_Sus_Close_D7_vl4_rr1.wav lokey=98 hikey=99 pitch_keycenter=98 tune=-11 lovel=100 hivel=127 volume=4.8 end=276065
+<region> sample=JHPiano_Sus_Close_E7_vl2_rr1.wav lokey=100 hikey=101 pitch_keycenter=100 tune=-16 lovel=1 hivel=65 volume=-4.2 end=269891
+<region> sample=JHPiano_Sus_Close_E7_vl3_rr1.wav lokey=100 hikey=101 pitch_keycenter=100 tune=-17 lovel=66 hivel=99 volume=2.5 end=261953
+<region> sample=JHPiano_Sus_Close_E7_vl4_rr1.wav lokey=100 hikey=101 pitch_keycenter=100 tune=-18 lovel=100 hivel=127 volume=7.5 end=274301
+<region> sample=JHPiano_Sus_Close_F#7_vl2_rr1.wav lokey=102 hikey=103 pitch_keycenter=102 tune=-7 lovel=1 hivel=65 volume=-2.6 end=202859
+<region> sample=JHPiano_Sus_Close_F#7_vl3_rr1.wav lokey=102 hikey=103 pitch_keycenter=102 tune=-6 lovel=66 hivel=99 volume=4.9 end=261953
+<region> sample=JHPiano_Sus_Close_F#7_vl4_rr1.wav lokey=102 hikey=103 pitch_keycenter=102 tune=-6 lovel=100 hivel=127 volume=9.1 end=260189
+<region> sample=JHPiano_Sus_Close_G#7_vl2_rr1.wav lokey=104 hikey=127 pitch_keycenter=104 tune=-8 lovel=1 hivel=65 volume=-2.7 end=205505
+<region> sample=JHPiano_Sus_Close_G#7_vl3_rr1.wav lokey=104 hikey=127 pitch_keycenter=104 tune=-7 lovel=66 hivel=99 volume=3.4 end=229319
+<region> sample=JHPiano_Sus_Close_G#7_vl4_rr1.wav lokey=104 hikey=127 pitch_keycenter=104 tune=-17 lovel=100 hivel=127 volume=8.4 end=253133
+<region> sample=JHPiano_NoSusRel_Close_A#0_vl2_rr1.wav lokey=0 hikey=23 pitch_keycenter=22 tune=11 lovel=1 hivel=65 trigger=release volume=-4.5
+<region> sample=JHPiano_NoSusRel_Close_A#0_vl3_rr1.wav lokey=0 hikey=23 pitch_keycenter=22 tune=11 lovel=66 hivel=99 trigger=release volume=3.2
+<region> sample=JHPiano_NoSusRel_Close_A#0_vl4_rr1.wav lokey=0 hikey=23 pitch_keycenter=22 tune=20 lovel=100 hivel=127 trigger=release volume=8.1
+<region> sample=JHPiano_NoSusRel_Close_C1_vl2_rr1.wav lokey=24 hikey=25 pitch_keycenter=24 tune=-3 lovel=1 hivel=65 trigger=release volume=-5.0
+<region> sample=JHPiano_NoSusRel_Close_C1_vl3_rr1.wav lokey=24 hikey=25 pitch_keycenter=24 tune=-52 lovel=66 hivel=99 trigger=release volume=2.8 end=73205
+<region> sample=JHPiano_NoSusRel_Close_C1_vl4_rr1.wav lokey=24 hikey=25 pitch_keycenter=24 tune=-35 lovel=100 hivel=127 trigger=release volume=8.1 end=65267
+<region> sample=JHPiano_NoSusRel_Close_D1_vl2_rr1.wav lokey=26 hikey=27 pitch_keycenter=26 tune=-1 lovel=1 hivel=65 trigger=release volume=-6.7
+<region> sample=JHPiano_NoSusRel_Close_D1_vl3_rr1.wav lokey=26 hikey=27 pitch_keycenter=26 tune=-1 lovel=66 hivel=99 trigger=release volume=1.1 end=64385
+<region> sample=JHPiano_NoSusRel_Close_D1_vl4_rr1.wav lokey=26 hikey=27 pitch_keycenter=26 tune=3 lovel=100 hivel=127 trigger=release volume=6.1 end=67031
+<region> sample=JHPiano_NoSusRel_Close_E1_vl2_rr1.wav lokey=28 hikey=29 pitch_keycenter=28 tune=5 lovel=1 hivel=65 trigger=release volume=-6.8
+<region> sample=JHPiano_NoSusRel_Close_E1_vl3_rr1.wav lokey=28 hikey=29 pitch_keycenter=28 tune=5 lovel=66 hivel=99 trigger=release volume=0.9 end=83789
+<region> sample=JHPiano_NoSusRel_Close_E1_vl4_rr1.wav lokey=28 hikey=29 pitch_keycenter=28 tune=5 lovel=100 hivel=127 trigger=release volume=5.3 end=67031
+<region> sample=JHPiano_NoSusRel_Close_F#1_vl2_rr1.wav lokey=30 hikey=31 pitch_keycenter=30 tune=1 lovel=1 hivel=65 trigger=release volume=-7.8
+<region> sample=JHPiano_NoSusRel_Close_F#1_vl3_rr1.wav lokey=30 hikey=31 pitch_keycenter=30 tune=1 lovel=66 hivel=99 trigger=release volume=0.2
+<region> sample=JHPiano_NoSusRel_Close_F#1_vl4_rr1.wav lokey=30 hikey=31 pitch_keycenter=30 tune=1 lovel=100 hivel=127 trigger=release volume=5.4 end=52919
+<region> sample=JHPiano_NoSusRel_Close_G#1_vl2_rr1.wav lokey=32 hikey=33 pitch_keycenter=32 tune=7 lovel=1 hivel=65 trigger=release volume=-8.0
+<region> sample=JHPiano_NoSusRel_Close_G#1_vl3_rr1.wav lokey=32 hikey=33 pitch_keycenter=32 tune=17 lovel=66 hivel=99 trigger=release
+<region> sample=JHPiano_NoSusRel_Close_G#1_vl4_rr1.wav lokey=32 hikey=33 pitch_keycenter=32 tune=-2 lovel=100 hivel=127 trigger=release volume=5.3 end=69677
+<region> sample=JHPiano_NoSusRel_Close_A#1_vl2_rr1.wav lokey=34 hikey=35 pitch_keycenter=34 lovel=1 hivel=65 trigger=release volume=-8.8
+<region> sample=JHPiano_NoSusRel_Close_A#1_vl3_rr1.wav lokey=34 hikey=35 pitch_keycenter=34 lovel=66 hivel=99 trigger=release volume=-1.0 end=84671
+<region> sample=JHPiano_NoSusRel_Close_A#1_vl4_rr1.wav lokey=34 hikey=35 pitch_keycenter=34 lovel=100 hivel=127 trigger=release volume=4.1 end=81143
+<region> sample=JHPiano_NoSusRel_Close_C2_vl2_rr1.wav lokey=36 hikey=37 pitch_keycenter=36 tune=-4 lovel=1 hivel=65 trigger=release volume=-7.0
+<region> sample=JHPiano_NoSusRel_Close_C2_vl3_rr1.wav lokey=36 hikey=37 pitch_keycenter=36 tune=-12 lovel=66 hivel=99 trigger=release volume=1.0 end=75851
+<region> sample=JHPiano_NoSusRel_Close_C2_vl4_rr1.wav lokey=36 hikey=37 pitch_keycenter=36 tune=-18 lovel=100 hivel=127 trigger=release volume=5.8
+<region> sample=JHPiano_NoSusRel_Close_D2_vl2_rr1.wav lokey=38 hikey=39 pitch_keycenter=38 lovel=1 hivel=65 trigger=release volume=-8.0
+<region> sample=JHPiano_NoSusRel_Close_D2_vl3_rr1.wav lokey=38 hikey=39 pitch_keycenter=38 tune=-4 lovel=66 hivel=99 trigger=release
+<region> sample=JHPiano_NoSusRel_Close_D2_vl4_rr1.wav lokey=38 hikey=39 pitch_keycenter=38 tune=-8 lovel=100 hivel=127 trigger=release volume=4.3 end=72323
+<region> sample=JHPiano_NoSusRel_Close_E2_vl2_rr1.wav lokey=40 hikey=41 pitch_keycenter=40 tune=-1 lovel=1 hivel=65 trigger=release volume=-7.6
+<region> sample=JHPiano_NoSusRel_Close_E2_vl3_rr1.wav lokey=40 hikey=41 pitch_keycenter=40 tune=-8 lovel=66 hivel=99 trigger=release
+<region> sample=JHPiano_NoSusRel_Close_E2_vl4_rr1.wav lokey=40 hikey=41 pitch_keycenter=40 tune=-8 lovel=100 hivel=127 trigger=release volume=4.5 end=70559
+<region> sample=JHPiano_NoSusRel_Close_F#2_vl2_rr1.wav lokey=42 hikey=43 pitch_keycenter=42 tune=-4 lovel=1 hivel=65 trigger=release volume=-9.3
+<region> sample=JHPiano_NoSusRel_Close_F#2_vl3_rr1.wav lokey=42 hikey=43 pitch_keycenter=42 tune=-4 lovel=66 hivel=99 trigger=release volume=-1.3
+<region> sample=JHPiano_NoSusRel_Close_F#2_vl4_rr1.wav lokey=42 hikey=43 pitch_keycenter=42 tune=-11 lovel=100 hivel=127 trigger=release volume=4.3 end=62621
+<region> sample=JHPiano_NoSusRel_Close_G#2_vl2_rr1.wav lokey=44 hikey=45 pitch_keycenter=44 tune=6 lovel=1 hivel=65 trigger=release volume=-7.8
+<region> sample=JHPiano_NoSusRel_Close_G#2_vl3_rr1.wav lokey=44 hikey=45 pitch_keycenter=44 tune=-15 lovel=66 hivel=99 trigger=release volume=0.4
+<region> sample=JHPiano_NoSusRel_Close_G#2_vl4_rr1.wav lokey=44 hikey=45 pitch_keycenter=44 tune=-23 lovel=100 hivel=127 trigger=release volume=5.5
+<region> sample=JHPiano_NoSusRel_Close_A#2_vl2_rr1.wav lokey=46 hikey=47 pitch_keycenter=46 lovel=1 hivel=65 trigger=release volume=-7.8
+<region> sample=JHPiano_NoSusRel_Close_A#2_vl3_rr1.wav lokey=46 hikey=47 pitch_keycenter=46 lovel=66 hivel=99 trigger=release volume=-0.8
+<region> sample=JHPiano_NoSusRel_Close_A#2_vl4_rr1.wav lokey=46 hikey=47 pitch_keycenter=46 tune=-22 lovel=100 hivel=127 trigger=release volume=3.7
+<region> sample=JHPiano_NoSusRel_Close_C3_vl2_rr1.wav lokey=48 hikey=49 pitch_keycenter=48 lovel=1 hivel=65 trigger=release volume=-8.1
+<region> sample=JHPiano_NoSusRel_Close_C3_vl3_rr1.wav lokey=48 hikey=49 pitch_keycenter=48 tune=-8 lovel=66 hivel=99 trigger=release volume=-0.3
+<region> sample=JHPiano_NoSusRel_Close_C3_vl4_rr1.wav lokey=48 hikey=49 pitch_keycenter=48 tune=-8 lovel=100 hivel=127 trigger=release volume=3.8
+<region> sample=JHPiano_NoSusRel_Close_D3_vl2_rr1.wav lokey=50 hikey=51 pitch_keycenter=50 tune=-2 lovel=1 hivel=65 trigger=release volume=-6.9
+<region> sample=JHPiano_NoSusRel_Close_D3_vl3_rr1.wav lokey=50 hikey=51 pitch_keycenter=50 tune=-2 lovel=66 hivel=99 trigger=release volume=0.2
+<region> sample=JHPiano_NoSusRel_Close_D3_vl4_rr1.wav lokey=50 hikey=51 pitch_keycenter=50 tune=-2 lovel=100 hivel=127 trigger=release volume=5.9 end=53801
+<region> sample=JHPiano_NoSusRel_Close_E3_vl2_rr1.wav lokey=52 hikey=53 pitch_keycenter=52 lovel=1 hivel=65 trigger=release volume=-7.0
+<region> sample=JHPiano_NoSusRel_Close_E3_vl3_rr1.wav lokey=52 hikey=53 pitch_keycenter=52 lovel=66 hivel=99 trigger=release volume=1.0
+<region> sample=JHPiano_NoSusRel_Close_E3_vl4_rr1.wav lokey=52 hikey=53 pitch_keycenter=52 lovel=100 hivel=127 trigger=release volume=5.7
+<region> sample=JHPiano_NoSusRel_Close_F#3_vl2_rr1.wav lokey=54 hikey=55 pitch_keycenter=54 tune=-7 lovel=1 hivel=65 trigger=release volume=-7.9
+<region> sample=JHPiano_NoSusRel_Close_F#3_vl3_rr1.wav lokey=54 hikey=55 pitch_keycenter=54 tune=2 lovel=66 hivel=99 trigger=release volume=-0.2
+<region> sample=JHPiano_NoSusRel_Close_F#3_vl4_rr1.wav lokey=54 hikey=55 pitch_keycenter=54 tune=2 lovel=100 hivel=127 trigger=release volume=4.4
+<region> sample=JHPiano_NoSusRel_Close_G#3_vl2_rr1.wav lokey=56 hikey=57 pitch_keycenter=56 tune=2 lovel=1 hivel=65 trigger=release volume=-8.2
+<region> sample=JHPiano_NoSusRel_Close_G#3_vl3_rr1.wav lokey=56 hikey=57 pitch_keycenter=56 tune=55 lovel=66 hivel=99 trigger=release volume=-0.8
+<region> sample=JHPiano_NoSusRel_Close_G#3_vl4_rr1.wav lokey=56 hikey=57 pitch_keycenter=56 tune=53 lovel=100 hivel=127 trigger=release volume=4.9
+<region> sample=JHPiano_NoSusRel_Close_A#3_vl2_rr1.wav lokey=58 hikey=59 pitch_keycenter=58 tune=-1 lovel=1 hivel=65 trigger=release volume=-3.9
+<region> sample=JHPiano_NoSusRel_Close_A#3_vl3_rr1.wav lokey=58 hikey=59 pitch_keycenter=58 tune=-2 lovel=66 hivel=99 trigger=release volume=3.3
+<region> sample=JHPiano_NoSusRel_Close_A#3_vl4_rr1.wav lokey=58 hikey=59 pitch_keycenter=58 tune=-19 lovel=100 hivel=127 trigger=release volume=6.9
+<region> sample=JHPiano_NoSusRel_Close_C4_vl2_rr1.wav lokey=60 hikey=61 pitch_keycenter=60 lovel=1 hivel=65 trigger=release volume=-9.7
+<region> sample=JHPiano_NoSusRel_Close_C4_vl3_rr1.wav lokey=60 hikey=61 pitch_keycenter=60 tune=-10 lovel=66 hivel=99 trigger=release volume=-2.6
+<region> sample=JHPiano_NoSusRel_Close_C4_vl4_rr1.wav lokey=60 hikey=61 pitch_keycenter=60 tune=-13 lovel=100 hivel=127 trigger=release volume=2.9
+<region> sample=JHPiano_NoSusRel_Close_D4_vl2_rr1.wav lokey=62 hikey=63 pitch_keycenter=62 tune=-13 lovel=1 hivel=65 trigger=release volume=-10.2
+<region> sample=JHPiano_NoSusRel_Close_D4_vl3_rr1.wav lokey=62 hikey=63 pitch_keycenter=62 tune=-7 lovel=66 hivel=99 trigger=release volume=-2.7
+<region> sample=JHPiano_NoSusRel_Close_D4_vl4_rr1.wav lokey=62 hikey=63 pitch_keycenter=62 tune=-7 lovel=100 hivel=127 trigger=release volume=2.1
+<region> sample=JHPiano_NoSusRel_Close_E4_vl2_rr1.wav lokey=64 hikey=65 pitch_keycenter=64 tune=-2 lovel=1 hivel=65 trigger=release volume=-11.6
+<region> sample=JHPiano_NoSusRel_Close_E4_vl3_rr1.wav lokey=64 hikey=65 pitch_keycenter=64 tune=-5 lovel=66 hivel=99 trigger=release volume=-3.9
+<region> sample=JHPiano_NoSusRel_Close_E4_vl4_rr1.wav lokey=64 hikey=65 pitch_keycenter=64 tune=-9 lovel=100 hivel=127 trigger=release volume=1.4
+<region> sample=JHPiano_NoSusRel_Close_F#4_vl2_rr1.wav lokey=66 hikey=67 pitch_keycenter=66 lovel=1 hivel=65 trigger=release volume=-10.8
+<region> sample=JHPiano_NoSusRel_Close_F#4_vl3_rr1.wav lokey=66 hikey=67 pitch_keycenter=66 lovel=66 hivel=99 trigger=release volume=-3.2
+<region> sample=JHPiano_NoSusRel_Close_F#4_vl4_rr1.wav lokey=66 hikey=67 pitch_keycenter=66 tune=-5 lovel=100 hivel=127 trigger=release volume=1.7
+<region> sample=JHPiano_NoSusRel_Close_G#4_vl2_rr1.wav lokey=68 hikey=69 pitch_keycenter=68 lovel=1 hivel=65 trigger=release volume=-8.3
+<region> sample=JHPiano_NoSusRel_Close_G#4_vl3_rr1.wav lokey=68 hikey=69 pitch_keycenter=68 lovel=66 hivel=99 trigger=release volume=-1.9
+<region> sample=JHPiano_NoSusRel_Close_G#4_vl4_rr1.wav lokey=68 hikey=69 pitch_keycenter=68 lovel=100 hivel=127 trigger=release volume=2.2
+<region> sample=JHPiano_NoSusRel_Close_A#4_vl2_rr1.wav lokey=70 hikey=71 pitch_keycenter=70 lovel=1 hivel=65 trigger=release volume=-10.2
+<region> sample=JHPiano_NoSusRel_Close_A#4_vl3_rr1.wav lokey=70 hikey=71 pitch_keycenter=70 lovel=66 hivel=99 trigger=release volume=-3.6
+<region> sample=JHPiano_NoSusRel_Close_A#4_vl4_rr1.wav lokey=70 hikey=71 pitch_keycenter=70 tune=-1 lovel=100 hivel=127 trigger=release volume=0.9 end=46745
+<region> sample=JHPiano_NoSusRel_Close_C5_vl2_rr1.wav lokey=72 hikey=73 pitch_keycenter=72 tune=3 lovel=1 hivel=65 trigger=release volume=-9.2
+<region> sample=JHPiano_NoSusRel_Close_C5_vl3_rr1.wav lokey=72 hikey=73 pitch_keycenter=72 tune=-10 lovel=66 hivel=99 trigger=release volume=-2.1
+<region> sample=JHPiano_NoSusRel_Close_C5_vl4_rr1.wav lokey=72 hikey=73 pitch_keycenter=72 tune=-9 lovel=100 hivel=127 trigger=release volume=3.1
+<region> sample=JHPiano_NoSusRel_Close_D5_vl2_rr1.wav lokey=74 hikey=75 pitch_keycenter=74 lovel=1 hivel=65 trigger=release volume=-7.7
+<region> sample=JHPiano_NoSusRel_Close_D5_vl3_rr1.wav lokey=74 hikey=75 pitch_keycenter=74 tune=1 lovel=66 hivel=99 trigger=release
+<region> sample=JHPiano_NoSusRel_Close_D5_vl4_rr1.wav lokey=74 hikey=75 pitch_keycenter=74 tune=3 lovel=100 hivel=127 trigger=release volume=5.0
+<region> sample=JHPiano_NoSusRel_Close_E5_vl2_rr1.wav lokey=76 hikey=77 pitch_keycenter=76 tune=-4 lovel=1 hivel=65 trigger=release volume=-7.9
+<region> sample=JHPiano_NoSusRel_Close_E5_vl3_rr1.wav lokey=76 hikey=77 pitch_keycenter=76 tune=-4 lovel=66 hivel=99 trigger=release volume=-0.4
+<region> sample=JHPiano_NoSusRel_Close_E5_vl4_rr1.wav lokey=76 hikey=77 pitch_keycenter=76 tune=-3 lovel=100 hivel=127 trigger=release volume=5.0
+<region> sample=JHPiano_NoSusRel_Close_F#5_vl2_rr1.wav lokey=78 hikey=79 pitch_keycenter=78 lovel=1 hivel=65 trigger=release volume=-6.2
+<region> sample=JHPiano_NoSusRel_Close_F#5_vl3_rr1.wav lokey=78 hikey=79 pitch_keycenter=78 tune=-3 lovel=66 hivel=99 trigger=release volume=0.9
+<region> sample=JHPiano_NoSusRel_Close_F#5_vl4_rr1.wav lokey=78 hikey=79 pitch_keycenter=78 tune=-3 lovel=100 hivel=127 trigger=release volume=5.5
+<region> sample=JHPiano_NoSusRel_Close_G#5_vl2_rr1.wav lokey=80 hikey=81 pitch_keycenter=80 tune=1 lovel=1 hivel=65 trigger=release volume=-11.1
+<region> sample=JHPiano_NoSusRel_Close_G#5_vl3_rr1.wav lokey=80 hikey=81 pitch_keycenter=80 tune=-4 lovel=66 hivel=99 trigger=release volume=-3.5
+<region> sample=JHPiano_NoSusRel_Close_G#5_vl4_rr1.wav lokey=80 hikey=81 pitch_keycenter=80 tune=-4 lovel=100 hivel=127 trigger=release volume=1.4
+<region> sample=JHPiano_NoSusRel_Close_A#5_vl2_rr1.wav lokey=82 hikey=83 pitch_keycenter=82 tune=-6 lovel=1 hivel=65 trigger=release volume=-9.2
+<region> sample=JHPiano_NoSusRel_Close_A#5_vl3_rr1.wav lokey=82 hikey=83 pitch_keycenter=82 tune=-6 lovel=66 hivel=99 trigger=release volume=-2.0
+<region> sample=JHPiano_NoSusRel_Close_A#5_vl4_rr1.wav lokey=82 hikey=83 pitch_keycenter=82 tune=-4 lovel=100 hivel=127 trigger=release volume=3.4
+<region> sample=JHPiano_NoSusRel_Close_C6_vl2_rr1.wav lokey=84 hikey=85 pitch_keycenter=84 tune=-2 lovel=1 hivel=65 trigger=release volume=-6.1
+<region> sample=JHPiano_NoSusRel_Close_C6_vl3_rr1.wav lokey=84 hikey=85 pitch_keycenter=84 tune=-10 lovel=66 hivel=99 trigger=release volume=1.2
+<region> sample=JHPiano_NoSusRel_Close_C6_vl4_rr1.wav lokey=84 hikey=85 pitch_keycenter=84 tune=-2 lovel=100 hivel=127 trigger=release volume=4.9
+<region> sample=JHPiano_NoSusRel_Close_D6_vl2_rr1.wav lokey=86 hikey=87 pitch_keycenter=86 tune=-3 lovel=1 hivel=65 trigger=release volume=-5.0
+<region> sample=JHPiano_NoSusRel_Close_D6_vl3_rr1.wav lokey=86 hikey=87 pitch_keycenter=86 tune=-3 lovel=66 hivel=99 trigger=release volume=2.9
+<region> sample=JHPiano_NoSusRel_Close_D6_vl4_rr1.wav lokey=86 hikey=87 pitch_keycenter=86 tune=-3 lovel=100 hivel=127 trigger=release volume=8.3

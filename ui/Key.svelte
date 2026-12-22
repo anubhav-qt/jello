@@ -1,7 +1,13 @@
 <!-- One key: what is printed on it, and the note, chord, wave or drum it
      plays, or what it does to the beat. -->
 <script lang="ts">
-  import type { BestNext, ChordGuide, Fit, SongKeys } from "./compose";
+  import {
+    shortWhy,
+    type BestNext,
+    type ChordGuide,
+    type Fit,
+    type SongKeys,
+  } from "./compose";
   import { colorForNote, NOTE_COLORS } from "./note-colors";
   import {
     kindOf,
@@ -10,9 +16,13 @@
     type KeyLayout,
     type KeySpec,
   } from "./keyboard";
+  import { LOCK_MARK } from "./keys";
+  import Icon from "./Icon.svelte";
+  import { faceOf } from "./key-face";
   import LooperFace from "./LooperFace.svelte";
   import type { PracticeMark } from "./practice";
-  import { clearLabel, type SoundView } from "./sound";
+  import { looperFace, type SoundView } from "./sound";
+  import { KINDS } from "./sound-scales";
 
   interface Props {
     spec: KeySpec;
@@ -109,6 +119,15 @@
     return { pitch: "", octave: 0 };
   });
 
+  // A flute's breath key shows the open note it blows with no finger down.
+  let openWords = $derived.by(() => {
+    if (layout.open_note === null) {
+      return "";
+    }
+    const open = noteName(layout.open_note);
+    return `${open.pitch}${open.octave}`;
+  });
+
   // What Compose says about the chord this key plays, if anything.
   let chordGuide = $derived(guide[spec.code]);
 
@@ -136,13 +155,17 @@
   });
 
   // Whether that chord is one of the best to play next, by its rank: 1 is
-  // the strongest. Undefined if it isn't one, and while the song plays,
-  // since the keys show the song then.
+  // the strongest. Undefined if it isn't one, while the song plays, since
+  // the keys show the song then, and once a chord is tried, since the keys
+  // then number what follows it instead.
   let bestRank = $derived.by(() => {
     if (kind !== "chord") {
       return undefined;
     }
     if (song !== null) {
+      return undefined;
+    }
+    if (Object.keys(liveGuide).length > 0) {
       return undefined;
     }
     if (chordGuide === undefined) {
@@ -205,13 +228,14 @@
     return chordNotes.includes(note % 12);
   });
 
-  // The wave keys say "wave" until Rust has said which kind the first
-  // oscillator plays.
-  let waveLabel = $derived.by(() => {
-    if (sound === null) {
-      return "wave";
+  // The wave key draws the kind the first oscillator plays, once Rust has
+  // said which.
+  let wave = $derived.by(() => {
+    if (kind !== "wave" || sound === null) {
+      return null;
     }
-    return sound.oscillators[0].kind;
+    const playing = sound.oscillators[0].kind;
+    return KINDS.find((each) => each.name === playing) ?? null;
   });
 
   // Right Shift runs the looper and shows what it is doing.
@@ -222,23 +246,34 @@
     return layout.beat_keys[spec.code] === "looper";
   });
 
-  // What the other beat keys say: - and = say what they do, and Esc
-  // whether there is a loop to clear.
-  let beatLabel = $derived.by(() => {
-    const beatKey = layout.beat_keys[spec.code];
-    if (beatKey === "slower") {
-      return "slower";
+  // What any other key that does something shows.
+  let face = $derived.by(() => {
+    const canClear = sound !== null && sound.looper.state !== "idle";
+    return faceOf(kind, spec.code, layout, action, canClear);
+  });
+
+  // What the key's hover label says: what it does, or in Compose why its
+  // chord or note fits, or nothing.
+  let tip = $derived.by(() => {
+    if (isLooper && sound !== null) {
+      return looperFace(sound, looperBeats).tip;
     }
-    if (beatKey === "faster") {
-      return "faster";
+    if (wave !== null) {
+      return `Wave: ${wave.name}`;
     }
-    if (beatKey === "clear") {
-      if (sound === null) {
-        return "";
-      }
-      return clearLabel(sound);
+    if (face !== null) {
+      return face.tip;
     }
-    return "";
+    if (liveNext !== undefined && liveNext !== null) {
+      return shortWhy(liveNext.why);
+    }
+    if (noteNext !== undefined) {
+      return shortWhy(noteNext.why);
+    }
+    if (chordGuide !== undefined) {
+      return shortWhy(chordGuide.why);
+    }
+    return undefined;
   });
 
   // What the picked kit calls the drum this key hits ("gong" on the china
@@ -284,9 +319,7 @@
   data-live-next={liveNext?.rank}
   data-melody-next={noteNext?.rank}
   class:is-compatible={worksWith !== undefined}
-  title={[chordGuide?.why, worksWith, liveNext?.why, noteNext?.why]
-    .filter(Boolean)
-    .join(". ")}
+  data-tip={tip}
   style:--accent={color.accent}
   style:--accent-core={color.core}
 >
@@ -298,7 +331,13 @@
       <span class="key-practice-mark">{practiceMark.label}</span>
     {/if}
   {:else if mark !== undefined}
-    <span class="key-agent-mark">{mark}</span>
+    <span class="key-agent-mark" class:is-lock={mark === LOCK_MARK}>
+      {#if mark === LOCK_MARK}
+        <Icon name="lock" size="10px" />
+      {:else}
+        {mark}
+      {/if}
+    </span>
   {/if}
   <!-- Words like "shift" are printed smaller than single letters. -->
   <span class="key-label" class:is-word={spec.label.length > 1}
@@ -329,39 +368,23 @@
       {/each}
     </span>
   {/if}
-  {#if kind === "wave"}
-    <span class="key-note">{waveLabel}</span>
+  {#if wave !== null}
+    <span class="key-face">
+      <svg class="key-wave" viewBox="0 0 20 12" aria-hidden="true"><path d={wave.glyph} /></svg>
+    </span>
   {/if}
-  {#if kind === "vibrato"}
-    <span class="key-note">vibrato</span>
-  {/if}
-  {#if kind === "glide"}
-    <span class="key-note">glide</span>
-  {/if}
-  {#if kind === "pedal"}
-    <span class="key-note">pedal</span>
-  {/if}
-  {#if kind === "damp"}
-    <span class="key-note">mute</span>
-  {/if}
-  {#if kind === "strum"}
-    <span class="key-note">strum {layout.strum_keys[spec.code]}</span>
+  {#if face !== null}
+    <span class="key-face">
+      <Icon name={face.icon} size="var(--face)" />
+      {#if kind === "breath"}
+        <span class="key-note">{openWords}</span>
+      {/if}
+    </span>
   {/if}
   {#if kind === "drum"}
     <span class="key-note">{drumLabel}</span>
   {/if}
-  {#if kind === "drum mode"}
-    <span class="key-note">drums</span>
-  {/if}
-  {#if kind === "next drums"}
-    <span class="key-note">next kit</span>
-  {/if}
   {#if isLooper}
     <LooperFace {sound} beats={looperBeats} />
-  {:else if kind === "beat"}
-    <span class="key-note">{beatLabel}</span>
-  {/if}
-  {#if kind === "action"}
-    <span class="key-note">{action}</span>
   {/if}
 </div>

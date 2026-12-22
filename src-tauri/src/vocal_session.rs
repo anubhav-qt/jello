@@ -422,6 +422,7 @@ mod tests {
 
     fn section(name: &str) -> SongSection {
         SongSection {
+            words: String::new(),
             keys: None,
             name: String::from(name),
             bars: 1,

@@ -6,10 +6,12 @@
 // printed on them. So every keyboard layout plays the same spots.
 
 use std::collections::HashMap;
+use std::time::Instant;
 
 use serde::Serialize;
 
 use crate::drums::{DRUM_FIRST_NOTE, PAD_NAMES, pad_named};
+use crate::flute::{BREATH_KEY, FINGER_COUNT, FINGER_KEYS, FluteHands, FluteMove, HIGH_KEYS, OPEN_STEP};
 use crate::guitar::{
     MUTED_VELOCITY, STRING_COUNT, STRING_KEYS, STRUM_DOWN_KEY, STRUM_UP_KEY, StrumWay, shape_keys, strum_order,
 };
@@ -268,6 +270,11 @@ enum KeyRole {
     // Lays a palm on a guitar's strings: stops them, and until it comes up
     // each one only sounds while its key is held.
     Damp,
+    // A flute's breath (src/flute.rs).
+    Breath,
+    // A finger on a flute: its step, and whether it is the key above, an
+    // octave up.
+    FluteFinger { step: usize, high: bool },
     // Moves new notes on to the next wave.
     Wave,
     // Runs the looper.
@@ -305,6 +312,8 @@ pub enum KeyAction {
     StopNotes(Vec<u8>),
     // A guitar's left hand moved.
     ChangeStrings(StringChanges),
+    // A flute blows or slurs.
+    Flute(FluteMove),
     // Jumps to the drums track used last, or back to the track it came
     // from (docs/design.md#tracks-and-sections). Drum mode follows.
     JumpToDrums,
@@ -423,7 +432,13 @@ pub struct KeyMap {
     ringing: [Option<u8>; STRING_COUNT],
     damped: bool,
     // What letting go of the last shape key did to the strings, until taken.
+    // A flute's finger coming up keeps its slur here too.
     released_changes: StringChanges,
+    // What each key does on a flute's track, whether the picked one is, and
+    // what the hands are doing on it.
+    flute_layout: HashMap<String, KeyRole>,
+    flute_mode: bool,
+    flute_hands: FluteHands,
     // The keys held down right now, each with the notes it started.
     held: HashMap<String, Vec<u8>>,
     // The mapping the keys play, at no octave or key shift.
@@ -453,6 +468,9 @@ pub struct ChordForUi {
 #[derive(Serialize)]
 pub struct LayoutForUi {
     pub octave: i8,
+    // Whether one more octave up, or down, still fits.
+    octave_up_fits: bool,
+    octave_down_fits: bool,
     // The name of the scale the Play tab's keys follow, or None.
     play_scale: Option<String>,
     // Whether the Play tab's keys are showing, so the page knows to ask for
@@ -494,6 +512,11 @@ pub struct LayoutForUi {
     strum_keys: HashMap<String, &'static str>,
     guitar_strings: Vec<&'static str>,
     guitar_shapes: Vec<&'static str>,
+    // Whether the keys play a flute, its breath keys, and the open note
+    // blowing with no finger plays. Its fingers' notes are in `notes`.
+    flute_mode: bool,
+    breath_keys: Vec<String>,
+    open_note: Option<u8>,
 }
 
 impl KeyMap {
@@ -531,6 +554,16 @@ impl KeyMap {
             guitar_layout.insert(String::from(key), KeyRole::GuitarShape);
         }
 
+        // A flute keeps them too, with the breath in the pedal's place.
+        let mut flute_layout = layout.clone();
+        flute_layout.insert(String::from(BREATH_KEY), KeyRole::Breath);
+        for step in 0..FINGER_COUNT {
+            let finger = KeyRole::FluteFinger { step, high: false };
+            flute_layout.insert(String::from(FINGER_KEYS[step]), finger);
+            let high = KeyRole::FluteFinger { step, high: true };
+            flute_layout.insert(String::from(HIGH_KEYS[step]), high);
+        }
+
         KeyMap {
             octave: 0,
             key_shift: 0,
@@ -543,6 +576,9 @@ impl KeyMap {
             ringing: [None; STRING_COUNT],
             damped: false,
             released_changes: StringChanges::default(),
+            flute_layout,
+            flute_mode: false,
+            flute_hands: FluteHands::default(),
             held: HashMap::new(),
             mapping: KeyMapping::default(),
             on_play_tab: false,
@@ -647,17 +683,23 @@ impl KeyMap {
     // Move the whole layout, preserving each held key's original notes.
     // Refuse a shift as a whole if it would leave the supported note range.
     pub fn shift_octave(&mut self, steps: i8) {
-        let next = self.octave.saturating_add(steps);
-        if !(-4..=4).contains(&next) {
+        if !self.octave_fits(steps) {
             return;
         }
-        let shift = i16::from(next) * 12 + i16::from(self.key_shift);
-        if !fits_when_shifted(&self.mapping, shift) {
-            return;
-        }
-        self.octave = next;
+        self.octave = self.octave.saturating_add(steps);
         let mapping = self.mapping.clone();
         self.use_mapping(mapping);
+    }
+
+    // Whether shifting `steps` more octaves stays from -4 to 4 and keeps
+    // every note in the supported range.
+    pub fn octave_fits(&self, steps: i8) -> bool {
+        let next = self.octave.saturating_add(steps);
+        if !(-4..=4).contains(&next) {
+            return false;
+        }
+        let shift = i16::from(next) * 12 + i16::from(self.key_shift);
+        fits_when_shifted(&self.mapping, shift)
     }
 
     // How many octaves the keys are shifted, from -4 to 4.
@@ -689,6 +731,8 @@ impl KeyMap {
             &self.drum_layout
         } else if self.guitar_mode {
             &self.guitar_layout
+        } else if self.flute_mode {
+            &self.flute_layout
         } else {
             &self.layout
         }
@@ -710,6 +754,49 @@ impl KeyMap {
             self.damped = false;
         }
         self.guitar_mode = on;
+    }
+
+    // Turns flute mode on or off: on, the keys play the mapping's flute. It
+    // follows the picked track, on for one that plays a flute. A note still
+    // blown is handed to the breath key, so letting go of it stops the note.
+    pub fn set_flute_mode(&mut self, on: bool) {
+        if on != self.flute_mode {
+            if let Some(note) = self.flute_hands.stop_blowing() {
+                if let Some(notes) = self.held.get_mut(BREATH_KEY) {
+                    notes.push(note);
+                }
+            }
+            self.flute_hands.clear();
+        }
+        self.flute_mode = on;
+    }
+
+    // The note a flute's `step` plays now, an octave up for a `high` key.
+    fn flute_note(&self, step: usize, high: bool) -> Option<u8> {
+        let note = self.mapping.flute.steps[step]?;
+        let mut shifted = i16::from(note) + self.shift();
+        if high {
+            shifted += 12;
+        }
+        if !(0..=127).contains(&shifted) {
+            return None;
+        }
+        Some(shifted as u8)
+    }
+
+    // The open note the flute plays with no key held, now.
+    fn open_note(&self) -> Option<u8> {
+        self.flute_note(OPEN_STEP, false)
+    }
+
+    // The flute's open note, once its wait is up by `now` (asked every few
+    // ms by a thread in lib.rs).
+    pub fn take_due_flute(&mut self, now: Instant) -> Option<FluteMove> {
+        if !self.flute_mode {
+            return None;
+        }
+        let open = self.open_note();
+        self.flute_hands.take_due(now, open)
     }
 
     // The note string `string` plays now, with the newest shape held or open.
@@ -927,6 +1014,17 @@ impl KeyMap {
                 self.ringing = [None; STRING_COUNT];
                 Some(KeyAction::StopNotes(stops))
             }
+            KeyRole::Breath => {
+                self.held.insert(String::from(key), Vec::new());
+                let moved = self.flute_hands.blow(Instant::now())?;
+                Some(KeyAction::Flute(moved))
+            }
+            KeyRole::FluteFinger { step, high } => {
+                self.held.insert(String::from(key), Vec::new());
+                let note = self.flute_note(step, high)?;
+                let moved = self.flute_hands.finger(key, note)?;
+                Some(KeyAction::Flute(moved))
+            }
             KeyRole::DrumMode => Some(KeyAction::JumpToDrums),
             KeyRole::NextDrums => Some(KeyAction::NextDrums),
             KeyRole::Wave => Some(KeyAction::SwitchWave),
@@ -947,6 +1045,9 @@ impl KeyMap {
             None => return Vec::new(),
         };
 
+        if self.flute_mode {
+            return self.let_go_on_flute(key, started);
+        }
         let mut to_stop = Vec::new();
         if key == PEDAL_KEY {
             self.damped = false;
@@ -969,6 +1070,34 @@ impl KeyMap {
             }
         }
         to_stop
+    }
+
+    // A key came up on a flute. The breath stops the note sounding. A finger
+    // lifted slurs back, kept for take_released_changes like a guitar's.
+    // Notes the key `started` before the flute came in stop as anywhere else.
+    fn let_go_on_flute(&mut self, key: &str, started: Vec<u8>) -> Vec<u8> {
+        let mut stops = Vec::new();
+        for note in started {
+            if !self.is_note_held(note) {
+                stops.push(note);
+            }
+        }
+        if key == BREATH_KEY {
+            if let Some(note) = self.flute_hands.stop_blowing() {
+                if !stops.contains(&note) {
+                    stops.push(note);
+                }
+            }
+            return stops;
+        }
+        let lifted = self.flute_hands.lift(key, Instant::now());
+        if let Some(FluteMove::Slur { from, to }) = lifted {
+            self.released_changes = StringChanges {
+                stops: Vec::new(),
+                moves: vec![(from, to)],
+            };
+        }
+        stops
     }
 
     // Whether `key` is held down holding the vibrato key, so letting go of
@@ -1014,6 +1143,7 @@ impl KeyMap {
         self.held_shapes.clear();
         self.ringing = [None; STRING_COUNT];
         self.damped = false;
+        self.flute_hands.clear();
     }
 
     // Each key that plays a major or a minor chord, in any voicing, with
@@ -1032,6 +1162,29 @@ impl KeyMap {
             }
         }
         chord_keys
+    }
+
+    // Each key that hits a drum in drum mode, with the pad it hits.
+    pub fn drum_keys(&self) -> HashMap<String, usize> {
+        let mut drum_keys = HashMap::new();
+        for (key, role) in &self.drum_layout {
+            if let KeyRole::Drum(pad) = role {
+                drum_keys.insert(key.clone(), *pad);
+            }
+        }
+        drum_keys
+    }
+
+    // The shape keys that hold a shape on the mapping's guitar, in order
+    // down the rows, as guitar::shape_keys gives them.
+    pub fn guitar_shape_keys(&self) -> Vec<String> {
+        let mut keys = Vec::new();
+        for key in shape_keys() {
+            if self.mapping.guitar.shapes.contains_key(key) {
+                keys.push(String::from(key));
+            }
+        }
+        keys
     }
 
     // Each melody key, with the note it plays.
@@ -1106,6 +1259,7 @@ impl KeyMap {
         let mut next_drums_keys = Vec::new();
         let mut damp_keys = Vec::new();
         let mut strum_keys = HashMap::new();
+        let mut breath_keys = Vec::new();
         for (key, role) in self.roles() {
             match role {
                 KeyRole::Notes(played) => {
@@ -1139,6 +1293,14 @@ impl KeyMap {
                 }
                 KeyRole::Damp => {
                     damp_keys.push(key.clone());
+                }
+                KeyRole::Breath => {
+                    breath_keys.push(key.clone());
+                }
+                KeyRole::FluteFinger { step, high } => {
+                    if let Some(note) = self.flute_note(*step, *high) {
+                        notes.insert(key.clone(), note);
+                    }
                 }
                 // Like the strings, a strum key shows only if it plays.
                 KeyRole::Strum(way) => {
@@ -1183,6 +1345,8 @@ impl KeyMap {
         }
         LayoutForUi {
             octave: self.octave,
+            octave_up_fits: self.octave_fits(1),
+            octave_down_fits: self.octave_fits(-1),
             play_scale,
             on_play_tab: self.on_play_tab,
             locked: self.mapping.locked.iter().cloned().collect(),
@@ -1203,7 +1367,18 @@ impl KeyMap {
             strum_keys,
             guitar_strings: guitar_list(self.guitar_mode, STRING_KEYS.to_vec()),
             guitar_shapes: guitar_list(self.guitar_mode, shape_keys()),
+            flute_mode: self.flute_mode,
+            breath_keys,
+            open_note: self.flute_open_note_for_ui(),
         }
+    }
+
+    // The open note, only in flute mode.
+    fn flute_open_note_for_ui(&self) -> Option<u8> {
+        if !self.flute_mode {
+            return None;
+        }
+        self.open_note()
     }
 
     // A shape as the UI draws it on its key: its name and its notes, lowest
@@ -1239,6 +1414,9 @@ fn guitar_list(on: bool, keys: Vec<&'static str>) -> Vec<&'static str> {
 // Whether every note of `mapping` stays from 0 to 127, moved by `shift`.
 fn fits_when_shifted(mapping: &KeyMapping, shift: i16) -> bool {
     if !mapping.guitar.fits_when_shifted(shift) {
+        return false;
+    }
+    if !mapping.flute.fits_when_shifted(shift) {
         return false;
     }
     for notes in mapping.keys.values() {
@@ -2020,6 +2198,8 @@ mod tests {
         assert_eq!(key_map.note_keys()["KeyJ"], 120);
         key_map.shift_octave(1);
         assert_eq!(key_map.octave(), 0);
+        assert!(!key_map.layout_for_ui().octave_up_fits);
+        assert!(key_map.layout_for_ui().octave_down_fits);
     }
 
     #[test]
@@ -2434,5 +2614,148 @@ mod tests {
         assert_eq!(keys[0], "KeyF");
         assert!(keys.contains(&String::from("KeyB")));
         assert_eq!(key_map.keys_playing(&[52, 55, 60]), vec![String::from("KeyB")]);
+    }
+
+    fn flute_keys() -> KeyMap {
+        let mut key_map = KeyMap::new();
+        key_map.follow(&c_major());
+        key_map.set_flute_mode(true);
+        key_map
+    }
+
+    fn blown(note: u8) -> Option<KeyAction> {
+        Some(KeyAction::Flute(FluteMove::Blow {
+            note,
+            velocity: LAPTOP_VELOCITY,
+        }))
+    }
+
+    fn slurred(from: u8, to: u8) -> Option<KeyAction> {
+        Some(KeyAction::Flute(FluteMove::Slur { from, to }))
+    }
+
+    #[test]
+    fn on_a_flute_space_blows_the_finger_held_and_letting_go_stops_it() {
+        let mut key_map = flute_keys();
+        assert_eq!(key_map.press("KeyA"), None);
+        assert_eq!(key_map.press("Space"), blown(60));
+        assert_eq!(key_map.release("Space"), vec![60]);
+        assert_eq!(key_map.release("KeyA"), Vec::<u8>::new());
+    }
+
+    #[test]
+    fn on_a_flute_a_finger_while_blowing_slurs_and_lifting_it_slurs_back() {
+        let mut key_map = flute_keys();
+        key_map.press("KeyA");
+        key_map.press("Space");
+        assert_eq!(key_map.press("Semicolon"), slurred(60, 76));
+        assert_eq!(key_map.release("Semicolon"), Vec::<u8>::new());
+        let changes = key_map.take_released_changes();
+        assert_eq!(changes.moves, vec![(76, 60)]);
+        assert!(changes.stops.is_empty());
+        assert_eq!(key_map.release("Space"), vec![60]);
+    }
+
+    #[test]
+    fn on_a_flute_the_top_row_plays_the_home_row_an_octave_up() {
+        let mut key_map = flute_keys();
+        key_map.press("Space");
+        assert_eq!(key_map.press("KeyQ"), blown(72));
+        assert_eq!(key_map.press("KeyP"), slurred(72, 88));
+        assert_eq!(key_map.release("Space"), vec![88]);
+    }
+
+    #[test]
+    fn on_a_flute_space_alone_plays_the_open_note_after_its_wait() {
+        let mut key_map = flute_keys();
+        assert_eq!(key_map.press("Space"), None);
+        assert_eq!(key_map.take_due_flute(Instant::now()), None);
+        let due = Instant::now() + crate::flute::OPEN_WAIT;
+        let open = FluteMove::Blow {
+            note: 77,
+            velocity: crate::flute::OPEN_VELOCITY,
+        };
+        assert_eq!(key_map.take_due_flute(due), Some(open));
+        assert_eq!(key_map.take_due_flute(due), None);
+        assert_eq!(key_map.release("Space"), vec![77]);
+    }
+
+    #[test]
+    fn the_open_note_waits_only_on_a_flute() {
+        let mut key_map = flute_keys();
+        key_map.press("Space");
+        key_map.set_flute_mode(false);
+        let later = Instant::now() + crate::flute::OPEN_WAIT;
+        assert_eq!(key_map.take_due_flute(later), None);
+    }
+
+    #[test]
+    fn a_flute_moves_with_the_octave_and_stops_where_its_top_would_leave_the_range() {
+        let mut key_map = KeyMap::new();
+        let mut mapping = KeyMapping::default();
+        mapping.flute = c_major().flute;
+        key_map.follow(&mapping);
+        key_map.set_flute_mode(true);
+        key_map.shift_octave(1);
+        key_map.press("Space");
+        assert_eq!(key_map.press("KeyA"), blown(72));
+        key_map.release("KeyA");
+        key_map.release("Space");
+        // The open note's octave, 77 + 12, reaches 125 three octaves up.
+        key_map.shift_octave(1);
+        key_map.shift_octave(1);
+        assert_eq!(key_map.octave(), 3);
+        key_map.shift_octave(1);
+        assert_eq!(key_map.octave(), 3);
+    }
+
+    #[test]
+    fn a_note_blown_when_the_flute_goes_away_stops_with_the_breath() {
+        let mut key_map = flute_keys();
+        key_map.press("KeyD");
+        key_map.press("Space");
+        key_map.set_flute_mode(false);
+        assert_eq!(key_map.release("Space"), vec![64]);
+    }
+
+    #[test]
+    fn a_note_key_held_when_the_flute_comes_in_still_stops() {
+        let mut key_map = KeyMap::new();
+        key_map.follow(&c_major());
+        let Some(KeyRole::Notes(notes)) = key_map.layout.get("KeyA").cloned() else {
+            panic!("KeyA plays no notes in C major");
+        };
+        key_map.press("KeyA");
+        key_map.set_flute_mode(true);
+        assert_eq!(key_map.release("KeyA"), notes);
+    }
+
+    #[test]
+    fn with_no_scale_a_flute_plays_nothing() {
+        let mut key_map = KeyMap::new();
+        key_map.set_flute_mode(true);
+        assert_eq!(key_map.press("KeyA"), None);
+        assert_eq!(key_map.press("Space"), None);
+        let later = Instant::now() + crate::flute::OPEN_WAIT;
+        assert_eq!(key_map.take_due_flute(later), None);
+        assert_eq!(key_map.release("Space"), Vec::<u8>::new());
+    }
+
+    #[test]
+    fn the_screen_shows_a_flute_s_notes_its_breath_and_its_open_note() {
+        let mut key_map = flute_keys();
+        let layout = key_map.layout_for_ui();
+        assert!(layout.flute_mode);
+        assert_eq!(layout.notes["KeyA"], 60);
+        assert_eq!(layout.notes["Semicolon"], 76);
+        assert_eq!(layout.notes["KeyQ"], 72);
+        assert_eq!(layout.breath_keys, vec![String::from("Space")]);
+        assert_eq!(layout.open_note, Some(77));
+
+        key_map.set_flute_mode(false);
+        let layout = key_map.layout_for_ui();
+        assert!(!layout.flute_mode);
+        assert!(layout.breath_keys.is_empty());
+        assert_eq!(layout.open_note, None);
     }
 }

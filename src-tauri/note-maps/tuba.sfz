@@ -1,0 +1,55 @@
+// name Tuba
+// role leads
+// license CC0 1.0
+// credit Versilian Studios, VSCO 2 Community Edition, Sam Gossner
+// from https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/
+// release 180
+// fetch 1416512 Brass/Tuba/sus/Tuba3_sus_A#0_v1_rr1_Mid.wav
+// fetch 1313980 Brass/Tuba/sus/Tuba3_sus_A#0_v2_rr1_Mid.wav
+// fetch 712404 Brass/Tuba/sus/Tuba3_sus_A#0_v3_rr1_Mid.wav
+// fetch 1750600 Brass/Tuba/sus/Tuba3_sus_A#1_v1_rr1_Mid.wav
+// fetch 1423172 Brass/Tuba/sus/Tuba3_sus_A#1_v2_rr1_Mid.wav
+// fetch 764660 Brass/Tuba/sus/Tuba3_sus_A#1_v3_rr1_Mid.wav
+// fetch 1264196 Brass/Tuba/sus/Tuba3_sus_A#2_v1_rr1_Mid.wav
+// fetch 1726720 Brass/Tuba/sus/Tuba3_sus_A#2_v2_rr1_Mid.wav
+// fetch 973392 Brass/Tuba/sus/Tuba3_sus_A#2_v3_rr1_Mid.wav
+// fetch 1388496 Brass/Tuba/sus/Tuba3_sus_D#1_v1_rr1_Mid.wav
+// fetch 1125736 Brass/Tuba/sus/Tuba3_sus_D#1_v2_rr1_Mid.wav
+// fetch 608532 Brass/Tuba/sus/Tuba3_sus_D#1_v3_rr1_Mid.wav
+// fetch 2237900 Brass/Tuba/sus/Tuba3_sus_D2_v1_rr1_Mid.wav
+// fetch 2161496 Brass/Tuba/sus/Tuba3_sus_D2_v2_rr1_Mid.wav
+// fetch 803804 Brass/Tuba/sus/Tuba3_sus_D2_v3_rr1_Mid.wav
+// fetch 1692716 Brass/Tuba/sus/Tuba3_sus_D3_v1_rr1_Mid.wav
+// fetch 701860 Brass/Tuba/sus/Tuba3_sus_F0_v1_rr1_Mid.wav
+// fetch 1712028 Brass/Tuba/sus/Tuba3_sus_F1_v1_rr1_Mid.wav
+// fetch 1166700 Brass/Tuba/sus/Tuba3_sus_F1_v2_rr1_Mid.wav
+// fetch 569140 Brass/Tuba/sus/Tuba3_sus_F1_v3_rr1_Mid.wav
+// fetch 3020752 Brass/Tuba/sus/Tuba3_sus_F2_v1_rr1_Mid.wav
+// fetch 2065304 Brass/Tuba/sus/Tuba3_sus_F2_v2_rr1_Mid.wav
+// fetch 639552 Brass/Tuba/sus/Tuba3_sus_F2_v3_rr1_Mid.wav
+
+<control> default_path=samples/
+
+<region> sample=Tuba3_sus_F0_v1_rr1_Mid.wav lokey=0 hikey=31 pitch_keycenter=29 tune=29 volume=6.5 offset=924 loop_mode=loop_continuous loop_start=58002 loop_end=128144 loop_crossfade=0.250
+<region> sample=Tuba3_sus_A#0_v1_rr1_Mid.wav lokey=32 hikey=36 pitch_keycenter=34 tune=4 lovel=1 hivel=41 volume=-3.1 loop_mode=loop_continuous loop_start=106228 loop_end=271808 loop_crossfade=0.250
+<region> sample=Tuba3_sus_A#0_v2_rr1_Mid.wav lokey=32 hikey=36 pitch_keycenter=34 lovel=42 hivel=83 volume=1.3 loop_mode=loop_continuous loop_start=96200 loop_end=215735 loop_crossfade=0.250
+<region> sample=Tuba3_sus_A#0_v3_rr1_Mid.wav lokey=32 hikey=36 pitch_keycenter=34 tune=-4 lovel=84 hivel=127 volume=0.7 offset=704 loop_mode=loop_continuous loop_start=57202 loop_end=102629 loop_crossfade=0.250
+<region> sample=Tuba3_sus_D#1_v1_rr1_Mid.wav lokey=37 hikey=40 pitch_keycenter=39 tune=-2 lovel=1 hivel=41 volume=-2.2 offset=440 loop_mode=loop_continuous loop_start=123474 loop_end=276119 loop_crossfade=0.250
+<region> sample=Tuba3_sus_D#1_v2_rr1_Mid.wav lokey=37 hikey=40 pitch_keycenter=39 lovel=42 hivel=83 volume=-0.4 offset=1012 loop_mode=loop_continuous loop_start=97362 loop_end=211361 loop_crossfade=0.250
+<region> sample=Tuba3_sus_D#1_v3_rr1_Mid.wav lokey=37 hikey=40 pitch_keycenter=39 tune=-4 lovel=84 hivel=127 volume=-1.5 loop_mode=loop_continuous loop_start=39011 loop_end=74657 loop_crossfade=0.250
+<region> sample=Tuba3_sus_F1_v1_rr1_Mid.wav lokey=41 hikey=43 pitch_keycenter=41 tune=8 lovel=1 hivel=41 volume=2.7 offset=968 loop_mode=loop_continuous loop_start=119458 loop_end=335765 loop_crossfade=0.250
+<region> sample=Tuba3_sus_F1_v2_rr1_Mid.wav lokey=41 hikey=43 pitch_keycenter=41 tune=3 lovel=42 hivel=83 volume=-3.6 offset=572 loop_mode=loop_continuous loop_start=36328 loop_end=152801 loop_crossfade=0.250
+<region> sample=Tuba3_sus_F1_v3_rr1_Mid.wav lokey=41 hikey=43 pitch_keycenter=41 tune=-6 lovel=84 hivel=127 volume=-6.0 offset=968 loop_mode=loop_continuous loop_start=30468 loop_end=65261 loop_crossfade=0.250
+<region> sample=Tuba3_sus_A#1_v1_rr1_Mid.wav lokey=44 hikey=48 pitch_keycenter=46 tune=2 lovel=1 hivel=41 volume=3.7 offset=1232 loop_mode=loop_continuous loop_start=120125 loop_end=329366 loop_crossfade=0.250
+<region> sample=Tuba3_sus_A#1_v2_rr1_Mid.wav lokey=44 hikey=48 pitch_keycenter=46 tune=-3 lovel=42 hivel=83 offset=1452 loop_mode=loop_continuous loop_start=82415 loop_end=271163 loop_crossfade=0.250
+<region> sample=Tuba3_sus_A#1_v3_rr1_Mid.wav lokey=44 hikey=48 pitch_keycenter=46 tune=-3 lovel=84 hivel=127 volume=-5.1 offset=968 loop_mode=loop_continuous loop_start=46356 loop_end=104291 loop_crossfade=0.250
+<region> sample=Tuba3_sus_D2_v1_rr1_Mid.wav lokey=49 hikey=51 pitch_keycenter=50 tune=4 lovel=1 hivel=41 volume=4.9 offset=176 loop_mode=loop_continuous loop_start=77233 loop_end=414410 loop_crossfade=0.250
+<region> sample=Tuba3_sus_D2_v2_rr1_Mid.wav lokey=49 hikey=51 pitch_keycenter=50 tune=5 lovel=42 hivel=83 volume=2.9 offset=396 loop_mode=loop_continuous loop_start=182034 loop_end=361400 loop_crossfade=0.250
+<region> sample=Tuba3_sus_D2_v3_rr1_Mid.wav lokey=49 hikey=51 pitch_keycenter=50 tune=4 lovel=84 hivel=127 volume=-4.7 offset=484 loop_mode=loop_continuous loop_start=57960 loop_end=127574 loop_crossfade=0.250
+<region> sample=Tuba3_sus_F2_v1_rr1_Mid.wav lokey=52 hikey=55 pitch_keycenter=53 lovel=1 hivel=41 volume=-3.6 offset=264 loop_mode=loop_continuous loop_start=124979 loop_end=517643 loop_crossfade=0.250
+<region> sample=Tuba3_sus_F2_v2_rr1_Mid.wav lokey=52 hikey=55 pitch_keycenter=53 tune=6 lovel=42 hivel=83 volume=-3.6 offset=352 loop_mode=loop_continuous loop_start=160656 loop_end=339920 loop_crossfade=0.250
+<region> sample=Tuba3_sus_F2_v3_rr1_Mid.wav lokey=52 hikey=55 pitch_keycenter=53 tune=4 lovel=84 hivel=127 volume=-11.4 offset=572 loop_mode=loop_continuous loop_start=39813 loop_end=68657 loop_crossfade=0.250
+<region> sample=Tuba3_sus_A#2_v1_rr1_Mid.wav lokey=56 hikey=60 pitch_keycenter=58 tune=2 lovel=1 hivel=41 volume=-5.1 offset=1012 loop_mode=loop_continuous loop_start=101307 loop_end=209198 loop_crossfade=0.250
+<region> sample=Tuba3_sus_A#2_v2_rr1_Mid.wav lokey=56 hikey=60 pitch_keycenter=58 tune=-9 lovel=42 hivel=83 volume=-7.0 loop_mode=loop_continuous loop_start=117540 loop_end=292055 loop_crossfade=0.250
+<region> sample=Tuba3_sus_A#2_v3_rr1_Mid.wav lokey=56 hikey=60 pitch_keycenter=58 lovel=84 hivel=127 volume=-8.0 offset=836 loop_mode=loop_continuous loop_start=60699 loop_end=155642 loop_crossfade=0.250
+<region> sample=Tuba3_sus_D3_v1_rr1_Mid.wav lokey=61 hikey=127 pitch_keycenter=62 tune=3 volume=11.5 loop_mode=loop_continuous loop_start=94068 loop_end=297155 loop_crossfade=0.250

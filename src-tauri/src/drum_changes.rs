@@ -10,7 +10,7 @@ use serde_json::{Map, Value, json};
 use crate::commands::instrument_view_of;
 use crate::compose::Composer;
 use crate::drums::{DRUM_MOST_GROUP, DRUM_MOST_HALF_STEPS, Drums, PAD_NAMES};
-use crate::engine::{Engine, FULL_PERCENT};
+use crate::engine::{Engine, FULL_PERCENT, TOUCH_HARDEST, TOUCH_SOFTEST};
 use crate::kit_file;
 use crate::sound_changes::{count_within, instrument_named, signed_within};
 
@@ -29,6 +29,7 @@ pub fn json_of(drums: &Drums, engine: &Engine) -> Value {
             "half_steps": settings.half_steps,
             "pan": settings.pan,
             "group": settings.group,
+            "touch": settings.touch,
         }));
     }
     let kit_view = instrument_view_of(kit, playing);
@@ -91,7 +92,12 @@ fn change_pad(drums: &mut Drums, pad: usize, fields: &Map<String, Value>) -> Res
             "half_steps" => settings.half_steps = signed_within(value, &named, DRUM_MOST_HALF_STEPS, "")?,
             "pan" => settings.pan = signed_within(value, &named, 100, "%")?,
             "group" => settings.group = count_within(value, &named, 0, DRUM_MOST_GROUP, "")?,
-            _ => return Err(format!("{place} has no value called {name}: it has level, half_steps, pan and group")),
+            "touch" => settings.touch = count_within(value, &named, TOUCH_SOFTEST, TOUCH_HARDEST, "")?,
+            _ => {
+                return Err(format!(
+                    "{place} has no value called {name}: it has level, half_steps, pan, group and touch"
+                ));
+            }
         }
     }
     Ok(())
@@ -119,6 +125,9 @@ pub fn change_lines(before: &Drums, after: &Drums) -> Vec<String> {
         }
         if was.group != is.group {
             lines.push(format!("{title} group {} -> {}", was.group, is.group));
+        }
+        if was.touch != is.touch {
+            lines.push(format!("{title} touch {} -> {}", was.touch, is.touch));
         }
     }
     lines
@@ -196,7 +205,7 @@ mod tests {
         let error = changed(&before, &json!({"pads": [{"pad": "snare", "half_steps": 13}]})).unwrap_err();
         assert_eq!(error, "snare half_steps is -12 to 12, not 13");
         let error = changed(&before, &json!({"pads": [{"pad": "snare", "swing": 1}]})).unwrap_err();
-        assert_eq!(error, "snare has no value called swing: it has level, half_steps, pan and group");
+        assert_eq!(error, "snare has no value called swing: it has level, half_steps, pan, group and touch");
         let error = changed(&before, &json!({"kit": "Tin cans"})).unwrap_err();
         assert!(error.starts_with("kit is one of "), "{error}");
         assert!(error.contains(KIT), "{error}");
@@ -216,7 +225,7 @@ mod tests {
         let engine = Engine::new().unwrap();
         let mut drums = Drums::new();
         let plain = json_of(&drums, &engine);
-        assert_eq!(plain["pads"][0], json!({"pad": "kick", "label": "kick", "level": 100, "half_steps": 0, "pan": 0, "group": 0}));
+        assert_eq!(plain["pads"][0], json!({"pad": "kick", "label": "kick", "level": 100, "half_steps": 0, "pan": 0, "group": 0, "touch": 80}));
 
         // The kit set in the same changes names the pads.
         let changes = json!({"kit": FAMILY, "pads": [{"pad": "Gong", "level": 40}, {"pad": "deep taiko", "pan": 10}]});

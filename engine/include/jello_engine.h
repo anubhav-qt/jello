@@ -57,7 +57,8 @@ void jello_engine_note_on(JelloEngine* engine, int track, int note, int velocity
 void jello_engine_note_off(JelloEngine* engine, int track, int note);
 
 // A guitar string ringing `from` moves to `to` with nothing plucked, what is
-// left of it carrying on, sliding while the glide key is held. The looper
+// left of it carrying on, sliding while the glide key is held. A flute slurs
+// the same way and always slides, over the glide time. The looper
 // records it as `from` ending and `to` starting. A note outside 0 to 127 is
 // ignored.
 void jello_engine_move_string(JelloEngine* engine, int track, int from, int to);
@@ -159,12 +160,15 @@ enum {
     JELLO_EFFECT_CHORUS = 7,
     JELLO_EFFECT_DELAY = 8,
     JELLO_EFFECT_REVERB = 9,
+    JELLO_EFFECT_PHASER = 10,
+    JELLO_EFFECT_FLANGER = 11,
 };
 
 // Puts a new effect of `kind`, at its starting values, switched on, or
 // none, in a slot. A new effect changes the sound little or not at all,
 // but chorus, delay and reverb are heard: fully wet on a bus, and at
-// JELLO_EFFECT_START_MIX_PERCENT elsewhere.
+// JELLO_EFFECT_START_MIX_PERCENT elsewhere. So are phaser and flanger, at a
+// mix of half everywhere, where they are deepest.
 // The effect it replaces is freed on a later call. Returns false if the
 // kind is unknown or the mailbox is full. Never timed.
 enum {
@@ -481,6 +485,61 @@ enum {
     JELLO_REVERB_HIGHEST_CUT_HZ = 1000,
 };
 
+// The phaser: the sound mixed with itself after a row of stages that turn
+// its waves round, more the higher the pitch, so they cancel in notches that
+// swing up and down. Stages: JELLO_PHASER_FEWEST_STAGES to
+// JELLO_PHASER_MOST_STAGES, a notch for every two. Speed, cycle and on beat:
+// as the chorus's. Depth, how far the notches swing, up to two octaves
+// either way: 0 to 1. Center: JELLO_PHASER_LOWEST_CENTER_HZ to
+// JELLO_PHASER_HIGHEST_CENTER_HZ. Feedback: 0 to
+// JELLO_PHASER_MOST_FEEDBACK_PERCENT / 100. Spread, how far apart the two
+// sides swing, up to half a turn: 0 to 1. Mix: 0 to 1, deepest at half. A
+// new one: 4 stages, 0.5 Hz, 4 beats, at the speed, half deep, 800 Hz, no
+// feedback or spread, and a mix of half.
+enum {
+    JELLO_PHASER_STAGES = 0,
+    JELLO_PHASER_SPEED = 1,
+    JELLO_PHASER_CYCLE = 2,
+    JELLO_PHASER_ON_BEAT = 3,
+    JELLO_PHASER_DEPTH = 4,
+    JELLO_PHASER_CENTER = 5,
+    JELLO_PHASER_FEEDBACK = 6,
+    JELLO_PHASER_SPREAD = 7,
+    JELLO_PHASER_MIX = 8,
+    JELLO_PHASER_FEWEST_STAGES = 2,
+    JELLO_PHASER_MOST_STAGES = 12,
+    JELLO_PHASER_FASTEST_HZ = 10,
+    JELLO_PHASER_LONGEST_CYCLE = 32,
+    JELLO_PHASER_LOWEST_CENTER_HZ = 50,
+    JELLO_PHASER_HIGHEST_CENTER_HZ = 10000,
+    JELLO_PHASER_MOST_FEEDBACK_PERCENT = 95,
+};
+
+// The flanger: the sound mixed with a copy a few ms late, whose lateness
+// swings, so a comb of notches sweeps through it. Speed, cycle and on beat:
+// as the chorus's. Depth, how far the lateness swings as a share of the
+// delay: 0 to 1. Delay: 0.1 to JELLO_FLANGER_LONGEST_DELAY_MS. Feedback:
+// -JELLO_FLANGER_MOST_FEEDBACK_PERCENT / 100 to the same above 0. Through
+// zero: 1 plays the dry sound as late as the middle of the swing, so the
+// copy overtakes it, as two tape machines do. Spread and mix: as the
+// phaser's. A new one: 0.2 Hz, 4 beats, at the speed, 0.7 deep, 3 ms, 0.3
+// feedback, not through zero, no spread, and a mix of half.
+enum {
+    JELLO_FLANGER_SPEED = 0,
+    JELLO_FLANGER_CYCLE = 1,
+    JELLO_FLANGER_ON_BEAT = 2,
+    JELLO_FLANGER_DEPTH = 3,
+    JELLO_FLANGER_DELAY = 4,
+    JELLO_FLANGER_FEEDBACK = 5,
+    JELLO_FLANGER_THROUGH_ZERO = 6,
+    JELLO_FLANGER_SPREAD = 7,
+    JELLO_FLANGER_MIX = 8,
+    JELLO_FLANGER_FASTEST_HZ = 10,
+    JELLO_FLANGER_LONGEST_CYCLE = 32,
+    JELLO_FLANGER_LONGEST_DELAY_MS = 20,
+    JELLO_FLANGER_MOST_FEEDBACK_PERCENT = 95,
+};
+
 // Oscillators (docs/adr/0035-oscillators-with-kinds.md): every note is
 // played by JELLO_OSCILLATOR_COUNT of them at once, counted from 0, added up
 // before the filter. Each is tuned from the note by up to
@@ -504,6 +563,7 @@ enum {
     JELLO_KIND_NOISE = 4,
     JELLO_KIND_SAMPLE = 5,
     JELLO_KIND_STRING = 6,
+    JELLO_KIND_FLUTE = 7,
 };
 
 // How much of each cycle a square can spend up (docs/design.md#pulse-width),
@@ -535,9 +595,22 @@ enum {
 // 0 to 1, is how much top that pickup hears. `body`, from 0 to
 // 1, is how much comes through an acoustic guitar's wooden body
 // (docs/design.md#guitar).
+// A flute's `breath`, from 0 to 1, is how much air noise rides on its tone:
+// at 0 there is none at all. `flute_tone`, from 0 to 1, is how bright its
+// tube is, dark wood to bright metal. `chiff`, from 0 to 1, is how slow a
+// tongued start is, and breathy as far as the breath is.
+// `vibrato`, from 0 to 1, is how deep its breathing vibrato is, and
+// `vibrato_hz`, from JELLO_FLUTE_SLOWEST_VIBRATO_HZ to
+// JELLO_FLUTE_FASTEST_VIBRATO_HZ, how fast (docs/design.md#flute). How firmly
+// it is blown is the note's velocity.
+enum {
+    JELLO_FLUTE_SLOWEST_VIBRATO_HZ = 3,
+    JELLO_FLUTE_FASTEST_VIBRATO_HZ = 8,
+};
 void jello_engine_set_oscillator(JelloEngine* engine, int track, int index, int kind, float level, int octaves,
                                  int half_steps, float cents, float width, int touch, float decay_seconds, float tone,
-                                 float pick, float pickup, float body, float pickup_tone);
+                                 float pick, float pickup, float body, float pickup_tone, float breath,
+                                 float flute_tone, float chiff, float vibrato, float vibrato_hz);
 
 // Starts the click: a tick on every beat, higher on the first beat of each
 // bar. Its first tick is beat 1 of a bar. Does nothing if the click is
@@ -1378,8 +1451,13 @@ bool jello_engine_set_chunk_frames(JelloEngine* engine, int frames);
 // Sampled instruments and the drum kit (docs/design.md#sampler).
 //
 // A sample set is one instrument's recordings: zones, each a recording
-// played for a range of notes. The engine keeps its own copy of the
-// recordings, so the caller can let go of theirs once the set is added.
+// played for a range of notes. The engine plays the recordings from the
+// caller's memory, so the caller keeps them, unchanged, for as long as
+// jello_engine_keeps_sample_set says the engine keeps the set.
+//
+// Zones that start notes, with the same notes and the same touches as each
+// other, are one note recorded more than once: they take turns, in the order
+// given, so a note played again never sounds exactly the same.
 
 // The most sample sets an engine keeps at once.
 enum {
@@ -1422,10 +1500,11 @@ typedef struct JelloSampleZone {
     // from 0 to 1.
     float fade_db_per_second;
     float touch_share;
+    // How loud it plays: every frame times this, from 0 to 1000.
+    float gain;
 } JelloSampleZone;
 
-// Makes a sample set from `count` zones, copying their recordings, and
-// returns its number, or -1 if a zone is odd or the engine already keeps
+// Makes a sample set from `count` zones and returns its number, or -1 if a zone is odd or the engine already keeps
 // JELLO_SAMPLE_SET_MOST sets.
 int jello_engine_add_sample_set(JelloEngine* engine, const JelloSampleZone* zones, int count);
 
@@ -1441,13 +1520,17 @@ void jello_engine_tidy_sample_sets(JelloEngine* engine);
 // for tests.
 int jello_engine_sample_sets_kept(JelloEngine* engine);
 
+// Whether the engine still keeps set `set`, forgotten or not: while it does,
+// it may still play its recordings.
+bool jello_engine_keeps_sample_set(const JelloEngine* engine, int set);
+
 // Makes notes sent after this play oscillator `index`'s JELLO_KIND_SAMPLE
 // from set `set`, or from nothing for -1. Returns false, changing nothing,
 // for an odd index, a set that is not kept or is forgotten, or a full
 // mailbox, and for a track out of range.
 bool jello_engine_set_instrument(JelloEngine* engine, int track, int index, int set);
 
-// Makes drum hits after this play set `set`, its zones one per pad, or
+// Makes drum hits after this play set `set`, its zones' notes the pads, or
 // nothing for -1. Returns false as jello_engine_set_instrument does.
 bool jello_engine_set_drum_kit(JelloEngine* engine, int track, int set);
 
@@ -1465,10 +1548,12 @@ enum {
 // Makes hits on pad `pad` after this sound at `level`, from 0 (silent) to 1,
 // tuned `half_steps`, at `pan`, from -1 (left) to 1 (right), in choke group
 // `group`, from 0 (none) to JELLO_DRUM_MOST_GROUP: a hit cuts off every
-// other sounding in its group. Anything out of range is ignored. A new
-// engine's pads are all at level 1, untuned, in the middle, in no group.
+// other sounding in its group. `touch`, from JELLO_TOUCH_SOFTEST to
+// JELLO_TOUCH_HARDEST, is how hard it is hit: which of its recordings plays.
+// Anything out of range is ignored. A new engine's pads are all at level 1,
+// untuned, in the middle, in no group, hit at 80.
 void jello_engine_set_drum_pad(JelloEngine* engine, int track, int pad, float level, int half_steps, float pan,
-                               int group);
+                               int group, int touch);
 
 // Makes sound without speakers, for writing files. Fills `out` with `frames`
 // frames of stereo, left and right taking turns (left, right, left, ...),

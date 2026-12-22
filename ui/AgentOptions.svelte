@@ -8,6 +8,7 @@
 <script lang="ts">
   import { invoke } from "@tauri-apps/api/core";
   import AgentCard from "./AgentCard.svelte";
+  import Icon from "./Icon.svelte";
   import type { OptionsCard, OptionView } from "./agent";
   import type { TakeView } from "./takes";
 
@@ -122,22 +123,38 @@
       <div class="agent-option-top">
         <span class="agent-option-name">{option.name}</span>
         <span class="agent-option-buttons">
-          <button type="button" class="agent-button-plain" onclick={() => play(place)}>Play</button>
+          <button type="button" class="icon-button is-framed" aria-label="Play" data-tip="Play" onclick={() => play(place)}
+            ><Icon name="play" size="13px" /></button
+          >
           {#if isUsed(place) && usedTakeOpen}
-            <button type="button" class="agent-button-plain" disabled={working} onclick={onDrop}>Drop</button>
+            <button
+              type="button"
+              class="icon-button is-framed is-danger"
+              aria-label="Drop"
+              data-tip="Take it back"
+              disabled={working}
+              onclick={onDrop}><Icon name="undo" /></button
+            >
           {:else if isUsed(place)}
-            <span class="agent-quiet">Kept</span>
+            <span class="icon-label" data-tip="Kept"><Icon name="check" /></span>
           {:else}
             <button
               type="button"
-              class="agent-button-plain"
+              class="icon-button is-framed is-main"
+              aria-label="Use"
+              data-tip="Use it"
               disabled={useLocked()}
-              onclick={() => use(place)}>Use</button
+              onclick={() => use(place)}><Icon name="plus" /></button
             >
           {/if}
           {#if card.choice === "melody"}
-            <button type="button" class="agent-button-plain" disabled={working} onclick={() => practise(place)}
-              >Practice</button
+            <button
+              type="button"
+              class="icon-button is-framed"
+              aria-label="Practice"
+              data-tip="Practice it"
+              disabled={working}
+              onclick={() => practise(place)}><Icon name="target" /></button
             >
           {/if}
         </span>
@@ -145,12 +162,12 @@
       {#if option.chords !== undefined}
         <div class="agent-progression">
           {#each option.chords as chord, chordPlace (chordPlace)}
-            <div class="agent-chord">
+            <div class="agent-chord" style:--hold={chord.hold} data-tip={`${chord.hold} beats`}>
               {#if chord.numeral !== undefined}
                 <span class="agent-chord-numeral">{chord.numeral}</span>
               {/if}
               <span class="agent-chord-name">{chord.name}</span>
-              <span class="agent-quiet">{chord.hold} beats</span>
+              <span class="agent-chord-hold"></span>
             </div>
           {/each}
         </div>

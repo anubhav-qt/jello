@@ -1,0 +1,172 @@
+// name CP80 Electric Grand
+// family electric keys
+// role keys
+// license CC BY 3.0
+// credit Greg Sullivan, mapped by kinwie
+// from https://raw.githubusercontent.com/sfzinstruments/GregSullivan.E-Pianos/8c3e581acda3594b553948ff0222d4f84a698376/
+// release 250
+// fetch 229469 CP80/Samples/027-D#1-F.flac
+// fetch 270473 CP80/Samples/027-D#1-FF.flac
+// fetch 129726 CP80/Samples/027-D#1-MP.flac
+// fetch 88023 CP80/Samples/027-D#1-PP.flac
+// fetch 105278 CP80/Samples/034-A#1-MP.flac
+// fetch 82617 CP80/Samples/034-A#1-PP.flac
+// fetch 270904 CP80/Samples/035-B1-F.flac
+// fetch 185675 CP80/Samples/035-B1-FF.flac
+// fetch 223839 CP80/Samples/042-F#2-F.flac
+// fetch 183831 CP80/Samples/042-F#2-FF.flac
+// fetch 203963 CP80/Samples/042-F#2-MP.flac
+// fetch 176435 CP80/Samples/042-F#2-PP.flac
+// fetch 204849 CP80/Samples/046-A#2-F.flac
+// fetch 234958 CP80/Samples/046-A#2-FF.flac
+// fetch 206834 CP80/Samples/046-A#2-MP.flac
+// fetch 297795 CP80/Samples/050-D3-F.flac
+// fetch 506462 CP80/Samples/050-D3-FF.flac
+// fetch 263530 CP80/Samples/050-D3-MP.flac
+// fetch 227653 CP80/Samples/050-D3-PP.flac
+// fetch 177203 CP80/Samples/053-F3-F.flac
+// fetch 200172 CP80/Samples/053-F3-FF.flac
+// fetch 160972 CP80/Samples/053-F3-MP.flac
+// fetch 181651 CP80/Samples/057-A3-F.flac
+// fetch 234901 CP80/Samples/057-A3-FF.flac
+// fetch 124219 CP80/Samples/057-A3-MP.flac
+// fetch 80569 CP80/Samples/057-A3-PP.flac
+// fetch 190989 CP80/Samples/060-C4-F.flac
+// fetch 196119 CP80/Samples/060-C4-FF.flac
+// fetch 132047 CP80/Samples/060-C4-MP.flac
+// fetch 176990 CP80/Samples/063-D#4-F.flac
+// fetch 219171 CP80/Samples/063-D#4-FF.flac
+// fetch 152149 CP80/Samples/063-D#4-MP.flac
+// fetch 106753 CP80/Samples/063-D#4-PP.flac
+// fetch 135815 CP80/Samples/065-F4-F.flac
+// fetch 190637 CP80/Samples/065-F4-FF.flac
+// fetch 163191 CP80/Samples/065-F4-MP.flac
+// fetch 85116 CP80/Samples/065-F4-PP.flac
+// fetch 119239 CP80/Samples/068-G#4-F.flac
+// fetch 178578 CP80/Samples/068-G#4-FF.flac
+// fetch 104058 CP80/Samples/068-G#4-MP.flac
+// fetch 77554 CP80/Samples/068-G#4-PP.flac
+// fetch 173869 CP80/Samples/072-C5-F.flac
+// fetch 169343 CP80/Samples/072-C5-FF.flac
+// fetch 140112 CP80/Samples/072-C5-MP.flac
+// fetch 129307 CP80/Samples/072-C5-PP.flac
+// fetch 84730 CP80/Samples/076-E5-F.flac
+// fetch 106493 CP80/Samples/076-E5-FF.flac
+// fetch 78482 CP80/Samples/076-E5-MP.flac
+// fetch 83739 CP80/Samples/080-G#5-F.flac
+// fetch 93651 CP80/Samples/080-G#5-FF.flac
+// fetch 67863 CP80/Samples/080-G#5-MP.flac
+// fetch 75848 CP80/Samples/080-G#5-PP.flac
+// fetch 102847 CP80/Samples/082-A#5-F.flac
+// fetch 126891 CP80/Samples/082-A#5-FF.flac
+// fetch 87583 CP80/Samples/082-A#5-MP.flac
+// fetch 106288 CP80/Samples/085-C#6-F.flac
+// fetch 122594 CP80/Samples/085-C#6-FF.flac
+// fetch 100393 CP80/Samples/085-C#6-MP.flac
+// fetch 64153 CP80/Samples/085-C#6-PP.flac
+// fetch 73833 CP80/Samples/088-E6-F.flac
+// fetch 128409 CP80/Samples/088-E6-FF.flac
+// fetch 94765 CP80/Samples/088-E6-MP.flac
+// fetch 66956 CP80/Samples/091-G6-F.flac
+// fetch 107526 CP80/Samples/091-G6-FF.flac
+// fetch 93296 CP80/Samples/091-G6-MP.flac
+// fetch 76534 CP80/Samples/091-G6-PP.flac
+// fetch 75765 CP80/Samples/095-B6-F.flac
+// fetch 65426 CP80/Samples/095-B6-FF.flac
+// fetch 78490 CP80/Samples/095-B6-MP.flac
+// fetch 84141 CP80/Samples/097-C#7-F.flac
+// fetch 78100 CP80/Samples/097-C#7-FF.flac
+// fetch 66476 CP80/Samples/097-C#7-MP.flac
+// fetch 59475 CP80/Samples/097-C#7-PP.flac
+// fetch 58293 CP80/Samples/102-F#7-F.flac
+// fetch 73055 CP80/Samples/102-F#7-FF.flac
+// fetch 58605 CP80/Samples/102-F#7-MP.flac
+// fetch 53542 CP80/Samples/102-F#7-PP.flac
+// fetch 58857 CP80/Samples/107-B7-F.flac
+// fetch 62433 CP80/Samples/107-B7-FF.flac
+// fetch 40884 CP80/Samples/107-B7-MP.flac
+// fetch 53725 CP80/Samples/107-B7-PP.flac
+
+<control> default_path=samples/
+
+<region> sample=027-D#1-PP.flac lokey=21 hikey=30 pitch_keycenter=27 tune=2 lovel=1 hivel=49 volume=-2.0
+<region> sample=027-D#1-MP.flac lokey=21 hikey=30 pitch_keycenter=27 lovel=50 hivel=81 volume=-2.0
+<region> sample=027-D#1-F.flac lokey=21 hikey=30 pitch_keycenter=27 lovel=82 hivel=103 volume=-2.0
+<region> sample=027-D#1-FF.flac lokey=21 hikey=30 pitch_keycenter=27 tune=-3 lovel=104 hivel=127 volume=-2.0 end=529199
+<region> sample=034-A#1-PP.flac lokey=31 hikey=37 pitch_keycenter=34 tune=10 lovel=1 hivel=49 volume=-3.0
+<region> sample=034-A#1-MP.flac lokey=31 hikey=37 pitch_keycenter=34 tune=8 lovel=50 hivel=81 volume=-3.0
+<region> sample=035-B1-F.flac lokey=31 hikey=38 pitch_keycenter=35 tune=7 lovel=82 hivel=103 volume=-3.0
+<region> sample=035-B1-FF.flac lokey=31 hikey=38 pitch_keycenter=35 tune=4 lovel=104 hivel=127 volume=-3.0
+<region> sample=042-F#2-PP.flac lokey=38 hikey=45 pitch_keycenter=42 tune=4 lovel=1 hivel=49 volume=-4.0
+<region> sample=042-F#2-MP.flac lokey=38 hikey=43 pitch_keycenter=42 tune=3 lovel=50 hivel=81 volume=-3.0
+<region> sample=042-F#2-F.flac lokey=39 hikey=43 pitch_keycenter=42 tune=3 lovel=82 hivel=103 volume=-3.0
+<region> sample=042-F#2-FF.flac lokey=39 hikey=43 pitch_keycenter=42 lovel=104 hivel=127 volume=-3.0
+<region> sample=046-A#2-MP.flac lokey=44 hikey=47 pitch_keycenter=46 tune=1 lovel=50 hivel=81 volume=-4.0
+<region> sample=046-A#2-F.flac lokey=44 hikey=47 pitch_keycenter=46 tune=1 lovel=82 hivel=103 volume=-4.0
+<region> sample=046-A#2-FF.flac lokey=44 hikey=47 pitch_keycenter=46 lovel=104 hivel=127 volume=-4.0
+<region> sample=050-D3-PP.flac lokey=46 hikey=53 pitch_keycenter=50 tune=1 lovel=1 hivel=49 volume=-6.0 end=529199
+<region> sample=050-D3-MP.flac lokey=48 hikey=51 pitch_keycenter=50 tune=1 lovel=50 hivel=81 volume=-6.0 end=529199
+<region> sample=050-D3-F.flac lokey=48 hikey=51 pitch_keycenter=50 lovel=82 hivel=103 volume=-6.0 end=529199
+<region> sample=050-D3-FF.flac lokey=48 hikey=51 pitch_keycenter=50 tune=-2 lovel=104 hivel=127 volume=-6.0 end=529199
+<region> sample=053-F3-MP.flac lokey=52 hikey=54 pitch_keycenter=53 lovel=50 hivel=81 volume=-4.0
+<region> sample=053-F3-F.flac lokey=52 hikey=54 pitch_keycenter=53 lovel=82 hivel=103 volume=-4.0
+<region> sample=053-F3-FF.flac lokey=52 hikey=54 pitch_keycenter=53 lovel=104 hivel=127 volume=-4.0
+<region> sample=057-A3-PP.flac lokey=54 hikey=59 pitch_keycenter=57 tune=5 lovel=1 hivel=49 volume=-6.0
+<region> sample=057-A3-MP.flac lokey=55 hikey=58 pitch_keycenter=57 tune=5 lovel=50 hivel=81 volume=-6.0
+<region> sample=057-A3-F.flac lokey=55 hikey=58 pitch_keycenter=57 tune=5 lovel=82 hivel=103 volume=-6.0
+<region> sample=057-A3-FF.flac lokey=55 hikey=58 pitch_keycenter=57 tune=5 lovel=104 hivel=127 volume=-6.0
+<region> sample=060-C4-MP.flac lokey=59 hikey=61 pitch_keycenter=60 tune=3 lovel=50 hivel=81 volume=-6.0
+<region> sample=060-C4-F.flac lokey=59 hikey=61 pitch_keycenter=60 tune=2 lovel=82 hivel=103 volume=-6.0
+<region> sample=060-C4-FF.flac lokey=59 hikey=61 pitch_keycenter=60 tune=1 lovel=104 hivel=127 volume=-6.0
+<region> sample=063-D#4-PP.flac lokey=60 hikey=63 pitch_keycenter=63 tune=2 lovel=1 hivel=49 volume=-6.0
+<region> sample=063-D#4-MP.flac lokey=62 hikey=63 pitch_keycenter=63 lovel=50 hivel=81 volume=-6.0
+<region> sample=063-D#4-F.flac lokey=62 hikey=63 pitch_keycenter=63 lovel=82 hivel=103 volume=-6.0
+<region> sample=063-D#4-FF.flac lokey=62 hikey=63 pitch_keycenter=63 lovel=104 hivel=127 volume=-6.0
+<region> sample=065-F4-PP.flac lokey=64 hikey=66 pitch_keycenter=65 tune=3 lovel=1 hivel=49 volume=-6.0
+<region> sample=065-F4-MP.flac lokey=64 hikey=66 pitch_keycenter=65 tune=2 lovel=50 hivel=81 volume=-6.0
+<region> sample=065-F4-F.flac lokey=64 hikey=66 pitch_keycenter=65 tune=1 lovel=82 hivel=103 volume=-6.0
+<region> sample=065-F4-FF.flac lokey=64 hikey=66 pitch_keycenter=65 lovel=104 hivel=127 volume=-6.0
+<region> sample=068-G#4-PP.flac lokey=67 hikey=69 pitch_keycenter=68 tune=2 lovel=1 hivel=49 volume=-6.0
+<region> sample=068-G#4-MP.flac lokey=67 hikey=69 pitch_keycenter=68 tune=1 lovel=50 hivel=81 volume=-6.0
+<region> sample=068-G#4-F.flac lokey=67 hikey=69 pitch_keycenter=68 lovel=82 hivel=103 volume=-6.0
+<region> sample=068-G#4-FF.flac lokey=67 hikey=69 pitch_keycenter=68 lovel=104 hivel=127 volume=-6.0
+<region> sample=072-C5-PP.flac lokey=70 hikey=75 pitch_keycenter=72 lovel=1 hivel=49 volume=-6.0
+<region> sample=072-C5-MP.flac lokey=70 hikey=73 pitch_keycenter=72 lovel=50 hivel=81 volume=-6.0
+<region> sample=072-C5-F.flac lokey=70 hikey=73 pitch_keycenter=72 lovel=82 hivel=103 volume=-6.0
+<region> sample=072-C5-FF.flac lokey=70 hikey=73 pitch_keycenter=72 lovel=104 hivel=127 volume=-6.0
+<region> sample=076-E5-MP.flac lokey=74 hikey=77 pitch_keycenter=76 tune=-2 lovel=50 hivel=81 volume=-4.0
+<region> sample=076-E5-F.flac lokey=74 hikey=77 pitch_keycenter=76 tune=-2 lovel=82 hivel=103 volume=-4.0
+<region> sample=076-E5-FF.flac lokey=74 hikey=77 pitch_keycenter=76 tune=-4 lovel=104 hivel=127 volume=-4.0
+<region> sample=080-G#5-PP.flac lokey=76 hikey=82 pitch_keycenter=80 tune=-4 lovel=1 hivel=49 volume=-6.0
+<region> sample=080-G#5-MP.flac lokey=78 hikey=80 pitch_keycenter=80 tune=-4 lovel=50 hivel=81 volume=-3.0
+<region> sample=080-G#5-F.flac lokey=78 hikey=80 pitch_keycenter=80 tune=-4 lovel=82 hivel=103 volume=-3.0
+<region> sample=080-G#5-FF.flac lokey=78 hikey=80 pitch_keycenter=80 tune=-5 lovel=104 hivel=127 volume=-3.0
+<region> sample=082-A#5-MP.flac lokey=81 hikey=83 pitch_keycenter=82 tune=-4 lovel=50 hivel=81 volume=-3.0
+<region> sample=082-A#5-F.flac lokey=81 hikey=83 pitch_keycenter=82 tune=-5 lovel=82 hivel=103 volume=-3.0
+<region> sample=082-A#5-FF.flac lokey=81 hikey=83 pitch_keycenter=82 tune=-6 lovel=104 hivel=127 volume=-3.0
+<region> sample=085-C#6-PP.flac lokey=83 hikey=87 pitch_keycenter=85 tune=-4 lovel=1 hivel=49 volume=-6.0
+<region> sample=085-C#6-MP.flac lokey=84 hikey=86 pitch_keycenter=85 tune=-3 lovel=50 hivel=81 volume=-4.0 end=224027
+<region> sample=085-C#6-F.flac lokey=84 hikey=86 pitch_keycenter=85 tune=-3 lovel=82 hivel=103 volume=-4.0 end=216971
+<region> sample=085-C#6-FF.flac lokey=84 hikey=86 pitch_keycenter=85 tune=-4 lovel=104 hivel=127 volume=-4.0 end=206387
+<region> sample=088-E6-MP.flac lokey=87 hikey=89 pitch_keycenter=88 tune=-10 lovel=50 hivel=81 volume=-4.0 end=216089
+<region> sample=088-E6-F.flac lokey=87 hikey=89 pitch_keycenter=88 tune=-10 lovel=82 hivel=103 volume=-4.0
+<region> sample=088-E6-FF.flac lokey=87 hikey=89 pitch_keycenter=88 tune=-10 lovel=104 hivel=127 volume=-4.0 end=221381
+<region> sample=091-G6-PP.flac lokey=88 hikey=93 pitch_keycenter=91 tune=-12 lovel=1 hivel=49 volume=-6.0
+<region> sample=091-G6-MP.flac lokey=90 hikey=92 pitch_keycenter=91 tune=-12 lovel=50 hivel=81 volume=-5.0 end=209033
+<region> sample=091-G6-F.flac lokey=90 hikey=92 pitch_keycenter=91 tune=-12 lovel=82 hivel=103 volume=-5.0
+<region> sample=091-G6-FF.flac lokey=90 hikey=92 pitch_keycenter=91 tune=-11 lovel=104 hivel=127 volume=-5.0 end=174635
+<region> sample=095-B6-MP.flac lokey=93 hikey=95 pitch_keycenter=95 tune=-14 lovel=50 hivel=81 volume=-5.0 end=176399
+<region> sample=095-B6-F.flac lokey=93 hikey=95 pitch_keycenter=95 tune=-13 lovel=82 hivel=103 volume=-5.0 end=145529
+<region> sample=095-B6-FF.flac lokey=93 hikey=95 pitch_keycenter=95 tune=-13 lovel=104 hivel=127 volume=-5.0 end=104957
+<region> sample=097-C#7-PP.flac lokey=94 hikey=99 pitch_keycenter=97 tune=-14 lovel=1 hivel=49 volume=-6.0
+<region> sample=097-C#7-MP.flac lokey=96 hikey=99 pitch_keycenter=97 tune=-14 lovel=50 hivel=81 volume=-5.0 end=144647
+<region> sample=097-C#7-F.flac lokey=96 hikey=99 pitch_keycenter=97 tune=-14 lovel=82 hivel=103 volume=-5.0 end=168461
+<region> sample=097-C#7-FF.flac lokey=96 hikey=99 pitch_keycenter=97 tune=-14 lovel=104 hivel=127 volume=-5.0 end=123479
+<region> sample=102-F#7-PP.flac lokey=100 hikey=104 pitch_keycenter=102 tune=-33 lovel=1 hivel=49 volume=-6.0
+<region> sample=102-F#7-MP.flac lokey=100 hikey=104 pitch_keycenter=102 tune=-32 lovel=50 hivel=81 volume=-7.0
+<region> sample=102-F#7-F.flac lokey=100 hikey=104 pitch_keycenter=102 tune=-32 lovel=82 hivel=103 volume=-7.0
+<region> sample=102-F#7-FF.flac lokey=100 hikey=104 pitch_keycenter=102 tune=-32 lovel=104 hivel=127 volume=-7.0 end=118187
+<region> sample=107-B7-PP.flac lokey=105 hikey=108 pitch_keycenter=107 tune=-43 lovel=1 hivel=49 volume=-6.0
+<region> sample=107-B7-MP.flac lokey=105 hikey=108 pitch_keycenter=107 tune=-43 lovel=50 hivel=81 volume=-5.0
+<region> sample=107-B7-F.flac lokey=105 hikey=108 pitch_keycenter=107 tune=-42 lovel=82 hivel=103 volume=-5.0 end=113777
+<region> sample=107-B7-FF.flac lokey=105 hikey=108 pitch_keycenter=107 tune=-41 lovel=104 hivel=127 volume=-5.0 end=99665

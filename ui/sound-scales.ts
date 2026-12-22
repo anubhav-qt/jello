@@ -283,24 +283,13 @@ export function isFilterOpen(filterType: string, cutoffHz: number): boolean {
 }
 
 // The filter's types, in Rust's order (docs/design.md#filter-types), each
-// with what it does, for the hint, and a small drawing of its curve, 20 by
-// 12, for the type tiles.
+// with a small drawing of its curve, 20 by 12, for the type tiles.
 export const FILTER_TYPES = [
-  { name: "low-pass", hint: "takes the top off", glyph: "M1 3 L 10 3 L 17 11" },
-  { name: "high-pass", hint: "takes the bottom off", glyph: "M3 11 L 10 3 L 19 3" },
-  { name: "band-pass", hint: "keeps one band", glyph: "M2 11 L 10 2 L 18 11" },
-  { name: "notch", hint: "cuts one band out", glyph: "M1 3 L 7 3 L 10 11 L 13 3 L 19 3" },
+  { name: "low-pass", glyph: "M1 3 L 10 3 L 17 11" },
+  { name: "high-pass", glyph: "M3 11 L 10 3 L 19 3" },
+  { name: "band-pass", glyph: "M2 11 L 10 2 L 18 11" },
+  { name: "notch", glyph: "M1 3 L 7 3 L 10 11 L 13 3 L 19 3" },
 ];
-
-// What a filter of type `filterType` does, for the Filter page's hint.
-export function filterHint(filterType: string): string {
-  for (const type of FILTER_TYPES) {
-    if (type.name === filterType) {
-      return type.hint;
-    }
-  }
-  return FILTER_TYPES[0].hint;
-}
 
 // How fine an LFO's speed in Hz steps at `hz`: the digit it is shown to.
 function hzStepAt(hz: number): number {
@@ -814,6 +803,7 @@ export const KINDS = [
   { name: "noise", glyph: "M1 6 L 3 2 L 5 9 L 7 4 L 9 11 L 11 3 L 13 8 L 15 1 L 17 7 L 19 5" },
   { name: "sample", glyph: "M1 6 L 3 6 L 4 1 L 5 11 L 6 3 L 7 9 L 8 4 L 9 8 L 11 5 L 13 7 L 15 6 L 19 6" },
   { name: "string", glyph: "M1 6 L 2 1 L 4 11 L 6 2 L 8 10 L 10 3.5 L 12 8.5 L 14 5 L 16 7 L 19 6" },
+  { name: "flute", glyph: "M1 6 C 2 5, 3 5, 4 6 S 6 4, 7.5 6 S 10 2, 12 6 S 15 1, 16.5 6 S 18.5 10, 19 6" },
 ];
 
 // The LFO shapes, in Rust's order, each with a small drawing of it, 20 by

@@ -1,0 +1,70 @@
+// name Solo Violin
+// family strings
+// role leads
+// license CC0 1.0
+// credit Versilian Studios, VSCO 2 Community Edition, Sam Gossner
+// from https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/
+// release 300
+// fetch 2864482 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A3_f.wav
+// fetch 2911130 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A3_p.wav
+// fetch 2488526 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A4_f.wav
+// fetch 2612122 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A4_p.wav
+// fetch 1986834 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A5_f.wav
+// fetch 2562122 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A5_p.wav
+// fetch 2052254 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A6_f.wav
+// fetch 2614110 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A6_p.wav
+// fetch 2334170 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_f.wav
+// fetch 3096650 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_p.wav
+// fetch 2497990 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C5_f.wav
+// fetch 2498790 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C5_p.wav
+// fetch 2162774 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C6_f.wav
+// fetch 2358906 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C6_p.wav
+// fetch 2176486 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C7_f.wav
+// fetch 2274706 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C7_p.wav
+// fetch 2416566 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E4_f.wav
+// fetch 2600174 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E4_p.wav
+// fetch 2365174 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E5_f.wav
+// fetch 2517094 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E5_p.wav
+// fetch 2363554 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E6_f.wav
+// fetch 2514702 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E6_p.wav
+// fetch 2936890 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G3_f.wav
+// fetch 2788822 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G3_p.wav
+// fetch 2366050 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G4_f.wav
+// fetch 2594066 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G4_p.wav
+// fetch 2222106 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G5_f.wav
+// fetch 2596714 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G5_p.wav
+// fetch 2164026 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G6_f.wav
+// fetch 2417222 Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G6_p.wav
+
+<control> default_path=samples/
+
+<region> sample=LLVln_ArcoVib_G3_p.wav lokey=0 hikey=56 pitch_keycenter=55 tune=3 lovel=1 hivel=62 volume=0.9 offset=484 loop_mode=loop_continuous loop_start=225576 loop_end=544874 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_G3_f.wav lokey=0 hikey=56 pitch_keycenter=55 tune=2 lovel=63 hivel=127 volume=0.7 loop_mode=loop_continuous loop_start=212660 loop_end=503774 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_A3_p.wav lokey=57 hikey=58 pitch_keycenter=57 tune=-5 lovel=1 hivel=62 volume=12.7 loop_mode=loop_continuous loop_start=163674 loop_end=490160 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_A3_f.wav lokey=57 hikey=58 pitch_keycenter=57 tune=-3 lovel=63 hivel=127 volume=1.8 loop_mode=loop_continuous loop_start=222294 loop_end=503774 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_C4_p.wav lokey=59 hikey=62 pitch_keycenter=60 tune=-21 lovel=1 hivel=62 volume=3.1 offset=2508 loop_mode=loop_continuous loop_start=257580 loop_end=700610 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_C4_f.wav lokey=59 hikey=62 pitch_keycenter=60 tune=14 lovel=63 hivel=127 volume=-5.9 loop_mode=loop_continuous loop_start=201831 loop_end=478448 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_E4_p.wav lokey=63 hikey=65 pitch_keycenter=64 tune=-8 lovel=1 hivel=62 volume=4.5 offset=484 loop_mode=loop_continuous loop_start=180843 loop_end=464354 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_E4_f.wav lokey=63 hikey=65 pitch_keycenter=64 tune=3 lovel=63 hivel=127 volume=-1.3 loop_mode=loop_continuous loop_start=182508 loop_end=432524 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_G4_p.wav lokey=66 hikey=68 pitch_keycenter=67 tune=11 lovel=1 hivel=62 volume=11.8 offset=2024 loop_mode=loop_continuous loop_start=223617 loop_end=542375 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_G4_f.wav lokey=66 hikey=68 pitch_keycenter=67 tune=-12 lovel=63 hivel=127 volume=1.4 loop_mode=loop_continuous loop_start=83064 loop_end=399896 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_A4_p.wav lokey=69 hikey=70 pitch_keycenter=69 tune=4 lovel=1 hivel=62 volume=4.9 loop_mode=loop_continuous loop_start=50874 loop_end=472742 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_A4_f.wav lokey=69 hikey=70 pitch_keycenter=69 tune=-20 lovel=63 hivel=127 offset=396 loop_mode=loop_continuous loop_start=126279 loop_end=400292 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_C5_p.wav lokey=71 hikey=74 pitch_keycenter=72 lovel=1 hivel=62 volume=-4.7 offset=352 loop_mode=loop_continuous loop_start=213705 loop_end=496775 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_C5_f.wav lokey=71 hikey=74 pitch_keycenter=72 tune=3 lovel=63 hivel=127 volume=-4.2 loop_mode=loop_continuous loop_start=197940 loop_end=563876 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_E5_p.wav lokey=75 hikey=77 pitch_keycenter=76 tune=-6 lovel=1 hivel=62 volume=9.1 offset=528 loop_mode=loop_continuous loop_start=148578 loop_end=451055 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_E5_f.wav lokey=75 hikey=77 pitch_keycenter=76 tune=-32 lovel=63 hivel=127 volume=-0.6 loop_mode=loop_continuous loop_start=179907 loop_end=475640 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_G5_p.wav lokey=78 hikey=80 pitch_keycenter=79 tune=2 lovel=1 hivel=62 volume=13.7 loop_mode=loop_continuous loop_start=141543 loop_end=450701 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_G5_f.wav lokey=78 hikey=80 pitch_keycenter=79 tune=-1 lovel=63 hivel=127 volume=-0.9 loop_mode=loop_continuous loop_start=183975 loop_end=414236 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_A5_p.wav lokey=81 hikey=82 pitch_keycenter=81 tune=4 lovel=1 hivel=62 volume=8.2 loop_mode=loop_continuous loop_start=178461 loop_end=526421 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_A5_f.wav lokey=81 hikey=82 pitch_keycenter=81 tune=9 lovel=63 hivel=127 volume=-5.5 loop_mode=loop_continuous loop_start=73890 loop_end=320516 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_C6_p.wav lokey=83 hikey=86 pitch_keycenter=84 tune=-8 lovel=1 hivel=62 volume=4.9 offset=264 loop_mode=loop_continuous loop_start=123015 loop_end=408098 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_C6_f.wav lokey=83 hikey=86 pitch_keycenter=84 tune=19 lovel=63 hivel=127 volume=-3.6 loop_mode=loop_continuous loop_start=154299 loop_end=402185 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_E6_p.wav lokey=87 hikey=89 pitch_keycenter=88 tune=-12 lovel=1 hivel=62 volume=11.8 offset=1716 loop_mode=loop_continuous loop_start=200040 loop_end=481436 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_E6_f.wav lokey=87 hikey=89 pitch_keycenter=88 tune=-15 lovel=63 hivel=127 volume=2.2 loop_mode=loop_continuous loop_start=201774 loop_end=525938 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_G6_p.wav lokey=90 hikey=92 pitch_keycenter=91 tune=-4 lovel=1 hivel=62 volume=12.9 offset=1540 loop_mode=loop_continuous loop_start=178467 loop_end=469217 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_G6_f.wav lokey=90 hikey=92 pitch_keycenter=91 tune=46 lovel=63 hivel=127 volume=0.3 loop_mode=loop_continuous loop_start=99747 loop_end=374495 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_A6_p.wav lokey=93 hikey=94 pitch_keycenter=93 tune=7 lovel=1 hivel=62 volume=9.2 offset=7920 loop_mode=loop_continuous loop_start=222828 loop_end=589292 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_A6_f.wav lokey=93 hikey=94 pitch_keycenter=93 tune=-14 lovel=63 hivel=127 volume=0.2 loop_mode=loop_continuous loop_start=92961 loop_end=347507 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_C7_p.wav lokey=95 hikey=127 pitch_keycenter=96 tune=-7 lovel=1 hivel=62 volume=2.9 loop_mode=loop_continuous loop_start=119928 loop_end=414974 loop_crossfade=0.250
+<region> sample=LLVln_ArcoVib_C7_f.wav lokey=95 hikey=127 pitch_keycenter=96 tune=4 lovel=63 hivel=127 volume=0.8 loop_mode=loop_continuous loop_start=63975 loop_end=379259 loop_crossfade=0.250

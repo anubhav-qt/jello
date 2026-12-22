@@ -1,0 +1,89 @@
+// name Upright Bass
+// role bass
+// license CC0 1.0
+// credit Versilian Studios, VSCO 2 Community Edition, Sam Gossner
+// from https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/
+// release 250
+// fetch 344328 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v1_rr1.wav
+// fetch 326372 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v1_rr2.wav
+// fetch 417360 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v3_rr1.wav
+// fetch 458396 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v3_rr2.wav
+// fetch 623260 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav
+// fetch 485472 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr2.wav
+// fetch 417472 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_B2_v1_rr1.wav
+// fetch 332204 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_B2_v1_rr2.wav
+// fetch 513824 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C#2_v1_rr1.wav
+// fetch 498308 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C#2_v1_rr2.wav
+// fetch 270720 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr1.wav
+// fetch 405984 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr2.wav
+// fetch 400396 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v3_rr1.wav
+// fetch 384920 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v3_rr2.wav
+// fetch 856252 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_D1_v1_rr1.wav
+// fetch 1062672 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_D1_v1_rr2.wav
+// fetch 423964 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E0_v1_rr1.wav
+// fetch 412812 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E0_v1_rr2.wav
+// fetch 901744 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E0_v3_rr1.wav
+// fetch 908620 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E0_v3_rr2.wav
+// fetch 294356 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E1_v1_rr1.wav
+// fetch 315292 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E1_v1_rr2.wav
+// fetch 518876 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E1_v3_rr1.wav
+// fetch 445256 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E1_v3_rr2.wav
+// fetch 438040 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E2_v1_rr1.wav
+// fetch 595380 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E2_v1_rr2.wav
+// fetch 256360 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v1_rr1.wav
+// fetch 297240 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v1_rr2.wav
+// fetch 828940 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v3_rr1.wav
+// fetch 910664 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v3_rr2.wav
+// fetch 868632 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#1_v1_rr1.wav
+// fetch 1036836 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#1_v1_rr2.wav
+// fetch 601752 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G#1_v1_rr1.wav
+// fetch 537212 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G#1_v1_rr2.wav
+// fetch 376048 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G#2_v1_rr1.wav
+// fetch 273224 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G#2_v1_rr2.wav
+// fetch 169640 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G0_v1_rr1.wav
+// fetch 240624 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G0_v1_rr2.wav
+// fetch 636880 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G0_v3_rr1.wav
+// fetch 713924 Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G0_v3_rr2.wav
+
+<control> default_path=samples/
+
+<region> sample=BKCtbss_Pizz_E0_v1_rr1.wav lokey=0 hikey=29 pitch_keycenter=28 tune=2 lovel=1 hivel=62 volume=6.0 end=105839
+<region> sample=BKCtbss_Pizz_E0_v1_rr2.wav lokey=0 hikey=29 pitch_keycenter=28 tune=10 lovel=1 hivel=62 seq_position=2 volume=4.4
+<region> sample=BKCtbss_Pizz_E0_v3_rr1.wav lokey=0 hikey=29 pitch_keycenter=28 lovel=63 hivel=127 volume=-3.5 end=214369
+<region> sample=BKCtbss_Pizz_E0_v3_rr2.wav lokey=0 hikey=29 pitch_keycenter=28 tune=2 lovel=63 hivel=127 seq_position=2 volume=-2.3 end=214325
+<region> sample=BKCtbss_Pizz_F#0_v1_rr1.wav lokey=30 hikey=30 pitch_keycenter=30 tune=8 lovel=1 hivel=62 volume=8.3 end=62621
+<region> sample=BKCtbss_Pizz_F#0_v1_rr2.wav lokey=30 hikey=30 pitch_keycenter=30 tune=10 lovel=1 hivel=62 seq_position=2 volume=6.1 end=72323
+<region> sample=BKCtbss_Pizz_F#0_v3_rr1.wav lokey=30 hikey=30 pitch_keycenter=30 tune=4 lovel=63 hivel=127 volume=0.3 end=199375
+<region> sample=BKCtbss_Pizz_F#0_v3_rr2.wav lokey=30 hikey=30 pitch_keycenter=30 tune=4 lovel=63 hivel=127 seq_position=2 volume=-0.7 end=215207
+<region> sample=BKCtbss_Pizz_G0_v1_rr1.wav lokey=31 hikey=32 pitch_keycenter=31 tune=27 lovel=1 hivel=62 volume=8.0 end=41453
+<region> sample=BKCtbss_Pizz_G0_v1_rr2.wav lokey=31 hikey=32 pitch_keycenter=31 tune=20 lovel=1 hivel=62 seq_position=2 volume=4.6 end=58255
+<region> sample=BKCtbss_Pizz_G0_v3_rr1.wav lokey=31 hikey=32 pitch_keycenter=31 lovel=63 hivel=127 volume=1.1 end=149939
+<region> sample=BKCtbss_Pizz_G0_v3_rr2.wav lokey=31 hikey=32 pitch_keycenter=31 tune=1 lovel=63 hivel=127 seq_position=2 volume=0.1 end=165021
+<region> sample=BKCtbss_Pizz_A#0_v1_rr1.wav lokey=33 hikey=35 pitch_keycenter=34 tune=-4 lovel=1 hivel=62 volume=-4.1 end=83789
+<region> sample=BKCtbss_Pizz_A#0_v1_rr2.wav lokey=33 hikey=35 pitch_keycenter=34 tune=-5 lovel=1 hivel=62 seq_position=2 volume=-5.2 end=78497
+<region> sample=BKCtbss_Pizz_A#0_v3_rr1.wav lokey=33 hikey=35 pitch_keycenter=34 tune=-5 lovel=63 hivel=127 volume=-6.2 end=98783
+<region> sample=BKCtbss_Pizz_A#0_v3_rr2.wav lokey=33 hikey=35 pitch_keycenter=34 tune=-9 lovel=63 hivel=127 seq_position=2 volume=-4.0 offset=132 end=109499
+<region> sample=BKCtbss_Pizz_C1_v1_rr1.wav lokey=36 hikey=37 pitch_keycenter=36 tune=-10 lovel=1 hivel=62 volume=-5.0 end=64385
+<region> sample=BKCtbss_Pizz_C1_v1_rr2.wav lokey=36 hikey=37 pitch_keycenter=36 tune=-7 lovel=1 hivel=62 seq_position=2 volume=-7.0 offset=264 end=96401
+<region> sample=BKCtbss_Pizz_C1_v3_rr1.wav lokey=36 hikey=37 pitch_keycenter=36 tune=2 lovel=63 hivel=127 volume=-1.8 end=95299
+<region> sample=BKCtbss_Pizz_C1_v3_rr2.wav lokey=36 hikey=37 pitch_keycenter=36 lovel=63 hivel=127 seq_position=2 volume=-1.4 offset=132 end=90977
+<region> sample=BKCtbss_Pizz_D1_v1_rr1.wav lokey=38 hikey=39 pitch_keycenter=38 tune=-7 volume=0.5 end=207269
+<region> sample=BKCtbss_Pizz_D1_v1_rr2.wav lokey=38 hikey=39 pitch_keycenter=38 tune=-1 seq_position=2 volume=-0.1 offset=176 end=255955
+<region> sample=BKCtbss_Pizz_E1_v1_rr1.wav lokey=40 hikey=41 pitch_keycenter=40 tune=6 lovel=1 hivel=62 volume=1.3 end=72323
+<region> sample=BKCtbss_Pizz_E1_v1_rr2.wav lokey=40 hikey=41 pitch_keycenter=40 tune=-7 lovel=1 hivel=62 seq_position=2 volume=-0.7 end=75057
+<region> sample=BKCtbss_Pizz_E1_v3_rr1.wav lokey=40 hikey=41 pitch_keycenter=40 tune=-2 lovel=63 hivel=127 volume=-2.5 end=119951
+<region> sample=BKCtbss_Pizz_E1_v3_rr2.wav lokey=40 hikey=41 pitch_keycenter=40 lovel=63 hivel=127 seq_position=2 volume=-2.9 end=104075
+<region> sample=BKCtbss_Pizz_F#1_v1_rr1.wav lokey=42 hikey=43 pitch_keycenter=42 tune=13 volume=3.5 end=209915
+<region> sample=BKCtbss_Pizz_F#1_v1_rr2.wav lokey=42 hikey=43 pitch_keycenter=42 tune=6 seq_position=2 volume=3.9 end=253133
+<region> sample=BKCtbss_Pizz_G#1_v1_rr1.wav lokey=44 hikey=44 pitch_keycenter=44 tune=-5 volume=-5.0 end=136709
+<region> sample=BKCtbss_Pizz_G#1_v1_rr2.wav lokey=44 hikey=44 pitch_keycenter=44 tune=-4 seq_position=2 volume=-3.6 end=125243
+<region> sample=BKCtbss_Pizz_A1_v1_rr1.wav lokey=45 hikey=47 pitch_keycenter=45 tune=-22 volume=-3.5 end=144647
+<region> sample=BKCtbss_Pizz_A1_v1_rr2.wav lokey=45 hikey=47 pitch_keycenter=45 tune=-23 seq_position=2 volume=-3.5 end=110293
+<region> sample=BKCtbss_Pizz_C#2_v1_rr1.wav lokey=48 hikey=50 pitch_keycenter=49 tune=-4 volume=1.3 end=120833
+<region> sample=BKCtbss_Pizz_C#2_v1_rr2.wav lokey=48 hikey=50 pitch_keycenter=49 tune=-11 seq_position=2 volume=0.8 end=112895
+<region> sample=BKCtbss_Pizz_E2_v1_rr1.wav lokey=51 hikey=54 pitch_keycenter=52 tune=-3 volume=4.4 end=101429
+<region> sample=BKCtbss_Pizz_E2_v1_rr2.wav lokey=51 hikey=54 pitch_keycenter=52 tune=-1 seq_position=2 volume=3.9 end=139355
+<region> sample=BKCtbss_Pizz_G#2_v1_rr1.wav lokey=55 hikey=57 pitch_keycenter=56 tune=17 volume=5.2 end=90845
+<region> sample=BKCtbss_Pizz_G#2_v1_rr2.wav lokey=55 hikey=57 pitch_keycenter=56 tune=11 seq_position=2 volume=4.9 end=65267
+<region> sample=BKCtbss_Pizz_B2_v1_rr1.wav lokey=58 hikey=127 pitch_keycenter=59 tune=13 volume=6.8 end=98783
+<region> sample=BKCtbss_Pizz_B2_v1_rr2.wav lokey=58 hikey=127 pitch_keycenter=59 seq_position=2 volume=5.2 end=80261

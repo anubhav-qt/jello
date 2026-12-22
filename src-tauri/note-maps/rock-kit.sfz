@@ -1,0 +1,1002 @@
+// name Rock Kit
+// role drums
+// license CC BY 4.0
+// credit Wilkinson Audio, Naked Drums, SFZ by kinwie
+// from https://raw.githubusercontent.com/sfzinstruments/WilkinsonAudio.NakedDrums/407732a548606ac715ad8f3fbac63d9f4df77c0d/
+// label clap = snare 2
+// label tambourine = splash
+// fetch 103110 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_20_four-CGP2.flac
+// fetch 121459 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_20_four-FGQC.flac
+// fetch 118947 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_20_one-9PUL.flac
+// fetch 101849 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_20_one-II9X.flac
+// fetch 102046 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_20_seven-HO8N.flac
+// fetch 122881 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_20_seven-SLE0.flac
+// fetch 107625 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_20_ten-4YGJ.flac
+// fetch 121480 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_20_ten-TTMR.flac
+// fetch 126475 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_30_four-MJRC.flac
+// fetch 106473 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_30_four-WTDR.flac
+// fetch 129686 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_30_one-BZ42.flac
+// fetch 105149 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_30_one-NLNF.flac
+// fetch 105468 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_30_seven-I6YU.flac
+// fetch 127874 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_30_seven-MGVE.flac
+// fetch 127200 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_30_ten-ABMS.flac
+// fetch 105592 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_30_ten-OPMQ.flac
+// fetch 123507 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_40_four-H8IO.flac
+// fetch 150770 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_40_four-X0YF.flac
+// fetch 129018 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_40_one-HLYB.flac
+// fetch 154309 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_40_one-T3PW.flac
+// fetch 124269 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_40_seven-EAUF.flac
+// fetch 151003 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_40_seven-J2A8.flac
+// fetch 151888 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_40_ten-ABAB.flac
+// fetch 123679 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_40_ten-S32F.flac
+// fetch 149181 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_50_four-4DHW.flac
+// fetch 155732 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_50_four-WNWF.flac
+// fetch 155540 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_50_one-S0K8.flac
+// fetch 146112 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_50_one-V4WI.flac
+// fetch 145835 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_50_seven-J7N4.flac
+// fetch 151796 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_50_seven-LVY1.flac
+// fetch 154310 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_50_ten-11E1.flac
+// fetch 145387 Wilkinson Audio/Naked Drums/Samples/-Bottom_Black_D2_50_ten-5FY6.flac
+// fetch 111473 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_20_five-9P8S.flac
+// fetch 115344 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_20_four-2XUG.flac
+// fetch 80723 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_20_four-XAAZ.flac
+// fetch 110062 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_20_one-8IAO.flac
+// fetch 79717 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_20_one-PVK2.flac
+// fetch 113657 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_20_one-QNTW.flac
+// fetch 79501 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_20_seven-7058.flac
+// fetch 116775 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_20_seven-VRUL.flac
+// fetch 106834 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_20_ten-13UI.flac
+// fetch 82565 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_20_ten-RHWE.flac
+// fetch 115048 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_20_ten-T7TE.flac
+// fetch 111431 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_30_five-W3I3.flac
+// fetch 83462 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_30_four-DIHA.flac
+// fetch 118414 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_30_four-O764.flac
+// fetch 112335 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_30_one-HEWH.flac
+// fetch 121714 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_30_one-NL00.flac
+// fetch 83139 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_30_one-SWH3.flac
+// fetch 119934 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_30_seven-B6GG.flac
+// fetch 83508 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_30_seven-BL7W.flac
+// fetch 112301 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_30_ten-26TH.flac
+// fetch 119142 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_30_ten-QUY2.flac
+// fetch 83807 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_30_ten-X1JA.flac
+// fetch 123110 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_40_five-VFCA.flac
+// fetch 95963 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_40_four-6LB3.flac
+// fetch 142400 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_40_four-Q4EJ.flac
+// fetch 145122 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_40_one-0M73.flac
+// fetch 100949 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_40_one-IKSQ.flac
+// fetch 126224 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_40_one-ZQSK.flac
+// fetch 142307 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_40_seven-4TF2.flac
+// fetch 97003 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_40_seven-QHQW.flac
+// fetch 96632 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_40_ten-9I9P.flac
+// fetch 142715 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_40_ten-D6JU.flac
+// fetch 124772 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_40_ten-TUHR.flac
+// fetch 115189 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_50_five-86NR.flac
+// fetch 146151 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_50_four-1V7R.flac
+// fetch 115520 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_50_four-YK5O.flac
+// fetch 114845 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_50_one-5AX8.flac
+// fetch 144743 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_50_one-8FHS.flac
+// fetch 114537 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_50_one-GJ6U.flac
+// fetch 115332 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_50_seven-7QP4.flac
+// fetch 143537 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_50_seven-I8Z6.flac
+// fetch 115208 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_50_ten-8YJJ.flac
+// fetch 115681 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_50_ten-FGUE.flac
+// fetch 144924 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_Black_D2_50_ten-FIGG.flac
+// fetch 93442 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_10_five-5BB3.flac
+// fetch 105630 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_10_five-NC2R.flac
+// fetch 91051 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_10_five-NIYK.flac
+// fetch 106068 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_10_one-A8UW.flac
+// fetch 93562 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_10_one-DR5O.flac
+// fetch 91779 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_10_one-ZRZJ.flac
+// fetch 93793 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_10_ten-869K.flac
+// fetch 91002 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_10_ten-BM94.flac
+// fetch 105135 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_10_ten-SVPU.flac
+// fetch 92616 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_20_five-D1F1.flac
+// fetch 112142 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_20_five-KYRW.flac
+// fetch 98215 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_20_five-SRZS.flac
+// fetch 98519 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_20_one-7PFB.flac
+// fetch 93268 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_20_one-ESF6.flac
+// fetch 111638 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_20_one-H55B.flac
+// fetch 113167 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_20_ten-6LT9.flac
+// fetch 92260 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_20_ten-DB9Z.flac
+// fetch 97954 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_20_ten-E5V8.flac
+// fetch 104293 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_30_five-4Q1D.flac
+// fetch 124287 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_30_five-AYD0.flac
+// fetch 100570 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_30_five-MA8F.flac
+// fetch 99856 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_30_one-1PQO.flac
+// fetch 105362 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_30_one-H8HX.flac
+// fetch 125404 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_30_one-LV8W.flac
+// fetch 124695 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_30_ten-MYO0.flac
+// fetch 104399 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_30_ten-YCDY.flac
+// fetch 101044 Wilkinson Audio/Naked Drums/Samples/-CloseRoom_D3_30_ten-YHOS.flac
+// fetch 237541 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_20_five-FT60.flac
+// fetch 156617 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_20_four-9OAC.flac
+// fetch 227798 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_20_four-STIG.flac
+// fetch 154910 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_20_one-35AH.flac
+// fetch 233398 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_20_one-CEG2.flac
+// fetch 224372 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_20_one-ZUBL.flac
+// fetch 155113 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_20_seven-07CO.flac
+// fetch 230777 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_20_seven-RU0Q.flac
+// fetch 227047 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_20_ten-1RXP.flac
+// fetch 224036 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_20_ten-BEWY.flac
+// fetch 158573 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_20_ten-QNOO.flac
+// fetch 240055 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_30_five-HLJ6.flac
+// fetch 162066 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_30_four-7MPB.flac
+// fetch 232976 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_30_four-XXXF.flac
+// fetch 241060 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_30_one-07LL.flac
+// fetch 162314 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_30_one-YFZG.flac
+// fetch 238719 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_30_one-YSQC.flac
+// fetch 235447 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_30_seven-0LJR.flac
+// fetch 162669 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_30_seven-M91W.flac
+// fetch 163340 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_30_ten-LBRJ.flac
+// fetch 233163 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_30_ten-TC2U.flac
+// fetch 241817 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_30_ten-W32X.flac
+// fetch 265384 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_40_five-MR5N.flac
+// fetch 279947 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_40_four-7STF.flac
+// fetch 186607 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_40_four-RL4Q.flac
+// fetch 272009 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_40_one-18HN.flac
+// fetch 196013 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_40_one-DSR6.flac
+// fetch 284727 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_40_one-HF7Z.flac
+// fetch 187041 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_40_seven-KQ55.flac
+// fetch 280194 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_40_seven-OYTK.flac
+// fetch 269801 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_40_ten-3RNU.flac
+// fetch 281087 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_40_ten-K67L.flac
+// fetch 187699 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_40_ten-LNXU.flac
+// fetch 248205 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_50_five-JNQT.flac
+// fetch 288440 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_50_four-HBC8.flac
+// fetch 224025 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_50_four-T78L.flac
+// fetch 248408 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_50_one-8VZB.flac
+// fetch 224188 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_50_one-Q5Q2.flac
+// fetch 285760 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_50_one-QGEQ.flac
+// fetch 283127 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_50_seven-JBP6.flac
+// fetch 225301 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_50_seven-KJDZ.flac
+// fetch 225472 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_50_ten-05V4.flac
+// fetch 286296 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_50_ten-CFUH.flac
+// fetch 248126 Wilkinson Audio/Naked Drums/Samples/-OH_Black_D2_50_ten-ULUQ.flac
+// fetch 179485 Wilkinson Audio/Naked Drums/Samples/-OH_D3_10_five-LLNB.flac
+// fetch 184834 Wilkinson Audio/Naked Drums/Samples/-OH_D3_10_five-WY02.flac
+// fetch 206089 Wilkinson Audio/Naked Drums/Samples/-OH_D3_10_five-ZID7.flac
+// fetch 185259 Wilkinson Audio/Naked Drums/Samples/-OH_D3_10_one-38X2.flac
+// fetch 205803 Wilkinson Audio/Naked Drums/Samples/-OH_D3_10_one-9AG1.flac
+// fetch 181260 Wilkinson Audio/Naked Drums/Samples/-OH_D3_10_one-K58E.flac
+// fetch 179393 Wilkinson Audio/Naked Drums/Samples/-OH_D3_10_ten-4GFD.flac
+// fetch 186248 Wilkinson Audio/Naked Drums/Samples/-OH_D3_10_ten-IUME.flac
+// fetch 205335 Wilkinson Audio/Naked Drums/Samples/-OH_D3_10_ten-NWSC.flac
+// fetch 216539 Wilkinson Audio/Naked Drums/Samples/-OH_D3_20_five-378U.flac
+// fetch 181308 Wilkinson Audio/Naked Drums/Samples/-OH_D3_20_five-QMHQ.flac
+// fetch 193747 Wilkinson Audio/Naked Drums/Samples/-OH_D3_20_five-S2OB.flac
+// fetch 194397 Wilkinson Audio/Naked Drums/Samples/-OH_D3_20_one-1KRF.flac
+// fetch 215226 Wilkinson Audio/Naked Drums/Samples/-OH_D3_20_one-OJXT.flac
+// fetch 182503 Wilkinson Audio/Naked Drums/Samples/-OH_D3_20_one-SCPM.flac
+// fetch 218850 Wilkinson Audio/Naked Drums/Samples/-OH_D3_20_ten-J5V1.flac
+// fetch 193567 Wilkinson Audio/Naked Drums/Samples/-OH_D3_20_ten-QDHJ.flac
+// fetch 180825 Wilkinson Audio/Naked Drums/Samples/-OH_D3_20_ten-RO2K.flac
+// fetch 242450 Wilkinson Audio/Naked Drums/Samples/-OH_D3_30_five-50E4.flac
+// fetch 197097 Wilkinson Audio/Naked Drums/Samples/-OH_D3_30_five-H4AI.flac
+// fetch 204224 Wilkinson Audio/Naked Drums/Samples/-OH_D3_30_five-KCG7.flac
+// fetch 243507 Wilkinson Audio/Naked Drums/Samples/-OH_D3_30_one-AATE.flac
+// fetch 195998 Wilkinson Audio/Naked Drums/Samples/-OH_D3_30_one-E1OL.flac
+// fetch 205190 Wilkinson Audio/Naked Drums/Samples/-OH_D3_30_one-ZWA5.flac
+// fetch 242620 Wilkinson Audio/Naked Drums/Samples/-OH_D3_30_ten-MOV4.flac
+// fetch 198345 Wilkinson Audio/Naked Drums/Samples/-OH_D3_30_ten-TNR3.flac
+// fetch 205063 Wilkinson Audio/Naked Drums/Samples/-OH_D3_30_ten-Y1IB.flac
+// fetch 116383 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_20_five-S5AD.flac
+// fetch 136947 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_20_four-O1L3.flac
+// fetch 136050 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_20_one-9XTQ.flac
+// fetch 116082 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_20_one-F0M6.flac
+// fetch 137889 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_20_seven-WD9Q.flac
+// fetch 112743 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_20_ten-7VHI.flac
+// fetch 136673 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_20_ten-Z8CU.flac
+// fetch 116344 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_30_five-QBVC.flac
+// fetch 135622 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_30_four-DAKO.flac
+// fetch 136973 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_30_one-D1ZY.flac
+// fetch 117246 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_30_one-V6JZ.flac
+// fetch 136083 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_30_seven-NZAU.flac
+// fetch 135585 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_30_ten-QNJE.flac
+// fetch 117112 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_30_ten-U6RA.flac
+// fetch 129172 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_40_five-ADZX.flac
+// fetch 170796 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_40_four-K90I.flac
+// fetch 172301 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_40_one-J3ZS.flac
+// fetch 131926 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_40_one-YBO6.flac
+// fetch 171094 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_40_seven-UCOR.flac
+// fetch 129855 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_40_ten-AICZ.flac
+// fetch 171025 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_40_ten-ZNFC.flac
+// fetch 119958 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_50_five-O5ND.flac
+// fetch 170536 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_50_four-QKDS.flac
+// fetch 119330 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_50_one-19ON.flac
+// fetch 169229 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_50_one-TPAQ.flac
+// fetch 169869 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_50_seven-TN1G.flac
+// fetch 170408 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_50_ten-3PPA.flac
+// fetch 120522 Wilkinson Audio/Naked Drums/Samples/-TopOne_Black_D2_50_ten-TB52.flac
+// fetch 114094 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_10_five-I2YZ.flac
+// fetch 95186 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_10_five-NGK0.flac
+// fetch 110061 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_10_five-NOJ0.flac
+// fetch 113691 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_10_one-KH0Z.flac
+// fetch 96717 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_10_one-NU9V.flac
+// fetch 110180 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_10_one-ZNU9.flac
+// fetch 114193 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_10_ten-BVKQ.flac
+// fetch 109037 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_10_ten-MAVH.flac
+// fetch 95833 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_10_ten-ZFVJ.flac
+// fetch 114571 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_20_five-2J1F.flac
+// fetch 119543 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_20_five-M11L.flac
+// fetch 95686 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_20_five-PXKR.flac
+// fetch 96570 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_20_one-SPLR.flac
+// fetch 113912 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_20_one-UKXC.flac
+// fetch 120134 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_20_one-YM4F.flac
+// fetch 94547 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_20_ten-A66G.flac
+// fetch 120027 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_20_ten-CA3D.flac
+// fetch 115023 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_20_ten-OKB4.flac
+// fetch 127780 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_30_five-0V3W.flac
+// fetch 103045 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_30_five-X8M6.flac
+// fetch 126384 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_30_five-YF18.flac
+// fetch 127209 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_30_one-6AWO.flac
+// fetch 129434 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_30_one-9BS2.flac
+// fetch 104207 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_30_one-XPRP.flac
+// fetch 127001 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_30_ten-0A51.flac
+// fetch 128925 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_30_ten-FJ10.flac
+// fetch 104377 Wilkinson Audio/Naked Drums/Samples/-TopOne_D3_30_ten-HOOB.flac
+// fetch 78741 Wilkinson Audio/Naked Drums/Samples/CloseRoom_A2_10_four-Y6Q4.flac
+// fetch 77631 Wilkinson Audio/Naked Drums/Samples/CloseRoom_A2_10_one-DCIU.flac
+// fetch 78597 Wilkinson Audio/Naked Drums/Samples/CloseRoom_A2_10_seven-AA8H.flac
+// fetch 78763 Wilkinson Audio/Naked Drums/Samples/CloseRoom_A2_10_ten-VPGD.flac
+// fetch 75587 Wilkinson Audio/Naked Drums/Samples/CloseRoom_A2_20_four-4OE8.flac
+// fetch 75151 Wilkinson Audio/Naked Drums/Samples/CloseRoom_A2_20_one-TDWE.flac
+// fetch 76472 Wilkinson Audio/Naked Drums/Samples/CloseRoom_A2_20_seven-VZ1O.flac
+// fetch 76901 Wilkinson Audio/Naked Drums/Samples/CloseRoom_A2_20_ten-75BA.flac
+// fetch 62901 Wilkinson Audio/Naked Drums/Samples/CloseRoom_A2_30_four-L30U.flac
+// fetch 64169 Wilkinson Audio/Naked Drums/Samples/CloseRoom_A2_30_one-OEEK.flac
+// fetch 64406 Wilkinson Audio/Naked Drums/Samples/CloseRoom_A2_30_seven-N1C2.flac
+// fetch 63679 Wilkinson Audio/Naked Drums/Samples/CloseRoom_A2_30_ten-YR3Y.flac
+// fetch 88055 Wilkinson Audio/Naked Drums/Samples/CloseRoom_Black_D2_50_five-NJ3N.flac
+// fetch 87512 Wilkinson Audio/Naked Drums/Samples/CloseRoom_Black_D2_50_one-Y5TO.flac
+// fetch 87911 Wilkinson Audio/Naked Drums/Samples/CloseRoom_Black_D2_50_ten-YDY4.flac
+// fetch 359258 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_10_five-2X14.flac
+// fetch 308834 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_10_five-FZE5.flac
+// fetch 369675 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_10_five-VOVL.flac
+// fetch 536212 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_10_five-XO50.flac
+// fetch 370244 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_10_one-1V3V.flac
+// fetch 361646 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_10_one-5ASI.flac
+// fetch 524179 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_10_one-DVUI.flac
+// fetch 306190 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_10_one-ZXEH.flac
+// fetch 370702 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_10_ten-3PQO.flac
+// fetch 523968 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_10_ten-8H7Y.flac
+// fetch 300976 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_10_ten-FIQP.flac
+// fetch 358380 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_10_ten-Z2GW.flac
+// fetch 345421 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_20_five-9M40.flac
+// fetch 396599 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_20_five-DKCP.flac
+// fetch 313079 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_20_five-E00B.flac
+// fetch 556486 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_20_five-L0XJ.flac
+// fetch 338143 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_20_five-XRAJ.flac
+// fetch 398428 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_20_one-3H14.flac
+// fetch 557677 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_20_one-8ARJ.flac
+// fetch 310781 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_20_one-901O.flac
+// fetch 345702 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_20_one-G73D.flac
+// fetch 349128 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_20_one-IKY5.flac
+// fetch 344179 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_20_ten-18WV.flac
+// fetch 559599 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_20_ten-HBMZ.flac
+// fetch 313897 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_20_ten-M0JN.flac
+// fetch 395951 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_20_ten-MYE3.flac
+// fetch 344257 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_20_ten-XEXM.flac
+// fetch 323581 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_30_five-0E5O.flac
+// fetch 305461 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_30_five-78OI.flac
+// fetch 678791 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_30_five-HQ2O.flac
+// fetch 365403 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_30_five-LARA.flac
+// fetch 375416 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_30_five-XOKL.flac
+// fetch 305303 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_30_one-07G1.flac
+// fetch 364913 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_30_one-32EV.flac
+// fetch 318227 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_30_one-EL4U.flac
+// fetch 685750 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_30_one-NXZO.flac
+// fetch 378520 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_30_one-XG4E.flac
+// fetch 364714 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_30_ten-9VMG.flac
+// fetch 296794 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_30_ten-CEVZ.flac
+// fetch 689613 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_30_ten-N0SX.flac
+// fetch 376120 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_30_ten-N8ZB.flac
+// fetch 320119 Wilkinson Audio/Naked Drums/Samples/CloseRoom_D3_30_ten-OE9R.flac
+// fetch 42728 Wilkinson Audio/Naked Drums/Samples/CloseRoom_E2_10_five-POEI.flac
+// fetch 42548 Wilkinson Audio/Naked Drums/Samples/CloseRoom_E2_10_one-FQT9.flac
+// fetch 42094 Wilkinson Audio/Naked Drums/Samples/CloseRoom_E2_10_ten-Y05A.flac
+// fetch 587451 Wilkinson Audio/Naked Drums/Samples/CloseRoom_E3_10_five-ZV0I.flac
+// fetch 585044 Wilkinson Audio/Naked Drums/Samples/CloseRoom_E3_10_one-1XK0.flac
+// fetch 595719 Wilkinson Audio/Naked Drums/Samples/CloseRoom_E3_10_ten-OTBN.flac
+// fetch 274025 Wilkinson Audio/Naked Drums/Samples/CloseRoom_F2_10_five-BX9N.flac
+// fetch 278540 Wilkinson Audio/Naked Drums/Samples/CloseRoom_F2_10_one-NU49.flac
+// fetch 270033 Wilkinson Audio/Naked Drums/Samples/CloseRoom_F2_10_ten-7IIC.flac
+// fetch 299704 Wilkinson Audio/Naked Drums/Samples/CloseRoom_F2_20_five-GZPI.flac
+// fetch 302598 Wilkinson Audio/Naked Drums/Samples/CloseRoom_F2_20_one-QXOE.flac
+// fetch 310671 Wilkinson Audio/Naked Drums/Samples/CloseRoom_F2_20_ten-E333.flac
+// fetch 274926 Wilkinson Audio/Naked Drums/Samples/CloseRoom_F2_30_five-0J00.flac
+// fetch 279949 Wilkinson Audio/Naked Drums/Samples/CloseRoom_F2_30_one-E41T.flac
+// fetch 275835 Wilkinson Audio/Naked Drums/Samples/CloseRoom_F2_30_ten-MKJ9.flac
+// fetch 88192 Wilkinson Audio/Naked Drums/Samples/HatMic_A2_10_four-EDY7.flac
+// fetch 88416 Wilkinson Audio/Naked Drums/Samples/HatMic_A2_10_one-7G28.flac
+// fetch 88201 Wilkinson Audio/Naked Drums/Samples/HatMic_A2_10_seven-PYD2.flac
+// fetch 88171 Wilkinson Audio/Naked Drums/Samples/HatMic_A2_10_ten-PN47.flac
+// fetch 87424 Wilkinson Audio/Naked Drums/Samples/HatMic_A2_20_four-FKAB.flac
+// fetch 87618 Wilkinson Audio/Naked Drums/Samples/HatMic_A2_20_one-GU63.flac
+// fetch 87820 Wilkinson Audio/Naked Drums/Samples/HatMic_A2_20_seven-D882.flac
+// fetch 88278 Wilkinson Audio/Naked Drums/Samples/HatMic_A2_20_ten-SXNK.flac
+// fetch 75200 Wilkinson Audio/Naked Drums/Samples/HatMic_A2_30_four-LLZP.flac
+// fetch 75039 Wilkinson Audio/Naked Drums/Samples/HatMic_A2_30_one-G62L.flac
+// fetch 76194 Wilkinson Audio/Naked Drums/Samples/HatMic_A2_30_seven-PLLD.flac
+// fetch 75381 Wilkinson Audio/Naked Drums/Samples/HatMic_A2_30_ten-04YT.flac
+// fetch 184 Wilkinson Audio/Naked Drums/Samples/HatMic_E2_10_five-SCB1.flac
+// fetch 184 Wilkinson Audio/Naked Drums/Samples/HatMic_E2_10_one-3DLM.flac
+// fetch 184 Wilkinson Audio/Naked Drums/Samples/HatMic_E2_10_ten-ZGHF.flac
+// fetch 348620 Wilkinson Audio/Naked Drums/Samples/HatMic_F2_10_five-HCBI.flac
+// fetch 358727 Wilkinson Audio/Naked Drums/Samples/HatMic_F2_10_one-CP1T.flac
+// fetch 344158 Wilkinson Audio/Naked Drums/Samples/HatMic_F2_10_ten-3969.flac
+// fetch 380117 Wilkinson Audio/Naked Drums/Samples/HatMic_F2_20_five-7BES.flac
+// fetch 387965 Wilkinson Audio/Naked Drums/Samples/HatMic_F2_20_one-35LR.flac
+// fetch 396720 Wilkinson Audio/Naked Drums/Samples/HatMic_F2_20_ten-1MOY.flac
+// fetch 353138 Wilkinson Audio/Naked Drums/Samples/HatMic_F2_30_five-YLEU.flac
+// fetch 361347 Wilkinson Audio/Naked Drums/Samples/HatMic_F2_30_one-343P.flac
+// fetch 350561 Wilkinson Audio/Naked Drums/Samples/HatMic_F2_30_ten-CL29.flac
+// fetch 159547 Wilkinson Audio/Naked Drums/Samples/OH_A2_10_four-1W5I.flac
+// fetch 158763 Wilkinson Audio/Naked Drums/Samples/OH_A2_10_one-CWG6.flac
+// fetch 159684 Wilkinson Audio/Naked Drums/Samples/OH_A2_10_seven-V6XG.flac
+// fetch 160789 Wilkinson Audio/Naked Drums/Samples/OH_A2_10_ten-2TBO.flac
+// fetch 154620 Wilkinson Audio/Naked Drums/Samples/OH_A2_20_four-2PXE.flac
+// fetch 153646 Wilkinson Audio/Naked Drums/Samples/OH_A2_20_one-4I2D.flac
+// fetch 156664 Wilkinson Audio/Naked Drums/Samples/OH_A2_20_seven-HM26.flac
+// fetch 157623 Wilkinson Audio/Naked Drums/Samples/OH_A2_20_ten-TKBN.flac
+// fetch 131054 Wilkinson Audio/Naked Drums/Samples/OH_A2_30_four-FWAR.flac
+// fetch 132280 Wilkinson Audio/Naked Drums/Samples/OH_A2_30_one-PF2U.flac
+// fetch 133832 Wilkinson Audio/Naked Drums/Samples/OH_A2_30_seven-2C4Y.flac
+// fetch 131867 Wilkinson Audio/Naked Drums/Samples/OH_A2_30_ten-EPVE.flac
+// fetch 175978 Wilkinson Audio/Naked Drums/Samples/OH_Black_D2_50_five-3I6G.flac
+// fetch 174908 Wilkinson Audio/Naked Drums/Samples/OH_Black_D2_50_one-GMS9.flac
+// fetch 175483 Wilkinson Audio/Naked Drums/Samples/OH_Black_D2_50_ten-8MR9.flac
+// fetch 718910 Wilkinson Audio/Naked Drums/Samples/OH_D3_10_five-264T.flac
+// fetch 635629 Wilkinson Audio/Naked Drums/Samples/OH_D3_10_five-5H5G.flac
+// fetch 736522 Wilkinson Audio/Naked Drums/Samples/OH_D3_10_five-AWG3.flac
+// fetch 1065803 Wilkinson Audio/Naked Drums/Samples/OH_D3_10_five-MZ7H.flac
+// fetch 737439 Wilkinson Audio/Naked Drums/Samples/OH_D3_10_one-6447.flac
+// fetch 726190 Wilkinson Audio/Naked Drums/Samples/OH_D3_10_one-H2DR.flac
+// fetch 628026 Wilkinson Audio/Naked Drums/Samples/OH_D3_10_one-KI3W.flac
+// fetch 1039354 Wilkinson Audio/Naked Drums/Samples/OH_D3_10_one-KXMA.flac
+// fetch 615185 Wilkinson Audio/Naked Drums/Samples/OH_D3_10_ten-466V.flac
+// fetch 1042580 Wilkinson Audio/Naked Drums/Samples/OH_D3_10_ten-BNHQ.flac
+// fetch 717858 Wilkinson Audio/Naked Drums/Samples/OH_D3_10_ten-GKCU.flac
+// fetch 734642 Wilkinson Audio/Naked Drums/Samples/OH_D3_10_ten-LGST.flac
+// fetch 1104865 Wilkinson Audio/Naked Drums/Samples/OH_D3_20_five-H86Z.flac
+// fetch 795778 Wilkinson Audio/Naked Drums/Samples/OH_D3_20_five-OLMW.flac
+// fetch 643721 Wilkinson Audio/Naked Drums/Samples/OH_D3_20_five-U6K9.flac
+// fetch 684862 Wilkinson Audio/Naked Drums/Samples/OH_D3_20_five-VVBN.flac
+// fetch 644656 Wilkinson Audio/Naked Drums/Samples/OH_D3_20_five-Y51I.flac
+// fetch 659093 Wilkinson Audio/Naked Drums/Samples/OH_D3_20_one-8T96.flac
+// fetch 802544 Wilkinson Audio/Naked Drums/Samples/OH_D3_20_one-CX1I.flac
+// fetch 1105202 Wilkinson Audio/Naked Drums/Samples/OH_D3_20_one-NF8L.flac
+// fetch 690642 Wilkinson Audio/Naked Drums/Samples/OH_D3_20_one-T1YU.flac
+// fetch 638183 Wilkinson Audio/Naked Drums/Samples/OH_D3_20_one-ZI80.flac
+// fetch 1108017 Wilkinson Audio/Naked Drums/Samples/OH_D3_20_ten-ERUM.flac
+// fetch 659893 Wilkinson Audio/Naked Drums/Samples/OH_D3_20_ten-M4RD.flac
+// fetch 681801 Wilkinson Audio/Naked Drums/Samples/OH_D3_20_ten-T63J.flac
+// fetch 647986 Wilkinson Audio/Naked Drums/Samples/OH_D3_20_ten-TWRH.flac
+// fetch 796172 Wilkinson Audio/Naked Drums/Samples/OH_D3_20_ten-Z2J8.flac
+// fetch 583186 Wilkinson Audio/Naked Drums/Samples/OH_D3_30_five-3202.flac
+// fetch 744013 Wilkinson Audio/Naked Drums/Samples/OH_D3_30_five-4285.flac
+// fetch 670706 Wilkinson Audio/Naked Drums/Samples/OH_D3_30_five-7ASO.flac
+// fetch 1350920 Wilkinson Audio/Naked Drums/Samples/OH_D3_30_five-JU5I.flac
+// fetch 733779 Wilkinson Audio/Naked Drums/Samples/OH_D3_30_five-LHYA.flac
+// fetch 1360868 Wilkinson Audio/Naked Drums/Samples/OH_D3_30_one-2HUY.flac
+// fetch 750909 Wilkinson Audio/Naked Drums/Samples/OH_D3_30_one-2TAZ.flac
+// fetch 582286 Wilkinson Audio/Naked Drums/Samples/OH_D3_30_one-BN9R.flac
+// fetch 661099 Wilkinson Audio/Naked Drums/Samples/OH_D3_30_one-DYXB.flac
+// fetch 732603 Wilkinson Audio/Naked Drums/Samples/OH_D3_30_one-W5TF.flac
+// fetch 747601 Wilkinson Audio/Naked Drums/Samples/OH_D3_30_ten-7OFU.flac
+// fetch 734779 Wilkinson Audio/Naked Drums/Samples/OH_D3_30_ten-CHJY.flac
+// fetch 1378760 Wilkinson Audio/Naked Drums/Samples/OH_D3_30_ten-F2T1.flac
+// fetch 564005 Wilkinson Audio/Naked Drums/Samples/OH_D3_30_ten-KUHR.flac
+// fetch 663637 Wilkinson Audio/Naked Drums/Samples/OH_D3_30_ten-NOR1.flac
+// fetch 87413 Wilkinson Audio/Naked Drums/Samples/OH_E2_10_five-CQME.flac
+// fetch 87466 Wilkinson Audio/Naked Drums/Samples/OH_E2_10_one-TCLW.flac
+// fetch 86118 Wilkinson Audio/Naked Drums/Samples/OH_E2_10_ten-DEBI.flac
+// fetch 1161367 Wilkinson Audio/Naked Drums/Samples/OH_E3_10_five-GYG3.flac
+// fetch 1150077 Wilkinson Audio/Naked Drums/Samples/OH_E3_10_one-DJ89.flac
+// fetch 1177132 Wilkinson Audio/Naked Drums/Samples/OH_E3_10_ten-5A7O.flac
+// fetch 576500 Wilkinson Audio/Naked Drums/Samples/OH_F2_10_five-SB83.flac
+// fetch 586401 Wilkinson Audio/Naked Drums/Samples/OH_F2_10_one-UFYV.flac
+// fetch 565878 Wilkinson Audio/Naked Drums/Samples/OH_F2_10_ten-N6MW.flac
+// fetch 633898 Wilkinson Audio/Naked Drums/Samples/OH_F2_20_five-9ABC.flac
+// fetch 641387 Wilkinson Audio/Naked Drums/Samples/OH_F2_20_one-GZYD.flac
+// fetch 660761 Wilkinson Audio/Naked Drums/Samples/OH_F2_20_ten-8KWE.flac
+// fetch 586634 Wilkinson Audio/Naked Drums/Samples/OH_F2_30_five-YZGJ.flac
+// fetch 599911 Wilkinson Audio/Naked Drums/Samples/OH_F2_30_one-KL3V.flac
+// fetch 586293 Wilkinson Audio/Naked Drums/Samples/OH_F2_30_ten-WBAM.flac
+// fetch 559640 Wilkinson Audio/Naked Drums/Samples/RideMic_D3_10_five-8UII.flac
+// fetch 542613 Wilkinson Audio/Naked Drums/Samples/RideMic_D3_10_one-ZAHP.flac
+// fetch 547235 Wilkinson Audio/Naked Drums/Samples/RideMic_D3_10_ten-LUAI.flac
+// fetch 592392 Wilkinson Audio/Naked Drums/Samples/RideMic_D3_20_five-G4TL.flac
+// fetch 588327 Wilkinson Audio/Naked Drums/Samples/RideMic_D3_20_one-WPGL.flac
+// fetch 591085 Wilkinson Audio/Naked Drums/Samples/RideMic_D3_20_ten-DUMD.flac
+// fetch 723829 Wilkinson Audio/Naked Drums/Samples/RideMic_D3_30_five-FR6A.flac
+// fetch 740632 Wilkinson Audio/Naked Drums/Samples/RideMic_D3_30_one-KDE4.flac
+// fetch 735841 Wilkinson Audio/Naked Drums/Samples/RideMic_D3_30_ten-51WO.flac
+// fetch 639319 Wilkinson Audio/Naked Drums/Samples/RideMic_E3_10_five-B671.flac
+// fetch 639898 Wilkinson Audio/Naked Drums/Samples/RideMic_E3_10_one-A5YV.flac
+// fetch 660003 Wilkinson Audio/Naked Drums/Samples/RideMic_E3_10_ten-E1KQ.flac
+// fetch 103442 Wilkinson Audio/Naked Drums/Samples/TopOne_Black_D2_50_five-NPUQ.flac
+// fetch 103551 Wilkinson Audio/Naked Drums/Samples/TopOne_Black_D2_50_one-94P3.flac
+// fetch 102860 Wilkinson Audio/Naked Drums/Samples/TopOne_Black_D2_50_ten-6Z56.flac
+
+<control> default_path=samples/
+
+<region> sample=-Bottom_Black_D2_50_one-V4WI.flac key=36 lovel=105 hivel=127 volume=10.1 end=108485
+<region> sample=-OH_Black_D2_50_one-Q5Q2.flac key=36 lovel=105 hivel=127 volume=16.1 end=108485
+<region> sample=-CloseRoom_Black_D2_50_one-5AX8.flac key=36 lovel=105 hivel=127 volume=10.1 end=108485
+<region> sample=-Bottom_Black_D2_50_four-4DHW.flac key=36 lovel=105 hivel=127 seq_position=2 volume=10.2 end=111131
+<region> sample=-OH_Black_D2_50_four-T78L.flac key=36 lovel=105 hivel=127 seq_position=2 volume=16.2 end=111131
+<region> sample=-CloseRoom_Black_D2_50_four-YK5O.flac key=36 lovel=105 hivel=127 seq_position=2 volume=10.2 end=111131
+<region> sample=-Bottom_Black_D2_50_seven-J7N4.flac key=36 lovel=105 hivel=127 seq_position=3 volume=10.1 end=108485
+<region> sample=-OH_Black_D2_50_seven-KJDZ.flac key=36 lovel=105 hivel=127 seq_position=3 volume=16.1 end=108485
+<region> sample=-CloseRoom_Black_D2_50_seven-7QP4.flac key=36 lovel=105 hivel=127 seq_position=3 volume=10.1 end=108485
+<region> sample=-Bottom_Black_D2_50_ten-5FY6.flac key=36 lovel=105 hivel=127 seq_position=4 volume=10.1 end=111131
+<region> sample=-OH_Black_D2_50_ten-05V4.flac key=36 lovel=105 hivel=127 seq_position=4 volume=16.1 end=111131
+<region> sample=-CloseRoom_Black_D2_50_ten-FGUE.flac key=36 lovel=105 hivel=127 seq_position=4 volume=10.1 end=111131
+<region> sample=-Bottom_Black_D2_40_one-HLYB.flac key=36 lovel=70 hivel=104 volume=5.9 end=87317
+<region> sample=-OH_Black_D2_40_one-DSR6.flac key=36 lovel=70 hivel=104 volume=11.9 end=87317
+<region> sample=-CloseRoom_Black_D2_40_one-IKSQ.flac key=36 lovel=70 hivel=104 volume=5.9 end=87317
+<region> sample=-Bottom_Black_D2_40_four-H8IO.flac key=36 lovel=70 hivel=104 seq_position=2 volume=6.6 end=89963
+<region> sample=-OH_Black_D2_40_four-RL4Q.flac key=36 lovel=70 hivel=104 seq_position=2 volume=12.6 end=89963
+<region> sample=-CloseRoom_Black_D2_40_four-6LB3.flac key=36 lovel=70 hivel=104 seq_position=2 volume=6.6 end=89963
+<region> sample=-Bottom_Black_D2_40_seven-EAUF.flac key=36 lovel=70 hivel=104 seq_position=3 volume=6.3 end=89963
+<region> sample=-OH_Black_D2_40_seven-KQ55.flac key=36 lovel=70 hivel=104 seq_position=3 volume=12.3 end=89963
+<region> sample=-CloseRoom_Black_D2_40_seven-QHQW.flac key=36 lovel=70 hivel=104 seq_position=3 volume=6.3 end=89963
+<region> sample=-Bottom_Black_D2_40_ten-S32F.flac key=36 lovel=70 hivel=104 seq_position=4 volume=6.2 end=84671
+<region> sample=-OH_Black_D2_40_ten-LNXU.flac key=36 lovel=70 hivel=104 seq_position=4 volume=12.2 end=84671
+<region> sample=-CloseRoom_Black_D2_40_ten-9I9P.flac key=36 lovel=70 hivel=104 seq_position=4 volume=6.2 end=84671
+<region> sample=-Bottom_Black_D2_30_one-NLNF.flac key=36 lovel=40 hivel=69 volume=-3.3 end=76733
+<region> sample=-OH_Black_D2_30_one-YFZG.flac key=36 lovel=40 hivel=69 volume=2.7 end=76733
+<region> sample=-CloseRoom_Black_D2_30_one-SWH3.flac key=36 lovel=40 hivel=69 volume=-3.3 end=76733
+<region> sample=-Bottom_Black_D2_30_four-WTDR.flac key=36 lovel=40 hivel=69 seq_position=2 volume=-3.1 end=82025
+<region> sample=-OH_Black_D2_30_four-7MPB.flac key=36 lovel=40 hivel=69 seq_position=2 volume=2.9 end=82025
+<region> sample=-CloseRoom_Black_D2_30_four-DIHA.flac key=36 lovel=40 hivel=69 seq_position=2 volume=-3.1 end=82025
+<region> sample=-Bottom_Black_D2_30_seven-I6YU.flac key=36 lovel=40 hivel=69 seq_position=3 volume=-3.4 end=80261
+<region> sample=-OH_Black_D2_30_seven-M91W.flac key=36 lovel=40 hivel=69 seq_position=3 volume=2.6 end=80261
+<region> sample=-CloseRoom_Black_D2_30_seven-BL7W.flac key=36 lovel=40 hivel=69 seq_position=3 volume=-3.4 end=80261
+<region> sample=-Bottom_Black_D2_30_ten-OPMQ.flac key=36 lovel=40 hivel=69 seq_position=4 volume=-3.5 end=79379
+<region> sample=-OH_Black_D2_30_ten-LBRJ.flac key=36 lovel=40 hivel=69 seq_position=4 volume=2.5 end=79379
+<region> sample=-CloseRoom_Black_D2_30_ten-X1JA.flac key=36 lovel=40 hivel=69 seq_position=4 volume=-3.5 end=79379
+<region> sample=-Bottom_Black_D2_20_one-II9X.flac key=36 lovel=1 hivel=39 volume=-8.9 end=69677
+<region> sample=-OH_Black_D2_20_one-35AH.flac key=36 lovel=1 hivel=39 volume=-2.9 end=69677
+<region> sample=-CloseRoom_Black_D2_20_one-PVK2.flac key=36 lovel=1 hivel=39 volume=-8.9 end=69677
+<region> sample=-Bottom_Black_D2_20_four-CGP2.flac key=36 lovel=1 hivel=39 seq_position=2 volume=-9.5 end=70559
+<region> sample=-OH_Black_D2_20_four-9OAC.flac key=36 lovel=1 hivel=39 seq_position=2 volume=-3.5 end=70559
+<region> sample=-CloseRoom_Black_D2_20_four-XAAZ.flac key=36 lovel=1 hivel=39 seq_position=2 volume=-9.5 end=70559
+<region> sample=-Bottom_Black_D2_20_seven-HO8N.flac key=36 lovel=1 hivel=39 seq_position=3 volume=-9.0 end=69677
+<region> sample=-OH_Black_D2_20_seven-07CO.flac key=36 lovel=1 hivel=39 seq_position=3 volume=-3.0 end=69677
+<region> sample=-CloseRoom_Black_D2_20_seven-7058.flac key=36 lovel=1 hivel=39 seq_position=3 volume=-9.0 end=69677
+<region> sample=-Bottom_Black_D2_20_ten-4YGJ.flac key=36 lovel=1 hivel=39 seq_position=4 volume=-9.4 end=72323
+<region> sample=-OH_Black_D2_20_ten-QNOO.flac key=36 lovel=1 hivel=39 seq_position=4 volume=-3.4 end=72323
+<region> sample=-CloseRoom_Black_D2_20_ten-RHWE.flac key=36 lovel=1 hivel=39 seq_position=4 volume=-9.4 end=72323
+<region> sample=TopOne_Black_D2_50_one-94P3.flac key=37 lovel=105 hivel=127 volume=-1.5 end=44099
+<region> sample=OH_Black_D2_50_one-GMS9.flac key=37 lovel=105 hivel=127 volume=-1.5 end=44099
+<region> sample=CloseRoom_Black_D2_50_one-Y5TO.flac key=37 lovel=105 hivel=127 volume=-1.5 end=44099
+<region> sample=TopOne_Black_D2_50_five-NPUQ.flac key=37 lovel=105 hivel=127 seq_position=2 volume=-1.8 end=43217
+<region> sample=OH_Black_D2_50_five-3I6G.flac key=37 lovel=105 hivel=127 seq_position=2 volume=-1.8 end=43217
+<region> sample=CloseRoom_Black_D2_50_five-NJ3N.flac key=37 lovel=105 hivel=127 seq_position=2 volume=-1.8 end=43217
+<region> sample=TopOne_Black_D2_50_ten-6Z56.flac key=37 lovel=105 hivel=127 seq_position=3 volume=-1.2 end=45863
+<region> sample=OH_Black_D2_50_ten-8MR9.flac key=37 lovel=105 hivel=127 seq_position=3 volume=-1.2 end=45863
+<region> sample=CloseRoom_Black_D2_50_ten-YDY4.flac key=37 lovel=105 hivel=127 seq_position=3 volume=-1.2 end=45863
+<region> sample=TopOne_Black_D2_50_one-94P3.flac key=37 lovel=70 hivel=104 volume=-5.5 end=44099
+<region> sample=OH_Black_D2_50_one-GMS9.flac key=37 lovel=70 hivel=104 volume=-5.5 end=44099
+<region> sample=CloseRoom_Black_D2_50_one-Y5TO.flac key=37 lovel=70 hivel=104 volume=-5.5 end=44099
+<region> sample=TopOne_Black_D2_50_five-NPUQ.flac key=37 lovel=70 hivel=104 seq_position=2 volume=-5.8 end=43217
+<region> sample=OH_Black_D2_50_five-3I6G.flac key=37 lovel=70 hivel=104 seq_position=2 volume=-5.8 end=43217
+<region> sample=CloseRoom_Black_D2_50_five-NJ3N.flac key=37 lovel=70 hivel=104 seq_position=2 volume=-5.8 end=43217
+<region> sample=TopOne_Black_D2_50_ten-6Z56.flac key=37 lovel=70 hivel=104 seq_position=3 volume=-5.2 end=45863
+<region> sample=OH_Black_D2_50_ten-8MR9.flac key=37 lovel=70 hivel=104 seq_position=3 volume=-5.2 end=45863
+<region> sample=CloseRoom_Black_D2_50_ten-YDY4.flac key=37 lovel=70 hivel=104 seq_position=3 volume=-5.2 end=45863
+<region> sample=TopOne_Black_D2_50_one-94P3.flac key=37 lovel=40 hivel=69 volume=-12.5 end=44099
+<region> sample=OH_Black_D2_50_one-GMS9.flac key=37 lovel=40 hivel=69 volume=-12.5 end=44099
+<region> sample=CloseRoom_Black_D2_50_one-Y5TO.flac key=37 lovel=40 hivel=69 volume=-12.5 end=44099
+<region> sample=TopOne_Black_D2_50_five-NPUQ.flac key=37 lovel=40 hivel=69 seq_position=2 volume=-12.8 end=43217
+<region> sample=OH_Black_D2_50_five-3I6G.flac key=37 lovel=40 hivel=69 seq_position=2 volume=-12.8 end=43217
+<region> sample=CloseRoom_Black_D2_50_five-NJ3N.flac key=37 lovel=40 hivel=69 seq_position=2 volume=-12.8 end=43217
+<region> sample=TopOne_Black_D2_50_ten-6Z56.flac key=37 lovel=40 hivel=69 seq_position=3 volume=-12.2 end=45863
+<region> sample=OH_Black_D2_50_ten-8MR9.flac key=37 lovel=40 hivel=69 seq_position=3 volume=-12.2 end=45863
+<region> sample=CloseRoom_Black_D2_50_ten-YDY4.flac key=37 lovel=40 hivel=69 seq_position=3 volume=-12.2 end=45863
+<region> sample=TopOne_Black_D2_50_one-94P3.flac key=37 lovel=1 hivel=39 volume=-19.5 end=44099
+<region> sample=OH_Black_D2_50_one-GMS9.flac key=37 lovel=1 hivel=39 volume=-19.5 end=44099
+<region> sample=CloseRoom_Black_D2_50_one-Y5TO.flac key=37 lovel=1 hivel=39 volume=-19.5 end=44099
+<region> sample=TopOne_Black_D2_50_five-NPUQ.flac key=37 lovel=1 hivel=39 seq_position=2 volume=-19.8 end=43217
+<region> sample=OH_Black_D2_50_five-3I6G.flac key=37 lovel=1 hivel=39 seq_position=2 volume=-19.8 end=43217
+<region> sample=CloseRoom_Black_D2_50_five-NJ3N.flac key=37 lovel=1 hivel=39 seq_position=2 volume=-19.8 end=43217
+<region> sample=TopOne_Black_D2_50_ten-6Z56.flac key=37 lovel=1 hivel=39 seq_position=3 volume=-19.2 end=45863
+<region> sample=OH_Black_D2_50_ten-8MR9.flac key=37 lovel=1 hivel=39 seq_position=3 volume=-19.2 end=45863
+<region> sample=CloseRoom_Black_D2_50_ten-YDY4.flac key=37 lovel=1 hivel=39 seq_position=3 volume=-19.2 end=45863
+<region> sample=-TopOne_Black_D2_50_one-TPAQ.flac key=38 lovel=105 hivel=127 volume=3.4 end=57329
+<region> sample=-Bottom_Black_D2_50_one-S0K8.flac key=38 lovel=105 hivel=127 volume=-1.6 end=57329
+<region> sample=-OH_Black_D2_50_one-QGEQ.flac key=38 lovel=105 hivel=127 volume=3.4 end=57329
+<region> sample=-CloseRoom_Black_D2_50_one-8FHS.flac key=38 lovel=105 hivel=127 volume=3.4 end=57329
+<region> sample=-TopOne_Black_D2_50_four-QKDS.flac key=38 lovel=105 hivel=127 seq_position=2 volume=3.2 end=52919
+<region> sample=-Bottom_Black_D2_50_four-WNWF.flac key=38 lovel=105 hivel=127 seq_position=2 volume=-1.8 end=52919
+<region> sample=-OH_Black_D2_50_four-HBC8.flac key=38 lovel=105 hivel=127 seq_position=2 volume=3.2 end=52919
+<region> sample=-CloseRoom_Black_D2_50_four-1V7R.flac key=38 lovel=105 hivel=127 seq_position=2 volume=3.2 end=52919
+<region> sample=-TopOne_Black_D2_50_seven-TN1G.flac key=38 lovel=105 hivel=127 seq_position=3 volume=3.5 end=61739
+<region> sample=-Bottom_Black_D2_50_seven-LVY1.flac key=38 lovel=105 hivel=127 seq_position=3 volume=-1.5 end=61739
+<region> sample=-OH_Black_D2_50_seven-JBP6.flac key=38 lovel=105 hivel=127 seq_position=3 volume=3.5 end=61739
+<region> sample=-CloseRoom_Black_D2_50_seven-I8Z6.flac key=38 lovel=105 hivel=127 seq_position=3 volume=3.5 end=61739
+<region> sample=-TopOne_Black_D2_50_ten-3PPA.flac key=38 lovel=105 hivel=127 seq_position=4 volume=3.6 end=52919
+<region> sample=-Bottom_Black_D2_50_ten-11E1.flac key=38 lovel=105 hivel=127 seq_position=4 volume=-1.4 end=52919
+<region> sample=-OH_Black_D2_50_ten-CFUH.flac key=38 lovel=105 hivel=127 seq_position=4 volume=3.6 end=52919
+<region> sample=-CloseRoom_Black_D2_50_ten-FIGG.flac key=38 lovel=105 hivel=127 seq_position=4 volume=3.6 end=52919
+<region> sample=-TopOne_Black_D2_40_one-J3ZS.flac key=38 lovel=70 hivel=104 volume=-1.2 end=65267
+<region> sample=-Bottom_Black_D2_40_one-T3PW.flac key=38 lovel=70 hivel=104 volume=-6.2 end=65267
+<region> sample=-OH_Black_D2_40_one-HF7Z.flac key=38 lovel=70 hivel=104 volume=-1.2 end=65267
+<region> sample=-CloseRoom_Black_D2_40_one-0M73.flac key=38 lovel=70 hivel=104 volume=-1.2 end=65267
+<region> sample=-TopOne_Black_D2_40_four-K90I.flac key=38 lovel=70 hivel=104 seq_position=2 volume=-1.8 end=57329
+<region> sample=-Bottom_Black_D2_40_four-X0YF.flac key=38 lovel=70 hivel=104 seq_position=2 volume=-6.8 end=57329
+<region> sample=-OH_Black_D2_40_four-7STF.flac key=38 lovel=70 hivel=104 seq_position=2 volume=-1.8 end=57329
+<region> sample=-CloseRoom_Black_D2_40_four-Q4EJ.flac key=38 lovel=70 hivel=104 seq_position=2 volume=-1.8 end=57329
+<region> sample=-TopOne_Black_D2_40_seven-UCOR.flac key=38 lovel=70 hivel=104 seq_position=3 volume=-1.5 end=60857
+<region> sample=-Bottom_Black_D2_40_seven-J2A8.flac key=38 lovel=70 hivel=104 seq_position=3 volume=-6.5 end=60857
+<region> sample=-OH_Black_D2_40_seven-OYTK.flac key=38 lovel=70 hivel=104 seq_position=3 volume=-1.5 end=60857
+<region> sample=-CloseRoom_Black_D2_40_seven-4TF2.flac key=38 lovel=70 hivel=104 seq_position=3 volume=-1.5 end=60857
+<region> sample=-TopOne_Black_D2_40_ten-ZNFC.flac key=38 lovel=70 hivel=104 seq_position=4 volume=-1.7 end=60857
+<region> sample=-Bottom_Black_D2_40_ten-ABAB.flac key=38 lovel=70 hivel=104 seq_position=4 volume=-6.7 end=60857
+<region> sample=-OH_Black_D2_40_ten-K67L.flac key=38 lovel=70 hivel=104 seq_position=4 volume=-1.7 end=60857
+<region> sample=-CloseRoom_Black_D2_40_ten-D6JU.flac key=38 lovel=70 hivel=104 seq_position=4 volume=-1.7 end=60857
+<region> sample=-TopOne_Black_D2_30_one-D1ZY.flac key=38 lovel=40 hivel=69 volume=-8.6 end=70559
+<region> sample=-Bottom_Black_D2_30_one-BZ42.flac key=38 lovel=40 hivel=69 volume=-13.6 end=70559
+<region> sample=-OH_Black_D2_30_one-YSQC.flac key=38 lovel=40 hivel=69 volume=-8.6 end=70559
+<region> sample=-CloseRoom_Black_D2_30_one-NL00.flac key=38 lovel=40 hivel=69 volume=-8.6 end=70559
+<region> sample=-TopOne_Black_D2_30_four-DAKO.flac key=38 lovel=40 hivel=69 seq_position=2 volume=-8.3 end=69677
+<region> sample=-Bottom_Black_D2_30_four-MJRC.flac key=38 lovel=40 hivel=69 seq_position=2 volume=-13.3 end=69677
+<region> sample=-OH_Black_D2_30_four-XXXF.flac key=38 lovel=40 hivel=69 seq_position=2 volume=-8.3 end=69677
+<region> sample=-CloseRoom_Black_D2_30_four-O764.flac key=38 lovel=40 hivel=69 seq_position=2 volume=-8.3 end=69677
+<region> sample=-TopOne_Black_D2_30_seven-NZAU.flac key=38 lovel=40 hivel=69 seq_position=3 volume=-8.7 end=73205
+<region> sample=-Bottom_Black_D2_30_seven-MGVE.flac key=38 lovel=40 hivel=69 seq_position=3 volume=-13.7 end=73205
+<region> sample=-OH_Black_D2_30_seven-0LJR.flac key=38 lovel=40 hivel=69 seq_position=3 volume=-8.7 end=73205
+<region> sample=-CloseRoom_Black_D2_30_seven-B6GG.flac key=38 lovel=40 hivel=69 seq_position=3 volume=-8.7 end=73205
+<region> sample=-TopOne_Black_D2_30_ten-QNJE.flac key=38 lovel=40 hivel=69 seq_position=4 volume=-8.4 end=74087
+<region> sample=-Bottom_Black_D2_30_ten-ABMS.flac key=38 lovel=40 hivel=69 seq_position=4 volume=-13.4 end=74087
+<region> sample=-OH_Black_D2_30_ten-TC2U.flac key=38 lovel=40 hivel=69 seq_position=4 volume=-8.4 end=74087
+<region> sample=-CloseRoom_Black_D2_30_ten-QUY2.flac key=38 lovel=40 hivel=69 seq_position=4 volume=-8.4 end=74087
+<region> sample=-TopOne_Black_D2_20_one-9XTQ.flac key=38 lovel=1 hivel=39 volume=-14.2 end=66149
+<region> sample=-Bottom_Black_D2_20_one-9PUL.flac key=38 lovel=1 hivel=39 volume=-19.2 end=66149
+<region> sample=-OH_Black_D2_20_one-ZUBL.flac key=38 lovel=1 hivel=39 volume=-14.2 end=66149
+<region> sample=-CloseRoom_Black_D2_20_one-QNTW.flac key=38 lovel=1 hivel=39 volume=-14.2 end=66149
+<region> sample=-TopOne_Black_D2_20_four-O1L3.flac key=38 lovel=1 hivel=39 seq_position=2 volume=-14.7 end=64385
+<region> sample=-Bottom_Black_D2_20_four-FGQC.flac key=38 lovel=1 hivel=39 seq_position=2 volume=-19.7 end=64385
+<region> sample=-OH_Black_D2_20_four-STIG.flac key=38 lovel=1 hivel=39 seq_position=2 volume=-14.7 end=64385
+<region> sample=-CloseRoom_Black_D2_20_four-2XUG.flac key=38 lovel=1 hivel=39 seq_position=2 volume=-14.7 end=64385
+<region> sample=-TopOne_Black_D2_20_seven-WD9Q.flac key=38 lovel=1 hivel=39 seq_position=3 volume=-15.6 end=62621
+<region> sample=-Bottom_Black_D2_20_seven-SLE0.flac key=38 lovel=1 hivel=39 seq_position=3 volume=-20.6 end=62621
+<region> sample=-OH_Black_D2_20_seven-RU0Q.flac key=38 lovel=1 hivel=39 seq_position=3 volume=-15.6 end=62621
+<region> sample=-CloseRoom_Black_D2_20_seven-VRUL.flac key=38 lovel=1 hivel=39 seq_position=3 volume=-15.6 end=62621
+<region> sample=-TopOne_Black_D2_20_ten-Z8CU.flac key=38 lovel=1 hivel=39 seq_position=4 volume=-14.4 end=68795
+<region> sample=-Bottom_Black_D2_20_ten-TTMR.flac key=38 lovel=1 hivel=39 seq_position=4 volume=-19.4 end=68795
+<region> sample=-OH_Black_D2_20_ten-1RXP.flac key=38 lovel=1 hivel=39 seq_position=4 volume=-14.4 end=68795
+<region> sample=-CloseRoom_Black_D2_20_ten-T7TE.flac key=38 lovel=1 hivel=39 seq_position=4 volume=-14.4 end=68795
+<region> sample=-TopOne_Black_D2_50_one-19ON.flac key=39 lovel=105 hivel=127 volume=4.3 end=58211
+<region> sample=-OH_Black_D2_50_one-8VZB.flac key=39 lovel=105 hivel=127 volume=-2.7 end=58211
+<region> sample=-CloseRoom_Black_D2_50_one-GJ6U.flac key=39 lovel=105 hivel=127 volume=4.3 end=58211
+<region> sample=-TopOne_Black_D2_50_five-O5ND.flac key=39 lovel=105 hivel=127 seq_position=2 volume=4.5 end=63503
+<region> sample=-OH_Black_D2_50_five-JNQT.flac key=39 lovel=105 hivel=127 seq_position=2 volume=-2.5 end=63503
+<region> sample=-CloseRoom_Black_D2_50_five-86NR.flac key=39 lovel=105 hivel=127 seq_position=2 volume=4.5 end=63503
+<region> sample=-TopOne_Black_D2_50_ten-TB52.flac key=39 lovel=105 hivel=127 seq_position=3 volume=4.4 end=61739
+<region> sample=-OH_Black_D2_50_ten-ULUQ.flac key=39 lovel=105 hivel=127 seq_position=3 volume=-2.6 end=61739
+<region> sample=-CloseRoom_Black_D2_50_ten-8YJJ.flac key=39 lovel=105 hivel=127 seq_position=3 volume=4.4 end=61739
+<region> sample=-TopOne_Black_D2_40_one-YBO6.flac key=39 lovel=70 hivel=104 volume=0.4 end=73205
+<region> sample=-OH_Black_D2_40_one-18HN.flac key=39 lovel=70 hivel=104 volume=-6.6 end=73205
+<region> sample=-CloseRoom_Black_D2_40_one-ZQSK.flac key=39 lovel=70 hivel=104 volume=0.4 end=73205
+<region> sample=-TopOne_Black_D2_40_five-ADZX.flac key=39 lovel=70 hivel=104 seq_position=2 volume=0.8 end=76733
+<region> sample=-OH_Black_D2_40_five-MR5N.flac key=39 lovel=70 hivel=104 seq_position=2 volume=-6.2 end=76733
+<region> sample=-CloseRoom_Black_D2_40_five-VFCA.flac key=39 lovel=70 hivel=104 seq_position=2 volume=0.8 end=76733
+<region> sample=-TopOne_Black_D2_40_ten-AICZ.flac key=39 lovel=70 hivel=104 seq_position=3 volume=0.4 end=69677
+<region> sample=-OH_Black_D2_40_ten-3RNU.flac key=39 lovel=70 hivel=104 seq_position=3 volume=-6.6 end=69677
+<region> sample=-CloseRoom_Black_D2_40_ten-TUHR.flac key=39 lovel=70 hivel=104 seq_position=3 volume=0.4 end=69677
+<region> sample=-TopOne_Black_D2_30_one-V6JZ.flac key=39 lovel=40 hivel=69 volume=-4.5 end=67913
+<region> sample=-OH_Black_D2_30_one-07LL.flac key=39 lovel=40 hivel=69 volume=-11.5 end=67913
+<region> sample=-CloseRoom_Black_D2_30_one-HEWH.flac key=39 lovel=40 hivel=69 volume=-4.5 end=67913
+<region> sample=-TopOne_Black_D2_30_five-QBVC.flac key=39 lovel=40 hivel=69 seq_position=2 volume=-5.8 end=64385
+<region> sample=-OH_Black_D2_30_five-HLJ6.flac key=39 lovel=40 hivel=69 seq_position=2 volume=-12.8 end=64385
+<region> sample=-CloseRoom_Black_D2_30_five-W3I3.flac key=39 lovel=40 hivel=69 seq_position=2 volume=-5.8 end=64385
+<region> sample=-TopOne_Black_D2_30_ten-U6RA.flac key=39 lovel=40 hivel=69 seq_position=3 volume=-5.7 end=63503
+<region> sample=-OH_Black_D2_30_ten-W32X.flac key=39 lovel=40 hivel=69 seq_position=3 volume=-12.7 end=63503
+<region> sample=-CloseRoom_Black_D2_30_ten-26TH.flac key=39 lovel=40 hivel=69 seq_position=3 volume=-5.7 end=63503
+<region> sample=-TopOne_Black_D2_20_one-F0M6.flac key=39 lovel=1 hivel=39 volume=-13.1 end=55565
+<region> sample=-OH_Black_D2_20_one-CEG2.flac key=39 lovel=1 hivel=39 volume=-20.1 end=55565
+<region> sample=-CloseRoom_Black_D2_20_one-8IAO.flac key=39 lovel=1 hivel=39 volume=-13.1 end=55565
+<region> sample=-TopOne_Black_D2_20_five-S5AD.flac key=39 lovel=1 hivel=39 seq_position=2 volume=-12.4 end=55565
+<region> sample=-OH_Black_D2_20_five-FT60.flac key=39 lovel=1 hivel=39 seq_position=2 volume=-19.4 end=55565
+<region> sample=-CloseRoom_Black_D2_20_five-9P8S.flac key=39 lovel=1 hivel=39 seq_position=2 volume=-12.4 end=55565
+<region> sample=-TopOne_Black_D2_20_ten-7VHI.flac key=39 lovel=1 hivel=39 seq_position=3 volume=-10.6 end=57329
+<region> sample=-OH_Black_D2_20_ten-BEWY.flac key=39 lovel=1 hivel=39 seq_position=3 volume=-17.6 end=57329
+<region> sample=-CloseRoom_Black_D2_20_ten-13UI.flac key=39 lovel=1 hivel=39 seq_position=3 volume=-10.6 end=57329
+<region> sample=-TopOne_D3_30_one-6AWO.flac key=41 lovel=105 hivel=127 volume=4.0 end=111131
+<region> sample=-OH_D3_30_one-ZWA5.flac key=41 lovel=105 hivel=127 volume=11.0 end=111131
+<region> sample=-CloseRoom_D3_30_one-H8HX.flac key=41 lovel=105 hivel=127 volume=11.0 end=111131
+<region> sample=-TopOne_D3_30_five-YF18.flac key=41 lovel=105 hivel=127 seq_position=2 volume=4.1 end=111131
+<region> sample=-OH_D3_30_five-KCG7.flac key=41 lovel=105 hivel=127 seq_position=2 volume=11.1 end=111131
+<region> sample=-CloseRoom_D3_30_five-4Q1D.flac key=41 lovel=105 hivel=127 seq_position=2 volume=11.1 end=111131
+<region> sample=-TopOne_D3_30_ten-0A51.flac key=41 lovel=105 hivel=127 seq_position=3 volume=4.1 end=111131
+<region> sample=-OH_D3_30_ten-Y1IB.flac key=41 lovel=105 hivel=127 seq_position=3 volume=11.1 end=111131
+<region> sample=-CloseRoom_D3_30_ten-YCDY.flac key=41 lovel=105 hivel=127 seq_position=3 volume=11.1 end=111131
+<region> sample=-TopOne_D3_20_one-YM4F.flac key=41 lovel=70 hivel=104 volume=-0.4
+<region> sample=-OH_D3_20_one-1KRF.flac key=41 lovel=70 hivel=104 volume=6.6
+<region> sample=-CloseRoom_D3_20_one-7PFB.flac key=41 lovel=70 hivel=104 volume=6.6
+<region> sample=-TopOne_D3_20_five-M11L.flac key=41 lovel=70 hivel=104 seq_position=2 volume=-0.4
+<region> sample=-OH_D3_20_five-S2OB.flac key=41 lovel=70 hivel=104 seq_position=2 volume=6.6
+<region> sample=-CloseRoom_D3_20_five-SRZS.flac key=41 lovel=70 hivel=104 seq_position=2 volume=6.6
+<region> sample=-TopOne_D3_20_ten-CA3D.flac key=41 lovel=70 hivel=104 seq_position=3 volume=-0.4
+<region> sample=-OH_D3_20_ten-QDHJ.flac key=41 lovel=70 hivel=104 seq_position=3 volume=6.6
+<region> sample=-CloseRoom_D3_20_ten-E5V8.flac key=41 lovel=70 hivel=104 seq_position=3 volume=6.6
+<region> sample=-TopOne_D3_10_one-KH0Z.flac key=41 lovel=40 hivel=69 volume=-4.2 end=86435
+<region> sample=-OH_D3_10_one-38X2.flac key=41 lovel=40 hivel=69 volume=2.8 end=86435
+<region> sample=-CloseRoom_D3_10_one-DR5O.flac key=41 lovel=40 hivel=69 volume=2.8 end=86435
+<region> sample=-TopOne_D3_10_five-I2YZ.flac key=41 lovel=40 hivel=69 seq_position=2 volume=-4.2
+<region> sample=-OH_D3_10_five-WY02.flac key=41 lovel=40 hivel=69 seq_position=2 volume=2.8
+<region> sample=-CloseRoom_D3_10_five-5BB3.flac key=41 lovel=40 hivel=69 seq_position=2 volume=2.8
+<region> sample=-TopOne_D3_10_ten-BVKQ.flac key=41 lovel=40 hivel=69 seq_position=3 volume=-4.6
+<region> sample=-OH_D3_10_ten-IUME.flac key=41 lovel=40 hivel=69 seq_position=3 volume=2.4
+<region> sample=-CloseRoom_D3_10_ten-869K.flac key=41 lovel=40 hivel=69 seq_position=3 volume=2.4
+<region> sample=-TopOne_D3_10_one-KH0Z.flac key=41 lovel=1 hivel=39 volume=-11.2 end=86435
+<region> sample=-OH_D3_10_one-38X2.flac key=41 lovel=1 hivel=39 volume=-4.2 end=86435
+<region> sample=-CloseRoom_D3_10_one-DR5O.flac key=41 lovel=1 hivel=39 volume=-4.2 end=86435
+<region> sample=-TopOne_D3_10_five-I2YZ.flac key=41 lovel=1 hivel=39 seq_position=2 volume=-11.2
+<region> sample=-OH_D3_10_five-WY02.flac key=41 lovel=1 hivel=39 seq_position=2 volume=-4.2
+<region> sample=-CloseRoom_D3_10_five-5BB3.flac key=41 lovel=1 hivel=39 seq_position=2 volume=-4.2
+<region> sample=-TopOne_D3_10_ten-BVKQ.flac key=41 lovel=1 hivel=39 seq_position=3 volume=-11.6
+<region> sample=-OH_D3_10_ten-IUME.flac key=41 lovel=1 hivel=39 seq_position=3 volume=-4.6
+<region> sample=-CloseRoom_D3_10_ten-869K.flac key=41 lovel=1 hivel=39 seq_position=3 volume=-4.6
+<region> sample=HatMic_A2_30_one-G62L.flac key=42 lovel=105 hivel=127 volume=-13.2 end=26459
+<region> sample=OH_A2_30_one-PF2U.flac key=42 lovel=105 hivel=127 volume=-1.2 end=26459
+<region> sample=CloseRoom_A2_30_one-OEEK.flac key=42 lovel=105 hivel=127 volume=-1.2 end=26459
+<region> sample=HatMic_A2_30_four-LLZP.flac key=42 lovel=105 hivel=127 seq_position=2 volume=-12.6 end=31751
+<region> sample=OH_A2_30_four-FWAR.flac key=42 lovel=105 hivel=127 seq_position=2 volume=-0.6 end=31751
+<region> sample=CloseRoom_A2_30_four-L30U.flac key=42 lovel=105 hivel=127 seq_position=2 volume=-0.6 end=31751
+<region> sample=HatMic_A2_30_seven-PLLD.flac key=42 lovel=105 hivel=127 seq_position=3 volume=-13.0 end=35279
+<region> sample=OH_A2_30_seven-2C4Y.flac key=42 lovel=105 hivel=127 seq_position=3 volume=-1.0 end=35279
+<region> sample=CloseRoom_A2_30_seven-N1C2.flac key=42 lovel=105 hivel=127 seq_position=3 volume=-1.0 end=35279
+<region> sample=HatMic_A2_30_ten-04YT.flac key=42 lovel=105 hivel=127 seq_position=4 volume=-12.8 end=30869
+<region> sample=OH_A2_30_ten-EPVE.flac key=42 lovel=105 hivel=127 seq_position=4 volume=-0.8 end=30869
+<region> sample=CloseRoom_A2_30_ten-YR3Y.flac key=42 lovel=105 hivel=127 seq_position=4 volume=-0.8 end=30869
+<region> sample=HatMic_A2_20_one-GU63.flac key=42 lovel=70 hivel=104 volume=-16.5 end=41453
+<region> sample=OH_A2_20_one-4I2D.flac key=42 lovel=70 hivel=104 volume=-4.5 end=41453
+<region> sample=CloseRoom_A2_20_one-TDWE.flac key=42 lovel=70 hivel=104 volume=-4.5 end=41453
+<region> sample=HatMic_A2_20_four-FKAB.flac key=42 lovel=70 hivel=104 seq_position=2 volume=-16.6 end=42335
+<region> sample=OH_A2_20_four-2PXE.flac key=42 lovel=70 hivel=104 seq_position=2 volume=-4.6 end=42335
+<region> sample=CloseRoom_A2_20_four-4OE8.flac key=42 lovel=70 hivel=104 seq_position=2 volume=-4.6 end=42335
+<region> sample=HatMic_A2_20_seven-D882.flac key=42 lovel=70 hivel=104 seq_position=3 volume=-17.1 end=37925
+<region> sample=OH_A2_20_seven-HM26.flac key=42 lovel=70 hivel=104 seq_position=3 volume=-5.1 end=37925
+<region> sample=CloseRoom_A2_20_seven-VZ1O.flac key=42 lovel=70 hivel=104 seq_position=3 volume=-5.1 end=37925
+<region> sample=HatMic_A2_20_ten-SXNK.flac key=42 lovel=70 hivel=104 seq_position=4 volume=-17.0 end=37925
+<region> sample=OH_A2_20_ten-TKBN.flac key=42 lovel=70 hivel=104 seq_position=4 volume=-5.0 end=37925
+<region> sample=CloseRoom_A2_20_ten-75BA.flac key=42 lovel=70 hivel=104 seq_position=4 volume=-5.0 end=37925
+<region> sample=HatMic_A2_10_one-7G28.flac key=42 lovel=40 hivel=69 volume=-23.3 end=50273
+<region> sample=OH_A2_10_one-CWG6.flac key=42 lovel=40 hivel=69 volume=-11.3 end=50273
+<region> sample=CloseRoom_A2_10_one-DCIU.flac key=42 lovel=40 hivel=69 volume=-11.3 end=50273
+<region> sample=HatMic_A2_10_four-EDY7.flac key=42 lovel=40 hivel=69 seq_position=2 volume=-24.3 end=48509
+<region> sample=OH_A2_10_four-1W5I.flac key=42 lovel=40 hivel=69 seq_position=2 volume=-12.3 end=48509
+<region> sample=CloseRoom_A2_10_four-Y6Q4.flac key=42 lovel=40 hivel=69 seq_position=2 volume=-12.3 end=48509
+<region> sample=HatMic_A2_10_seven-PYD2.flac key=42 lovel=40 hivel=69 seq_position=3 volume=-24.2 end=48509
+<region> sample=OH_A2_10_seven-V6XG.flac key=42 lovel=40 hivel=69 seq_position=3 volume=-12.2 end=48509
+<region> sample=CloseRoom_A2_10_seven-AA8H.flac key=42 lovel=40 hivel=69 seq_position=3 volume=-12.2 end=48509
+<region> sample=HatMic_A2_10_ten-PN47.flac key=42 lovel=40 hivel=69 seq_position=4 volume=-24.1 end=47627
+<region> sample=OH_A2_10_ten-2TBO.flac key=42 lovel=40 hivel=69 seq_position=4 volume=-12.1 end=47627
+<region> sample=CloseRoom_A2_10_ten-VPGD.flac key=42 lovel=40 hivel=69 seq_position=4 volume=-12.1 end=47627
+<region> sample=HatMic_A2_10_one-7G28.flac key=42 lovel=1 hivel=39 volume=-30.3 end=50273
+<region> sample=OH_A2_10_one-CWG6.flac key=42 lovel=1 hivel=39 volume=-18.3 end=50273
+<region> sample=CloseRoom_A2_10_one-DCIU.flac key=42 lovel=1 hivel=39 volume=-18.3 end=50273
+<region> sample=HatMic_A2_10_four-EDY7.flac key=42 lovel=1 hivel=39 seq_position=2 volume=-31.3 end=48509
+<region> sample=OH_A2_10_four-1W5I.flac key=42 lovel=1 hivel=39 seq_position=2 volume=-19.3 end=48509
+<region> sample=CloseRoom_A2_10_four-Y6Q4.flac key=42 lovel=1 hivel=39 seq_position=2 volume=-19.3 end=48509
+<region> sample=HatMic_A2_10_seven-PYD2.flac key=42 lovel=1 hivel=39 seq_position=3 volume=-31.2 end=48509
+<region> sample=OH_A2_10_seven-V6XG.flac key=42 lovel=1 hivel=39 seq_position=3 volume=-19.2 end=48509
+<region> sample=CloseRoom_A2_10_seven-AA8H.flac key=42 lovel=1 hivel=39 seq_position=3 volume=-19.2 end=48509
+<region> sample=HatMic_A2_10_ten-PN47.flac key=42 lovel=1 hivel=39 seq_position=4 volume=-31.1 end=47627
+<region> sample=OH_A2_10_ten-2TBO.flac key=42 lovel=1 hivel=39 seq_position=4 volume=-19.1 end=47627
+<region> sample=CloseRoom_A2_10_ten-VPGD.flac key=42 lovel=1 hivel=39 seq_position=4 volume=-19.1 end=47627
+<region> sample=HatMic_E2_10_one-3DLM.flac key=44 lovel=105 hivel=127 volume=-2.8 end=29987
+<region> sample=OH_E2_10_one-TCLW.flac key=44 lovel=105 hivel=127 volume=9.2 end=29987
+<region> sample=CloseRoom_E2_10_one-FQT9.flac key=44 lovel=105 hivel=127 volume=9.2 end=29987
+<region> sample=HatMic_E2_10_five-SCB1.flac key=44 lovel=105 hivel=127 seq_position=2 volume=-3.4 end=29987
+<region> sample=OH_E2_10_five-CQME.flac key=44 lovel=105 hivel=127 seq_position=2 volume=8.6 end=29987
+<region> sample=CloseRoom_E2_10_five-POEI.flac key=44 lovel=105 hivel=127 seq_position=2 volume=8.6 end=29987
+<region> sample=HatMic_E2_10_ten-ZGHF.flac key=44 lovel=105 hivel=127 seq_position=3 volume=-2.4 end=29987
+<region> sample=OH_E2_10_ten-DEBI.flac key=44 lovel=105 hivel=127 seq_position=3 volume=9.6 end=29987
+<region> sample=CloseRoom_E2_10_ten-Y05A.flac key=44 lovel=105 hivel=127 seq_position=3 volume=9.6 end=29987
+<region> sample=HatMic_E2_10_one-3DLM.flac key=44 lovel=70 hivel=104 volume=-6.8 end=29987
+<region> sample=OH_E2_10_one-TCLW.flac key=44 lovel=70 hivel=104 volume=5.2 end=29987
+<region> sample=CloseRoom_E2_10_one-FQT9.flac key=44 lovel=70 hivel=104 volume=5.2 end=29987
+<region> sample=HatMic_E2_10_five-SCB1.flac key=44 lovel=70 hivel=104 seq_position=2 volume=-7.4 end=29987
+<region> sample=OH_E2_10_five-CQME.flac key=44 lovel=70 hivel=104 seq_position=2 volume=4.6 end=29987
+<region> sample=CloseRoom_E2_10_five-POEI.flac key=44 lovel=70 hivel=104 seq_position=2 volume=4.6 end=29987
+<region> sample=HatMic_E2_10_ten-ZGHF.flac key=44 lovel=70 hivel=104 seq_position=3 volume=-6.4 end=29987
+<region> sample=OH_E2_10_ten-DEBI.flac key=44 lovel=70 hivel=104 seq_position=3 volume=5.6 end=29987
+<region> sample=CloseRoom_E2_10_ten-Y05A.flac key=44 lovel=70 hivel=104 seq_position=3 volume=5.6 end=29987
+<region> sample=HatMic_E2_10_one-3DLM.flac key=44 lovel=40 hivel=69 volume=-13.8 end=29987
+<region> sample=OH_E2_10_one-TCLW.flac key=44 lovel=40 hivel=69 volume=-1.8 end=29987
+<region> sample=CloseRoom_E2_10_one-FQT9.flac key=44 lovel=40 hivel=69 volume=-1.8 end=29987
+<region> sample=HatMic_E2_10_five-SCB1.flac key=44 lovel=40 hivel=69 seq_position=2 volume=-14.4 end=29987
+<region> sample=OH_E2_10_five-CQME.flac key=44 lovel=40 hivel=69 seq_position=2 volume=-2.4 end=29987
+<region> sample=CloseRoom_E2_10_five-POEI.flac key=44 lovel=40 hivel=69 seq_position=2 volume=-2.4 end=29987
+<region> sample=HatMic_E2_10_ten-ZGHF.flac key=44 lovel=40 hivel=69 seq_position=3 volume=-13.4 end=29987
+<region> sample=OH_E2_10_ten-DEBI.flac key=44 lovel=40 hivel=69 seq_position=3 volume=-1.4 end=29987
+<region> sample=CloseRoom_E2_10_ten-Y05A.flac key=44 lovel=40 hivel=69 seq_position=3 volume=-1.4 end=29987
+<region> sample=HatMic_E2_10_one-3DLM.flac key=44 lovel=1 hivel=39 volume=-20.8 end=29987
+<region> sample=OH_E2_10_one-TCLW.flac key=44 lovel=1 hivel=39 volume=-8.8 end=29987
+<region> sample=CloseRoom_E2_10_one-FQT9.flac key=44 lovel=1 hivel=39 volume=-8.8 end=29987
+<region> sample=HatMic_E2_10_five-SCB1.flac key=44 lovel=1 hivel=39 seq_position=2 volume=-21.4 end=29987
+<region> sample=OH_E2_10_five-CQME.flac key=44 lovel=1 hivel=39 seq_position=2 volume=-9.4 end=29987
+<region> sample=CloseRoom_E2_10_five-POEI.flac key=44 lovel=1 hivel=39 seq_position=2 volume=-9.4 end=29987
+<region> sample=HatMic_E2_10_ten-ZGHF.flac key=44 lovel=1 hivel=39 seq_position=3 volume=-20.4 end=29987
+<region> sample=OH_E2_10_ten-DEBI.flac key=44 lovel=1 hivel=39 seq_position=3 volume=-8.4 end=29987
+<region> sample=CloseRoom_E2_10_ten-Y05A.flac key=44 lovel=1 hivel=39 seq_position=3 volume=-8.4 end=29987
+<region> sample=HatMic_F2_30_one-343P.flac key=46 lovel=105 hivel=127 volume=-5.8 end=177281
+<region> sample=OH_F2_30_one-KL3V.flac key=46 lovel=105 hivel=127 volume=6.2 end=177281
+<region> sample=CloseRoom_F2_30_one-E41T.flac key=46 lovel=105 hivel=127 volume=6.2 end=177281
+<region> sample=HatMic_F2_30_five-YLEU.flac key=46 lovel=105 hivel=127 seq_position=2 volume=-5.6 end=171107
+<region> sample=OH_F2_30_five-YZGJ.flac key=46 lovel=105 hivel=127 seq_position=2 volume=6.4 end=171107
+<region> sample=CloseRoom_F2_30_five-0J00.flac key=46 lovel=105 hivel=127 seq_position=2 volume=6.4 end=171107
+<region> sample=HatMic_F2_30_ten-CL29.flac key=46 lovel=105 hivel=127 seq_position=3 volume=-7.1 end=162287
+<region> sample=OH_F2_30_ten-WBAM.flac key=46 lovel=105 hivel=127 seq_position=3 volume=4.9 end=162287
+<region> sample=CloseRoom_F2_30_ten-MKJ9.flac key=46 lovel=105 hivel=127 seq_position=3 volume=4.9 end=162287
+<region> sample=HatMic_F2_20_one-35LR.flac key=46 lovel=70 hivel=104 volume=-8.9 end=189629
+<region> sample=OH_F2_20_one-GZYD.flac key=46 lovel=70 hivel=104 volume=3.1 end=189629
+<region> sample=CloseRoom_F2_20_one-QXOE.flac key=46 lovel=70 hivel=104 volume=3.1 end=189629
+<region> sample=HatMic_F2_20_five-7BES.flac key=46 lovel=70 hivel=104 seq_position=2 volume=-8.9 end=187865
+<region> sample=OH_F2_20_five-9ABC.flac key=46 lovel=70 hivel=104 seq_position=2 volume=3.1 end=187865
+<region> sample=CloseRoom_F2_20_five-GZPI.flac key=46 lovel=70 hivel=104 seq_position=2 volume=3.1 end=187865
+<region> sample=HatMic_F2_20_ten-1MOY.flac key=46 lovel=70 hivel=104 seq_position=3 volume=-9.7 end=189629
+<region> sample=OH_F2_20_ten-8KWE.flac key=46 lovel=70 hivel=104 seq_position=3 volume=2.3 end=189629
+<region> sample=CloseRoom_F2_20_ten-E333.flac key=46 lovel=70 hivel=104 seq_position=3 volume=2.3 end=189629
+<region> sample=HatMic_F2_10_one-CP1T.flac key=46 lovel=40 hivel=69 volume=-16.6 end=170225
+<region> sample=OH_F2_10_one-UFYV.flac key=46 lovel=40 hivel=69 volume=-4.6 end=170225
+<region> sample=CloseRoom_F2_10_one-NU49.flac key=46 lovel=40 hivel=69 volume=-4.6 end=170225
+<region> sample=HatMic_F2_10_five-HCBI.flac key=46 lovel=40 hivel=69 seq_position=2 volume=-16.7 end=170225
+<region> sample=OH_F2_10_five-SB83.flac key=46 lovel=40 hivel=69 seq_position=2 volume=-4.7 end=170225
+<region> sample=CloseRoom_F2_10_five-BX9N.flac key=46 lovel=40 hivel=69 seq_position=2 volume=-4.7 end=170225
+<region> sample=HatMic_F2_10_ten-3969.flac key=46 lovel=40 hivel=69 seq_position=3 volume=-15.5 end=171107
+<region> sample=OH_F2_10_ten-N6MW.flac key=46 lovel=40 hivel=69 seq_position=3 volume=-3.5 end=171107
+<region> sample=CloseRoom_F2_10_ten-7IIC.flac key=46 lovel=40 hivel=69 seq_position=3 volume=-3.5 end=171107
+<region> sample=HatMic_F2_10_one-CP1T.flac key=46 lovel=1 hivel=39 volume=-23.6 end=170225
+<region> sample=OH_F2_10_one-UFYV.flac key=46 lovel=1 hivel=39 volume=-11.6 end=170225
+<region> sample=CloseRoom_F2_10_one-NU49.flac key=46 lovel=1 hivel=39 volume=-11.6 end=170225
+<region> sample=HatMic_F2_10_five-HCBI.flac key=46 lovel=1 hivel=39 seq_position=2 volume=-23.7 end=170225
+<region> sample=OH_F2_10_five-SB83.flac key=46 lovel=1 hivel=39 seq_position=2 volume=-11.7 end=170225
+<region> sample=CloseRoom_F2_10_five-BX9N.flac key=46 lovel=1 hivel=39 seq_position=2 volume=-11.7 end=170225
+<region> sample=HatMic_F2_10_ten-3969.flac key=46 lovel=1 hivel=39 seq_position=3 volume=-22.5 end=171107
+<region> sample=OH_F2_10_ten-N6MW.flac key=46 lovel=1 hivel=39 seq_position=3 volume=-10.5 end=171107
+<region> sample=CloseRoom_F2_10_ten-7IIC.flac key=46 lovel=1 hivel=39 seq_position=3 volume=-10.5 end=171107
+<region> sample=-TopOne_D3_30_one-9BS2.flac key=47 lovel=105 hivel=127 volume=0.9
+<region> sample=-OH_D3_30_one-AATE.flac key=47 lovel=105 hivel=127 volume=0.9
+<region> sample=-CloseRoom_D3_30_one-LV8W.flac key=47 lovel=105 hivel=127 volume=0.9
+<region> sample=-TopOne_D3_30_five-0V3W.flac key=47 lovel=105 hivel=127 seq_position=2 volume=1.0
+<region> sample=-OH_D3_30_five-50E4.flac key=47 lovel=105 hivel=127 seq_position=2 volume=1.0
+<region> sample=-CloseRoom_D3_30_five-AYD0.flac key=47 lovel=105 hivel=127 seq_position=2 volume=1.0
+<region> sample=-TopOne_D3_30_ten-FJ10.flac key=47 lovel=105 hivel=127 seq_position=3 volume=1.0
+<region> sample=-OH_D3_30_ten-MOV4.flac key=47 lovel=105 hivel=127 seq_position=3 volume=1.0
+<region> sample=-CloseRoom_D3_30_ten-MYO0.flac key=47 lovel=105 hivel=127 seq_position=3 volume=1.0
+<region> sample=-TopOne_D3_20_one-UKXC.flac key=47 lovel=70 hivel=104 volume=0.6
+<region> sample=-OH_D3_20_one-OJXT.flac key=47 lovel=70 hivel=104 volume=0.6
+<region> sample=-CloseRoom_D3_20_one-H55B.flac key=47 lovel=70 hivel=104 volume=0.6
+<region> sample=-TopOne_D3_20_five-2J1F.flac key=47 lovel=70 hivel=104 seq_position=2 volume=0.1
+<region> sample=-OH_D3_20_five-378U.flac key=47 lovel=70 hivel=104 seq_position=2 volume=0.1
+<region> sample=-CloseRoom_D3_20_five-KYRW.flac key=47 lovel=70 hivel=104 seq_position=2 volume=0.1
+<region> sample=-TopOne_D3_20_ten-OKB4.flac key=47 lovel=70 hivel=104 seq_position=3 volume=-0.5
+<region> sample=-OH_D3_20_ten-J5V1.flac key=47 lovel=70 hivel=104 seq_position=3 volume=-0.5
+<region> sample=-CloseRoom_D3_20_ten-6LT9.flac key=47 lovel=70 hivel=104 seq_position=3 volume=-0.5
+<region> sample=-TopOne_D3_10_one-ZNU9.flac key=47 lovel=40 hivel=69 volume=-5.6
+<region> sample=-OH_D3_10_one-9AG1.flac key=47 lovel=40 hivel=69 volume=-5.6
+<region> sample=-CloseRoom_D3_10_one-A8UW.flac key=47 lovel=40 hivel=69 volume=-5.6
+<region> sample=-TopOne_D3_10_five-NOJ0.flac key=47 lovel=40 hivel=69 seq_position=2 volume=-5.0
+<region> sample=-OH_D3_10_five-ZID7.flac key=47 lovel=40 hivel=69 seq_position=2 volume=-5.0
+<region> sample=-CloseRoom_D3_10_five-NC2R.flac key=47 lovel=40 hivel=69 seq_position=2 volume=-5.0
+<region> sample=-TopOne_D3_10_ten-MAVH.flac key=47 lovel=40 hivel=69 seq_position=3 volume=-4.4
+<region> sample=-OH_D3_10_ten-NWSC.flac key=47 lovel=40 hivel=69 seq_position=3 volume=-4.4
+<region> sample=-CloseRoom_D3_10_ten-SVPU.flac key=47 lovel=40 hivel=69 seq_position=3 volume=-4.4
+<region> sample=-TopOne_D3_10_one-ZNU9.flac key=47 lovel=1 hivel=39 volume=-12.6
+<region> sample=-OH_D3_10_one-9AG1.flac key=47 lovel=1 hivel=39 volume=-12.6
+<region> sample=-CloseRoom_D3_10_one-A8UW.flac key=47 lovel=1 hivel=39 volume=-12.6
+<region> sample=-TopOne_D3_10_five-NOJ0.flac key=47 lovel=1 hivel=39 seq_position=2 volume=-12.0
+<region> sample=-OH_D3_10_five-ZID7.flac key=47 lovel=1 hivel=39 seq_position=2 volume=-12.0
+<region> sample=-CloseRoom_D3_10_five-NC2R.flac key=47 lovel=1 hivel=39 seq_position=2 volume=-12.0
+<region> sample=-TopOne_D3_10_ten-MAVH.flac key=47 lovel=1 hivel=39 seq_position=3 volume=-11.4
+<region> sample=-OH_D3_10_ten-NWSC.flac key=47 lovel=1 hivel=39 seq_position=3 volume=-11.4
+<region> sample=-CloseRoom_D3_10_ten-SVPU.flac key=47 lovel=1 hivel=39 seq_position=3 volume=-11.4
+<region> sample=OH_D3_30_one-W5TF.flac key=49 lovel=105 hivel=127 volume=0.2 end=184337
+<region> sample=CloseRoom_D3_30_one-32EV.flac key=49 lovel=105 hivel=127 volume=0.2 end=184337
+<region> sample=OH_D3_30_five-LHYA.flac key=49 lovel=105 hivel=127 seq_position=2 volume=0.2 end=182573
+<region> sample=CloseRoom_D3_30_five-LARA.flac key=49 lovel=105 hivel=127 seq_position=2 volume=0.2 end=182573
+<region> sample=OH_D3_30_ten-CHJY.flac key=49 lovel=105 hivel=127 seq_position=3 end=186101
+<region> sample=CloseRoom_D3_30_ten-9VMG.flac key=49 lovel=105 hivel=127 seq_position=3 end=186101
+<region> sample=OH_D3_20_one-CX1I.flac key=49 lovel=70 hivel=104 volume=-3.0 end=216971
+<region> sample=CloseRoom_D3_20_one-3H14.flac key=49 lovel=70 hivel=104 volume=-3.0 end=216971
+<region> sample=OH_D3_20_five-OLMW.flac key=49 lovel=70 hivel=104 seq_position=2 volume=-2.0 end=218735
+<region> sample=CloseRoom_D3_20_five-DKCP.flac key=49 lovel=70 hivel=104 seq_position=2 volume=-2.0 end=218735
+<region> sample=OH_D3_20_ten-Z2J8.flac key=49 lovel=70 hivel=104 seq_position=3 volume=-2.2 end=230201
+<region> sample=CloseRoom_D3_20_ten-MYE3.flac key=49 lovel=70 hivel=104 seq_position=3 volume=-2.2 end=230201
+<region> sample=OH_D3_10_one-H2DR.flac key=49 lovel=40 hivel=69 volume=-9.2
+<region> sample=CloseRoom_D3_10_one-5ASI.flac key=49 lovel=40 hivel=69 volume=-9.2
+<region> sample=OH_D3_10_five-264T.flac key=49 lovel=40 hivel=69 seq_position=2 volume=-8.5
+<region> sample=CloseRoom_D3_10_five-2X14.flac key=49 lovel=40 hivel=69 seq_position=2 volume=-8.5
+<region> sample=OH_D3_10_ten-GKCU.flac key=49 lovel=40 hivel=69 seq_position=3 volume=-8.6
+<region> sample=CloseRoom_D3_10_ten-Z2GW.flac key=49 lovel=40 hivel=69 seq_position=3 volume=-8.6
+<region> sample=OH_D3_10_one-H2DR.flac key=49 lovel=1 hivel=39 volume=-16.2
+<region> sample=CloseRoom_D3_10_one-5ASI.flac key=49 lovel=1 hivel=39 volume=-16.2
+<region> sample=OH_D3_10_five-264T.flac key=49 lovel=1 hivel=39 seq_position=2 volume=-15.5
+<region> sample=CloseRoom_D3_10_five-2X14.flac key=49 lovel=1 hivel=39 seq_position=2 volume=-15.5
+<region> sample=OH_D3_10_ten-GKCU.flac key=49 lovel=1 hivel=39 seq_position=3 volume=-15.6
+<region> sample=CloseRoom_D3_10_ten-Z2GW.flac key=49 lovel=1 hivel=39 seq_position=3 volume=-15.6
+<region> sample=-TopOne_D3_30_one-XPRP.flac key=50 lovel=105 hivel=127 volume=2.0 end=63503
+<region> sample=-OH_D3_30_one-E1OL.flac key=50 lovel=105 hivel=127 volume=2.0 end=63503
+<region> sample=-CloseRoom_D3_30_one-1PQO.flac key=50 lovel=105 hivel=127 volume=2.0 end=63503
+<region> sample=-TopOne_D3_30_five-X8M6.flac key=50 lovel=105 hivel=127 seq_position=2 volume=2.1 end=66149
+<region> sample=-OH_D3_30_five-H4AI.flac key=50 lovel=105 hivel=127 seq_position=2 volume=2.1 end=66149
+<region> sample=-CloseRoom_D3_30_five-MA8F.flac key=50 lovel=105 hivel=127 seq_position=2 volume=2.1 end=66149
+<region> sample=-TopOne_D3_30_ten-HOOB.flac key=50 lovel=105 hivel=127 seq_position=3 volume=2.1 end=75851
+<region> sample=-OH_D3_30_ten-TNR3.flac key=50 lovel=105 hivel=127 seq_position=3 volume=2.1 end=75851
+<region> sample=-CloseRoom_D3_30_ten-YHOS.flac key=50 lovel=105 hivel=127 seq_position=3 volume=2.1 end=75851
+<region> sample=-TopOne_D3_20_one-SPLR.flac key=50 lovel=70 hivel=104 volume=-1.2 end=66149
+<region> sample=-OH_D3_20_one-SCPM.flac key=50 lovel=70 hivel=104 volume=-1.2 end=66149
+<region> sample=-CloseRoom_D3_20_one-ESF6.flac key=50 lovel=70 hivel=104 volume=-1.2 end=66149
+<region> sample=-TopOne_D3_20_five-PXKR.flac key=50 lovel=70 hivel=104 seq_position=2 volume=-1.4 end=67031
+<region> sample=-OH_D3_20_five-QMHQ.flac key=50 lovel=70 hivel=104 seq_position=2 volume=-1.4 end=67031
+<region> sample=-CloseRoom_D3_20_five-D1F1.flac key=50 lovel=70 hivel=104 seq_position=2 volume=-1.4 end=67031
+<region> sample=-TopOne_D3_20_ten-A66G.flac key=50 lovel=70 hivel=104 seq_position=3 volume=-1.4 end=65267
+<region> sample=-OH_D3_20_ten-RO2K.flac key=50 lovel=70 hivel=104 seq_position=3 volume=-1.4 end=65267
+<region> sample=-CloseRoom_D3_20_ten-DB9Z.flac key=50 lovel=70 hivel=104 seq_position=3 volume=-1.4 end=65267
+<region> sample=-TopOne_D3_10_one-NU9V.flac key=50 lovel=40 hivel=69 volume=-7.7 end=74969
+<region> sample=-OH_D3_10_one-K58E.flac key=50 lovel=40 hivel=69 volume=-7.7 end=74969
+<region> sample=-CloseRoom_D3_10_one-ZRZJ.flac key=50 lovel=40 hivel=69 volume=-7.7 end=74969
+<region> sample=-TopOne_D3_10_five-NGK0.flac key=50 lovel=40 hivel=69 seq_position=2 volume=-7.0 end=76733
+<region> sample=-OH_D3_10_five-LLNB.flac key=50 lovel=40 hivel=69 seq_position=2 volume=-7.0 end=76733
+<region> sample=-CloseRoom_D3_10_five-NIYK.flac key=50 lovel=40 hivel=69 seq_position=2 volume=-7.0 end=76733
+<region> sample=-TopOne_D3_10_ten-ZFVJ.flac key=50 lovel=40 hivel=69 seq_position=3 volume=-6.9 end=74087
+<region> sample=-OH_D3_10_ten-4GFD.flac key=50 lovel=40 hivel=69 seq_position=3 volume=-6.9 end=74087
+<region> sample=-CloseRoom_D3_10_ten-BM94.flac key=50 lovel=40 hivel=69 seq_position=3 volume=-6.9 end=74087
+<region> sample=-TopOne_D3_10_one-NU9V.flac key=50 lovel=1 hivel=39 volume=-14.7 end=74969
+<region> sample=-OH_D3_10_one-K58E.flac key=50 lovel=1 hivel=39 volume=-14.7 end=74969
+<region> sample=-CloseRoom_D3_10_one-ZRZJ.flac key=50 lovel=1 hivel=39 volume=-14.7 end=74969
+<region> sample=-TopOne_D3_10_five-NGK0.flac key=50 lovel=1 hivel=39 seq_position=2 volume=-14.0 end=76733
+<region> sample=-OH_D3_10_five-LLNB.flac key=50 lovel=1 hivel=39 seq_position=2 volume=-14.0 end=76733
+<region> sample=-CloseRoom_D3_10_five-NIYK.flac key=50 lovel=1 hivel=39 seq_position=2 volume=-14.0 end=76733
+<region> sample=-TopOne_D3_10_ten-ZFVJ.flac key=50 lovel=1 hivel=39 seq_position=3 volume=-13.9 end=74087
+<region> sample=-OH_D3_10_ten-4GFD.flac key=50 lovel=1 hivel=39 seq_position=3 volume=-13.9 end=74087
+<region> sample=-CloseRoom_D3_10_ten-BM94.flac key=50 lovel=1 hivel=39 seq_position=3 volume=-13.9 end=74087
+<region> sample=RideMic_D3_30_one-KDE4.flac key=51 lovel=105 hivel=127 volume=-8.9 end=352799
+<region> sample=OH_D3_30_one-2HUY.flac key=51 lovel=105 hivel=127 volume=-2.9 end=352799
+<region> sample=CloseRoom_D3_30_one-NXZO.flac key=51 lovel=105 hivel=127 volume=-2.9 end=352799
+<region> sample=RideMic_D3_30_five-FR6A.flac key=51 lovel=105 hivel=127 seq_position=2 volume=-9.3 end=352799
+<region> sample=OH_D3_30_five-JU5I.flac key=51 lovel=105 hivel=127 seq_position=2 volume=-3.3 end=352799
+<region> sample=CloseRoom_D3_30_five-HQ2O.flac key=51 lovel=105 hivel=127 seq_position=2 volume=-3.3 end=352799
+<region> sample=RideMic_D3_30_ten-51WO.flac key=51 lovel=105 hivel=127 seq_position=3 volume=-9.5 end=352799
+<region> sample=OH_D3_30_ten-F2T1.flac key=51 lovel=105 hivel=127 seq_position=3 volume=-3.5 end=352799
+<region> sample=CloseRoom_D3_30_ten-N0SX.flac key=51 lovel=105 hivel=127 seq_position=3 volume=-3.5 end=352799
+<region> sample=RideMic_D3_20_one-WPGL.flac key=51 lovel=70 hivel=104 volume=-12.8 end=352799
+<region> sample=OH_D3_20_one-NF8L.flac key=51 lovel=70 hivel=104 volume=-6.8 end=352799
+<region> sample=CloseRoom_D3_20_one-8ARJ.flac key=51 lovel=70 hivel=104 volume=-6.8 end=352799
+<region> sample=RideMic_D3_20_five-G4TL.flac key=51 lovel=70 hivel=104 seq_position=2 volume=-12.8 end=352799
+<region> sample=OH_D3_20_five-H86Z.flac key=51 lovel=70 hivel=104 seq_position=2 volume=-6.8 end=352799
+<region> sample=CloseRoom_D3_20_five-L0XJ.flac key=51 lovel=70 hivel=104 seq_position=2 volume=-6.8 end=352799
+<region> sample=RideMic_D3_20_ten-DUMD.flac key=51 lovel=70 hivel=104 seq_position=3 volume=-13.3 end=352799
+<region> sample=OH_D3_20_ten-ERUM.flac key=51 lovel=70 hivel=104 seq_position=3 volume=-7.3 end=352799
+<region> sample=CloseRoom_D3_20_ten-HBMZ.flac key=51 lovel=70 hivel=104 seq_position=3 volume=-7.3 end=352799
+<region> sample=RideMic_D3_10_one-ZAHP.flac key=51 lovel=40 hivel=69 volume=-14.6 end=337805
+<region> sample=OH_D3_10_one-KXMA.flac key=51 lovel=40 hivel=69 volume=-8.6 end=337805
+<region> sample=CloseRoom_D3_10_one-DVUI.flac key=51 lovel=40 hivel=69 volume=-8.6 end=337805
+<region> sample=RideMic_D3_10_five-8UII.flac key=51 lovel=40 hivel=69 seq_position=2 volume=-18.8 end=335159
+<region> sample=OH_D3_10_five-MZ7H.flac key=51 lovel=40 hivel=69 seq_position=2 volume=-12.8 end=335159
+<region> sample=CloseRoom_D3_10_five-XO50.flac key=51 lovel=40 hivel=69 seq_position=2 volume=-12.8 end=335159
+<region> sample=RideMic_D3_10_ten-LUAI.flac key=51 lovel=40 hivel=69 seq_position=3 volume=-15.9 end=336041
+<region> sample=OH_D3_10_ten-BNHQ.flac key=51 lovel=40 hivel=69 seq_position=3 volume=-9.9 end=336041
+<region> sample=CloseRoom_D3_10_ten-8H7Y.flac key=51 lovel=40 hivel=69 seq_position=3 volume=-9.9 end=336041
+<region> sample=RideMic_D3_10_one-ZAHP.flac key=51 lovel=1 hivel=39 volume=-21.6 end=337805
+<region> sample=OH_D3_10_one-KXMA.flac key=51 lovel=1 hivel=39 volume=-15.6 end=337805
+<region> sample=CloseRoom_D3_10_one-DVUI.flac key=51 lovel=1 hivel=39 volume=-15.6 end=337805
+<region> sample=RideMic_D3_10_five-8UII.flac key=51 lovel=1 hivel=39 seq_position=2 volume=-25.8 end=335159
+<region> sample=OH_D3_10_five-MZ7H.flac key=51 lovel=1 hivel=39 seq_position=2 volume=-19.8 end=335159
+<region> sample=CloseRoom_D3_10_five-XO50.flac key=51 lovel=1 hivel=39 seq_position=2 volume=-19.8 end=335159
+<region> sample=RideMic_D3_10_ten-LUAI.flac key=51 lovel=1 hivel=39 seq_position=3 volume=-22.9 end=336041
+<region> sample=OH_D3_10_ten-BNHQ.flac key=51 lovel=1 hivel=39 seq_position=3 volume=-16.9 end=336041
+<region> sample=CloseRoom_D3_10_ten-8H7Y.flac key=51 lovel=1 hivel=39 seq_position=3 volume=-16.9 end=336041
+<region> sample=OH_D3_30_one-DYXB.flac key=52 lovel=105 hivel=127 volume=5.0 end=255779
+<region> sample=CloseRoom_D3_30_one-EL4U.flac key=52 lovel=105 hivel=127 volume=5.0 end=255779
+<region> sample=OH_D3_30_five-7ASO.flac key=52 lovel=105 hivel=127 seq_position=2 volume=4.2 end=224027
+<region> sample=CloseRoom_D3_30_five-0E5O.flac key=52 lovel=105 hivel=127 seq_position=2 volume=4.2 end=224027
+<region> sample=OH_D3_30_ten-NOR1.flac key=52 lovel=105 hivel=127 seq_position=3 volume=4.4 end=242549
+<region> sample=CloseRoom_D3_30_ten-OE9R.flac key=52 lovel=105 hivel=127 seq_position=3 volume=4.4 end=242549
+<region> sample=OH_D3_20_one-ZI80.flac key=52 lovel=70 hivel=104 volume=4.5
+<region> sample=CloseRoom_D3_20_one-901O.flac key=52 lovel=70 hivel=104 volume=4.5
+<region> sample=OH_D3_20_five-U6K9.flac key=52 lovel=70 hivel=104 seq_position=2 volume=4.4
+<region> sample=CloseRoom_D3_20_five-E00B.flac key=52 lovel=70 hivel=104 seq_position=2 volume=4.4
+<region> sample=OH_D3_20_ten-TWRH.flac key=52 lovel=70 hivel=104 seq_position=3 volume=3.2
+<region> sample=CloseRoom_D3_20_ten-M0JN.flac key=52 lovel=70 hivel=104 seq_position=3 volume=3.2
+<region> sample=OH_D3_10_one-KI3W.flac key=52 lovel=40 hivel=69 volume=-0.1
+<region> sample=CloseRoom_D3_10_one-ZXEH.flac key=52 lovel=40 hivel=69 volume=-0.1
+<region> sample=OH_D3_10_five-5H5G.flac key=52 lovel=40 hivel=69 seq_position=2 volume=-1.0
+<region> sample=CloseRoom_D3_10_five-FZE5.flac key=52 lovel=40 hivel=69 seq_position=2 volume=-1.0
+<region> sample=OH_D3_10_ten-466V.flac key=52 lovel=40 hivel=69 seq_position=3 volume=3.6
+<region> sample=CloseRoom_D3_10_ten-FIQP.flac key=52 lovel=40 hivel=69 seq_position=3 volume=3.6
+<region> sample=OH_D3_10_one-KI3W.flac key=52 lovel=1 hivel=39 volume=-7.1
+<region> sample=CloseRoom_D3_10_one-ZXEH.flac key=52 lovel=1 hivel=39 volume=-7.1
+<region> sample=OH_D3_10_five-5H5G.flac key=52 lovel=1 hivel=39 seq_position=2 volume=-8.0
+<region> sample=CloseRoom_D3_10_five-FZE5.flac key=52 lovel=1 hivel=39 seq_position=2 volume=-8.0
+<region> sample=OH_D3_10_ten-466V.flac key=52 lovel=1 hivel=39 seq_position=3 volume=-3.4
+<region> sample=CloseRoom_D3_10_ten-FIQP.flac key=52 lovel=1 hivel=39 seq_position=3 volume=-3.4
+<region> sample=RideMic_E3_10_one-A5YV.flac key=53 lovel=105 hivel=127 volume=-4.0 end=352799
+<region> sample=OH_E3_10_one-DJ89.flac key=53 lovel=105 hivel=127 volume=2.0 end=352799
+<region> sample=CloseRoom_E3_10_one-1XK0.flac key=53 lovel=105 hivel=127 volume=2.0 end=352799
+<region> sample=RideMic_E3_10_five-B671.flac key=53 lovel=105 hivel=127 seq_position=2 volume=-6.7 end=352799
+<region> sample=OH_E3_10_five-GYG3.flac key=53 lovel=105 hivel=127 seq_position=2 volume=-0.7 end=352799
+<region> sample=CloseRoom_E3_10_five-ZV0I.flac key=53 lovel=105 hivel=127 seq_position=2 volume=-0.7 end=352799
+<region> sample=RideMic_E3_10_ten-E1KQ.flac key=53 lovel=105 hivel=127 seq_position=3 volume=-5.7 end=352799
+<region> sample=OH_E3_10_ten-5A7O.flac key=53 lovel=105 hivel=127 seq_position=3 volume=0.3 end=352799
+<region> sample=CloseRoom_E3_10_ten-OTBN.flac key=53 lovel=105 hivel=127 seq_position=3 volume=0.3 end=352799
+<region> sample=RideMic_E3_10_one-A5YV.flac key=53 lovel=70 hivel=104 volume=-8.0 end=352799
+<region> sample=OH_E3_10_one-DJ89.flac key=53 lovel=70 hivel=104 volume=-2.0 end=352799
+<region> sample=CloseRoom_E3_10_one-1XK0.flac key=53 lovel=70 hivel=104 volume=-2.0 end=352799
+<region> sample=RideMic_E3_10_five-B671.flac key=53 lovel=70 hivel=104 seq_position=2 volume=-10.7 end=352799
+<region> sample=OH_E3_10_five-GYG3.flac key=53 lovel=70 hivel=104 seq_position=2 volume=-4.7 end=352799
+<region> sample=CloseRoom_E3_10_five-ZV0I.flac key=53 lovel=70 hivel=104 seq_position=2 volume=-4.7 end=352799
+<region> sample=RideMic_E3_10_ten-E1KQ.flac key=53 lovel=70 hivel=104 seq_position=3 volume=-9.7 end=352799
+<region> sample=OH_E3_10_ten-5A7O.flac key=53 lovel=70 hivel=104 seq_position=3 volume=-3.7 end=352799
+<region> sample=CloseRoom_E3_10_ten-OTBN.flac key=53 lovel=70 hivel=104 seq_position=3 volume=-3.7 end=352799
+<region> sample=RideMic_E3_10_one-A5YV.flac key=53 lovel=40 hivel=69 volume=-15.0 end=352799
+<region> sample=OH_E3_10_one-DJ89.flac key=53 lovel=40 hivel=69 volume=-9.0 end=352799
+<region> sample=CloseRoom_E3_10_one-1XK0.flac key=53 lovel=40 hivel=69 volume=-9.0 end=352799
+<region> sample=RideMic_E3_10_five-B671.flac key=53 lovel=40 hivel=69 seq_position=2 volume=-17.7 end=352799
+<region> sample=OH_E3_10_five-GYG3.flac key=53 lovel=40 hivel=69 seq_position=2 volume=-11.7 end=352799
+<region> sample=CloseRoom_E3_10_five-ZV0I.flac key=53 lovel=40 hivel=69 seq_position=2 volume=-11.7 end=352799
+<region> sample=RideMic_E3_10_ten-E1KQ.flac key=53 lovel=40 hivel=69 seq_position=3 volume=-16.7 end=352799
+<region> sample=OH_E3_10_ten-5A7O.flac key=53 lovel=40 hivel=69 seq_position=3 volume=-10.7 end=352799
+<region> sample=CloseRoom_E3_10_ten-OTBN.flac key=53 lovel=40 hivel=69 seq_position=3 volume=-10.7 end=352799
+<region> sample=RideMic_E3_10_one-A5YV.flac key=53 lovel=1 hivel=39 volume=-22.0 end=352799
+<region> sample=OH_E3_10_one-DJ89.flac key=53 lovel=1 hivel=39 volume=-16.0 end=352799
+<region> sample=CloseRoom_E3_10_one-1XK0.flac key=53 lovel=1 hivel=39 volume=-16.0 end=352799
+<region> sample=RideMic_E3_10_five-B671.flac key=53 lovel=1 hivel=39 seq_position=2 volume=-24.7 end=352799
+<region> sample=OH_E3_10_five-GYG3.flac key=53 lovel=1 hivel=39 seq_position=2 volume=-18.7 end=352799
+<region> sample=CloseRoom_E3_10_five-ZV0I.flac key=53 lovel=1 hivel=39 seq_position=2 volume=-18.7 end=352799
+<region> sample=RideMic_E3_10_ten-E1KQ.flac key=53 lovel=1 hivel=39 seq_position=3 volume=-23.7 end=352799
+<region> sample=OH_E3_10_ten-5A7O.flac key=53 lovel=1 hivel=39 seq_position=3 volume=-17.7 end=352799
+<region> sample=CloseRoom_E3_10_ten-OTBN.flac key=53 lovel=1 hivel=39 seq_position=3 volume=-17.7 end=352799
+<region> sample=OH_D3_30_one-BN9R.flac key=54 lovel=105 hivel=127 volume=6.2 end=109367
+<region> sample=CloseRoom_D3_30_one-07G1.flac key=54 lovel=105 hivel=127 volume=0.2 end=109367
+<region> sample=OH_D3_30_five-3202.flac key=54 lovel=105 hivel=127 seq_position=2 volume=6.3 end=119951
+<region> sample=CloseRoom_D3_30_five-78OI.flac key=54 lovel=105 hivel=127 seq_position=2 volume=0.3 end=119951
+<region> sample=OH_D3_30_ten-KUHR.flac key=54 lovel=105 hivel=127 seq_position=3 volume=6.7 end=118187
+<region> sample=CloseRoom_D3_30_ten-CEVZ.flac key=54 lovel=105 hivel=127 seq_position=3 volume=0.7 end=118187
+<region> sample=OH_D3_30_one-BN9R.flac key=54 lovel=70 hivel=104 volume=2.2 end=109367
+<region> sample=CloseRoom_D3_30_one-07G1.flac key=54 lovel=70 hivel=104 volume=-3.8 end=109367
+<region> sample=OH_D3_30_five-3202.flac key=54 lovel=70 hivel=104 seq_position=2 volume=2.3 end=119951
+<region> sample=CloseRoom_D3_30_five-78OI.flac key=54 lovel=70 hivel=104 seq_position=2 volume=-3.7 end=119951
+<region> sample=OH_D3_30_ten-KUHR.flac key=54 lovel=70 hivel=104 seq_position=3 volume=2.7 end=118187
+<region> sample=CloseRoom_D3_30_ten-CEVZ.flac key=54 lovel=70 hivel=104 seq_position=3 volume=-3.3 end=118187
+<region> sample=OH_D3_20_one-8T96.flac key=54 lovel=40 hivel=69 volume=-4.2 end=201095
+<region> sample=CloseRoom_D3_20_one-G73D.flac key=54 lovel=40 hivel=69 volume=-10.2 end=201095
+<region> sample=OH_D3_20_five-Y51I.flac key=54 lovel=40 hivel=69 seq_position=2 volume=-3.0 end=198449
+<region> sample=CloseRoom_D3_20_five-XRAJ.flac key=54 lovel=40 hivel=69 seq_position=2 volume=-9.0 end=198449
+<region> sample=OH_D3_20_ten-M4RD.flac key=54 lovel=40 hivel=69 seq_position=3 volume=-4.3 end=191393
+<region> sample=CloseRoom_D3_20_ten-XEXM.flac key=54 lovel=40 hivel=69 seq_position=3 volume=-10.3 end=191393
+<region> sample=OH_D3_20_one-8T96.flac key=54 lovel=1 hivel=39 volume=-11.2 end=201095
+<region> sample=CloseRoom_D3_20_one-G73D.flac key=54 lovel=1 hivel=39 volume=-17.2 end=201095
+<region> sample=OH_D3_20_five-Y51I.flac key=54 lovel=1 hivel=39 seq_position=2 volume=-10.0 end=198449
+<region> sample=CloseRoom_D3_20_five-XRAJ.flac key=54 lovel=1 hivel=39 seq_position=2 volume=-16.0 end=198449
+<region> sample=OH_D3_20_ten-M4RD.flac key=54 lovel=1 hivel=39 seq_position=3 volume=-11.3 end=191393
+<region> sample=CloseRoom_D3_20_ten-XEXM.flac key=54 lovel=1 hivel=39 seq_position=3 volume=-17.3 end=191393
+<region> sample=OH_D3_30_one-2TAZ.flac key=57 lovel=105 hivel=127 volume=-1.4 end=202859
+<region> sample=CloseRoom_D3_30_one-XG4E.flac key=57 lovel=105 hivel=127 volume=-1.4 end=202859
+<region> sample=OH_D3_30_five-4285.flac key=57 lovel=105 hivel=127 seq_position=2 volume=-0.9 end=195803
+<region> sample=CloseRoom_D3_30_five-XOKL.flac key=57 lovel=105 hivel=127 seq_position=2 volume=-0.9 end=195803
+<region> sample=OH_D3_30_ten-7OFU.flac key=57 lovel=105 hivel=127 seq_position=3 volume=-0.7 end=206387
+<region> sample=CloseRoom_D3_30_ten-N8ZB.flac key=57 lovel=105 hivel=127 seq_position=3 volume=-0.7 end=206387
+<region> sample=OH_D3_20_one-T1YU.flac key=57 lovel=70 hivel=104 volume=-2.2 end=207269
+<region> sample=CloseRoom_D3_20_one-IKY5.flac key=57 lovel=70 hivel=104 volume=-2.2 end=207269
+<region> sample=OH_D3_20_five-VVBN.flac key=57 lovel=70 hivel=104 seq_position=2 volume=-1.4 end=210797
+<region> sample=CloseRoom_D3_20_five-9M40.flac key=57 lovel=70 hivel=104 seq_position=2 volume=-1.4 end=210797
+<region> sample=OH_D3_20_ten-T63J.flac key=57 lovel=70 hivel=104 seq_position=3 volume=-1.6 end=208151
+<region> sample=CloseRoom_D3_20_ten-18WV.flac key=57 lovel=70 hivel=104 seq_position=3 volume=-1.6 end=208151
+<region> sample=OH_D3_10_one-6447.flac key=57 lovel=40 hivel=69 volume=-12.1
+<region> sample=CloseRoom_D3_10_one-1V3V.flac key=57 lovel=40 hivel=69 volume=-12.1
+<region> sample=OH_D3_10_five-AWG3.flac key=57 lovel=40 hivel=69 seq_position=2 volume=-12.3
+<region> sample=CloseRoom_D3_10_five-VOVL.flac key=57 lovel=40 hivel=69 seq_position=2 volume=-12.3
+<region> sample=OH_D3_10_ten-LGST.flac key=57 lovel=40 hivel=69 seq_position=3 volume=-12.1
+<region> sample=CloseRoom_D3_10_ten-3PQO.flac key=57 lovel=40 hivel=69 seq_position=3 volume=-12.1
+<region> sample=OH_D3_10_one-6447.flac key=57 lovel=1 hivel=39 volume=-19.1
+<region> sample=CloseRoom_D3_10_one-1V3V.flac key=57 lovel=1 hivel=39 volume=-19.1
+<region> sample=OH_D3_10_five-AWG3.flac key=57 lovel=1 hivel=39 seq_position=2 volume=-19.3
+<region> sample=CloseRoom_D3_10_five-VOVL.flac key=57 lovel=1 hivel=39 seq_position=2 volume=-19.3
+<region> sample=OH_D3_10_ten-LGST.flac key=57 lovel=1 hivel=39 seq_position=3 volume=-19.1
+<region> sample=CloseRoom_D3_10_ten-3PQO.flac key=57 lovel=1 hivel=39 seq_position=3 volume=-19.1
