@@ -1,0 +1,285 @@
+// name Kawai Grand
+// role keys
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 400
+// fetch 2546696 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#-1_v2_rr1_Player.wav
+// fetch 2986524 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#-1_v3_rr1_Player.wav
+// fetch 4247632 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#-1_v4_rr1_Player.wav
+// fetch 3220296 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#2_v1_rr1_Player.wav
+// fetch 3830644 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#2_v2_rr1_Player.wav
+// fetch 4722104 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#2_v3_rr1_Player.wav
+// fetch 4737488 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#2_v4_rr1_Player.wav
+// fetch 2234568 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#3_v1_rr1_Player.wav
+// fetch 3332776 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#3_v2_rr1_Player.wav
+// fetch 3667336 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#3_v3_rr1_Player.wav
+// fetch 3874848 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#3_v4_rr1_Player.wav
+// fetch 1816440 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#4_v1_rr1_Player.wav
+// fetch 2333188 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#4_v2_rr1_Player.wav
+// fetch 2441832 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#4_v3_rr1_Player.wav
+// fetch 2468044 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A0_v1_rr1_Player.wav
+// fetch 5116608 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A0_v2_rr1_Player.wav
+// fetch 5522460 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A0_v3_rr1_Player.wav
+// fetch 6731472 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A0_v4_rr1_Player.wav
+// fetch 3614856 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A1_v1_rr1_Player.wav
+// fetch 5217440 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A1_v2_rr1_Player.wav
+// fetch 5869676 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A1_v3_rr1_Player.wav
+// fetch 6711172 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A1_v4_rr1_Player.wav
+// fetch 903768 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A5_v2_rr1_Player.wav
+// fetch 805560 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A5_v3_rr1_Player.wav
+// fetch 1357880 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A5_v4_rr1_Player.wav
+// fetch 246304 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A6_v1_rr1_Player.wav
+// fetch 392820 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A6_v2_rr1_Player.wav
+// fetch 816888 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A6_v3_rr1_Player.wav
+// fetch 392284 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A6_v4_rr1_Player.wav
+// fetch 1484132 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_B4_v3_rr1_Player.wav
+// fetch 3470376 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C0_v1_rr1_Player.wav
+// fetch 3557396 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C0_v2_rr1_Player.wav
+// fetch 3986272 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C0_v3_rr1_Player.wav
+// fetch 5268656 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C0_v4_rr1_Player.wav
+// fetch 2601956 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C1_v1_rr1_Player.wav
+// fetch 5268340 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C1_v2_rr1_Player.wav
+// fetch 6370124 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C1_v3_rr1_Player.wav
+// fetch 6853560 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C1_v4_rr1_Player.wav
+// fetch 2939740 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C2_v1_rr1_Player.wav
+// fetch 4116252 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C2_v2_rr1_Player.wav
+// fetch 5398316 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C2_v3_rr1_Player.wav
+// fetch 6257936 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C2_v4_rr1_Player.wav
+// fetch 2374332 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C3_v1_rr1_Player.wav
+// fetch 4283328 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C3_v2_rr1_Player.wav
+// fetch 3579752 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C3_v3_rr1_Player.wav
+// fetch 4367844 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C3_v4_rr1_Player.wav
+// fetch 1768284 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C4_v1_rr1_Player.wav
+// fetch 2613976 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C4_v2_rr1_Player.wav
+// fetch 2600852 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C4_v3_rr1_Player.wav
+// fetch 3196992 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C4_v4_rr1_Player.wav
+// fetch 1284188 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C5_v1_rr1_Player.wav
+// fetch 1706624 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C5_v2_rr1_Player.wav
+// fetch 1422884 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C5_v3_rr1_Player.wav
+// fetch 1618380 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C5_v4_rr1_Player.wav
+// fetch 527624 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C6_v1_rr1_Player.wav
+// fetch 666520 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C6_v2_rr1_Player.wav
+// fetch 993184 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C6_v3_rr1_Player.wav
+// fetch 766432 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C6_v4_rr1_Player.wav
+// fetch 187724 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C7_v1_rr1_Player.wav
+// fetch 428708 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C7_v2_rr1_Player.wav
+// fetch 736724 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C7_v3_rr1_Player.wav
+// fetch 476796 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C7_v4_rr1_Player.wav
+// fetch 3215036 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D#0_v1_rr1_Player.wav
+// fetch 3843280 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D#0_v2_rr1_Player.wav
+// fetch 4663456 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D#0_v3_rr1_Player.wav
+// fetch 6163572 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D#0_v4_rr1_Player.wav
+// fetch 4233952 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D#1_v1_rr1_Player.wav
+// fetch 4956492 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D#1_v2_rr1_Player.wav
+// fetch 6056848 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D#1_v3_rr1_Player.wav
+// fetch 6237644 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D#1_v4_rr1_Player.wav
+// fetch 859500 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D#5_v2_rr1_Player.wav
+// fetch 750960 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D#5_v3_rr1_Player.wav
+// fetch 1036800 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D#5_v4_rr1_Player.wav
+// fetch 526632 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D#6_v2_rr1_Player.wav
+// fetch 790928 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D#6_v3_rr1_Player.wav
+// fetch 447544 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D#6_v4_rr1_Player.wav
+// fetch 2365360 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D2_v1_rr1_Player.wav
+// fetch 3889372 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D2_v2_rr1_Player.wav
+// fetch 4806100 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D2_v3_rr1_Player.wav
+// fetch 5285192 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D2_v4_rr1_Player.wav
+// fetch 2256064 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D3_v1_rr1_Player.wav
+// fetch 4267956 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D3_v2_rr1_Player.wav
+// fetch 4395364 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D3_v3_rr1_Player.wav
+// fetch 4798224 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D3_v4_rr1_Player.wav
+// fetch 1168136 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D4_v1_rr1_Player.wav
+// fetch 3251156 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D4_v2_rr1_Player.wav
+// fetch 2888148 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D4_v3_rr1_Player.wav
+// fetch 4050260 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_D4_v4_rr1_Player.wav
+// fetch 3284080 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_E2_v1_rr1_Player.wav
+// fetch 3875488 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_E2_v2_rr1_Player.wav
+// fetch 5643696 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_E2_v3_rr1_Player.wav
+// fetch 6298676 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_E2_v4_rr1_Player.wav
+// fetch 1680460 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_E3_v1_rr1_Player.wav
+// fetch 2694956 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_E3_v2_rr1_Player.wav
+// fetch 3832220 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_E3_v3_rr1_Player.wav
+// fetch 4533136 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_E3_v4_rr1_Player.wav
+// fetch 1608616 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_E4_v1_rr1_Player.wav
+// fetch 2139416 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_E4_v2_rr1_Player.wav
+// fetch 2012112 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_E4_v3_rr1_Player.wav
+// fetch 3602488 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_E4_v4_rr1_Player.wav
+// fetch 3361116 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#0_v1_rr1_Player.wav
+// fetch 4636940 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#0_v2_rr1_Player.wav
+// fetch 4792900 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#0_v3_rr1_Player.wav
+// fetch 6498444 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#0_v4_rr1_Player.wav
+// fetch 3902012 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#1_v1_rr1_Player.wav
+// fetch 4547640 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#1_v2_rr1_Player.wav
+// fetch 5544884 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#1_v3_rr1_Player.wav
+// fetch 7544852 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#1_v4_rr1_Player.wav
+// fetch 2964540 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#2_v1_rr1_Player.wav
+// fetch 4180040 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#2_v2_rr1_Player.wav
+// fetch 4257708 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#2_v3_rr1_Player.wav
+// fetch 7703276 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#2_v4_rr1_Player.wav
+// fetch 1816040 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#3_v1_rr1_Player.wav
+// fetch 3897540 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#3_v2_rr1_Player.wav
+// fetch 4119036 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#3_v3_rr1_Player.wav
+// fetch 4099024 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#3_v4_rr1_Player.wav
+// fetch 1761760 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#4_v1_rr1_Player.wav
+// fetch 2107112 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#4_v2_rr1_Player.wav
+// fetch 2276132 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#4_v3_rr1_Player.wav
+// fetch 2475012 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#4_v4_rr1_Player.wav
+// fetch 1000560 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#5_v2_rr1_Player.wav
+// fetch 1319588 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#5_v3_rr1_Player.wav
+// fetch 1301300 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#5_v4_rr1_Player.wav
+// fetch 783028 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#6_v3_rr1_Player.wav
+// fetch 851660 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#6_v4_rr1_Player.wav
+// fetch 2431284 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G#2_v1_rr1_Player.wav
+// fetch 3987640 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G#2_v2_rr1_Player.wav
+// fetch 4242120 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G#2_v3_rr1_Player.wav
+// fetch 4549592 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G#2_v4_rr1_Player.wav
+// fetch 2157608 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G#3_v1_rr1_Player.wav
+// fetch 3272344 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G#3_v2_rr1_Player.wav
+// fetch 4446256 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G#3_v3_rr1_Player.wav
+// fetch 5485956 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G#3_v4_rr1_Player.wav
+// fetch 1381584 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G#4_v1_rr1_Player.wav
+// fetch 1910796 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G#4_v2_rr1_Player.wav
+// fetch 2313244 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G#4_v3_rr1_Player.wav
+// fetch 1929644 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G#4_v4_rr1_Player.wav
+// fetch 291456 Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_G6_v2_rr1_Player.wav
+
+<control> default_path=samples/
+
+<region> sample=GPiano_sus_A#-1_v2_rr1_Player.wav lokey=0 hikey=23 pitch_keycenter=22 lovel=1 hivel=65 volume=-7.4
+<region> sample=GPiano_sus_A#-1_v3_rr1_Player.wav lokey=0 hikey=23 pitch_keycenter=22 lovel=66 hivel=99 volume=-10.3 end=705599
+<region> sample=GPiano_sus_A#-1_v4_rr1_Player.wav lokey=0 hikey=23 pitch_keycenter=22 lovel=100 hivel=127 volume=-13.5 end=705599
+<region> sample=GPiano_sus_C0_v1_rr1_Player.wav lokey=24 hikey=25 pitch_keycenter=24 tune=8 lovel=1 hivel=54 volume=6.1 end=705599
+<region> sample=GPiano_sus_C0_v2_rr1_Player.wav lokey=24 hikey=25 pitch_keycenter=24 tune=6 lovel=55 hivel=83 volume=1.3 end=705643
+<region> sample=GPiano_sus_C0_v3_rr1_Player.wav lokey=24 hikey=25 pitch_keycenter=24 tune=3 lovel=84 hivel=106 volume=-4.0 end=705599
+<region> sample=GPiano_sus_C0_v4_rr1_Player.wav lokey=24 hikey=25 pitch_keycenter=24 tune=1 lovel=107 hivel=127 volume=-5.3 end=705599
+<region> sample=GPiano_sus_D#0_v1_rr1_Player.wav lokey=26 hikey=28 pitch_keycenter=27 tune=21 lovel=1 hivel=54 volume=2.8 end=705643
+<region> sample=GPiano_sus_D#0_v2_rr1_Player.wav lokey=26 hikey=28 pitch_keycenter=27 tune=20 lovel=55 hivel=83 volume=3.4 end=705643
+<region> sample=GPiano_sus_D#0_v3_rr1_Player.wav lokey=26 hikey=28 pitch_keycenter=27 tune=16 lovel=84 hivel=106 volume=-3.8 end=705687
+<region> sample=GPiano_sus_D#0_v4_rr1_Player.wav lokey=26 hikey=28 pitch_keycenter=27 tune=14 lovel=107 hivel=127 volume=-4.5 end=705643
+<region> sample=GPiano_sus_F#0_v1_rr1_Player.wav lokey=29 hikey=31 pitch_keycenter=30 tune=6 lovel=1 hivel=54 volume=-2.5 end=705599
+<region> sample=GPiano_sus_F#0_v2_rr1_Player.wav lokey=29 hikey=31 pitch_keycenter=30 tune=3 lovel=55 hivel=83 volume=-0.4 end=705599
+<region> sample=GPiano_sus_F#0_v3_rr1_Player.wav lokey=29 hikey=31 pitch_keycenter=30 lovel=84 hivel=106 volume=-3.7 end=705643
+<region> sample=GPiano_sus_F#0_v4_rr1_Player.wav lokey=29 hikey=31 pitch_keycenter=30 tune=-3 lovel=107 hivel=127 volume=-4.4 end=705599
+<region> sample=GPiano_sus_A0_v1_rr1_Player.wav lokey=32 hikey=34 pitch_keycenter=33 tune=6 lovel=1 hivel=54 volume=1.4
+<region> sample=GPiano_sus_A0_v2_rr1_Player.wav lokey=32 hikey=34 pitch_keycenter=33 tune=5 lovel=55 hivel=83 volume=-1.7 end=705643
+<region> sample=GPiano_sus_A0_v3_rr1_Player.wav lokey=32 hikey=34 pitch_keycenter=33 tune=3 lovel=84 hivel=106 volume=-6.3 end=705643
+<region> sample=GPiano_sus_A0_v4_rr1_Player.wav lokey=32 hikey=34 pitch_keycenter=33 tune=2 lovel=107 hivel=127 volume=-7.3 end=705599
+<region> sample=GPiano_sus_C1_v1_rr1_Player.wav lokey=35 hikey=37 pitch_keycenter=36 tune=14 lovel=1 hivel=54 volume=7.5 offset=176
+<region> sample=GPiano_sus_C1_v2_rr1_Player.wav lokey=35 hikey=37 pitch_keycenter=36 tune=12 lovel=55 hivel=83 volume=3.7 end=705599
+<region> sample=GPiano_sus_C1_v3_rr1_Player.wav lokey=35 hikey=37 pitch_keycenter=36 tune=10 lovel=84 hivel=106 volume=-5.5 end=705643
+<region> sample=GPiano_sus_C1_v4_rr1_Player.wav lokey=35 hikey=37 pitch_keycenter=36 tune=9 lovel=107 hivel=127 volume=-2.9 end=705599
+<region> sample=GPiano_sus_D#1_v1_rr1_Player.wav lokey=38 hikey=40 pitch_keycenter=39 tune=9 lovel=1 hivel=54 volume=2.1 end=705599
+<region> sample=GPiano_sus_D#1_v2_rr1_Player.wav lokey=38 hikey=40 pitch_keycenter=39 tune=8 lovel=55 hivel=83 volume=2.4 offset=132 end=705731
+<region> sample=GPiano_sus_D#1_v3_rr1_Player.wav lokey=38 hikey=40 pitch_keycenter=39 tune=7 lovel=84 hivel=106 volume=-5.9 end=705599
+<region> sample=GPiano_sus_D#1_v4_rr1_Player.wav lokey=38 hikey=40 pitch_keycenter=39 tune=7 lovel=107 hivel=127 volume=-5.0 end=705599
+<region> sample=GPiano_sus_F#1_v1_rr1_Player.wav lokey=41 hikey=43 pitch_keycenter=42 tune=4 lovel=1 hivel=54 volume=-0.3 end=705599
+<region> sample=GPiano_sus_F#1_v2_rr1_Player.wav lokey=41 hikey=43 pitch_keycenter=42 tune=3 lovel=55 hivel=83 volume=-1.2 end=705599
+<region> sample=GPiano_sus_F#1_v3_rr1_Player.wav lokey=41 hikey=43 pitch_keycenter=42 lovel=84 hivel=106 volume=-6.2 end=705643
+<region> sample=GPiano_sus_F#1_v4_rr1_Player.wav lokey=41 hikey=43 pitch_keycenter=42 tune=-2 lovel=107 hivel=127 volume=-4.9 end=705599
+<region> sample=GPiano_sus_A1_v1_rr1_Player.wav lokey=44 hikey=46 pitch_keycenter=45 tune=9 lovel=1 hivel=54 volume=-0.4 end=705599
+<region> sample=GPiano_sus_A1_v2_rr1_Player.wav lokey=44 hikey=46 pitch_keycenter=45 tune=6 lovel=55 hivel=83 volume=-5.1 end=705643
+<region> sample=GPiano_sus_A1_v3_rr1_Player.wav lokey=44 hikey=46 pitch_keycenter=45 tune=4 lovel=84 hivel=106 volume=-10.5 end=705599
+<region> sample=GPiano_sus_A1_v4_rr1_Player.wav lokey=44 hikey=46 pitch_keycenter=45 tune=4 lovel=107 hivel=127 volume=-8.6 end=705599
+<region> sample=GPiano_sus_C2_v1_rr1_Player.wav lokey=47 hikey=49 pitch_keycenter=48 tune=7 lovel=1 hivel=54 volume=-0.9 end=705643
+<region> sample=GPiano_sus_C2_v2_rr1_Player.wav lokey=47 hikey=49 pitch_keycenter=48 tune=5 lovel=55 hivel=83 volume=-3.1 end=705599
+<region> sample=GPiano_sus_C2_v3_rr1_Player.wav lokey=47 hikey=49 pitch_keycenter=48 tune=4 lovel=84 hivel=106 volume=-8.8 end=705599
+<region> sample=GPiano_sus_C2_v4_rr1_Player.wav lokey=47 hikey=49 pitch_keycenter=48 tune=4 lovel=107 hivel=127 volume=-4.5 end=705599
+<region> sample=GPiano_sus_D2_v1_rr1_Player.wav lokey=50 hikey=51 pitch_keycenter=50 tune=5 lovel=1 hivel=54 volume=3.5
+<region> sample=GPiano_sus_D2_v2_rr1_Player.wav lokey=50 hikey=51 pitch_keycenter=50 tune=5 lovel=55 hivel=83 volume=-2.1 end=705643
+<region> sample=GPiano_sus_D2_v3_rr1_Player.wav lokey=50 hikey=51 pitch_keycenter=50 tune=4 lovel=84 hivel=106 volume=-8.9 end=705599
+<region> sample=GPiano_sus_D2_v4_rr1_Player.wav lokey=50 hikey=51 pitch_keycenter=50 tune=4 lovel=107 hivel=127 volume=-6.3 end=705599
+<region> sample=GPiano_sus_E2_v1_rr1_Player.wav lokey=52 hikey=53 pitch_keycenter=52 tune=5 lovel=1 hivel=54 volume=-2.8 end=705599
+<region> sample=GPiano_sus_E2_v2_rr1_Player.wav lokey=52 hikey=53 pitch_keycenter=52 tune=6 lovel=55 hivel=83 volume=-3.2 end=705599
+<region> sample=GPiano_sus_E2_v3_rr1_Player.wav lokey=52 hikey=53 pitch_keycenter=52 tune=5 lovel=84 hivel=106 volume=-11.3 end=705599
+<region> sample=GPiano_sus_E2_v4_rr1_Player.wav lokey=52 hikey=53 pitch_keycenter=52 tune=6 lovel=107 hivel=127 volume=-7.9 end=705599
+<region> sample=GPiano_sus_F#2_v1_rr1_Player.wav lokey=54 hikey=55 pitch_keycenter=54 tune=3 lovel=1 hivel=54 volume=5.7 end=705599
+<region> sample=GPiano_sus_F#2_v2_rr1_Player.wav lokey=54 hikey=55 pitch_keycenter=54 tune=3 lovel=55 hivel=83 volume=7.9 end=705599
+<region> sample=GPiano_sus_F#2_v3_rr1_Player.wav lokey=54 hikey=55 pitch_keycenter=54 tune=-3 lovel=84 hivel=106 volume=-7.7 end=705599
+<region> sample=GPiano_sus_F#2_v4_rr1_Player.wav lokey=54 hikey=55 pitch_keycenter=54 tune=-3 lovel=107 hivel=127 volume=-4.1 end=705599
+<region> sample=GPiano_sus_G#2_v1_rr1_Player.wav lokey=56 hikey=57 pitch_keycenter=56 tune=5 lovel=1 hivel=54 volume=13.0
+<region> sample=GPiano_sus_G#2_v2_rr1_Player.wav lokey=56 hikey=57 pitch_keycenter=56 tune=4 lovel=55 hivel=83 volume=10.8 end=705599
+<region> sample=GPiano_sus_G#2_v3_rr1_Player.wav lokey=56 hikey=57 pitch_keycenter=56 lovel=84 hivel=106 volume=-4.8 end=705599
+<region> sample=GPiano_sus_G#2_v4_rr1_Player.wav lokey=56 hikey=57 pitch_keycenter=56 lovel=107 hivel=127 volume=-2.2 end=705599
+<region> sample=GPiano_sus_A#2_v1_rr1_Player.wav lokey=58 hikey=59 pitch_keycenter=58 tune=6 lovel=1 hivel=54 volume=3.1 end=705599
+<region> sample=GPiano_sus_A#2_v2_rr1_Player.wav lokey=58 hikey=59 pitch_keycenter=58 tune=6 lovel=55 hivel=83 volume=1.5 end=705643
+<region> sample=GPiano_sus_A#2_v3_rr1_Player.wav lokey=58 hikey=59 pitch_keycenter=58 tune=3 lovel=84 hivel=106 volume=-6.6 end=705599
+<region> sample=GPiano_sus_A#2_v4_rr1_Player.wav lokey=58 hikey=59 pitch_keycenter=58 tune=2 lovel=107 hivel=127 volume=-3.8 end=705599
+<region> sample=GPiano_sus_C3_v1_rr1_Player.wav lokey=60 hikey=61 pitch_keycenter=60 tune=4 lovel=1 hivel=54 volume=5.5
+<region> sample=GPiano_sus_C3_v2_rr1_Player.wav lokey=60 hikey=61 pitch_keycenter=60 tune=4 lovel=55 hivel=83 volume=-1.1 end=705599
+<region> sample=GPiano_sus_C3_v3_rr1_Player.wav lokey=60 hikey=61 pitch_keycenter=60 tune=2 lovel=84 hivel=106 volume=-7.5 end=705599
+<region> sample=GPiano_sus_C3_v4_rr1_Player.wav lokey=60 hikey=61 pitch_keycenter=60 tune=1 lovel=107 hivel=127 volume=-6.1 end=705599
+<region> sample=GPiano_sus_D3_v1_rr1_Player.wav lokey=62 hikey=63 pitch_keycenter=62 tune=9 lovel=1 hivel=54 volume=13.0
+<region> sample=GPiano_sus_D3_v2_rr1_Player.wav lokey=62 hikey=63 pitch_keycenter=62 tune=9 lovel=55 hivel=83 volume=5.2 end=705599
+<region> sample=GPiano_sus_D3_v3_rr1_Player.wav lokey=62 hikey=63 pitch_keycenter=62 tune=6 lovel=84 hivel=106 volume=-6.0 end=705599
+<region> sample=GPiano_sus_D3_v4_rr1_Player.wav lokey=62 hikey=63 pitch_keycenter=62 tune=6 lovel=107 hivel=127 volume=-3.4 end=705599
+<region> sample=GPiano_sus_E3_v1_rr1_Player.wav lokey=64 hikey=65 pitch_keycenter=64 tune=8 lovel=1 hivel=54 volume=8.2
+<region> sample=GPiano_sus_E3_v2_rr1_Player.wav lokey=64 hikey=65 pitch_keycenter=64 tune=7 lovel=55 hivel=83 volume=-0.2
+<region> sample=GPiano_sus_E3_v3_rr1_Player.wav lokey=64 hikey=65 pitch_keycenter=64 tune=4 lovel=84 hivel=106 volume=-10.4 end=705599
+<region> sample=GPiano_sus_E3_v4_rr1_Player.wav lokey=64 hikey=65 pitch_keycenter=64 tune=4 lovel=107 hivel=127 volume=-6.9 end=705599
+<region> sample=GPiano_sus_F#3_v1_rr1_Player.wav lokey=66 hikey=67 pitch_keycenter=66 tune=8 lovel=1 hivel=54 volume=8.7
+<region> sample=GPiano_sus_F#3_v2_rr1_Player.wav lokey=66 hikey=67 pitch_keycenter=66 tune=8 lovel=55 hivel=83 end=705599
+<region> sample=GPiano_sus_F#3_v3_rr1_Player.wav lokey=66 hikey=67 pitch_keycenter=66 tune=6 lovel=84 hivel=106 volume=-9.3 end=705599
+<region> sample=GPiano_sus_F#3_v4_rr1_Player.wav lokey=66 hikey=67 pitch_keycenter=66 tune=6 lovel=107 hivel=127 volume=-9.3 end=705599
+<region> sample=GPiano_sus_G#3_v1_rr1_Player.wav lokey=68 hikey=69 pitch_keycenter=68 tune=4 lovel=1 hivel=54 volume=1.4
+<region> sample=GPiano_sus_G#3_v2_rr1_Player.wav lokey=68 hikey=69 pitch_keycenter=68 tune=3 lovel=55 hivel=83 volume=0.1 end=705599
+<region> sample=GPiano_sus_G#3_v3_rr1_Player.wav lokey=68 hikey=69 pitch_keycenter=68 lovel=84 hivel=106 volume=-9.3 end=705599
+<region> sample=GPiano_sus_G#3_v4_rr1_Player.wav lokey=68 hikey=69 pitch_keycenter=68 tune=2 lovel=107 hivel=127 volume=-8.5 end=705599
+<region> sample=GPiano_sus_A#3_v1_rr1_Player.wav lokey=70 hikey=71 pitch_keycenter=70 tune=6 lovel=1 hivel=54 volume=6.4
+<region> sample=GPiano_sus_A#3_v2_rr1_Player.wav lokey=70 hikey=71 pitch_keycenter=70 tune=6 lovel=55 hivel=83 volume=4.8 end=705599
+<region> sample=GPiano_sus_A#3_v3_rr1_Player.wav lokey=70 hikey=71 pitch_keycenter=70 tune=5 lovel=84 hivel=106 volume=-6.4 end=705599
+<region> sample=GPiano_sus_A#3_v4_rr1_Player.wav lokey=70 hikey=71 pitch_keycenter=70 tune=3 lovel=107 hivel=127 volume=-5.3 end=705599
+<region> sample=GPiano_sus_C4_v1_rr1_Player.wav lokey=72 hikey=73 pitch_keycenter=72 tune=4 lovel=1 hivel=54 volume=1.8
+<region> sample=GPiano_sus_C4_v2_rr1_Player.wav lokey=72 hikey=73 pitch_keycenter=72 tune=5 lovel=55 hivel=83 volume=-5.8 end=433061
+<region> sample=GPiano_sus_C4_v3_rr1_Player.wav lokey=72 hikey=73 pitch_keycenter=72 tune=4 lovel=84 hivel=106 volume=-11.7 end=637685
+<region> sample=GPiano_sus_C4_v4_rr1_Player.wav lokey=72 hikey=73 pitch_keycenter=72 tune=2 lovel=107 hivel=127 volume=-13.1 end=605933
+<region> sample=GPiano_sus_D4_v1_rr1_Player.wav lokey=74 hikey=75 pitch_keycenter=74 lovel=1 hivel=54 volume=11.3
+<region> sample=GPiano_sus_D4_v2_rr1_Player.wav lokey=74 hikey=75 pitch_keycenter=74 lovel=55 hivel=83 volume=-6.0 end=705599
+<region> sample=GPiano_sus_D4_v3_rr1_Player.wav lokey=74 hikey=75 pitch_keycenter=74 tune=-1 lovel=84 hivel=106 volume=-10.2 end=705599
+<region> sample=GPiano_sus_D4_v4_rr1_Player.wav lokey=74 hikey=75 pitch_keycenter=74 lovel=107 hivel=127 volume=-12.7 end=539783
+<region> sample=GPiano_sus_E4_v1_rr1_Player.wav lokey=76 hikey=77 pitch_keycenter=76 tune=2 lovel=1 hivel=54 volume=6.6
+<region> sample=GPiano_sus_E4_v2_rr1_Player.wav lokey=76 hikey=77 pitch_keycenter=76 tune=1 lovel=55 hivel=83 volume=2.4 end=442763
+<region> sample=GPiano_sus_E4_v3_rr1_Player.wav lokey=76 hikey=77 pitch_keycenter=76 lovel=84 hivel=106 volume=-9.0 end=500975
+<region> sample=GPiano_sus_E4_v4_rr1_Player.wav lokey=76 hikey=77 pitch_keycenter=76 tune=1 lovel=107 hivel=127 volume=-10.4 end=705599
+<region> sample=GPiano_sus_F#4_v1_rr1_Player.wav lokey=78 hikey=79 pitch_keycenter=78 tune=2 lovel=1 hivel=54 volume=11.9
+<region> sample=GPiano_sus_F#4_v2_rr1_Player.wav lokey=78 hikey=79 pitch_keycenter=78 tune=2 lovel=55 hivel=83 volume=9.9 end=489509
+<region> sample=GPiano_sus_F#4_v3_rr1_Player.wav lokey=78 hikey=79 pitch_keycenter=78 lovel=84 hivel=106 volume=-6.9 end=568889
+<region> sample=GPiano_sus_F#4_v4_rr1_Player.wav lokey=78 hikey=79 pitch_keycenter=78 lovel=107 hivel=127 volume=-8.1 end=612107
+<region> sample=GPiano_sus_G#4_v1_rr1_Player.wav lokey=80 hikey=81 pitch_keycenter=80 lovel=1 hivel=54 volume=13.1
+<region> sample=GPiano_sus_G#4_v2_rr1_Player.wav lokey=80 hikey=81 pitch_keycenter=80 lovel=55 hivel=83 volume=14.3 end=220499
+<region> sample=GPiano_sus_G#4_v3_rr1_Player.wav lokey=80 hikey=81 pitch_keycenter=80 tune=1 lovel=84 hivel=106 volume=-5.6
+<region> sample=GPiano_sus_G#4_v4_rr1_Player.wav lokey=80 hikey=81 pitch_keycenter=80 lovel=107 hivel=127 volume=-6.0 end=327221
+<region> sample=GPiano_sus_A#4_v1_rr1_Player.wav lokey=82 hikey=82 pitch_keycenter=82 tune=-3 lovel=1 hivel=65 volume=6.3
+<region> sample=GPiano_sus_A#4_v2_rr1_Player.wav lokey=82 hikey=82 pitch_keycenter=82 tune=-3 lovel=66 hivel=99 volume=4.4 end=317519
+<region> sample=GPiano_sus_A#4_v3_rr1_Player.wav lokey=82 hikey=82 pitch_keycenter=82 lovel=100 hivel=127 volume=-7.7 end=608579
+<region> sample=GPiano_sus_B4_v3_rr1_Player.wav lokey=83 hikey=83 pitch_keycenter=83 tune=-2 volume=-13.2
+<region> sample=GPiano_sus_C5_v1_rr1_Player.wav lokey=84 hikey=85 pitch_keycenter=84 lovel=1 hivel=54 volume=5.3
+<region> sample=GPiano_sus_C5_v2_rr1_Player.wav lokey=84 hikey=85 pitch_keycenter=84 tune=1 lovel=55 hivel=83 volume=-2.6 end=204623
+<region> sample=GPiano_sus_C5_v3_rr1_Player.wav lokey=84 hikey=85 pitch_keycenter=84 lovel=84 hivel=106 volume=-9.2
+<region> sample=GPiano_sus_C5_v4_rr1_Player.wav lokey=84 hikey=85 pitch_keycenter=84 tune=2 lovel=107 hivel=127 volume=-7.7 end=169343
+<region> sample=GPiano_sus_D#5_v2_rr1_Player.wav lokey=86 hikey=88 pitch_keycenter=87 tune=2 lovel=1 hivel=83 volume=0.8 end=183455
+<region> sample=GPiano_sus_D#5_v3_rr1_Player.wav lokey=86 hikey=88 pitch_keycenter=87 lovel=84 hivel=106 volume=-6.4
+<region> sample=GPiano_sus_D#5_v4_rr1_Player.wav lokey=86 hikey=88 pitch_keycenter=87 tune=2 lovel=107 hivel=127 volume=-5.9 end=255779
+<region> sample=GPiano_sus_F#5_v2_rr1_Player.wav lokey=89 hikey=91 pitch_keycenter=90 tune=1 lovel=1 hivel=83 volume=4.2 end=223145
+<region> sample=GPiano_sus_F#5_v3_rr1_Player.wav lokey=89 hikey=91 pitch_keycenter=90 lovel=84 hivel=106 volume=-7.4 end=328103
+<region> sample=GPiano_sus_F#5_v4_rr1_Player.wav lokey=89 hikey=91 pitch_keycenter=90 tune=1 lovel=107 hivel=127 volume=-7.5 end=209033
+<region> sample=GPiano_sus_A5_v2_rr1_Player.wav lokey=92 hikey=94 pitch_keycenter=93 lovel=1 hivel=83 volume=-2.7 end=110249
+<region> sample=GPiano_sus_A5_v3_rr1_Player.wav lokey=92 hikey=94 pitch_keycenter=93 lovel=84 hivel=106 volume=-11.9 end=171989
+<region> sample=GPiano_sus_A5_v4_rr1_Player.wav lokey=92 hikey=94 pitch_keycenter=93 tune=-1 lovel=107 hivel=127 volume=-11.8 end=98783
+<region> sample=GPiano_sus_C6_v1_rr1_Player.wav lokey=95 hikey=97 pitch_keycenter=96 lovel=1 hivel=54 volume=6.1
+<region> sample=GPiano_sus_C6_v2_rr1_Player.wav lokey=95 hikey=97 pitch_keycenter=96 tune=-1 lovel=55 hivel=83 volume=-7.4 end=96137
+<region> sample=GPiano_sus_C6_v3_rr1_Player.wav lokey=95 hikey=97 pitch_keycenter=96 tune=-1 lovel=84 hivel=106 volume=-13.5 end=246077
+<region> sample=GPiano_sus_C6_v4_rr1_Player.wav lokey=95 hikey=97 pitch_keycenter=96 lovel=107 hivel=127 volume=-12.4 end=156995
+<region> sample=GPiano_sus_D#6_v2_rr1_Player.wav lokey=98 hikey=100 pitch_keycenter=99 tune=-6 lovel=1 hivel=83 volume=-2.6 end=52037
+<region> sample=GPiano_sus_D#6_v3_rr1_Player.wav lokey=98 hikey=100 pitch_keycenter=99 tune=-5 lovel=84 hivel=106 volume=-9.2 end=197567
+<region> sample=GPiano_sus_D#6_v4_rr1_Player.wav lokey=98 hikey=100 pitch_keycenter=99 tune=-2 lovel=107 hivel=127 volume=-7.3 end=94373
+<region> sample=GPiano_sus_F#6_v3_rr1_Player.wav lokey=101 hikey=102 pitch_keycenter=102 tune=-12 lovel=1 hivel=83 volume=-13.0 end=186101
+<region> sample=GPiano_sus_F#6_v4_rr1_Player.wav lokey=101 hikey=102 pitch_keycenter=102 tune=-12 lovel=84 hivel=127 volume=-14.1 end=80261
+<region> sample=GPiano_sus_G6_v2_rr1_Player.wav lokey=103 hikey=104 pitch_keycenter=103 tune=5 volume=2.3 end=72323
+<region> sample=GPiano_sus_A6_v1_rr1_Player.wav lokey=105 hikey=106 pitch_keycenter=105 tune=9 lovel=1 hivel=54 volume=12.0
+<region> sample=GPiano_sus_A6_v2_rr1_Player.wav lokey=105 hikey=106 pitch_keycenter=105 tune=9 lovel=55 hivel=83 end=93491
+<region> sample=GPiano_sus_A6_v3_rr1_Player.wav lokey=105 hikey=106 pitch_keycenter=105 tune=9 lovel=84 hivel=106 volume=-4.5 end=201977
+<region> sample=GPiano_sus_A6_v4_rr1_Player.wav lokey=105 hikey=106 pitch_keycenter=105 tune=8 lovel=107 hivel=127 volume=-3.3 end=91727
+<region> sample=GPiano_sus_C7_v1_rr1_Player.wav lokey=107 hikey=127 pitch_keycenter=108 tune=-3 lovel=1 hivel=54 volume=3.9
+<region> sample=GPiano_sus_C7_v2_rr1_Player.wav lokey=107 hikey=127 pitch_keycenter=108 tune=6 lovel=55 hivel=83 volume=6.3 end=106721
+<region> sample=GPiano_sus_C7_v3_rr1_Player.wav lokey=107 hikey=127 pitch_keycenter=108 tune=-3 lovel=84 hivel=106 volume=-4.2
+<region> sample=GPiano_sus_C7_v4_rr1_Player.wav lokey=107 hikey=127 pitch_keycenter=108 tune=-3 lovel=107 hivel=127 volume=-3.8 end=116423

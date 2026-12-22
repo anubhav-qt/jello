@@ -1,0 +1,105 @@
+// name Dan Tranh
+// role leads
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 700
+// fetch 863957 Chordophones/Zithers/Dan Tranh/Normal/B1_f_1.wav
+// fetch 832091 Chordophones/Zithers/Dan Tranh/Normal/B1_ff_1.wav
+// fetch 889304 Chordophones/Zithers/Dan Tranh/Normal/B1_mf_1.wav
+// fetch 866756 Chordophones/Zithers/Dan Tranh/Normal/B2_f_1.wav
+// fetch 864548 Chordophones/Zithers/Dan Tranh/Normal/B2_ff_1.wav
+// fetch 788564 Chordophones/Zithers/Dan Tranh/Normal/b2_mf_1.wav
+// fetch 758849 Chordophones/Zithers/Dan Tranh/Normal/B3_f_1.wav
+// fetch 788951 Chordophones/Zithers/Dan Tranh/Normal/B3_ff_1.wav
+// fetch 840533 Chordophones/Zithers/Dan Tranh/Normal/B3_mf_1.wav
+// fetch 292481 Chordophones/Zithers/Dan Tranh/Normal/B4_f_1.wav
+// fetch 292331 Chordophones/Zithers/Dan Tranh/Normal/B4_ff_1.wav
+// fetch 290825 Chordophones/Zithers/Dan Tranh/Normal/B4_mf_1.wav
+// fetch 828089 Chordophones/Zithers/Dan Tranh/Normal/C#2_f_1.wav
+// fetch 822962 Chordophones/Zithers/Dan Tranh/Normal/C#2_ff_1.wav
+// fetch 882350 Chordophones/Zithers/Dan Tranh/Normal/C#2_mf_1.wav
+// fetch 785462 Chordophones/Zithers/Dan Tranh/Normal/C#3_f_1.wav
+// fetch 752294 Chordophones/Zithers/Dan Tranh/Normal/C#3_ff_1.wav
+// fetch 799406 Chordophones/Zithers/Dan Tranh/Normal/C#3_mf_1.wav
+// fetch 790664 Chordophones/Zithers/Dan Tranh/Normal/C#4_f_1.wav
+// fetch 844505 Chordophones/Zithers/Dan Tranh/Normal/C#4_ff_1.wav
+// fetch 777002 Chordophones/Zithers/Dan Tranh/Normal/C#4_mf_1.wav
+// fetch 833654 Chordophones/Zithers/Dan Tranh/Normal/D#2_f_1.wav
+// fetch 841361 Chordophones/Zithers/Dan Tranh/Normal/D#2_ff_1.wav
+// fetch 798830 Chordophones/Zithers/Dan Tranh/Normal/D#2_mf_1.wav
+// fetch 853037 Chordophones/Zithers/Dan Tranh/Normal/D#3_f_1.wav
+// fetch 841298 Chordophones/Zithers/Dan Tranh/Normal/D#3_ff_1.wav
+// fetch 781172 Chordophones/Zithers/Dan Tranh/Normal/D#3_mf_1.wav
+// fetch 576086 Chordophones/Zithers/Dan Tranh/Normal/D#4_f_1.wav
+// fetch 538058 Chordophones/Zithers/Dan Tranh/Normal/D#4_ff_1.wav
+// fetch 780944 Chordophones/Zithers/Dan Tranh/Normal/D#4_mf_1.wav
+// fetch 854735 Chordophones/Zithers/Dan Tranh/Normal/F#2_f_1.wav
+// fetch 837401 Chordophones/Zithers/Dan Tranh/Normal/F#2_ff_1.wav
+// fetch 839318 Chordophones/Zithers/Dan Tranh/Normal/F#2_mf_1.wav
+// fetch 784835 Chordophones/Zithers/Dan Tranh/Normal/F#3_f_1.wav
+// fetch 819923 Chordophones/Zithers/Dan Tranh/Normal/F#3_ff_1.wav
+// fetch 757769 Chordophones/Zithers/Dan Tranh/Normal/F#3_mf_1.wav
+// fetch 568373 Chordophones/Zithers/Dan Tranh/Normal/F#4_f_1.wav
+// fetch 527780 Chordophones/Zithers/Dan Tranh/Normal/F#4_ff_1.wav
+// fetch 541823 Chordophones/Zithers/Dan Tranh/Normal/F#4_mf_1.wav
+// fetch 830900 Chordophones/Zithers/Dan Tranh/Normal/G#2_f_1.wav
+// fetch 770531 Chordophones/Zithers/Dan Tranh/Normal/G#2_ff_1.wav
+// fetch 795671 Chordophones/Zithers/Dan Tranh/Normal/G#2_mf_1.wav
+// fetch 856616 Chordophones/Zithers/Dan Tranh/Normal/G#3_f_1.wav
+// fetch 869021 Chordophones/Zithers/Dan Tranh/Normal/G#3_ff_1.wav
+// fetch 787553 Chordophones/Zithers/Dan Tranh/Normal/G#3_mf_1.wav
+// fetch 445328 Chordophones/Zithers/Dan Tranh/Normal/G#4_f_1.wav
+// fetch 478436 Chordophones/Zithers/Dan Tranh/Normal/G#4_ff_1.wav
+// fetch 476969 Chordophones/Zithers/Dan Tranh/Normal/G#4_mf_1.wav
+
+<control> default_path=samples/
+
+<region> sample=B1_mf_1.wav lokey=0 hikey=48 pitch_keycenter=47 tune=-1 lovel=1 hivel=65 volume=-0.3 offset=132 end=286781
+<region> sample=B1_f_1.wav lokey=0 hikey=48 pitch_keycenter=47 tune=2 lovel=66 hivel=99 volume=4.3 offset=132
+<region> sample=B1_ff_1.wav lokey=0 hikey=48 pitch_keycenter=47 tune=-3 lovel=100 hivel=127 volume=4.8 end=271655
+<region> sample=C#2_mf_1.wav lokey=49 hikey=50 pitch_keycenter=49 tune=-13 lovel=1 hivel=65 volume=1.5 end=284003
+<region> sample=C#2_f_1.wav lokey=49 hikey=50 pitch_keycenter=49 tune=-20 lovel=66 hivel=99 volume=-0.4
+<region> sample=C#2_ff_1.wav lokey=49 hikey=50 pitch_keycenter=49 tune=-24 lovel=100 hivel=127 volume=2.7
+<region> sample=D#2_mf_1.wav lokey=51 hikey=52 pitch_keycenter=51 tune=-7 lovel=1 hivel=65 volume=0.6
+<region> sample=D#2_f_1.wav lokey=51 hikey=52 pitch_keycenter=51 tune=-19 lovel=66 hivel=99 volume=0.8
+<region> sample=D#2_ff_1.wav lokey=51 hikey=52 pitch_keycenter=51 tune=-29 lovel=100 hivel=127 volume=3.4 end=247841
+<region> sample=F#2_mf_1.wav lokey=53 hikey=55 pitch_keycenter=54 tune=5 lovel=1 hivel=65
+<region> sample=F#2_f_1.wav lokey=53 hikey=55 pitch_keycenter=54 tune=-8 lovel=66 hivel=99 volume=-0.6 end=284885
+<region> sample=F#2_ff_1.wav lokey=53 hikey=55 pitch_keycenter=54 tune=-21 lovel=100 hivel=127 volume=-0.5 end=277829
+<region> sample=G#2_mf_1.wav lokey=56 hikey=57 pitch_keycenter=56 tune=-6 lovel=1 hivel=65 volume=1.0
+<region> sample=G#2_f_1.wav lokey=56 hikey=57 pitch_keycenter=56 tune=-17 lovel=66 hivel=99 volume=3.9
+<region> sample=G#2_ff_1.wav lokey=56 hikey=57 pitch_keycenter=56 tune=-8 lovel=100 hivel=127 volume=-1.7
+<region> sample=b2_mf_1.wav lokey=58 hikey=60 pitch_keycenter=59 tune=5 lovel=1 hivel=65 volume=-2.5
+<region> sample=B2_f_1.wav lokey=58 hikey=60 pitch_keycenter=59 tune=-11 lovel=66 hivel=99 volume=-3.5
+<region> sample=B2_ff_1.wav lokey=58 hikey=60 pitch_keycenter=59 tune=-16 lovel=100 hivel=127 volume=-4.1 end=284003
+<region> sample=C#3_mf_1.wav lokey=61 hikey=62 pitch_keycenter=61 tune=-38 lovel=1 hivel=65 volume=-0.9
+<region> sample=C#3_f_1.wav lokey=61 hikey=62 pitch_keycenter=61 tune=-51 lovel=66 hivel=99 volume=-1.2
+<region> sample=C#3_ff_1.wav lokey=61 hikey=62 pitch_keycenter=61 tune=-50 lovel=100 hivel=127 volume=-1.2
+<region> sample=D#3_mf_1.wav lokey=63 hikey=64 pitch_keycenter=63 tune=-4 lovel=1 hivel=65 volume=-0.4
+<region> sample=D#3_f_1.wav lokey=63 hikey=64 pitch_keycenter=63 tune=-7 lovel=66 hivel=99 end=232847
+<region> sample=D#3_ff_1.wav lokey=63 hikey=64 pitch_keycenter=63 tune=-2 lovel=100 hivel=127 volume=-0.2 end=188747
+<region> sample=F#3_mf_1.wav lokey=65 hikey=67 pitch_keycenter=66 tune=12 lovel=1 hivel=65 volume=-3.3 end=184337
+<region> sample=F#3_f_1.wav lokey=65 hikey=67 pitch_keycenter=66 tune=9 lovel=66 hivel=99 volume=-0.2 offset=1100 end=166915
+<region> sample=F#3_ff_1.wav lokey=65 hikey=67 pitch_keycenter=66 tune=12 lovel=100 hivel=127 volume=-0.2 end=147293
+<region> sample=G#3_mf_1.wav lokey=68 hikey=69 pitch_keycenter=68 tune=2 lovel=1 hivel=65 volume=-0.1 end=173753
+<region> sample=G#3_f_1.wav lokey=68 hikey=69 pitch_keycenter=68 tune=7 lovel=66 hivel=99 volume=-0.2 offset=572 end=138163
+<region> sample=G#3_ff_1.wav lokey=68 hikey=69 pitch_keycenter=68 tune=9 lovel=100 hivel=127 volume=-0.5 end=120833
+<region> sample=B3_mf_1.wav lokey=70 hikey=72 pitch_keycenter=71 tune=-3 lovel=1 hivel=65 volume=0.3 end=171107
+<region> sample=B3_f_1.wav lokey=70 hikey=72 pitch_keycenter=71 tune=3 lovel=66 hivel=99 volume=0.3 end=157921
+<region> sample=B3_ff_1.wav lokey=70 hikey=72 pitch_keycenter=71 tune=27 lovel=100 hivel=127 volume=-0.7 end=140237
+<region> sample=C#4_mf_1.wav lokey=73 hikey=74 pitch_keycenter=73 tune=6 lovel=1 hivel=65 volume=-1.3 end=191393
+<region> sample=C#4_f_1.wav lokey=73 hikey=74 pitch_keycenter=73 tune=2 lovel=66 hivel=99 volume=-2.2 end=152585
+<region> sample=C#4_ff_1.wav lokey=73 hikey=74 pitch_keycenter=73 tune=10 lovel=100 hivel=127 volume=-0.8 end=147293
+<region> sample=D#4_mf_1.wav lokey=75 hikey=76 pitch_keycenter=75 tune=-5 lovel=1 hivel=65 volume=-0.9 end=231965
+<region> sample=D#4_f_1.wav lokey=75 hikey=76 pitch_keycenter=75 lovel=66 hivel=99 volume=0.5 end=146411
+<region> sample=D#4_ff_1.wav lokey=75 hikey=76 pitch_keycenter=75 tune=4 lovel=100 hivel=127 volume=-2.5 end=152585
+<region> sample=F#4_mf_1.wav lokey=77 hikey=79 pitch_keycenter=78 tune=-2 lovel=1 hivel=65 volume=0.5 end=173753
+<region> sample=F#4_f_1.wav lokey=77 hikey=79 pitch_keycenter=78 tune=7 lovel=66 hivel=99 volume=0.1 end=138473
+<region> sample=F#4_ff_1.wav lokey=77 hikey=79 pitch_keycenter=78 tune=12 lovel=100 hivel=127 volume=3.1 end=106721
+<region> sample=G#4_mf_1.wav lokey=80 hikey=81 pitch_keycenter=80 tune=-3 lovel=1 hivel=65 volume=-1.4 end=134945
+<region> sample=G#4_f_1.wav lokey=80 hikey=81 pitch_keycenter=80 tune=6 lovel=66 hivel=99 end=128771
+<region> sample=G#4_ff_1.wav lokey=80 hikey=81 pitch_keycenter=80 tune=7 lovel=100 hivel=127 volume=1.8 end=97019
+<region> sample=B4_mf_1.wav lokey=82 hikey=127 pitch_keycenter=83 tune=3 lovel=1 hivel=65 volume=5.3 end=71441
+<region> sample=B4_f_1.wav lokey=82 hikey=127 pitch_keycenter=83 tune=12 lovel=66 hivel=99 volume=3.2 end=74087
+<region> sample=B4_ff_1.wav lokey=82 hikey=127 pitch_keycenter=83 tune=23 lovel=100 hivel=127 volume=2.7 end=68795

@@ -1,0 +1,149 @@
+// name Rhodes Mark I
+// role keys
+// license CC BY 4.0
+// credit Jeff Learman, jRhodes3d
+// from https://raw.githubusercontent.com/sfzinstruments/jlearman.jRhodes3d/4508215a0ec6613a2af19d6f4dc7b329e0e7bba0/
+// release 250
+// fetch 640325 jRhodes3d-st/A_029__F1_1-ST.flac
+// fetch 636781 jRhodes3d-st/A_029__F1_2-ST.flac
+// fetch 588582 jRhodes3d-st/A_029__F1_3-ST.flac
+// fetch 605768 jRhodes3d-st/A_029__F1_4-ST.flac
+// fetch 796998 jRhodes3d-st/A_029__F1_5-ST.flac
+// fetch 731690 jRhodes3d-st/A_035__B1_1-ST.flac
+// fetch 810287 jRhodes3d-st/A_035__B1_2-ST.flac
+// fetch 691975 jRhodes3d-st/A_035__B1_3-ST.flac
+// fetch 711551 jRhodes3d-st/A_035__B1_4-ST.flac
+// fetch 996861 jRhodes3d-st/A_035__B1_5-ST.flac
+// fetch 574713 jRhodes3d-st/A_040__E2_1-ST.flac
+// fetch 628666 jRhodes3d-st/A_040__E2_2-ST.flac
+// fetch 846363 jRhodes3d-st/A_040__E2_3-ST.flac
+// fetch 851866 jRhodes3d-st/A_040__E2_4-ST.flac
+// fetch 1078705 jRhodes3d-st/A_040__E2_5-ST.flac
+// fetch 734554 jRhodes3d-st/A_045__A2_1-ST.flac
+// fetch 708836 jRhodes3d-st/A_045__A2_2-ST.flac
+// fetch 772088 jRhodes3d-st/A_045__A2_3-ST.flac
+// fetch 821246 jRhodes3d-st/A_045__A2_4-ST.flac
+// fetch 1070015 jRhodes3d-st/A_045__A2_5-ST.flac
+// fetch 549049 jRhodes3d-st/A_050__D3_1-ST.flac
+// fetch 578173 jRhodes3d-st/A_050__D3_2-ST.flac
+// fetch 770154 jRhodes3d-st/A_050__D3_3-ST.flac
+// fetch 786636 jRhodes3d-st/A_050__D3_4-ST.flac
+// fetch 901889 jRhodes3d-st/A_050__D3_5-ST.flac
+// fetch 622122 jRhodes3d-st/A_055__G3_1-ST.flac
+// fetch 784030 jRhodes3d-st/A_055__G3_2-ST.flac
+// fetch 832801 jRhodes3d-st/A_055__G3_3-ST.flac
+// fetch 878018 jRhodes3d-st/A_055__G3_4-ST.flac
+// fetch 890176 jRhodes3d-st/A_055__G3_5-ST.flac
+// fetch 497213 jRhodes3d-st/A_059__B3_1-ST.flac
+// fetch 631184 jRhodes3d-st/A_059__B3_2-ST.flac
+// fetch 528039 jRhodes3d-st/A_059__B3_3-ST.flac
+// fetch 655938 jRhodes3d-st/A_059__B3_4-ST.flac
+// fetch 762569 jRhodes3d-st/A_059__B3_5-ST.flac
+// fetch 545833 jRhodes3d-st/A_062__D4_1-ST.flac
+// fetch 686130 jRhodes3d-st/A_062__D4_2-ST.flac
+// fetch 696791 jRhodes3d-st/A_062__D4_3-ST.flac
+// fetch 638440 jRhodes3d-st/A_062__D4_4-ST.flac
+// fetch 781779 jRhodes3d-st/A_062__D4_5-ST.flac
+// fetch 480416 jRhodes3d-st/A_065__F4_1-ST.flac
+// fetch 612373 jRhodes3d-st/A_065__F4_2-ST.flac
+// fetch 638913 jRhodes3d-st/A_065__F4_3-ST.flac
+// fetch 663622 jRhodes3d-st/A_065__F4_4-ST.flac
+// fetch 662367 jRhodes3d-st/A_065__F4_5-ST.flac
+// fetch 364242 jRhodes3d-st/A_071__B4_1-ST.flac
+// fetch 480913 jRhodes3d-st/A_071__B4_2-ST.flac
+// fetch 557889 jRhodes3d-st/A_071__B4_4-ST.flac
+// fetch 578647 jRhodes3d-st/A_071__B4_5-ST.flac
+// fetch 221599 jRhodes3d-st/A_076__E5_1-ST.flac
+// fetch 279539 jRhodes3d-st/A_076__E5_2-ST.flac
+// fetch 247701 jRhodes3d-st/A_076__E5_4-ST.flac
+// fetch 234128 jRhodes3d-st/A_076__E5_5-ST.flac
+// fetch 296091 jRhodes3d-st/A_081__A5_2-ST.flac
+// fetch 357431 jRhodes3d-st/A_081__A5_4-ST.flac
+// fetch 383241 jRhodes3d-st/A_081__A5_5-ST.flac
+// fetch 285907 jRhodes3d-st/A_086__D6_2-ST.flac
+// fetch 328009 jRhodes3d-st/A_086__D6_4-ST.flac
+// fetch 319402 jRhodes3d-st/A_086__D6_5-ST.flac
+// fetch 133235 jRhodes3d-st/A_091__G6_2-ST.flac
+// fetch 143478 jRhodes3d-st/A_091__G6_4-ST.flac
+// fetch 160431 jRhodes3d-st/A_091__G6_5-ST.flac
+// fetch 63617 jRhodes3d-st/A_096__C7_2-ST.flac
+// fetch 65104 jRhodes3d-st/A_096__C7_4-ST.flac
+// fetch 64058 jRhodes3d-st/A_096__C7_5-ST.flac
+
+<control> default_path=samples/
+
+<region> sample=A_029__F1_5-ST.flac lokey=21 hikey=32 pitch_keycenter=29 tune=16 lovel=1 hivel=47 volume=6.0 end=617399
+<region> sample=A_029__F1_4-ST.flac lokey=21 hikey=32 pitch_keycenter=29 lovel=48 hivel=72 volume=6.0 end=602405
+<region> sample=A_029__F1_3-ST.flac lokey=21 hikey=32 pitch_keycenter=29 tune=-10 lovel=73 hivel=95 volume=6.0 end=617399
+<region> sample=A_029__F1_2-ST.flac lokey=21 hikey=32 pitch_keycenter=29 tune=-4 lovel=96 hivel=111 volume=6.0 end=617399
+<region> sample=A_029__F1_1-ST.flac lokey=21 hikey=32 pitch_keycenter=29 tune=-2 lovel=112 hivel=127 volume=6.0 end=617399
+<region> sample=A_035__B1_5-ST.flac lokey=33 hikey=37 pitch_keycenter=35 tune=4 lovel=1 hivel=47 volume=6.0 end=617399
+<region> sample=A_035__B1_4-ST.flac lokey=33 hikey=37 pitch_keycenter=35 lovel=48 hivel=72 volume=6.0 end=617399
+<region> sample=A_035__B1_3-ST.flac lokey=33 hikey=37 pitch_keycenter=35 tune=-5 lovel=73 hivel=95 volume=6.0 end=617399
+<region> sample=A_035__B1_2-ST.flac lokey=33 hikey=37 pitch_keycenter=35 tune=-4 lovel=96 hivel=111 volume=6.0 end=617399
+<region> sample=A_035__B1_1-ST.flac lokey=33 hikey=37 pitch_keycenter=35 tune=-3 lovel=112 hivel=127 volume=6.0 end=617399
+<region> sample=A_040__E2_5-ST.flac lokey=38 hikey=42 pitch_keycenter=40 tune=-7 lovel=1 hivel=47 volume=6.0 end=617399
+<region> sample=A_040__E2_4-ST.flac lokey=38 hikey=42 pitch_keycenter=40 tune=-9 lovel=48 hivel=72 volume=6.0 end=617399
+<region> sample=A_040__E2_3-ST.flac lokey=38 hikey=42 pitch_keycenter=40 tune=-7 lovel=73 hivel=95 volume=6.0 end=617399
+<region> sample=A_040__E2_2-ST.flac lokey=38 hikey=42 pitch_keycenter=40 tune=-4 lovel=96 hivel=111 volume=6.0 end=606815
+<region> sample=A_040__E2_1-ST.flac lokey=38 hikey=42 pitch_keycenter=40 tune=-3 lovel=112 hivel=127 volume=6.0 end=617399
+<region> sample=A_045__A2_5-ST.flac lokey=43 hikey=47 pitch_keycenter=45 tune=-3 lovel=1 hivel=47 volume=6.0 end=617399
+<region> sample=A_045__A2_4-ST.flac lokey=43 hikey=47 pitch_keycenter=45 tune=-4 lovel=48 hivel=72 volume=6.0 end=617399
+<region> sample=A_045__A2_3-ST.flac lokey=43 hikey=47 pitch_keycenter=45 tune=-4 lovel=73 hivel=95 volume=6.0 end=617399
+<region> sample=A_045__A2_2-ST.flac lokey=43 hikey=47 pitch_keycenter=45 tune=-2 lovel=96 hivel=111 volume=6.0 end=617399
+<region> sample=A_045__A2_1-ST.flac lokey=43 hikey=47 pitch_keycenter=45 lovel=112 hivel=127 volume=6.0 end=617399
+<region> sample=A_050__D3_5-ST.flac lokey=48 hikey=52 pitch_keycenter=50 tune=-8 lovel=1 hivel=47 volume=6.0 end=617399
+<region> sample=A_050__D3_4-ST.flac lokey=48 hikey=52 pitch_keycenter=50 tune=-7 lovel=48 hivel=72 volume=6.0 end=617399
+<region> sample=A_050__D3_3-ST.flac lokey=48 hikey=52 pitch_keycenter=50 tune=-6 lovel=73 hivel=95 volume=6.0 end=617399
+<region> sample=A_050__D3_2-ST.flac lokey=48 hikey=52 pitch_keycenter=50 tune=-4 lovel=96 hivel=111 volume=6.0 end=567125
+<region> sample=A_050__D3_1-ST.flac lokey=48 hikey=52 pitch_keycenter=50 tune=-3 lovel=112 hivel=127 volume=6.0 end=591821
+<region> sample=A_055__G3_5-ST.flac lokey=53 hikey=57 pitch_keycenter=55 tune=-3 lovel=1 hivel=47 volume=6.0 end=617399
+<region> sample=A_055__G3_4-ST.flac lokey=53 hikey=57 pitch_keycenter=55 tune=-3 lovel=48 hivel=72 volume=6.0 end=617399
+<region> sample=A_055__G3_3-ST.flac lokey=53 hikey=57 pitch_keycenter=55 tune=-3 lovel=73 hivel=95 volume=6.0 end=617399
+<region> sample=A_055__G3_2-ST.flac lokey=53 hikey=57 pitch_keycenter=55 tune=-4 lovel=96 hivel=111 volume=6.0 end=617399
+<region> sample=A_055__G3_1-ST.flac lokey=53 hikey=57 pitch_keycenter=55 tune=-4 lovel=112 hivel=127 volume=6.0 end=617399
+<region> sample=A_059__B3_5-ST.flac lokey=58 hikey=60 pitch_keycenter=59 tune=-3 lovel=1 hivel=47 volume=6.0 end=617399
+<region> sample=A_059__B3_4-ST.flac lokey=58 hikey=60 pitch_keycenter=59 tune=-2 lovel=48 hivel=72 volume=6.0 end=617399
+<region> sample=A_059__B3_3-ST.flac lokey=58 hikey=60 pitch_keycenter=59 tune=-2 lovel=73 hivel=95 volume=6.0 end=553013
+<region> sample=A_059__B3_2-ST.flac lokey=58 hikey=60 pitch_keycenter=59 tune=-2 lovel=96 hivel=111 volume=6.0 end=611225
+<region> sample=A_059__B3_1-ST.flac lokey=58 hikey=60 pitch_keycenter=59 tune=-2 lovel=112 hivel=127 volume=6.0 end=540665
+<region> sample=A_062__D4_5-ST.flac lokey=61 hikey=63 pitch_keycenter=62 tune=-5 lovel=1 hivel=47 volume=6.0 end=617399
+<region> sample=A_062__D4_4-ST.flac lokey=61 hikey=63 pitch_keycenter=62 tune=-5 lovel=48 hivel=72 volume=6.0 end=614753
+<region> sample=A_062__D4_3-ST.flac lokey=61 hikey=63 pitch_keycenter=62 tune=-5 lovel=73 hivel=95 volume=6.0 end=617399
+<region> sample=A_062__D4_2-ST.flac lokey=61 hikey=63 pitch_keycenter=62 tune=-5 lovel=96 hivel=111 volume=6.0 end=617399
+<region> sample=A_062__D4_1-ST.flac lokey=61 hikey=63 pitch_keycenter=62 tune=-5 lovel=112 hivel=127 volume=6.0 end=580355
+<region> sample=A_065__F4_5-ST.flac lokey=64 hikey=68 pitch_keycenter=65 lovel=1 hivel=47 volume=6.0 end=617399
+<region> sample=A_065__F4_4-ST.flac lokey=64 hikey=68 pitch_keycenter=65 lovel=48 hivel=72 volume=6.0 end=617399
+<region> sample=A_065__F4_3-ST.flac lokey=64 hikey=68 pitch_keycenter=65 lovel=73 hivel=95 volume=6.0 end=617399
+<region> sample=A_065__F4_2-ST.flac lokey=64 hikey=68 pitch_keycenter=65 lovel=96 hivel=111 volume=6.0 end=583001
+<region> sample=A_065__F4_1-ST.flac lokey=64 hikey=68 pitch_keycenter=65 lovel=112 hivel=127 volume=6.0 end=528317
+<region> sample=A_071__B4_5-ST.flac lokey=69 hikey=73 pitch_keycenter=71 tune=-4 lovel=1 hivel=47 volume=6.0 end=544193
+<region> sample=A_071__B4_4-ST.flac lokey=69 hikey=73 pitch_keycenter=71 tune=-4 lovel=48 hivel=72 volume=6.0 end=514205
+<region> sample=A_071__B4_4-ST.flac lokey=69 hikey=73 pitch_keycenter=71 tune=-4 lovel=73 hivel=95 volume=6.0 end=514205
+<region> sample=A_071__B4_2-ST.flac lokey=69 hikey=73 pitch_keycenter=71 tune=-3 lovel=96 hivel=111 volume=6.0 end=444527
+<region> sample=A_071__B4_1-ST.flac lokey=69 hikey=73 pitch_keycenter=71 tune=-3 lovel=112 hivel=127 volume=6.0 end=389843
+<region> sample=A_076__E5_5-ST.flac lokey=74 hikey=78 pitch_keycenter=76 tune=-5 lovel=1 hivel=47 volume=6.0 end=219617
+<region> sample=A_076__E5_4-ST.flac lokey=74 hikey=78 pitch_keycenter=76 tune=-5 lovel=48 hivel=72 volume=6.0 end=229319
+<region> sample=A_076__E5_4-ST.flac lokey=74 hikey=78 pitch_keycenter=76 tune=-5 lovel=73 hivel=95 volume=6.0 end=229319
+<region> sample=A_076__E5_2-ST.flac lokey=74 hikey=78 pitch_keycenter=76 tune=-4 lovel=96 hivel=111 volume=6.0 end=251369
+<region> sample=A_076__E5_1-ST.flac lokey=74 hikey=78 pitch_keycenter=76 tune=-4 lovel=112 hivel=127 volume=6.0 end=230201
+<region> sample=A_081__A5_5-ST.flac lokey=79 hikey=83 pitch_keycenter=81 tune=-4 lovel=1 hivel=47 volume=6.0 end=362501
+<region> sample=A_081__A5_4-ST.flac lokey=79 hikey=83 pitch_keycenter=81 tune=-4 lovel=48 hivel=72 volume=6.0 end=336923
+<region> sample=A_081__A5_4-ST.flac lokey=79 hikey=83 pitch_keycenter=81 tune=-4 lovel=73 hivel=95 volume=6.0 end=336923
+<region> sample=A_081__A5_2-ST.flac lokey=79 hikey=83 pitch_keycenter=81 tune=-4 lovel=96 hivel=111 volume=6.0 end=290177
+<region> sample=A_081__A5_2-ST.flac lokey=79 hikey=83 pitch_keycenter=81 tune=-4 lovel=112 hivel=127 volume=6.0 end=290177
+<region> sample=A_086__D6_5-ST.flac lokey=84 hikey=88 pitch_keycenter=86 tune=-4 lovel=1 hivel=47 volume=6.0 end=313991
+<region> sample=A_086__D6_4-ST.flac lokey=84 hikey=88 pitch_keycenter=86 tune=-4 lovel=48 hivel=72 volume=6.0 end=310463
+<region> sample=A_086__D6_4-ST.flac lokey=84 hikey=88 pitch_keycenter=86 tune=-4 lovel=73 hivel=95 volume=6.0 end=310463
+<region> sample=A_086__D6_2-ST.flac lokey=84 hikey=88 pitch_keycenter=86 tune=-4 lovel=96 hivel=111 volume=6.0 end=276947
+<region> sample=A_086__D6_2-ST.flac lokey=84 hikey=88 pitch_keycenter=86 tune=-4 lovel=112 hivel=127 volume=6.0 end=276947
+<region> sample=A_091__G6_5-ST.flac lokey=89 hikey=93 pitch_keycenter=91 tune=-5 lovel=1 hivel=47 volume=6.0 end=155231
+<region> sample=A_091__G6_4-ST.flac lokey=89 hikey=93 pitch_keycenter=91 tune=-5 lovel=48 hivel=72 volume=6.0 end=139355
+<region> sample=A_091__G6_4-ST.flac lokey=89 hikey=93 pitch_keycenter=91 tune=-5 lovel=73 hivel=95 volume=6.0 end=139355
+<region> sample=A_091__G6_2-ST.flac lokey=89 hikey=93 pitch_keycenter=91 tune=-5 lovel=96 hivel=111 volume=6.0 end=132299
+<region> sample=A_091__G6_2-ST.flac lokey=89 hikey=93 pitch_keycenter=91 tune=-5 lovel=112 hivel=127 volume=6.0 end=132299
+<region> sample=A_096__C7_5-ST.flac lokey=94 hikey=108 pitch_keycenter=96 tune=-4 lovel=1 hivel=47 volume=6.0
+<region> sample=A_096__C7_4-ST.flac lokey=94 hikey=108 pitch_keycenter=96 tune=-4 lovel=48 hivel=72 volume=6.0
+<region> sample=A_096__C7_4-ST.flac lokey=94 hikey=108 pitch_keycenter=96 tune=-4 lovel=73 hivel=95 volume=6.0
+<region> sample=A_096__C7_2-ST.flac lokey=94 hikey=108 pitch_keycenter=96 tune=-3 lovel=96 hivel=111 volume=6.0 end=61739
+<region> sample=A_096__C7_2-ST.flac lokey=94 hikey=108 pitch_keycenter=96 tune=-3 lovel=112 hivel=127 volume=6.0 end=61739

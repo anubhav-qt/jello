@@ -1,17 +1,23 @@
 <!-- The mapping page (docs/adr/0047-song-key-mappings.md): press a laptop key,
      then click notes on the drawn piano to add or take them off it, each
-     sounding as it is clicked. A song has a main mapping, and a section may
-     have its own. Locked keys never move when the agent optimizes. Its Guitar
-     side edits what the same keys play on a guitar's track
-     (docs/adr/0049-the-keyboard-guitar.md): press a left-hand key, or none for
-     the open strings, then move each string's note. -->
+     sounding as it is clicked. The key shows as a keycap with its notes beside
+     it; until one is pressed the keycap is empty and breathes. A key that
+     can't play notes shakes it. A song has a main mapping, and a section may
+     have its own, marked with a dot. Locked keys, with a padlock, never move
+     when the agent optimizes. Its guitar side edits what the same keys play on
+     a guitar's track (docs/adr/0049-the-keyboard-guitar.md): press a left-hand
+     key, or none for the open strings, then move each string's note on the
+     drawn neck. -->
 <script lang="ts">
   import { onMount } from "svelte";
   import { SvelteMap } from "svelte/reactivity";
   import { clickThenLetGo } from "./dom";
+  import Icon from "./Icon.svelte";
   import Keyboard from "./Keyboard.svelte";
-  import { noteName, type KeyLayout, type Platform } from "./keyboard";
+  import Stepper from "./Stepper.svelte";
+  import { keyLabel, noteName, type KeyLayout, type Platform } from "./keyboard";
   import {
+    LOCK_MARK,
     PIANO_HIGHEST,
     PIANO_LOWEST,
     STRUM_SLOWEST_MS,
@@ -130,10 +136,7 @@
     return view.guitar.open;
   });
 
-  function noteWords(note: number | null): string {
-    if (note === null) {
-      return "silent";
-    }
+  function noteWords(note: number): string {
     const parts = noteName(note);
     return `${parts.pitch}${parts.octave}`;
   }
@@ -161,20 +164,7 @@
   }
 
   // J and K strum; each string waits this long after the one before.
-  async function stepStrum(steps: number) {
-    if (view === null) {
-      return;
-    }
-    let ms = view.guitar.strum_ms + steps * STRUM_STEP_MS;
-    if (ms < 0) {
-      ms = 0;
-    }
-    if (ms > STRUM_SLOWEST_MS) {
-      ms = STRUM_SLOWEST_MS;
-    }
-    if (ms === view.guitar.strum_ms) {
-      return;
-    }
+  async function setStrum(ms: number) {
     show(await send.setStrum(section, ms));
   }
 
@@ -220,7 +210,7 @@
     const marks = new SvelteMap<string, string>();
     if (view !== null) {
       for (const key of view.locked) {
-        marks.set(key, "L");
+        marks.set(key, LOCK_MARK);
       }
     }
     return marks;
@@ -290,50 +280,43 @@
     show(await send.reset(section));
   }
 
-  let resetWords = $derived.by(() => {
+  let resetTip = $derived.by(() => {
     if (section === null) {
-      return "Back to the scale's default";
+      return "Reset to the scale";
     }
-    return "Back to the main mapping";
+    return "Reset to main";
   });
 
-  function stringWords(string: number): string {
-    if (string === 0) {
-      return "Thickest";
+  // The key being edited, on either side, or null.
+  let editedKey = $derived.by(() => {
+    if (guitar) {
+      return shape;
     }
-    if (string === shownStrings.length - 1) {
-      return "Thinnest";
+    return selected;
+  });
+
+  // The name of the shape the left-hand key holds, or "".
+  let shapeName = $derived.by(() => {
+    if (view === null || shape === null) {
+      return "";
     }
-    return `String ${string + 1}`;
+    return view.guitar.shapes[shape]?.name ?? "";
+  });
+
+  function showSide(newGuitar: boolean) {
+    guitar = newGuitar;
+    refusedKey = null;
   }
 
-  let selectedWords = $derived.by(() => {
-    if (guitar && refusedKey !== null) {
-      return `${refusedKey} can't hold a shape: only the keys from 1QAZ to 5TGB can`;
-    }
-    if (guitar) {
-      if (shape === null) {
-        return "The open strings: press a key from 1QAZ to 5TGB for its shape";
-      }
-      const shown = shape.replace("Key", "").replace("Digit", "");
-      return `${shown} holds ${view?.guitar.shapes[shape]?.name ?? "nothing yet"}`;
-    }
-    if (refusedKey !== null) {
-      return `${refusedKey} does something else in Jello, so it can't play notes`;
-    }
-    if (selected === null) {
-      return "Press a key on your keyboard";
-    }
-    const name = selected.replace("Key", "").replace("Digit", "");
-    if (selectedNotes.length === 0) {
-      return `${name} plays nothing yet`;
-    }
-    const names = selectedNotes.map((note) => {
-      const parts = noteName(note);
-      return `${parts.pitch}${parts.octave}`;
-    });
-    return `${name} plays ${names.join(" ")}`;
-  });
+  function openStrings() {
+    shape = null;
+    refusedKey = null;
+  }
+
+  // A string is drawn thinner the higher it is, in pixels.
+  function thicknessOf(string: number): number {
+    return shownStrings.length - string * 0.8;
+  }
 </script>
 
 <!-- Letting go anywhere ends the note. -->
@@ -341,14 +324,10 @@
 
 <section class="keys-page" style:--whites={whiteNotes.length}>
   <header class="keys-top">
-    <div class="tape-field">
-      <p class="tape-label">Scale</p>
-      <p class="tape-value">{view?.scale ?? "None picked: pick one in Compose"}</p>
-    </div>
     <div class="keys-scopes">
       <button
         type="button"
-        class="keys-button"
+        class="keys-scope"
         class:is-picked={section === null}
         onclick={(event) => clickThenLetGo(event, () => load(null))}
       >
@@ -358,105 +337,171 @@
         {#each view.sections as found, number}
           <button
             type="button"
-            class="keys-button"
+            class="keys-scope"
             class:is-picked={section === number}
-            title={found.own ? "Has its own mapping" : "Plays the main mapping until you change a key here"}
+            class:is-own={found.own}
+            data-tip={found.own ? "Own keys" : "Same as main"}
             onclick={(event) => clickThenLetGo(event, () => load(number))}
           >
-            {found.name}{found.own ? " *" : ""}
+            {found.name}
           </button>
         {/each}
       {/if}
     </div>
-    <div class="keys-scopes">
+    <div class="choices">
       <button
         type="button"
-        class="keys-button"
-        class:is-picked={!guitar}
-        onclick={(event) => clickThenLetGo(event, () => { guitar = false; refusedKey = null; })}
+        class="icon-button"
+        class:is-on={!guitar}
+        aria-label="Piano"
+        data-tip="Piano"
+        onclick={(event) => clickThenLetGo(event, () => showSide(false))}><Icon name="piano" /></button
       >
-        Piano
-      </button>
       <button
         type="button"
-        class="keys-button"
-        class:is-picked={guitar}
-        onclick={(event) => clickThenLetGo(event, () => { guitar = true; refusedKey = null; })}
+        class="icon-button"
+        class:is-on={guitar}
+        aria-label="Guitar"
+        data-tip="Guitar"
+        onclick={(event) => clickThenLetGo(event, () => showSide(true))}><Icon name="guitar" /></button
       >
-        Guitar
-      </button>
     </div>
-    <button type="button" class="keys-button" onclick={(event) => clickThenLetGo(event, onClose)}>
-      Done
+    <button
+      type="button"
+      class="icon-button"
+      aria-label="Close"
+      data-tip="Close"
+      data-keys="Esc"
+      onclick={(event) => clickThenLetGo(event, onClose)}
+    >
+      <Icon name="close" />
     </button>
   </header>
 
   <div class="keys-editing">
-    <p class="keys-selected">{selectedWords}</p>
-    {#if guitar}
-      <button
-        type="button"
-        class="keys-button"
-        disabled={shape === null}
-        onclick={(event) => clickThenLetGo(event, () => { shape = null; refusedKey = null; })}
-      >
-        Open strings
-      </button>
-      <span class="tape-label">Strum</span>
-      <button
-        type="button"
-        class="keys-button"
-        aria-label="Strum faster"
-        disabled={view === null || view.guitar.strum_ms === 0}
-        onclick={(event) => clickThenLetGo(event, () => stepStrum(-1))}
-      >-</button>
-      <span class="keys-string-note">{view?.guitar.strum_ms ?? 0} ms</span>
-      <button
-        type="button"
-        class="keys-button"
-        aria-label="Strum slower"
-        disabled={view === null || view.guitar.strum_ms === STRUM_SLOWEST_MS}
-        onclick={(event) => clickThenLetGo(event, () => stepStrum(1))}
-      >+</button>
+    <!-- A key that can't be edited takes the keycap for a moment. -->
+    {#if refusedKey !== null}
+      {#key refusedKey}
+        <span class="keys-cap is-refused" data-tip="Can't play notes">{keyLabel(refusedKey)}</span>
+      {/key}
+    {:else if editedKey !== null}
+      <span class="keys-cap">{keyLabel(editedKey)}</span>
+    {:else if guitar}
+      <span class="keys-cap" data-tip="Open strings"><Icon name="guitar" size="18px" /></span>
     {:else}
-      <button
-        type="button"
-        class="keys-button"
-        disabled={selected === null || selectedNotes.length === 0}
-        onclick={(event) => clickThenLetGo(event, clearKey)}
-      >
-        Clear key
-      </button>
-      <button
-        type="button"
-        class="keys-button"
-        class:is-picked={selectedLocked}
-        disabled={selected === null}
-        onclick={(event) => clickThenLetGo(event, switchLock)}
-      >
-        {selectedLocked ? "Locked" : "Lock key"}
-      </button>
+      <span class="keys-cap is-empty" data-tip="Press a key"></span>
+    {/if}
+
+    {#if guitar}
+      {#if shapeName !== ""}
+        <span class="keys-shape">{shapeName}</span>
+      {/if}
+      {#if shape !== null}
+        <button
+          type="button"
+          class="icon-button"
+          aria-label="Open strings"
+          data-tip="Open strings"
+          onclick={(event) => clickThenLetGo(event, openStrings)}
+        >
+          <Icon name="close" />
+        </button>
+      {/if}
+      <span class="keys-tools">
+        <Stepper
+          icon="strumDown"
+          tip="Strum speed, ms"
+          value={view?.guitar.strum_ms ?? 0}
+          lowest={0}
+          highest={STRUM_SLOWEST_MS}
+          label="Strum speed in milliseconds"
+          downTip="Faster"
+          upTip="Slower"
+          stepSize={STRUM_STEP_MS}
+          disabled={view === null}
+          onSet={setStrum}
+        />
+      </span>
+    {:else}
+      {#each selectedNotes as note (note)}
+        <span class="keys-note" style:--accent={colorForNote(note).accent}>{noteWords(note)}</span>
+      {/each}
+      <span class="keys-tools">
+        <button
+          type="button"
+          class="icon-button is-danger"
+          aria-label="Clear key"
+          data-tip="Clear key"
+          disabled={selected === null || selectedNotes.length === 0}
+          onclick={(event) => clickThenLetGo(event, clearKey)}
+        >
+          <Icon name="trash" />
+        </button>
+        <button
+          type="button"
+          class="icon-button"
+          class:is-on={selectedLocked}
+          aria-label="Lock key"
+          aria-pressed={selectedLocked}
+          data-tip={selectedLocked ? "Unlock" : "Lock"}
+          disabled={selected === null}
+          onclick={(event) => clickThenLetGo(event, switchLock)}
+        >
+          <Icon name={selectedLocked ? "lock" : "unlock"} />
+        </button>
+      </span>
     {/if}
     <button
       type="button"
-      class="keys-button"
+      class="icon-button"
+      aria-label={resetTip}
+      data-tip={resetTip}
       disabled={view === null || view.scale === null}
       onclick={(event) => clickThenLetGo(event, reset)}
     >
-      {resetWords}
+      <Icon name="reset" />
     </button>
   </div>
 
   {#if guitar}
-    <!-- Each string's note sounds as it moves. -->
-    <div class="keys-strings">
+    <!-- The neck, thickest string first, each under the key that plucks it.
+         Each string's note sounds as it moves. -->
+    <div class="keys-neck">
       {#each shownStrings as note, string}
-        <div class="keys-string">
-          <span class="tape-label">{stringWords(string)}</span>
-          <button type="button" class="keys-button" aria-label={`String ${string + 1} down`} disabled={note === 0} onpointerdown={() => moveString(string, -1)}>-</button>
-          <span class="keys-string-note" class:is-silent={note === null}>{noteWords(note)}</span>
-          <button type="button" class="keys-button" aria-label={`String ${string + 1} up`} disabled={note === 127} onpointerdown={() => moveString(string, 1)}>+</button>
-          <button type="button" class="keys-button" disabled={note === null} onclick={(event) => clickThenLetGo(event, () => silenceString(string))}>Silent</button>
+        <div class="keys-string" class:is-silent={note === null} style:--thick={`${thicknessOf(string)}px`}>
+          <kbd>{keyLabel(view?.guitar_strings[string] ?? "")}</kbd>
+          <span class="keys-string-note">
+            <button
+              type="button"
+              class="icon-button is-small"
+              aria-label={`String ${string + 1} down`}
+              data-tip="Lower"
+              disabled={note === 0}
+              onpointerdown={() => moveString(string, -1)}><Icon name="minus" size="13px" /></button
+            >
+            {#if note === null}
+              <span class="keys-note is-silent"><Icon name="mute" size="14px" /></span>
+            {:else}
+              <span class="keys-note" style:--accent={colorForNote(note).accent}>{noteWords(note)}</span>
+            {/if}
+            <button
+              type="button"
+              class="icon-button is-small"
+              aria-label={`String ${string + 1} up`}
+              data-tip="Higher"
+              disabled={note === 127}
+              onpointerdown={() => moveString(string, 1)}><Icon name="plus" size="13px" /></button
+            >
+          </span>
+          <button
+            type="button"
+            class="icon-button is-small"
+            aria-label={`Silence string ${string + 1}`}
+            data-tip="Silence"
+            disabled={note === null}
+            onclick={(event) => clickThenLetGo(event, () => silenceString(string))}
+            ><Icon name="mute" size="14px" /></button
+          >
         </div>
       {/each}
     </div>
@@ -470,6 +515,7 @@
           class="keys-white"
           class:is-on={isOn(white.note)}
           aria-label={`${noteName(white.note).pitch}${noteName(white.note).octave}`}
+          data-tip={`${noteName(white.note).pitch}${noteName(white.note).octave}`}
           style:--accent={colorForNote(white.note).accent}
           onpointerdown={() => pressNote(white.note)}
         >
@@ -484,6 +530,7 @@
             class="keys-black"
             class:is-on={isOn(black)}
             aria-label={`${noteName(black).pitch}${noteName(black).octave}`}
+            data-tip={`${noteName(black).pitch}${noteName(black).octave}`}
             style:--accent={colorForNote(black).accent}
             onpointerdown={() => pressNote(black)}
           ></button>

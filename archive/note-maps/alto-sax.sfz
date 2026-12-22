@@ -1,0 +1,274 @@
+// name Alto Sax
+// family winds
+// role leads
+// license CC BY 4.0
+// credit Music Technology Group, Pompeu Fabra University, looped by kinwie
+// from https://raw.githubusercontent.com/sfzinstruments/MTG.SoloSax/b494d256549b3d088fdec176ce82867f8a1f58b2/
+// release 120
+// fetch 354846 MTG Solo Saxophones/Samples/alt_f_01.flac
+// fetch 433665 MTG Solo Saxophones/Samples/alt_f_02.flac
+// fetch 376024 MTG Solo Saxophones/Samples/alt_f_03.flac
+// fetch 414794 MTG Solo Saxophones/Samples/alt_f_04.flac
+// fetch 344738 MTG Solo Saxophones/Samples/alt_f_05.flac
+// fetch 380586 MTG Solo Saxophones/Samples/alt_f_06.flac
+// fetch 445522 MTG Solo Saxophones/Samples/alt_f_07.flac
+// fetch 409020 MTG Solo Saxophones/Samples/alt_f_08.flac
+// fetch 401498 MTG Solo Saxophones/Samples/alt_f_09.flac
+// fetch 395711 MTG Solo Saxophones/Samples/alt_f_10.flac
+// fetch 356456 MTG Solo Saxophones/Samples/alt_f_11.flac
+// fetch 375130 MTG Solo Saxophones/Samples/alt_f_12.flac
+// fetch 366530 MTG Solo Saxophones/Samples/alt_f_13.flac
+// fetch 381082 MTG Solo Saxophones/Samples/alt_f_14.flac
+// fetch 362587 MTG Solo Saxophones/Samples/alt_f_15.flac
+// fetch 365893 MTG Solo Saxophones/Samples/alt_f_16.flac
+// fetch 338184 MTG Solo Saxophones/Samples/alt_f_17.flac
+// fetch 384823 MTG Solo Saxophones/Samples/alt_f_18.flac
+// fetch 372489 MTG Solo Saxophones/Samples/alt_f_19.flac
+// fetch 356883 MTG Solo Saxophones/Samples/alt_f_20.flac
+// fetch 384678 MTG Solo Saxophones/Samples/alt_f_21.flac
+// fetch 395348 MTG Solo Saxophones/Samples/alt_f_22.flac
+// fetch 427067 MTG Solo Saxophones/Samples/alt_f_23.flac
+// fetch 398800 MTG Solo Saxophones/Samples/alt_f_24.flac
+// fetch 377680 MTG Solo Saxophones/Samples/alt_f_25.flac
+// fetch 392103 MTG Solo Saxophones/Samples/alt_f_26.flac
+// fetch 359702 MTG Solo Saxophones/Samples/alt_f_27.flac
+// fetch 365808 MTG Solo Saxophones/Samples/alt_f_28.flac
+// fetch 383792 MTG Solo Saxophones/Samples/alt_f_29.flac
+// fetch 395647 MTG Solo Saxophones/Samples/alt_f_30.flac
+// fetch 412058 MTG Solo Saxophones/Samples/alt_f_31.flac
+// fetch 395555 MTG Solo Saxophones/Samples/alt_f_32.flac
+// fetch 368193 MTG Solo Saxophones/Samples/alt_f_33.flac
+// fetch 350383 MTG Solo Saxophones/Samples/alt_p_01.flac
+// fetch 364858 MTG Solo Saxophones/Samples/alt_p_02.flac
+// fetch 312740 MTG Solo Saxophones/Samples/alt_p_03.flac
+// fetch 323576 MTG Solo Saxophones/Samples/alt_p_04.flac
+// fetch 335486 MTG Solo Saxophones/Samples/alt_p_05.flac
+// fetch 335283 MTG Solo Saxophones/Samples/alt_p_06.flac
+// fetch 338613 MTG Solo Saxophones/Samples/alt_p_07.flac
+// fetch 348381 MTG Solo Saxophones/Samples/alt_p_08.flac
+// fetch 373436 MTG Solo Saxophones/Samples/alt_p_09.flac
+// fetch 369143 MTG Solo Saxophones/Samples/alt_p_10.flac
+// fetch 392272 MTG Solo Saxophones/Samples/alt_p_11.flac
+// fetch 401691 MTG Solo Saxophones/Samples/alt_p_12.flac
+// fetch 382563 MTG Solo Saxophones/Samples/alt_p_13.flac
+// fetch 353040 MTG Solo Saxophones/Samples/alt_p_14.flac
+// fetch 344403 MTG Solo Saxophones/Samples/alt_p_15.flac
+// fetch 353900 MTG Solo Saxophones/Samples/alt_p_16.flac
+// fetch 344309 MTG Solo Saxophones/Samples/alt_p_17.flac
+// fetch 345407 MTG Solo Saxophones/Samples/alt_p_18.flac
+// fetch 343147 MTG Solo Saxophones/Samples/alt_p_19.flac
+// fetch 320080 MTG Solo Saxophones/Samples/alt_p_20.flac
+// fetch 328679 MTG Solo Saxophones/Samples/alt_p_21.flac
+// fetch 348369 MTG Solo Saxophones/Samples/alt_p_22.flac
+// fetch 359199 MTG Solo Saxophones/Samples/alt_p_23.flac
+// fetch 390288 MTG Solo Saxophones/Samples/alt_p_24.flac
+// fetch 412720 MTG Solo Saxophones/Samples/alt_p_25.flac
+// fetch 392630 MTG Solo Saxophones/Samples/alt_p_26.flac
+// fetch 345735 MTG Solo Saxophones/Samples/alt_p_27.flac
+// fetch 368613 MTG Solo Saxophones/Samples/alt_p_28.flac
+// fetch 357470 MTG Solo Saxophones/Samples/alt_p_29.flac
+// fetch 363786 MTG Solo Saxophones/Samples/alt_p_30.flac
+// fetch 370291 MTG Solo Saxophones/Samples/alt_p_31.flac
+// fetch 361070 MTG Solo Saxophones/Samples/alt_p_32.flac
+// fetch 353922 MTG Solo Saxophones/Samples/alt_p_33.flac
+
+<control> default_path=samples/
+
+<region> sample=alt_p_01.flac lokey=49 hikey=49 pitch_keycenter=49 tune=-18 lovel=1 hivel=100 volume=-5.3 offset=288 loop_mode=loop_continuous loop_start=70620 loop_end=121055 loop_crossfade=0.250
+<region> sample=alt_p_02.flac lokey=49 hikey=49 pitch_keycenter=50 tune=-5 lovel=1 hivel=100 seq_position=2 volume=-2.6 offset=336 loop_mode=loop_continuous loop_start=65400 loop_end=134839 loop_crossfade=0.250
+<region> sample=alt_p_03.flac lokey=49 hikey=49 pitch_keycenter=51 tune=1 lovel=1 hivel=100 seq_position=3 volume=0.2 offset=384 loop_mode=loop_continuous loop_start=65492 loop_end=109055 loop_crossfade=0.250
+<region> sample=alt_f_01.flac lokey=49 hikey=49 pitch_keycenter=49 tune=-24 lovel=101 hivel=127 volume=-3.7 offset=240 loop_mode=loop_continuous loop_start=68340 loop_end=121007 loop_crossfade=0.250
+<region> sample=alt_f_02.flac lokey=49 hikey=49 pitch_keycenter=50 tune=-13 lovel=101 hivel=127 seq_position=2 volume=-0.5 offset=192 loop_mode=loop_continuous loop_start=71936 loop_end=158975 loop_crossfade=0.250
+<region> sample=alt_f_03.flac lokey=49 hikey=49 pitch_keycenter=51 tune=-1 lovel=101 hivel=127 seq_position=3 volume=1.9 loop_mode=loop_continuous loop_start=75760 loop_end=134639 loop_crossfade=0.250
+<region> sample=alt_p_02.flac lokey=50 hikey=50 pitch_keycenter=50 tune=-5 lovel=1 hivel=100 volume=-2.6 offset=336 loop_mode=loop_continuous loop_start=65400 loop_end=134839 loop_crossfade=0.250
+<region> sample=alt_p_03.flac lokey=50 hikey=50 pitch_keycenter=51 tune=1 lovel=1 hivel=100 seq_position=2 volume=0.2 offset=384 loop_mode=loop_continuous loop_start=65492 loop_end=109055 loop_crossfade=0.250
+<region> sample=alt_p_01.flac lokey=50 hikey=50 pitch_keycenter=49 tune=-18 lovel=1 hivel=100 seq_position=3 volume=-5.3 offset=288 loop_mode=loop_continuous loop_start=70620 loop_end=121055 loop_crossfade=0.250
+<region> sample=alt_f_02.flac lokey=50 hikey=50 pitch_keycenter=50 tune=-13 lovel=101 hivel=127 volume=-0.5 offset=192 loop_mode=loop_continuous loop_start=71936 loop_end=158975 loop_crossfade=0.250
+<region> sample=alt_f_03.flac lokey=50 hikey=50 pitch_keycenter=51 tune=-1 lovel=101 hivel=127 seq_position=2 volume=1.9 loop_mode=loop_continuous loop_start=75760 loop_end=134639 loop_crossfade=0.250
+<region> sample=alt_f_01.flac lokey=50 hikey=50 pitch_keycenter=49 tune=-24 lovel=101 hivel=127 seq_position=3 volume=-3.7 offset=240 loop_mode=loop_continuous loop_start=68340 loop_end=121007 loop_crossfade=0.250
+<region> sample=alt_p_03.flac lokey=51 hikey=51 pitch_keycenter=51 tune=1 lovel=1 hivel=100 volume=0.2 offset=384 loop_mode=loop_continuous loop_start=65492 loop_end=109055 loop_crossfade=0.250
+<region> sample=alt_p_04.flac lokey=51 hikey=51 pitch_keycenter=52 tune=7 lovel=1 hivel=100 seq_position=2 volume=0.6 offset=240 loop_mode=loop_continuous loop_start=68432 loop_end=117551 loop_crossfade=0.250
+<region> sample=alt_p_02.flac lokey=51 hikey=51 pitch_keycenter=50 tune=-5 lovel=1 hivel=100 seq_position=3 volume=-2.6 offset=336 loop_mode=loop_continuous loop_start=65400 loop_end=134839 loop_crossfade=0.250
+<region> sample=alt_f_03.flac lokey=51 hikey=51 pitch_keycenter=51 tune=-1 lovel=101 hivel=127 volume=1.9 loop_mode=loop_continuous loop_start=75760 loop_end=134639 loop_crossfade=0.250
+<region> sample=alt_f_04.flac lokey=51 hikey=51 pitch_keycenter=52 lovel=101 hivel=127 seq_position=2 volume=3.5 loop_mode=loop_continuous loop_start=83452 loop_end=153647 loop_crossfade=0.250
+<region> sample=alt_f_02.flac lokey=51 hikey=51 pitch_keycenter=50 tune=-13 lovel=101 hivel=127 seq_position=3 volume=-0.5 offset=192 loop_mode=loop_continuous loop_start=71936 loop_end=158975 loop_crossfade=0.250
+<region> sample=alt_p_04.flac lokey=52 hikey=52 pitch_keycenter=52 tune=7 lovel=1 hivel=100 volume=0.6 offset=240 loop_mode=loop_continuous loop_start=68432 loop_end=117551 loop_crossfade=0.250
+<region> sample=alt_p_05.flac lokey=52 hikey=52 pitch_keycenter=53 tune=11 lovel=1 hivel=100 seq_position=2 offset=192 loop_mode=loop_continuous loop_start=67220 loop_end=122275 loop_crossfade=0.250
+<region> sample=alt_p_03.flac lokey=52 hikey=52 pitch_keycenter=51 tune=1 lovel=1 hivel=100 seq_position=3 volume=0.2 offset=384 loop_mode=loop_continuous loop_start=65492 loop_end=109055 loop_crossfade=0.250
+<region> sample=alt_f_04.flac lokey=52 hikey=52 pitch_keycenter=52 lovel=101 hivel=127 volume=3.5 loop_mode=loop_continuous loop_start=83452 loop_end=153647 loop_crossfade=0.250
+<region> sample=alt_f_05.flac lokey=52 hikey=52 pitch_keycenter=53 tune=5 lovel=101 hivel=127 seq_position=2 volume=1.4 offset=288 loop_mode=loop_continuous loop_start=70968 loop_end=124511 loop_crossfade=0.250
+<region> sample=alt_f_03.flac lokey=52 hikey=52 pitch_keycenter=51 tune=-1 lovel=101 hivel=127 seq_position=3 volume=1.9 loop_mode=loop_continuous loop_start=75760 loop_end=134639 loop_crossfade=0.250
+<region> sample=alt_p_05.flac lokey=53 hikey=53 pitch_keycenter=53 tune=11 lovel=1 hivel=100 offset=192 loop_mode=loop_continuous loop_start=67220 loop_end=122275 loop_crossfade=0.250
+<region> sample=alt_p_06.flac lokey=53 hikey=53 pitch_keycenter=54 tune=11 lovel=1 hivel=100 seq_position=2 volume=-2.1 offset=192 loop_mode=loop_continuous loop_start=73244 loop_end=129423 loop_crossfade=0.250
+<region> sample=alt_p_04.flac lokey=53 hikey=53 pitch_keycenter=52 tune=7 lovel=1 hivel=100 seq_position=3 volume=0.6 offset=240 loop_mode=loop_continuous loop_start=68432 loop_end=117551 loop_crossfade=0.250
+<region> sample=alt_f_05.flac lokey=53 hikey=53 pitch_keycenter=53 tune=5 lovel=101 hivel=127 volume=1.4 offset=288 loop_mode=loop_continuous loop_start=70968 loop_end=124511 loop_crossfade=0.250
+<region> sample=alt_f_06.flac lokey=53 hikey=53 pitch_keycenter=54 tune=6 lovel=101 hivel=127 seq_position=2 volume=-0.6 offset=336 loop_mode=loop_continuous loop_start=74960 loop_end=136655 loop_crossfade=0.250
+<region> sample=alt_f_04.flac lokey=53 hikey=53 pitch_keycenter=52 lovel=101 hivel=127 seq_position=3 volume=3.5 loop_mode=loop_continuous loop_start=83452 loop_end=153647 loop_crossfade=0.250
+<region> sample=alt_p_06.flac lokey=54 hikey=54 pitch_keycenter=54 tune=11 lovel=1 hivel=100 volume=-2.1 offset=192 loop_mode=loop_continuous loop_start=73244 loop_end=129423 loop_crossfade=0.250
+<region> sample=alt_p_07.flac lokey=54 hikey=54 pitch_keycenter=55 tune=4 lovel=1 hivel=100 seq_position=2 volume=-0.8 offset=336 loop_mode=loop_continuous loop_start=71796 loop_end=122831 loop_crossfade=0.250
+<region> sample=alt_p_05.flac lokey=54 hikey=54 pitch_keycenter=53 tune=11 lovel=1 hivel=100 seq_position=3 offset=192 loop_mode=loop_continuous loop_start=67220 loop_end=122275 loop_crossfade=0.250
+<region> sample=alt_f_06.flac lokey=54 hikey=54 pitch_keycenter=54 tune=6 lovel=101 hivel=127 volume=-0.6 offset=336 loop_mode=loop_continuous loop_start=74960 loop_end=136655 loop_crossfade=0.250
+<region> sample=alt_f_07.flac lokey=54 hikey=54 pitch_keycenter=55 tune=-3 lovel=101 hivel=127 seq_position=2 volume=0.3 offset=192 loop_mode=loop_continuous loop_start=85856 loop_end=158975 loop_crossfade=0.250
+<region> sample=alt_f_05.flac lokey=54 hikey=54 pitch_keycenter=53 tune=5 lovel=101 hivel=127 seq_position=3 volume=1.4 offset=288 loop_mode=loop_continuous loop_start=70968 loop_end=124511 loop_crossfade=0.250
+<region> sample=alt_p_07.flac lokey=55 hikey=55 pitch_keycenter=55 tune=4 lovel=1 hivel=100 volume=-0.8 offset=336 loop_mode=loop_continuous loop_start=71796 loop_end=122831 loop_crossfade=0.250
+<region> sample=alt_p_08.flac lokey=55 hikey=55 pitch_keycenter=56 tune=5 lovel=1 hivel=100 seq_position=2 loop_mode=loop_continuous loop_start=70272 loop_end=127775 loop_crossfade=0.250
+<region> sample=alt_p_06.flac lokey=55 hikey=55 pitch_keycenter=54 tune=11 lovel=1 hivel=100 seq_position=3 volume=-2.1 offset=192 loop_mode=loop_continuous loop_start=73244 loop_end=129423 loop_crossfade=0.250
+<region> sample=alt_f_07.flac lokey=55 hikey=55 pitch_keycenter=55 tune=-3 lovel=101 hivel=127 volume=0.3 offset=192 loop_mode=loop_continuous loop_start=85856 loop_end=158975 loop_crossfade=0.250
+<region> sample=alt_f_08.flac lokey=55 hikey=55 pitch_keycenter=56 tune=-3 lovel=101 hivel=127 seq_position=2 volume=1.1 offset=336 loop_mode=loop_continuous loop_start=83308 loop_end=147023 loop_crossfade=0.250
+<region> sample=alt_f_06.flac lokey=55 hikey=55 pitch_keycenter=54 tune=6 lovel=101 hivel=127 seq_position=3 volume=-0.6 offset=336 loop_mode=loop_continuous loop_start=74960 loop_end=136655 loop_crossfade=0.250
+<region> sample=alt_p_08.flac lokey=56 hikey=56 pitch_keycenter=56 tune=5 lovel=1 hivel=100 loop_mode=loop_continuous loop_start=70272 loop_end=127775 loop_crossfade=0.250
+<region> sample=alt_p_09.flac lokey=56 hikey=56 pitch_keycenter=57 tune=2 lovel=1 hivel=100 seq_position=2 volume=0.3 loop_mode=loop_continuous loop_start=82196 loop_end=152803 loop_crossfade=0.250
+<region> sample=alt_p_07.flac lokey=56 hikey=56 pitch_keycenter=55 tune=4 lovel=1 hivel=100 seq_position=3 volume=-0.8 offset=336 loop_mode=loop_continuous loop_start=71796 loop_end=122831 loop_crossfade=0.250
+<region> sample=alt_f_08.flac lokey=56 hikey=56 pitch_keycenter=56 tune=-3 lovel=101 hivel=127 volume=1.1 offset=336 loop_mode=loop_continuous loop_start=83308 loop_end=147023 loop_crossfade=0.250
+<region> sample=alt_f_09.flac lokey=56 hikey=56 pitch_keycenter=57 tune=-5 lovel=101 hivel=127 seq_position=2 volume=-0.6 offset=192 loop_mode=loop_continuous loop_start=77744 loop_end=141695 loop_crossfade=0.250
+<region> sample=alt_f_07.flac lokey=56 hikey=56 pitch_keycenter=55 tune=-3 lovel=101 hivel=127 seq_position=3 volume=0.3 offset=192 loop_mode=loop_continuous loop_start=85856 loop_end=158975 loop_crossfade=0.250
+<region> sample=alt_p_09.flac lokey=57 hikey=57 pitch_keycenter=57 tune=2 lovel=1 hivel=100 volume=0.3 loop_mode=loop_continuous loop_start=82196 loop_end=152803 loop_crossfade=0.250
+<region> sample=alt_p_10.flac lokey=57 hikey=57 pitch_keycenter=58 tune=1 lovel=1 hivel=100 seq_position=2 volume=0.7 offset=240 loop_mode=loop_continuous loop_start=58124 loop_end=155007 loop_crossfade=0.250
+<region> sample=alt_p_08.flac lokey=57 hikey=57 pitch_keycenter=56 tune=5 lovel=1 hivel=100 seq_position=3 loop_mode=loop_continuous loop_start=70272 loop_end=127775 loop_crossfade=0.250
+<region> sample=alt_f_09.flac lokey=57 hikey=57 pitch_keycenter=57 tune=-5 lovel=101 hivel=127 volume=-0.6 offset=192 loop_mode=loop_continuous loop_start=77744 loop_end=141695 loop_crossfade=0.250
+<region> sample=alt_f_10.flac lokey=57 hikey=57 pitch_keycenter=58 tune=-6 lovel=101 hivel=127 seq_position=2 volume=2.0 loop_mode=loop_continuous loop_start=79320 loop_end=138047 loop_crossfade=0.250
+<region> sample=alt_f_08.flac lokey=57 hikey=57 pitch_keycenter=56 tune=-3 lovel=101 hivel=127 seq_position=3 volume=1.1 offset=336 loop_mode=loop_continuous loop_start=83308 loop_end=147023 loop_crossfade=0.250
+<region> sample=alt_p_10.flac lokey=58 hikey=58 pitch_keycenter=58 tune=1 lovel=1 hivel=100 volume=0.7 offset=240 loop_mode=loop_continuous loop_start=58124 loop_end=155007 loop_crossfade=0.250
+<region> sample=alt_p_11.flac lokey=58 hikey=58 pitch_keycenter=59 tune=2 lovel=1 hivel=100 seq_position=2 volume=1.8 offset=864 loop_mode=loop_continuous loop_start=74344 loop_end=144387 loop_crossfade=0.250
+<region> sample=alt_p_09.flac lokey=58 hikey=58 pitch_keycenter=57 tune=2 lovel=1 hivel=100 seq_position=3 volume=0.3 loop_mode=loop_continuous loop_start=82196 loop_end=152803 loop_crossfade=0.250
+<region> sample=alt_f_10.flac lokey=58 hikey=58 pitch_keycenter=58 tune=-6 lovel=101 hivel=127 volume=2.0 loop_mode=loop_continuous loop_start=79320 loop_end=138047 loop_crossfade=0.250
+<region> sample=alt_f_11.flac lokey=58 hikey=58 pitch_keycenter=59 tune=-8 lovel=101 hivel=127 seq_position=2 volume=2.8 loop_mode=loop_continuous loop_start=67172 loop_end=122543 loop_crossfade=0.250
+<region> sample=alt_f_09.flac lokey=58 hikey=58 pitch_keycenter=57 tune=-5 lovel=101 hivel=127 seq_position=3 volume=-0.6 offset=192 loop_mode=loop_continuous loop_start=77744 loop_end=141695 loop_crossfade=0.250
+<region> sample=alt_p_11.flac lokey=59 hikey=59 pitch_keycenter=59 tune=2 lovel=1 hivel=100 volume=1.8 offset=864 loop_mode=loop_continuous loop_start=74344 loop_end=144387 loop_crossfade=0.250
+<region> sample=alt_p_12.flac lokey=59 hikey=59 pitch_keycenter=60 tune=-8 lovel=1 hivel=100 seq_position=2 volume=-0.4 offset=144 loop_mode=loop_continuous loop_start=83608 loop_end=150287 loop_crossfade=0.250
+<region> sample=alt_p_10.flac lokey=59 hikey=59 pitch_keycenter=58 tune=1 lovel=1 hivel=100 seq_position=3 volume=0.7 offset=240 loop_mode=loop_continuous loop_start=58124 loop_end=155007 loop_crossfade=0.250
+<region> sample=alt_f_11.flac lokey=59 hikey=59 pitch_keycenter=59 tune=-8 lovel=101 hivel=127 volume=2.8 loop_mode=loop_continuous loop_start=67172 loop_end=122543 loop_crossfade=0.250
+<region> sample=alt_f_12.flac lokey=59 hikey=59 pitch_keycenter=60 tune=-17 lovel=101 hivel=127 seq_position=2 volume=1.4 offset=144 loop_mode=loop_continuous loop_start=73576 loop_end=131279 loop_crossfade=0.250
+<region> sample=alt_f_10.flac lokey=59 hikey=59 pitch_keycenter=58 tune=-6 lovel=101 hivel=127 seq_position=3 volume=2.0 loop_mode=loop_continuous loop_start=79320 loop_end=138047 loop_crossfade=0.250
+<region> sample=alt_p_12.flac lokey=60 hikey=60 pitch_keycenter=60 tune=-8 lovel=1 hivel=100 volume=-0.4 offset=144 loop_mode=loop_continuous loop_start=83608 loop_end=150287 loop_crossfade=0.250
+<region> sample=alt_p_13.flac lokey=60 hikey=60 pitch_keycenter=61 tune=-3 lovel=1 hivel=100 seq_position=2 volume=1.8 offset=528 loop_mode=loop_continuous loop_start=79628 loop_end=142031 loop_crossfade=0.250
+<region> sample=alt_p_11.flac lokey=60 hikey=60 pitch_keycenter=59 tune=2 lovel=1 hivel=100 seq_position=3 volume=1.8 offset=864 loop_mode=loop_continuous loop_start=74344 loop_end=144387 loop_crossfade=0.250
+<region> sample=alt_f_12.flac lokey=60 hikey=60 pitch_keycenter=60 tune=-17 lovel=101 hivel=127 volume=1.4 offset=144 loop_mode=loop_continuous loop_start=73576 loop_end=131279 loop_crossfade=0.250
+<region> sample=alt_f_13.flac lokey=60 hikey=60 pitch_keycenter=61 tune=-18 lovel=101 hivel=127 seq_position=2 volume=3.0 loop_mode=loop_continuous loop_start=73480 loop_end=141295 loop_crossfade=0.250
+<region> sample=alt_f_11.flac lokey=60 hikey=60 pitch_keycenter=59 tune=-8 lovel=101 hivel=127 seq_position=3 volume=2.8 loop_mode=loop_continuous loop_start=67172 loop_end=122543 loop_crossfade=0.250
+<region> sample=alt_p_13.flac lokey=61 hikey=61 pitch_keycenter=61 tune=-3 lovel=1 hivel=100 volume=1.8 offset=528 loop_mode=loop_continuous loop_start=79628 loop_end=142031 loop_crossfade=0.250
+<region> sample=alt_p_14.flac lokey=61 hikey=61 pitch_keycenter=62 tune=1 lovel=1 hivel=100 seq_position=2 volume=1.9 offset=624 loop_mode=loop_continuous loop_start=75718 loop_end=130031 loop_crossfade=0.250
+<region> sample=alt_p_12.flac lokey=61 hikey=61 pitch_keycenter=60 tune=-8 lovel=1 hivel=100 seq_position=3 volume=-0.4 offset=144 loop_mode=loop_continuous loop_start=83608 loop_end=150287 loop_crossfade=0.250
+<region> sample=alt_f_13.flac lokey=61 hikey=61 pitch_keycenter=61 tune=-18 lovel=101 hivel=127 volume=3.0 loop_mode=loop_continuous loop_start=73480 loop_end=141295 loop_crossfade=0.250
+<region> sample=alt_f_14.flac lokey=61 hikey=61 pitch_keycenter=62 tune=-12 lovel=101 hivel=127 seq_position=2 volume=2.8 offset=1200 loop_mode=loop_continuous loop_start=75776 loop_end=134063 loop_crossfade=0.250
+<region> sample=alt_f_12.flac lokey=61 hikey=61 pitch_keycenter=60 tune=-17 lovel=101 hivel=127 seq_position=3 volume=1.4 offset=144 loop_mode=loop_continuous loop_start=73576 loop_end=131279 loop_crossfade=0.250
+<region> sample=alt_p_14.flac lokey=62 hikey=62 pitch_keycenter=62 tune=1 lovel=1 hivel=100 volume=1.9 offset=624 loop_mode=loop_continuous loop_start=75718 loop_end=130031 loop_crossfade=0.250
+<region> sample=alt_p_15.flac lokey=62 hikey=62 pitch_keycenter=63 tune=-4 lovel=1 hivel=100 seq_position=2 volume=3.7 offset=480 loop_mode=loop_continuous loop_start=75500 loop_end=129887 loop_crossfade=0.250
+<region> sample=alt_p_13.flac lokey=62 hikey=62 pitch_keycenter=61 tune=-3 lovel=1 hivel=100 seq_position=3 volume=1.8 offset=528 loop_mode=loop_continuous loop_start=79628 loop_end=142031 loop_crossfade=0.250
+<region> sample=alt_f_14.flac lokey=62 hikey=62 pitch_keycenter=62 tune=-12 lovel=101 hivel=127 volume=2.8 offset=1200 loop_mode=loop_continuous loop_start=75776 loop_end=134063 loop_crossfade=0.250
+<region> sample=alt_f_15.flac lokey=62 hikey=62 pitch_keycenter=63 tune=-20 lovel=101 hivel=127 seq_position=2 volume=4.1 offset=528 loop_mode=loop_continuous loop_start=76360 loop_end=131663 loop_crossfade=0.250
+<region> sample=alt_f_13.flac lokey=62 hikey=62 pitch_keycenter=61 tune=-18 lovel=101 hivel=127 seq_position=3 volume=3.0 loop_mode=loop_continuous loop_start=73480 loop_end=141295 loop_crossfade=0.250
+<region> sample=alt_p_15.flac lokey=63 hikey=63 pitch_keycenter=63 tune=-4 lovel=1 hivel=100 volume=3.7 offset=480 loop_mode=loop_continuous loop_start=75500 loop_end=129887 loop_crossfade=0.250
+<region> sample=alt_p_16.flac lokey=63 hikey=63 pitch_keycenter=64 tune=2 lovel=1 hivel=100 seq_position=2 volume=2.1 offset=1296 loop_mode=loop_continuous loop_start=71420 loop_end=122063 loop_crossfade=0.250
+<region> sample=alt_p_14.flac lokey=63 hikey=63 pitch_keycenter=62 tune=1 lovel=1 hivel=100 seq_position=3 volume=1.9 offset=624 loop_mode=loop_continuous loop_start=75718 loop_end=130031 loop_crossfade=0.250
+<region> sample=alt_f_15.flac lokey=63 hikey=63 pitch_keycenter=63 tune=-20 lovel=101 hivel=127 volume=4.1 offset=528 loop_mode=loop_continuous loop_start=76360 loop_end=131663 loop_crossfade=0.250
+<region> sample=alt_f_16.flac lokey=63 hikey=63 pitch_keycenter=64 tune=-13 lovel=101 hivel=127 seq_position=2 volume=4.2 offset=432 loop_mode=loop_continuous loop_start=76180 loop_end=131567 loop_crossfade=0.250
+<region> sample=alt_f_14.flac lokey=63 hikey=63 pitch_keycenter=62 tune=-12 lovel=101 hivel=127 seq_position=3 volume=2.8 offset=1200 loop_mode=loop_continuous loop_start=75776 loop_end=134063 loop_crossfade=0.250
+<region> sample=alt_p_16.flac lokey=64 hikey=64 pitch_keycenter=64 tune=2 lovel=1 hivel=100 volume=2.1 offset=1296 loop_mode=loop_continuous loop_start=71420 loop_end=122063 loop_crossfade=0.250
+<region> sample=alt_p_17.flac lokey=64 hikey=64 pitch_keycenter=65 tune=-20 lovel=1 hivel=100 seq_position=2 volume=-2.9 offset=816 loop_mode=loop_continuous loop_start=65504 loop_end=121583 loop_crossfade=0.250
+<region> sample=alt_p_15.flac lokey=64 hikey=64 pitch_keycenter=63 tune=-4 lovel=1 hivel=100 seq_position=3 volume=3.7 offset=480 loop_mode=loop_continuous loop_start=75500 loop_end=129887 loop_crossfade=0.250
+<region> sample=alt_f_16.flac lokey=64 hikey=64 pitch_keycenter=64 tune=-13 lovel=101 hivel=127 volume=4.2 offset=432 loop_mode=loop_continuous loop_start=76180 loop_end=131567 loop_crossfade=0.250
+<region> sample=alt_f_17.flac lokey=64 hikey=64 pitch_keycenter=65 tune=-30 lovel=101 hivel=127 seq_position=2 volume=-0.6 offset=672 loop_mode=loop_continuous loop_start=69576 loop_end=128115 loop_crossfade=0.250
+<region> sample=alt_f_15.flac lokey=64 hikey=64 pitch_keycenter=63 tune=-20 lovel=101 hivel=127 seq_position=3 volume=4.1 offset=528 loop_mode=loop_continuous loop_start=76360 loop_end=131663 loop_crossfade=0.250
+<region> sample=alt_p_17.flac lokey=65 hikey=65 pitch_keycenter=65 tune=-20 lovel=1 hivel=100 volume=-2.9 offset=816 loop_mode=loop_continuous loop_start=65504 loop_end=121583 loop_crossfade=0.250
+<region> sample=alt_p_18.flac lokey=65 hikey=65 pitch_keycenter=66 tune=-8 lovel=1 hivel=100 seq_position=2 volume=0.3 offset=1536 loop_mode=loop_continuous loop_start=69156 loop_end=130943 loop_crossfade=0.250
+<region> sample=alt_p_16.flac lokey=65 hikey=65 pitch_keycenter=64 tune=2 lovel=1 hivel=100 seq_position=3 volume=2.1 offset=1296 loop_mode=loop_continuous loop_start=71420 loop_end=122063 loop_crossfade=0.250
+<region> sample=alt_f_17.flac lokey=65 hikey=65 pitch_keycenter=65 tune=-30 lovel=101 hivel=127 volume=-0.6 offset=672 loop_mode=loop_continuous loop_start=69576 loop_end=128115 loop_crossfade=0.250
+<region> sample=alt_f_18.flac lokey=65 hikey=65 pitch_keycenter=66 tune=-25 lovel=101 hivel=127 seq_position=2 volume=1.2 offset=1248 loop_mode=loop_continuous loop_start=75628 loop_end=135839 loop_crossfade=0.250
+<region> sample=alt_f_16.flac lokey=65 hikey=65 pitch_keycenter=64 tune=-13 lovel=101 hivel=127 seq_position=3 volume=4.2 offset=432 loop_mode=loop_continuous loop_start=76180 loop_end=131567 loop_crossfade=0.250
+<region> sample=alt_p_18.flac lokey=66 hikey=66 pitch_keycenter=66 tune=-8 lovel=1 hivel=100 volume=0.3 offset=1536 loop_mode=loop_continuous loop_start=69156 loop_end=130943 loop_crossfade=0.250
+<region> sample=alt_p_19.flac lokey=66 hikey=66 pitch_keycenter=67 tune=-20 lovel=1 hivel=100 seq_position=2 volume=-1.7 offset=1584 loop_mode=loop_continuous loop_start=75404 loop_end=129263 loop_crossfade=0.250
+<region> sample=alt_p_17.flac lokey=66 hikey=66 pitch_keycenter=65 tune=-20 lovel=1 hivel=100 seq_position=3 volume=-2.9 offset=816 loop_mode=loop_continuous loop_start=65504 loop_end=121583 loop_crossfade=0.250
+<region> sample=alt_f_18.flac lokey=66 hikey=66 pitch_keycenter=66 tune=-25 lovel=101 hivel=127 volume=1.2 offset=1248 loop_mode=loop_continuous loop_start=75628 loop_end=135839 loop_crossfade=0.250
+<region> sample=alt_f_19.flac lokey=66 hikey=66 pitch_keycenter=67 tune=-26 lovel=101 hivel=127 seq_position=2 offset=912 loop_mode=loop_continuous loop_start=70784 loop_end=126863 loop_crossfade=0.250
+<region> sample=alt_f_17.flac lokey=66 hikey=66 pitch_keycenter=65 tune=-30 lovel=101 hivel=127 seq_position=3 volume=-0.6 offset=672 loop_mode=loop_continuous loop_start=69576 loop_end=128115 loop_crossfade=0.250
+<region> sample=alt_p_19.flac lokey=67 hikey=67 pitch_keycenter=67 tune=-20 lovel=1 hivel=100 volume=-1.7 offset=1584 loop_mode=loop_continuous loop_start=75404 loop_end=129263 loop_crossfade=0.250
+<region> sample=alt_p_20.flac lokey=67 hikey=67 pitch_keycenter=68 tune=-12 lovel=1 hivel=100 seq_position=2 volume=-1.5 offset=1344 loop_mode=loop_continuous loop_start=68100 loop_end=124723 loop_crossfade=0.250
+<region> sample=alt_p_18.flac lokey=67 hikey=67 pitch_keycenter=66 tune=-8 lovel=1 hivel=100 seq_position=3 volume=0.3 offset=1536 loop_mode=loop_continuous loop_start=69156 loop_end=130943 loop_crossfade=0.250
+<region> sample=alt_f_19.flac lokey=67 hikey=67 pitch_keycenter=67 tune=-26 lovel=101 hivel=127 offset=912 loop_mode=loop_continuous loop_start=70784 loop_end=126863 loop_crossfade=0.250
+<region> sample=alt_f_20.flac lokey=67 hikey=67 pitch_keycenter=68 tune=-22 lovel=101 hivel=127 seq_position=2 volume=0.6 offset=1824 loop_mode=loop_continuous loop_start=52904 loop_end=122591 loop_crossfade=0.250
+<region> sample=alt_f_18.flac lokey=67 hikey=67 pitch_keycenter=66 tune=-25 lovel=101 hivel=127 seq_position=3 volume=1.2 offset=1248 loop_mode=loop_continuous loop_start=75628 loop_end=135839 loop_crossfade=0.250
+<region> sample=alt_p_20.flac lokey=68 hikey=68 pitch_keycenter=68 tune=-12 lovel=1 hivel=100 volume=-1.5 offset=1344 loop_mode=loop_continuous loop_start=68100 loop_end=124723 loop_crossfade=0.250
+<region> sample=alt_p_21.flac lokey=68 hikey=68 pitch_keycenter=69 tune=-5 lovel=1 hivel=100 seq_position=2 volume=-2.3 offset=1248 loop_mode=loop_continuous loop_start=67520 loop_end=120287 loop_crossfade=0.250
+<region> sample=alt_p_19.flac lokey=68 hikey=68 pitch_keycenter=67 tune=-20 lovel=1 hivel=100 seq_position=3 volume=-1.7 offset=1584 loop_mode=loop_continuous loop_start=75404 loop_end=129263 loop_crossfade=0.250
+<region> sample=alt_f_20.flac lokey=68 hikey=68 pitch_keycenter=68 tune=-22 lovel=101 hivel=127 volume=0.6 offset=1824 loop_mode=loop_continuous loop_start=52904 loop_end=122591 loop_crossfade=0.250
+<region> sample=alt_f_21.flac lokey=68 hikey=68 pitch_keycenter=69 tune=-19 lovel=101 hivel=127 seq_position=2 volume=-1.8 offset=1056 loop_mode=loop_continuous loop_start=68736 loop_end=127007 loop_crossfade=0.250
+<region> sample=alt_f_19.flac lokey=68 hikey=68 pitch_keycenter=67 tune=-26 lovel=101 hivel=127 seq_position=3 offset=912 loop_mode=loop_continuous loop_start=70784 loop_end=126863 loop_crossfade=0.250
+<region> sample=alt_p_21.flac lokey=69 hikey=69 pitch_keycenter=69 tune=-5 lovel=1 hivel=100 volume=-2.3 offset=1248 loop_mode=loop_continuous loop_start=67520 loop_end=120287 loop_crossfade=0.250
+<region> sample=alt_p_22.flac lokey=69 hikey=69 pitch_keycenter=70 lovel=1 hivel=100 seq_position=2 volume=1.3 offset=480 loop_mode=loop_continuous loop_start=74656 loop_end=128159 loop_crossfade=0.250
+<region> sample=alt_p_20.flac lokey=69 hikey=69 pitch_keycenter=68 tune=-12 lovel=1 hivel=100 seq_position=3 volume=-1.5 offset=1344 loop_mode=loop_continuous loop_start=68100 loop_end=124723 loop_crossfade=0.250
+<region> sample=alt_f_21.flac lokey=69 hikey=69 pitch_keycenter=69 tune=-19 lovel=101 hivel=127 volume=-1.8 offset=1056 loop_mode=loop_continuous loop_start=68736 loop_end=127007 loop_crossfade=0.250
+<region> sample=alt_f_22.flac lokey=69 hikey=69 pitch_keycenter=70 tune=-19 lovel=101 hivel=127 seq_position=2 volume=1.1 offset=1200 loop_mode=loop_continuous loop_start=78097 loop_end=134063 loop_crossfade=0.250
+<region> sample=alt_f_20.flac lokey=69 hikey=69 pitch_keycenter=68 tune=-22 lovel=101 hivel=127 seq_position=3 volume=0.6 offset=1824 loop_mode=loop_continuous loop_start=52904 loop_end=122591 loop_crossfade=0.250
+<region> sample=alt_p_22.flac lokey=70 hikey=70 pitch_keycenter=70 lovel=1 hivel=100 volume=1.3 offset=480 loop_mode=loop_continuous loop_start=74656 loop_end=128159 loop_crossfade=0.250
+<region> sample=alt_p_23.flac lokey=70 hikey=70 pitch_keycenter=71 tune=-11 lovel=1 hivel=100 seq_position=2 volume=-2.1 offset=912 loop_mode=loop_continuous loop_start=75192 loop_end=130259 loop_crossfade=0.250
+<region> sample=alt_p_21.flac lokey=70 hikey=70 pitch_keycenter=69 tune=-5 lovel=1 hivel=100 seq_position=3 volume=-2.3 offset=1248 loop_mode=loop_continuous loop_start=67520 loop_end=120287 loop_crossfade=0.250
+<region> sample=alt_f_22.flac lokey=70 hikey=70 pitch_keycenter=70 tune=-19 lovel=101 hivel=127 volume=1.1 offset=1200 loop_mode=loop_continuous loop_start=78097 loop_end=134063 loop_crossfade=0.250
+<region> sample=alt_f_23.flac lokey=70 hikey=70 pitch_keycenter=71 tune=-22 lovel=101 hivel=127 seq_position=2 volume=-0.2 offset=1296 loop_mode=loop_continuous loop_start=83076 loop_end=146255 loop_crossfade=0.250
+<region> sample=alt_f_21.flac lokey=70 hikey=70 pitch_keycenter=69 tune=-19 lovel=101 hivel=127 seq_position=3 volume=-1.8 offset=1056 loop_mode=loop_continuous loop_start=68736 loop_end=127007 loop_crossfade=0.250
+<region> sample=alt_p_23.flac lokey=71 hikey=71 pitch_keycenter=71 tune=-11 lovel=1 hivel=100 volume=-2.1 offset=912 loop_mode=loop_continuous loop_start=75192 loop_end=130259 loop_crossfade=0.250
+<region> sample=alt_p_24.flac lokey=71 hikey=71 pitch_keycenter=72 tune=-15 lovel=1 hivel=100 seq_position=2 volume=-1.8 offset=480 loop_mode=loop_continuous loop_start=65548 loop_end=136855 loop_crossfade=0.250
+<region> sample=alt_p_22.flac lokey=71 hikey=71 pitch_keycenter=70 lovel=1 hivel=100 seq_position=3 volume=1.3 offset=480 loop_mode=loop_continuous loop_start=74656 loop_end=128159 loop_crossfade=0.250
+<region> sample=alt_f_23.flac lokey=71 hikey=71 pitch_keycenter=71 tune=-22 lovel=101 hivel=127 volume=-0.2 offset=1296 loop_mode=loop_continuous loop_start=83076 loop_end=146255 loop_crossfade=0.250
+<region> sample=alt_f_24.flac lokey=71 hikey=71 pitch_keycenter=72 tune=-25 lovel=101 hivel=127 seq_position=2 volume=0.7 offset=864 loop_mode=loop_continuous loop_start=80016 loop_end=144443 loop_crossfade=0.250
+<region> sample=alt_f_22.flac lokey=71 hikey=71 pitch_keycenter=70 tune=-19 lovel=101 hivel=127 seq_position=3 volume=1.1 offset=1200 loop_mode=loop_continuous loop_start=78097 loop_end=134063 loop_crossfade=0.250
+<region> sample=alt_p_24.flac lokey=72 hikey=72 pitch_keycenter=72 tune=-15 lovel=1 hivel=100 volume=-1.8 offset=480 loop_mode=loop_continuous loop_start=65548 loop_end=136855 loop_crossfade=0.250
+<region> sample=alt_p_25.flac lokey=72 hikey=72 pitch_keycenter=73 tune=-20 lovel=1 hivel=100 seq_position=2 volume=0.9 offset=672 loop_mode=loop_continuous loop_start=61436 loop_end=145631 loop_crossfade=0.250
+<region> sample=alt_p_23.flac lokey=72 hikey=72 pitch_keycenter=71 tune=-11 lovel=1 hivel=100 seq_position=3 volume=-2.1 offset=912 loop_mode=loop_continuous loop_start=75192 loop_end=130259 loop_crossfade=0.250
+<region> sample=alt_f_24.flac lokey=72 hikey=72 pitch_keycenter=72 tune=-25 lovel=101 hivel=127 volume=0.7 offset=864 loop_mode=loop_continuous loop_start=80016 loop_end=144443 loop_crossfade=0.250
+<region> sample=alt_f_25.flac lokey=72 hikey=72 pitch_keycenter=73 tune=-26 lovel=101 hivel=127 seq_position=2 volume=4.0 offset=720 loop_mode=loop_continuous loop_start=64344 loop_end=131855 loop_crossfade=0.250
+<region> sample=alt_f_23.flac lokey=72 hikey=72 pitch_keycenter=71 tune=-22 lovel=101 hivel=127 seq_position=3 volume=-0.2 offset=1296 loop_mode=loop_continuous loop_start=83076 loop_end=146255 loop_crossfade=0.250
+<region> sample=alt_p_25.flac lokey=73 hikey=73 pitch_keycenter=73 tune=-20 lovel=1 hivel=100 volume=0.9 offset=672 loop_mode=loop_continuous loop_start=61436 loop_end=145631 loop_crossfade=0.250
+<region> sample=alt_p_26.flac lokey=73 hikey=73 pitch_keycenter=74 tune=-16 lovel=1 hivel=100 seq_position=2 offset=576 loop_mode=loop_continuous loop_start=68420 loop_end=136895 loop_crossfade=0.250
+<region> sample=alt_p_24.flac lokey=73 hikey=73 pitch_keycenter=72 tune=-15 lovel=1 hivel=100 seq_position=3 volume=-1.8 offset=480 loop_mode=loop_continuous loop_start=65548 loop_end=136855 loop_crossfade=0.250
+<region> sample=alt_f_25.flac lokey=73 hikey=73 pitch_keycenter=73 tune=-26 lovel=101 hivel=127 volume=4.0 offset=720 loop_mode=loop_continuous loop_start=64344 loop_end=131855 loop_crossfade=0.250
+<region> sample=alt_f_26.flac lokey=73 hikey=73 pitch_keycenter=74 tune=-22 lovel=101 hivel=127 seq_position=2 volume=1.6 offset=384 loop_mode=loop_continuous loop_start=74916 loop_end=145343 loop_crossfade=0.250
+<region> sample=alt_f_24.flac lokey=73 hikey=73 pitch_keycenter=72 tune=-25 lovel=101 hivel=127 seq_position=3 volume=0.7 offset=864 loop_mode=loop_continuous loop_start=80016 loop_end=144443 loop_crossfade=0.250
+<region> sample=alt_p_26.flac lokey=74 hikey=74 pitch_keycenter=74 tune=-16 lovel=1 hivel=100 offset=576 loop_mode=loop_continuous loop_start=68420 loop_end=136895 loop_crossfade=0.250
+<region> sample=alt_p_27.flac lokey=74 hikey=74 pitch_keycenter=75 tune=-23 lovel=1 hivel=100 seq_position=2 volume=1.1 offset=1152 loop_mode=loop_continuous loop_start=69024 loop_end=124439 loop_crossfade=0.250
+<region> sample=alt_p_25.flac lokey=74 hikey=74 pitch_keycenter=73 tune=-20 lovel=1 hivel=100 seq_position=3 volume=0.9 offset=672 loop_mode=loop_continuous loop_start=61436 loop_end=145631 loop_crossfade=0.250
+<region> sample=alt_f_26.flac lokey=74 hikey=74 pitch_keycenter=74 tune=-22 lovel=101 hivel=127 volume=1.6 offset=384 loop_mode=loop_continuous loop_start=74916 loop_end=145343 loop_crossfade=0.250
+<region> sample=alt_f_27.flac lokey=74 hikey=74 pitch_keycenter=75 tune=-36 lovel=101 hivel=127 seq_position=2 volume=4.2 offset=336 loop_mode=loop_continuous loop_start=72116 loop_end=122831 loop_crossfade=0.250
+<region> sample=alt_f_25.flac lokey=74 hikey=74 pitch_keycenter=73 tune=-26 lovel=101 hivel=127 seq_position=3 volume=4.0 offset=720 loop_mode=loop_continuous loop_start=64344 loop_end=131855 loop_crossfade=0.250
+<region> sample=alt_p_27.flac lokey=75 hikey=75 pitch_keycenter=75 tune=-23 lovel=1 hivel=100 volume=1.1 offset=1152 loop_mode=loop_continuous loop_start=69024 loop_end=124439 loop_crossfade=0.250
+<region> sample=alt_p_28.flac lokey=75 hikey=75 pitch_keycenter=76 tune=-31 lovel=1 hivel=100 seq_position=2 volume=0.7 offset=480 loop_mode=loop_continuous loop_start=52316 loop_end=141191 loop_crossfade=0.250
+<region> sample=alt_p_26.flac lokey=75 hikey=75 pitch_keycenter=74 tune=-16 lovel=1 hivel=100 seq_position=3 offset=576 loop_mode=loop_continuous loop_start=68420 loop_end=136895 loop_crossfade=0.250
+<region> sample=alt_f_27.flac lokey=75 hikey=75 pitch_keycenter=75 tune=-36 lovel=101 hivel=127 volume=4.2 offset=336 loop_mode=loop_continuous loop_start=72116 loop_end=122831 loop_crossfade=0.250
+<region> sample=alt_f_28.flac lokey=75 hikey=75 pitch_keycenter=76 tune=-45 lovel=101 hivel=127 seq_position=2 volume=0.5 offset=336 loop_mode=loop_continuous loop_start=58284 loop_end=121103 loop_crossfade=0.250
+<region> sample=alt_f_26.flac lokey=75 hikey=75 pitch_keycenter=74 tune=-22 lovel=101 hivel=127 seq_position=3 volume=1.6 offset=384 loop_mode=loop_continuous loop_start=74916 loop_end=145343 loop_crossfade=0.250
+<region> sample=alt_p_28.flac lokey=76 hikey=76 pitch_keycenter=76 tune=-31 lovel=1 hivel=100 volume=0.7 offset=480 loop_mode=loop_continuous loop_start=52316 loop_end=141191 loop_crossfade=0.250
+<region> sample=alt_p_29.flac lokey=76 hikey=76 pitch_keycenter=77 tune=-23 lovel=1 hivel=100 seq_position=2 offset=240 loop_mode=loop_continuous loop_start=30804 loop_end=129059 loop_crossfade=0.250
+<region> sample=alt_p_27.flac lokey=76 hikey=76 pitch_keycenter=75 tune=-23 lovel=1 hivel=100 seq_position=3 volume=1.1 offset=1152 loop_mode=loop_continuous loop_start=69024 loop_end=124439 loop_crossfade=0.250
+<region> sample=alt_f_28.flac lokey=76 hikey=76 pitch_keycenter=76 tune=-45 lovel=101 hivel=127 volume=0.5 offset=336 loop_mode=loop_continuous loop_start=58284 loop_end=121103 loop_crossfade=0.250
+<region> sample=alt_f_29.flac lokey=76 hikey=76 pitch_keycenter=77 tune=-36 lovel=101 hivel=127 seq_position=2 volume=-0.3 offset=576 loop_mode=loop_continuous loop_start=62324 loop_end=123071 loop_crossfade=0.250
+<region> sample=alt_f_27.flac lokey=76 hikey=76 pitch_keycenter=75 tune=-36 lovel=101 hivel=127 seq_position=3 volume=4.2 offset=336 loop_mode=loop_continuous loop_start=72116 loop_end=122831 loop_crossfade=0.250
+<region> sample=alt_p_29.flac lokey=77 hikey=77 pitch_keycenter=77 tune=-23 lovel=1 hivel=100 offset=240 loop_mode=loop_continuous loop_start=30804 loop_end=129059 loop_crossfade=0.250
+<region> sample=alt_p_30.flac lokey=77 hikey=77 pitch_keycenter=78 tune=-21 lovel=1 hivel=100 seq_position=2 volume=-1.9 offset=192 loop_mode=loop_continuous loop_start=65588 loop_end=131063 loop_crossfade=0.250
+<region> sample=alt_p_28.flac lokey=77 hikey=77 pitch_keycenter=76 tune=-31 lovel=1 hivel=100 seq_position=3 volume=0.7 offset=480 loop_mode=loop_continuous loop_start=52316 loop_end=141191 loop_crossfade=0.250
+<region> sample=alt_f_29.flac lokey=77 hikey=77 pitch_keycenter=77 tune=-36 lovel=101 hivel=127 volume=-0.3 offset=576 loop_mode=loop_continuous loop_start=62324 loop_end=123071 loop_crossfade=0.250
+<region> sample=alt_f_30.flac lokey=77 hikey=77 pitch_keycenter=78 tune=-36 lovel=101 hivel=127 seq_position=2 volume=-1.3 offset=864 loop_mode=loop_continuous loop_start=69352 loop_end=135483 loop_crossfade=0.250
+<region> sample=alt_f_28.flac lokey=77 hikey=77 pitch_keycenter=76 tune=-45 lovel=101 hivel=127 seq_position=3 volume=0.5 offset=336 loop_mode=loop_continuous loop_start=58284 loop_end=121103 loop_crossfade=0.250
+<region> sample=alt_p_30.flac lokey=78 hikey=78 pitch_keycenter=78 tune=-21 lovel=1 hivel=100 volume=-1.9 offset=192 loop_mode=loop_continuous loop_start=65588 loop_end=131063 loop_crossfade=0.250
+<region> sample=alt_p_31.flac lokey=78 hikey=78 pitch_keycenter=79 tune=-29 lovel=1 hivel=100 seq_position=2 volume=-2.3 offset=336 loop_mode=loop_continuous loop_start=74904 loop_end=134839 loop_crossfade=0.250
+<region> sample=alt_p_29.flac lokey=78 hikey=78 pitch_keycenter=77 tune=-23 lovel=1 hivel=100 seq_position=3 offset=240 loop_mode=loop_continuous loop_start=30804 loop_end=129059 loop_crossfade=0.250
+<region> sample=alt_f_30.flac lokey=78 hikey=78 pitch_keycenter=78 tune=-36 lovel=101 hivel=127 volume=-1.3 offset=864 loop_mode=loop_continuous loop_start=69352 loop_end=135483 loop_crossfade=0.250
+<region> sample=alt_f_31.flac lokey=78 hikey=78 pitch_keycenter=79 tune=-34 lovel=101 hivel=127 seq_position=2 volume=-1.0 offset=480 loop_mode=loop_continuous loop_start=79776 loop_end=140255 loop_crossfade=0.250
+<region> sample=alt_f_29.flac lokey=78 hikey=78 pitch_keycenter=77 tune=-36 lovel=101 hivel=127 seq_position=3 volume=-0.3 offset=576 loop_mode=loop_continuous loop_start=62324 loop_end=123071 loop_crossfade=0.250
+<region> sample=alt_p_31.flac lokey=79 hikey=79 pitch_keycenter=79 tune=-29 lovel=1 hivel=100 volume=-2.3 offset=336 loop_mode=loop_continuous loop_start=74904 loop_end=134839 loop_crossfade=0.250
+<region> sample=alt_p_32.flac lokey=79 hikey=79 pitch_keycenter=80 tune=-23 lovel=1 hivel=100 seq_position=2 volume=-3.0 offset=576 loop_mode=loop_continuous loop_start=72268 loop_end=124799 loop_crossfade=0.250
+<region> sample=alt_p_30.flac lokey=79 hikey=79 pitch_keycenter=78 tune=-21 lovel=1 hivel=100 seq_position=3 volume=-1.9 offset=192 loop_mode=loop_continuous loop_start=65588 loop_end=131063 loop_crossfade=0.250
+<region> sample=alt_f_31.flac lokey=79 hikey=79 pitch_keycenter=79 tune=-34 lovel=101 hivel=127 volume=-1.0 offset=480 loop_mode=loop_continuous loop_start=79776 loop_end=140255 loop_crossfade=0.250
+<region> sample=alt_f_32.flac lokey=79 hikey=79 pitch_keycenter=80 tune=-30 lovel=101 hivel=127 seq_position=2 volume=-1.4 offset=336 loop_mode=loop_continuous loop_start=65432 loop_end=134955 loop_crossfade=0.250
+<region> sample=alt_f_30.flac lokey=79 hikey=79 pitch_keycenter=78 tune=-36 lovel=101 hivel=127 seq_position=3 volume=-1.3 offset=864 loop_mode=loop_continuous loop_start=69352 loop_end=135483 loop_crossfade=0.250
+<region> sample=alt_p_32.flac lokey=80 hikey=80 pitch_keycenter=80 tune=-23 lovel=1 hivel=100 volume=-3.0 offset=576 loop_mode=loop_continuous loop_start=72268 loop_end=124799 loop_crossfade=0.250
+<region> sample=alt_p_33.flac lokey=80 hikey=80 pitch_keycenter=81 tune=-24 lovel=1 hivel=100 seq_position=2 volume=-5.1 offset=336 loop_mode=loop_continuous loop_start=69320 loop_end=122831 loop_crossfade=0.250
+<region> sample=alt_p_31.flac lokey=80 hikey=80 pitch_keycenter=79 tune=-29 lovel=1 hivel=100 seq_position=3 volume=-2.3 offset=336 loop_mode=loop_continuous loop_start=74904 loop_end=134839 loop_crossfade=0.250
+<region> sample=alt_f_32.flac lokey=80 hikey=80 pitch_keycenter=80 tune=-30 lovel=101 hivel=127 volume=-1.4 offset=336 loop_mode=loop_continuous loop_start=65432 loop_end=134955 loop_crossfade=0.250
+<region> sample=alt_f_33.flac lokey=80 hikey=80 pitch_keycenter=81 tune=-17 lovel=101 hivel=127 seq_position=2 volume=-3.2 offset=384 loop_mode=loop_continuous loop_start=27109 loop_end=122879 loop_crossfade=0.250
+<region> sample=alt_f_31.flac lokey=80 hikey=80 pitch_keycenter=79 tune=-34 lovel=101 hivel=127 seq_position=3 volume=-1.0 offset=480 loop_mode=loop_continuous loop_start=79776 loop_end=140255 loop_crossfade=0.250
+<region> sample=alt_p_33.flac lokey=81 hikey=81 pitch_keycenter=81 tune=-24 lovel=1 hivel=100 volume=-5.1 offset=336 loop_mode=loop_continuous loop_start=69320 loop_end=122831 loop_crossfade=0.250
+<region> sample=alt_p_31.flac lokey=81 hikey=81 pitch_keycenter=79 tune=-29 lovel=1 hivel=100 seq_position=2 volume=-2.3 offset=336 loop_mode=loop_continuous loop_start=74904 loop_end=134839 loop_crossfade=0.250
+<region> sample=alt_p_32.flac lokey=81 hikey=81 pitch_keycenter=80 tune=-23 lovel=1 hivel=100 seq_position=3 volume=-3.0 offset=576 loop_mode=loop_continuous loop_start=72268 loop_end=124799 loop_crossfade=0.250
+<region> sample=alt_f_33.flac lokey=81 hikey=81 pitch_keycenter=81 tune=-17 lovel=101 hivel=127 volume=-3.2 offset=384 loop_mode=loop_continuous loop_start=27109 loop_end=122879 loop_crossfade=0.250
+<region> sample=alt_f_31.flac lokey=81 hikey=81 pitch_keycenter=79 tune=-34 lovel=101 hivel=127 seq_position=2 volume=-1.0 offset=480 loop_mode=loop_continuous loop_start=79776 loop_end=140255 loop_crossfade=0.250
+<region> sample=alt_f_32.flac lokey=81 hikey=81 pitch_keycenter=80 tune=-30 lovel=101 hivel=127 seq_position=3 volume=-1.4 offset=336 loop_mode=loop_continuous loop_start=65432 loop_end=134955 loop_crossfade=0.250

@@ -1,20 +1,26 @@
 <!-- Practice on the Play tab (docs/design.md#the-tutor-to-mastery): the
-     piece the Tutor set, its settings as tiles, its lane with a playhead,
-     Start and Stop, and every try's results. Rust plays and scores each try
+     piece the Tutor set, its settings in one row of icons, its lane with a
+     playhead, Start and Stop, and every try's results. Rust plays and scores each try
      (src-tauri/src/practice_run.rs) and says how it goes as events. -->
 <script lang="ts">
   import { onDestroy, onMount } from "svelte";
   import { invoke } from "@tauri-apps/api/core";
   import { listen, type UnlistenFn } from "@tauri-apps/api/event";
+  import { clickThenLetGo } from "./dom";
+  import Icon from "./Icon.svelte";
+  import type { IconName } from "./icons";
   import { colorForNote } from "./note-colors";
+  import Stepper from "./Stepper.svelte";
   import {
     HANDS,
     headline,
     LEVELS,
+    MODE_ICONS,
     MODE_WORDS,
     MODES,
     nextOf,
     offsetWords,
+    PHASE_ICONS,
     SWINGS,
     type PracticeLane,
     type PracticeTry,
@@ -28,6 +34,10 @@
     onTry: (number: number, coach: boolean) => void;
   }
   let { view, onTry }: Props = $props();
+
+  // As slow and as fast as Rust takes a tempo (src-tauri/src/engine.rs).
+  const LOWEST_TEMPO = 40;
+  const HIGHEST_TEMPO = 240;
 
   // The lane's drawing, in its own units.
   const LANE_WIDTH = 1000;
@@ -55,8 +65,6 @@
   const unlisteners: UnlistenFn[] = [];
 
   let running = $derived(view.running === true);
-  // The settings tiles fold into one line, so the lane and results fit.
-  let settingsOpen = $state(false);
   let settings = $derived(view.settings);
   let lane = $derived(view.lane);
   let tries = $derived(view.tries ?? []);
@@ -163,24 +171,28 @@
     return started.hidden;
   });
 
-  // What the try is doing, in words.
+  // What the try is doing, as Rust says it, like "Playing".
   let phaseWords = $derived.by(() => {
-    if (!running) {
-      if (tries.length === 0) {
-        return "Ready";
-      }
-      return `${tries.length} ${tries.length === 1 ? "try" : "tries"}`;
-    }
-    if (countingIn > 0) {
-      return `Count in ${countingIn}`;
-    }
     if (started !== null && started.phase === "answer") {
-      return `Your turn: ${answered} played`;
+      return "Your turn";
     }
     if (livePhase !== "") {
       return livePhase;
     }
     return view.phase ?? "";
+  });
+
+  let phaseIcon: IconName = $derived(PHASE_ICONS[phaseWords] ?? "play");
+
+  // The number beside it: the beats left to count in, or the notes answered.
+  let phaseNumber = $derived.by(() => {
+    if (countingIn > 0) {
+      return String(countingIn);
+    }
+    if (started !== null && started.phase === "answer") {
+      return String(answered);
+    }
+    return "";
   });
 
   function laneRange(drawn: PracticeLane): { low: number; high: number } {
@@ -225,9 +237,9 @@
 
   function octaveWords(moved: number): string {
     if (moved > 0) {
-      return `oct +${moved}`;
+      return `+${moved}`;
     }
-    return `oct ${moved}`;
+    return `${moved}`;
   }
 
   async function change(changes: Record<string, unknown>) {
@@ -266,68 +278,41 @@
 
   function sectionWords(current: string | null): string {
     if (current === null) {
-      return "Whole";
+      return "All";
     }
     return current;
   }
 
-  function onOff(on: boolean): string {
-    if (on) {
-      return "On";
-    }
-    return "Off";
-  }
+  const HAND_LETTERS: Record<string, string> = { both: "L R", left: "L", right: "R" };
+  const HAND_TIPS: Record<string, string> = { both: "Both hands", left: "Left hand", right: "Right hand" };
+
+  // The settings that are on or off.
+  type Switch = { setting: "click" | "wait" | "loop" | "coach"; icon: IconName; tip: string };
+  const SWITCHES: Switch[] = [
+    { setting: "click", icon: "volume", tip: "Click" },
+    { setting: "wait", icon: "wait", tip: "Wait for each note" },
+    { setting: "loop", icon: "loop", tip: "Loop" },
+    { setting: "coach", icon: "learn", tip: "Coach every try" },
+  ];
 
   function capitalized(word: string): string {
     return word.charAt(0).toUpperCase() + word.slice(1);
   }
 
-  function ladderWords(): string {
-    if (settings === undefined || settings.ladder === null) {
-      return "Off";
-    }
-    return `+${settings.ladder.step} to ${settings.ladder.top}`;
-  }
-
-  // The settings in one line, for when the tiles are folded.
-  function settingsWords(): string {
-    if (settings === undefined) {
-      return "";
-    }
-    const words = [MODE_WORDS[settings.mode], `${settings.hands} hands`, `${settings.level}, ${view.window_ms} ms`];
-    words.push(`count in ${settings.count_in}`);
-    words.push(`click ${onOff(settings.click).toLowerCase()}`);
-    if (settings.wait) {
-      words.push("wait");
-    }
-    if (settings.swing !== 50) {
-      words.push(`swing ${settings.swing}%`);
-    }
-    if (settings.section !== null) {
-      words.push(`section ${settings.section}`);
-    }
-    if (settings.loop) {
-      words.push("loop");
-    }
-    if (settings.ladder !== null) {
-      words.push(`ladder ${ladderWords()}`);
-    }
-    if (settings.coach) {
-      words.push("coach");
-    }
-    return words.join(" · ");
+  function levelNumber(level: string): number {
+    return (LEVELS as readonly string[]).indexOf(level) + 1;
   }
 
   function tallyRows(attempt: PracticeTry): { name: string; tally: Tally }[] {
     const rows: { name: string; tally: Tally }[] = [];
     if (attempt.left !== undefined && attempt.left !== null) {
-      rows.push({ name: "Left hand", tally: attempt.left });
+      rows.push({ name: "L", tally: attempt.left });
     }
     if (attempt.right !== undefined && attempt.right !== null) {
-      rows.push({ name: "Right hand", tally: attempt.right });
+      rows.push({ name: "R", tally: attempt.right });
     }
     for (const section of attempt.sections ?? []) {
-      rows.push({ name: `Section ${section.name}`, tally: section.tally });
+      rows.push({ name: section.name, tally: section.tally });
     }
     return rows;
   }
@@ -347,102 +332,170 @@
   }
 </script>
 
+{#snippet measure(icon: IconName, tip: string, value: string | number)}
+  <span class="practice-measure" data-tip={tip}><Icon name={icon} size="15px" /> {value}</span>
+{/snippet}
+
 {#if view.piece !== undefined && settings !== undefined && lane !== undefined}
   <section class="practice">
     <header class="practice-top">
-      <div class="practice-title">
-        <h2>{view.piece.name}</h2>
-        <span class="practice-quiet">
-          {view.piece.bars} bars · {view.tempo_now} bpm{#if view.tempo_note}, {view.tempo_note}{/if}
-        </span>
-      </div>
-      <span class="practice-phase" class:is-live={running}>{phaseWords}</span>
-      <div class="practice-buttons">
+      <h2>{view.piece.name}</h2>
+      {@render measure("bars", "Bars", view.piece.bars)}
+      {@render measure("tempo", view.tempo_note ? capitalized(view.tempo_note) : "Tempo now", view.tempo_now ?? settings.tempo)}
+      <span class="agent-grow"></span>
+      {#if running}
+        <span class="practice-phase" data-tip={phaseWords}><Icon name={phaseIcon} size="20px" /> {phaseNumber}</span>
         <button
           type="button"
-          class="practice-button"
-          class:is-open={settingsOpen}
-          disabled={running}
-          onclick={() => (settingsOpen = !settingsOpen)}>Settings</button
+          class="icon-button is-framed is-main"
+          aria-label="Stop"
+          data-tip="Stop"
+          onclick={(event) => clickThenLetGo(event, stop)}><Icon name="stop" size="14px" /></button
         >
-        {#if running}
-          <button type="button" class="practice-button is-live" onclick={stop}>Stop</button>
-        {:else}
-          <button type="button" class="practice-button" onclick={start}>Start</button>
-        {/if}
-        <button type="button" class="practice-button" disabled={running} onclick={close}>Close</button>
-      </div>
+      {:else}
+        <button
+          type="button"
+          class="icon-button is-framed is-main"
+          aria-label="Start"
+          data-tip="Start"
+          onclick={(event) => clickThenLetGo(event, start)}><Icon name="play" size="14px" /></button
+        >
+      {/if}
+      <button
+        type="button"
+        class="icon-button"
+        aria-label="Close"
+        data-tip="Close"
+        disabled={running}
+        onclick={(event) => clickThenLetGo(event, close)}><Icon name="close" /></button
+      >
     </header>
 
-    {#if !settingsOpen || running}
-      <p class="practice-summary">{settingsWords()}</p>
-    {:else}
-      <div class="practice-tiles">
-        <button type="button" class="practice-tile" disabled={running} onclick={() => change({ mode: nextOf(MODES, settings.mode) })}>
-          <span class="practice-tile-name">Mode</span>
-          <span class="practice-tile-value">{MODE_WORDS[settings.mode]}</span>
-        </button>
-        <button type="button" class="practice-tile" disabled={running} onclick={() => change({ hands: nextOf(HANDS, settings.hands) })}>
-          <span class="practice-tile-name">Hands</span>
-          <span class="practice-tile-value">{capitalized(settings.hands)}</span>
-        </button>
-        <button type="button" class="practice-tile" disabled={running} onclick={() => change({ level: nextOf(LEVELS, settings.level as (typeof LEVELS)[number]) })}>
-          <span class="practice-tile-name">Level</span>
-          <span class="practice-tile-value">{capitalized(settings.level)} {view.window_ms} ms</span>
-        </button>
-        <div class="practice-tile">
-          <span class="practice-tile-name">Tempo</span>
-          <span class="practice-tile-value">
-            <button type="button" class="practice-step" disabled={running} onclick={() => change({ tempo: settings.tempo - 5 })}>−</button>
-            {settings.tempo}
-            <button type="button" class="practice-step" disabled={running} onclick={() => change({ tempo: settings.tempo + 5 })}>+</button>
-          </span>
-        </div>
-        <button type="button" class="practice-tile" disabled={running} onclick={() => change({ count_in: (settings.count_in + 1) % 3 })}>
-          <span class="practice-tile-name">Count in</span>
-          <span class="practice-tile-value">{settings.count_in} {settings.count_in === 1 ? "bar" : "bars"}</span>
-        </button>
-        <button type="button" class="practice-tile" disabled={running} onclick={() => change({ click: !settings.click })}>
-          <span class="practice-tile-name">Click</span>
-          <span class="practice-tile-value">{onOff(settings.click)}</span>
-        </button>
-        <button type="button" class="practice-tile" disabled={running} onclick={() => change({ wait: !settings.wait })}>
-          <span class="practice-tile-name">Wait</span>
-          <span class="practice-tile-value">{onOff(settings.wait)}</span>
-        </button>
-        <button type="button" class="practice-tile" disabled={running} onclick={() => change({ swing: nextOf(SWINGS, settings.swing as (typeof SWINGS)[number]) })}>
-          <span class="practice-tile-name">Swing</span>
-          <span class="practice-tile-value">{settings.swing}%</span>
-        </button>
-        {#if view.piece.sections.length > 0}
-          <button type="button" class="practice-tile" disabled={running} onclick={() => change({ section: sectionAfter(settings.section) })}>
-            <span class="practice-tile-name">Section</span>
-            <span class="practice-tile-value">{sectionWords(settings.section)}</span>
-          </button>
-        {/if}
-        <button type="button" class="practice-tile" disabled={running} onclick={() => change({ loop: !settings.loop })}>
-          <span class="practice-tile-name">Loop</span>
-          <span class="practice-tile-value">{onOff(settings.loop)}</span>
-        </button>
-        <div class="practice-tile">
-          <span class="practice-tile-name">Ladder</span>
-          <span class="practice-tile-value">{ladderWords()}</span>
-        </div>
-        <button type="button" class="practice-tile" disabled={running} onclick={() => change({ coach: !settings.coach })}>
-          <span class="practice-tile-name">Coach after every try</span>
-          <span class="practice-tile-value">{onOff(settings.coach)}</span>
-        </button>
+    <div class="practice-settings">
+      <div class="choices">
+        {#each MODES as mode (mode)}
+          <button
+            type="button"
+            class="icon-button"
+            class:is-on={settings.mode === mode}
+            aria-label={MODE_WORDS[mode]}
+            aria-pressed={settings.mode === mode}
+            data-tip={MODE_WORDS[mode]}
+            disabled={running}
+            onclick={(event) => clickThenLetGo(event, () => change({ mode }))}><Icon name={MODE_ICONS[mode]} /></button
+          >
+        {/each}
       </div>
-    {/if}
+      <div class="choices">
+        {#each HANDS as hands (hands)}
+          <button
+            type="button"
+            class="icon-button practice-hand"
+            class:is-on={settings.hands === hands}
+            aria-label={HAND_TIPS[hands]}
+            aria-pressed={settings.hands === hands}
+            data-tip={HAND_TIPS[hands]}
+            disabled={running}
+            onclick={(event) => clickThenLetGo(event, () => change({ hands }))}>{HAND_LETTERS[hands]}</button
+          >
+        {/each}
+      </div>
+      <div class="practice-levels" class:is-off={running}>
+        {#each LEVELS as level, place (level)}
+          <button
+            type="button"
+            class:is-on={place < levelNumber(settings.level)}
+            aria-label={capitalized(level)}
+            aria-pressed={settings.level === level}
+            data-tip={capitalized(level)}
+            disabled={running}
+            onclick={(event) => clickThenLetGo(event, () => change({ level }))}
+          ></button>
+        {/each}
+      </div>
+      <Stepper
+        icon="tempo"
+        tip="Tempo"
+        value={settings.tempo}
+        lowest={LOWEST_TEMPO}
+        highest={HIGHEST_TEMPO}
+        stepSize={5}
+        label="Practice tempo"
+        downTip="Slower"
+        upTip="Faster"
+        disabled={running}
+        onSet={(tempo) => change({ tempo })}
+      />
+      <Stepper
+        icon="bars"
+        tip="Bars counted in"
+        value={settings.count_in}
+        lowest={0}
+        highest={2}
+        label="Bars counted in"
+        downTip="Fewer"
+        upTip="More"
+        disabled={running}
+        onSet={(bars) => change({ count_in: bars })}
+      />
+      <button
+        type="button"
+        class="practice-measure is-button"
+        class:is-on={settings.swing !== 50}
+        aria-label="Swing"
+        data-tip="Swing"
+        disabled={running}
+        onclick={(event) =>
+          clickThenLetGo(event, () => change({ swing: nextOf(SWINGS, settings.swing as (typeof SWINGS)[number]) }))}
+      >
+        <Icon name="swing" size="15px" />
+        {settings.swing}%
+      </button>
+      {#if view.piece.sections.length > 0}
+        <button
+          type="button"
+          class="practice-measure is-button"
+          class:is-on={settings.section !== null}
+          aria-label="Section"
+          data-tip="Section"
+          disabled={running}
+          onclick={(event) => clickThenLetGo(event, () => change({ section: sectionAfter(settings.section) }))}
+        >
+          <Icon name="sections" size="15px" />
+          {sectionWords(settings.section)}
+        </button>
+      {/if}
+      {#if settings.ladder !== null}
+        {@render measure("stairs", "Tempo climbs to", settings.ladder.top)}
+      {/if}
+      <div class="choices">
+        {#each SWITCHES as each (each.setting)}
+          <button
+            type="button"
+            class="icon-button"
+            class:is-on={settings[each.setting]}
+            aria-label={each.tip}
+            aria-pressed={settings[each.setting]}
+            data-tip={each.tip}
+            disabled={running}
+            onclick={(event) => clickThenLetGo(event, () => change({ [each.setting]: !settings[each.setting] }))}
+            ><Icon name={each.icon} /></button
+          >
+        {/each}
+      </div>
+    </div>
 
     <div class="practice-lane-box">
       <div class="practice-parts">
         {#each lane.parts as part (part.name)}
-          <span class:is-jello={!part.player}>{part.name}{#if !part.player}, Jello plays{/if}</span>
+          <span class:is-jello={!part.player}>
+            {#if !part.player}<span data-tip="Jello plays"><Icon name="spark" size="11px" /></span>{/if}
+            {part.name}
+          </span>
         {/each}
       </div>
       {#if laneHidden}
-        <p class="practice-hidden">From memory: the lane is hidden.</p>
+        <div class="practice-hidden" data-tip="From memory"><Icon name="memory" size="34px" /></div>
       {:else}
         {@const height = laneHeight(lane)}
         <svg class="practice-lane" viewBox={`0 0 ${LANE_WIDTH} ${height}`} preserveAspectRatio="none" aria-hidden="true">
@@ -465,7 +518,7 @@
                 />
               {/each}
               {#if note.moved !== null && note.moved !== undefined}
-                <text class="practice-octave" x={laneX(lane, note.start)} y="9">{octaveWords(note.moved)}</text>
+                <text class="practice-octave" x={laneX(lane, note.start)} y="12">{octaveWords(note.moved)}</text>
               {/if}
             {/each}
           {/each}
@@ -474,8 +527,8 @@
           {/if}
         </svg>
         <div class="practice-beats">
-          <span>Bar 1</span>
-          <span>{lane.beats / 4} bars</span>
+          <span>1</span>
+          <span>{lane.beats / 4}</span>
         </div>
       {/if}
     </div>
@@ -486,52 +539,47 @@
 
     {#if lastTry !== null}
       <div class="practice-results">
-        <div class="practice-headline">
-          <span class="practice-big">{headline(lastTry)}</span>
-          <span class="practice-quiet">
-            Try {lastTry.try}, {lastTry.tempo} bpm{#if lastTry.clean}, clean{/if}
-          </span>
-        </div>
+        <span class="practice-big" class:is-clean={lastTry.clean} data-tip={lastTry.clean ? "Clean try" : "Last try"}
+          >{headline(lastTry)}</span
+        >
         {#if lastTry.whole !== undefined}
-          <dl class="practice-measures">
-            <div><dt>Timing</dt><dd>{offsetWords(lastTry.whole.mean_offset_ms)}</dd></div>
-            <div><dt>Evenness</dt><dd>{msWords(lastTry.whole.spread_ms)}</dd></div>
-            <div><dt>Holds</dt><dd>{percentWords(lastTry.whole.hold_percent)}</dd></div>
-            <div><dt>Missed</dt><dd>{lastTry.whole.missed}</dd></div>
-            <div><dt>Wrong</dt><dd>{lastTry.wrong ?? 0}</dd></div>
-            <div><dt>Extra</dt><dd>{lastTry.extras ?? 0}</dd></div>
-            {#if lastTry.together_ms !== null && lastTry.together_ms !== undefined}
-              <div><dt>Hands apart</dt><dd>{msWords(lastTry.together_ms)}</dd></div>
-            {/if}
-          </dl>
+          {@render measure("target", "Timing", offsetWords(lastTry.whole.mean_offset_ms))}
+          {@render measure("swing", "Unevenness", msWords(lastTry.whole.spread_ms))}
+          {@render measure("pedal", "Notes held", percentWords(lastTry.whole.hold_percent))}
+          {@render measure("none", "Missed", lastTry.whole.missed)}
+          {@render measure("close", "Wrong", lastTry.wrong ?? 0)}
+          {@render measure("plus", "Extra", lastTry.extras ?? 0)}
+          {#if lastTry.together_ms !== null && lastTry.together_ms !== undefined}
+            {@render measure("hands", "Hands apart", msWords(lastTry.together_ms))}
+          {/if}
           {#each tallyRows(lastTry) as row (row.name)}
-            <p class="practice-row">
-              <span>{row.name}</span>
-              <span>{row.tally.accuracy_percent}%</span>
-              <span>{offsetWords(row.tally.mean_offset_ms)}</span>
-              <span>spread {msWords(row.tally.spread_ms)}</span>
-            </p>
+            <span
+              class="practice-tally"
+              data-tip={`${offsetWords(row.tally.mean_offset_ms)}, uneven by ${msWords(row.tally.spread_ms)}`}
+            >
+              {row.name}
+              <span class="agent-try-bar"><i style:width={`${row.tally.accuracy_percent}%`}></i></span>
+              {row.tally.accuracy_percent}%
+            </span>
           {/each}
         {:else if lastTry.echo !== undefined}
-          <dl class="practice-measures">
-            <div><dt>Right</dt><dd>{lastTry.echo.right} of {lastTry.echo.steps}</dd></div>
-            <div><dt>First wrong</dt><dd>{lastTry.echo.first_wrong ?? "-"}</dd></div>
-            <div><dt>Extra</dt><dd>{lastTry.echo.extra_presses}</dd></div>
-          </dl>
+          {@render measure("check", "Right", `${lastTry.echo.right}/${lastTry.echo.steps}`)}
+          {@render measure("close", "First wrong", lastTry.echo.first_wrong ?? "-")}
+          {@render measure("plus", "Extra", lastTry.echo.extra_presses)}
         {:else if lastTry.improvised !== undefined}
-          <dl class="practice-measures">
-            <div><dt>In key</dt><dd>{percentWords(lastTry.improvised.in_key_percent)}</dd></div>
-            <div><dt>Chord tones on 1 and 3</dt><dd>{percentWords(lastTry.improvised.chord_tones_on_strong_beats_percent)}</dd></div>
-            <div><dt>Rhythms</dt><dd>{lastTry.improvised.rhythm_kinds}</dd></div>
-            <div><dt>Motif repeats</dt><dd>{lastTry.improvised.motif_repeats}</dd></div>
-            <div><dt>Notes</dt><dd>{lastTry.improvised.notes}</dd></div>
-          </dl>
+          {@render measure("scale", "In key", percentWords(lastTry.improvised.in_key_percent))}
+          {@render measure(
+            "chords",
+            "Chord tones on 1 and 3",
+            percentWords(lastTry.improvised.chord_tones_on_strong_beats_percent),
+          )}
+          {@render measure("drum", "Rhythms", lastTry.improvised.rhythm_kinds)}
+          {@render measure("loop", "Motif repeats", lastTry.improvised.motif_repeats)}
+          {@render measure("notes", "Notes", lastTry.improvised.notes)}
         {:else if lastTry.waited !== undefined}
-          <dl class="practice-measures">
-            <div><dt>Steps</dt><dd>{lastTry.waited.steps}</dd></div>
-            <div><dt>Wrong</dt><dd>{lastTry.waited.wrong}</dd></div>
-            <div><dt>Time</dt><dd>{lastTry.waited.seconds} s</dd></div>
-          </dl>
+          {@render measure("check", "Steps", lastTry.waited.steps)}
+          {@render measure("close", "Wrong", lastTry.waited.wrong)}
+          {@render measure("tempo", "Time", `${lastTry.waited.seconds} s`)}
         {/if}
       </div>
     {/if}
@@ -539,10 +587,8 @@
     {#if tries.length > 1}
       <ol class="practice-history">
         {#each tries as attempt (attempt.try)}
-          <li class:is-clean={attempt.clean}>
-            <span>{attempt.try}</span>
-            <span>{headline(attempt)}</span>
-            <span>{attempt.tempo} bpm</span>
+          <li class:is-clean={attempt.clean} data-tip={`Try ${attempt.try}, tempo ${attempt.tempo}`}>
+            {headline(attempt)}
           </li>
         {/each}
       </ol>

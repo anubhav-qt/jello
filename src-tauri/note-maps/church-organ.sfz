@@ -1,0 +1,51 @@
+// name Church Organ
+// role pads
+// license CC0 1.0
+// credit Versilian Studios, VSCO 2 Community Edition, Sam Gossner
+// from https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/
+// release 400
+// fetch 2230702 Keys/Organ/Loud/Rode_Man3Open_01.wav
+// fetch 2206402 Keys/Organ/Loud/Rode_Man3Open_04.wav
+// fetch 2234062 Keys/Organ/Loud/Rode_Man3Open_07.wav
+// fetch 2207738 Keys/Organ/Loud/Rode_Man3Open_10.wav
+// fetch 2169390 Keys/Organ/Loud/Rode_Man3Open_13.wav
+// fetch 2190914 Keys/Organ/Loud/Rode_Man3Open_16.wav
+// fetch 2197326 Keys/Organ/Loud/Rode_Man3Open_19.wav
+// fetch 2164554 Keys/Organ/Loud/Rode_Man3Open_22.wav
+// fetch 2180642 Keys/Organ/Loud/Rode_Man3Open_25.wav
+// fetch 2159210 Keys/Organ/Loud/Rode_Man3Open_28.wav
+// fetch 2167714 Keys/Organ/Loud/Rode_Man3Open_31.wav
+// fetch 2188610 Keys/Organ/Loud/Rode_Man3Open_34.wav
+// fetch 2187714 Keys/Organ/Loud/Rode_Man3Open_37.wav
+// fetch 2138830 Keys/Organ/Loud/Rode_Man3Open_40.wav
+// fetch 2119798 Keys/Organ/Loud/Rode_Man3Open_43.wav
+// fetch 2129178 Keys/Organ/Loud/Rode_Man3Open_46.wav
+// fetch 2135622 Keys/Organ/Loud/Rode_Man3Open_49.wav
+// fetch 2117706 Keys/Organ/Loud/Rode_Man3Open_52.wav
+// fetch 2121458 Keys/Organ/Loud/Rode_Man3Open_55.wav
+// fetch 2143830 Keys/Organ/Loud/Rode_Man3Open_58.wav
+// fetch 2099290 Keys/Organ/Loud/Rode_Man3Open_61.wav
+
+<control> default_path=samples/
+
+<region> sample=Rode_Man3Open_01.wav lokey=0 hikey=37 pitch_keycenter=36 tune=-8 volume=0.3 offset=2112 loop_mode=loop_continuous loop_start=116060 loop_end=352370 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_04.wav lokey=38 hikey=40 pitch_keycenter=39 tune=-5 volume=-1.7 offset=1760 loop_mode=loop_continuous loop_start=133216 loop_end=431486 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_07.wav lokey=41 hikey=43 pitch_keycenter=42 volume=-0.7 offset=2068 loop_mode=loop_continuous loop_start=172772 loop_end=402866 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_10.wav lokey=44 hikey=46 pitch_keycenter=45 offset=1936 loop_mode=loop_continuous loop_start=71939 loop_end=438815 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_13.wav lokey=47 hikey=49 pitch_keycenter=48 tune=-3 offset=2288 loop_mode=loop_continuous loop_start=125370 loop_end=374357 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_16.wav lokey=50 hikey=52 pitch_keycenter=51 tune=-3 volume=0.1 offset=2200 loop_mode=loop_continuous loop_start=173549 loop_end=436985 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_19.wav lokey=53 hikey=55 pitch_keycenter=54 volume=-0.7 offset=1936 loop_mode=loop_continuous loop_start=76533 loop_end=377717 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_22.wav lokey=56 hikey=58 pitch_keycenter=57 tune=1 volume=1.4 offset=1716 loop_mode=loop_continuous loop_start=47463 loop_end=365597 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_25.wav lokey=59 hikey=61 pitch_keycenter=60 tune=2 volume=-3.1 offset=2244 loop_mode=loop_continuous loop_start=102648 loop_end=354326 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_28.wav lokey=62 hikey=64 pitch_keycenter=63 tune=5 volume=1.4 offset=1716 loop_mode=loop_continuous loop_start=165300 loop_end=323819 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_31.wav lokey=65 hikey=67 pitch_keycenter=66 volume=-0.3 offset=1760 loop_mode=loop_continuous loop_start=156903 loop_end=350627 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_34.wav lokey=68 hikey=70 pitch_keycenter=69 volume=-0.8 offset=1892 loop_mode=loop_continuous loop_start=125214 loop_end=330344 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_37.wav lokey=71 hikey=73 pitch_keycenter=72 tune=2 volume=-2.8 offset=2156 loop_mode=loop_continuous loop_start=172719 loop_end=386753 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_40.wav lokey=74 hikey=76 pitch_keycenter=75 tune=3 volume=0.6 offset=2112 loop_mode=loop_continuous loop_start=160218 loop_end=379751 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_43.wav lokey=77 hikey=79 pitch_keycenter=78 volume=0.5 offset=1716 loop_mode=loop_continuous loop_start=165990 loop_end=423755 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_46.wav lokey=80 hikey=82 pitch_keycenter=81 tune=-1 volume=2.4 offset=1848 loop_mode=loop_continuous loop_start=126588 loop_end=442592 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_49.wav lokey=83 hikey=85 pitch_keycenter=84 volume=0.5 offset=1716 loop_mode=loop_continuous loop_start=51693 loop_end=360572 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_52.wav lokey=86 hikey=88 pitch_keycenter=87 tune=2 volume=-2.2 offset=2068 loop_mode=loop_continuous loop_start=74328 loop_end=402101 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_55.wav lokey=89 hikey=91 pitch_keycenter=90 volume=-1.6 offset=1892 loop_mode=loop_continuous loop_start=133908 loop_end=355724 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_58.wav lokey=92 hikey=94 pitch_keycenter=93 tune=2 volume=1.6 offset=1408 loop_mode=loop_continuous loop_start=72312 loop_end=331448 loop_crossfade=0.250
+<region> sample=Rode_Man3Open_61.wav lokey=95 hikey=127 pitch_keycenter=96 tune=4 volume=-0.6 offset=1760 loop_mode=loop_continuous loop_start=76911 loop_end=393815 loop_crossfade=0.250

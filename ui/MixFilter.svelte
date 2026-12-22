@@ -3,6 +3,7 @@
      loudness it follows takes the cutoff; then its type, slope and values,
      and what it follows. -->
 <script lang="ts">
+  import type { IconName } from "./icons";
   import {
     curvedScale,
     effectSetting,
@@ -13,7 +14,7 @@
     type MixView,
     type SlotView,
   } from "./mix";
-  import { curveHz, EDGE, HEIGHT, hzOfX, pathOf, valueOfY, WIDTH, xOfHz, yOf } from "./mix-drawing";
+  import { curveHz, HEIGHT, hzOfX, pathOf, valueOfY, WIDTH, xOfHz, yOf } from "./mix-drawing";
   import MixChoice from "./MixChoice.svelte";
   import MixListensTo from "./MixListensTo.svelte";
   import { cutoffScale, filterDb, isPicked, pickedOf, type Picked, type Setting } from "./sound-scales";
@@ -35,11 +36,11 @@
   // The drawing reads from LOWEST_DB to HIGHEST_DB.
   const LOWEST_DB = -48;
   const HIGHEST_DB = 24;
-  const TYPES = [
-    { word: "low-pass", name: "Low-pass" },
-    { word: "high-pass", name: "High-pass" },
-    { word: "band-pass", name: "Band-pass" },
-    { word: "notch", name: "Notch" },
+  const TYPES: { word: string; name: string; icon: IconName }[] = [
+    { word: "low-pass", name: "Low-pass", icon: "lowPass" },
+    { word: "high-pass", name: "High-pass", icon: "highPass" },
+    { word: "band-pass", name: "Band-pass", icon: "bandPass" },
+    { word: "notch", name: "Notch", icon: "notch" },
   ];
 
   function value(word: string): number {
@@ -106,6 +107,7 @@
   let typeTiles = $derived(
     TYPES.map((each) => ({
       name: each.name,
+      icon: each.icon,
       chosen: filterType === each.word,
       onClick: () => send.setEffectValue(place, slot, "type", each.word),
     })),
@@ -113,23 +115,11 @@
 
   let slopeTiles = $derived(
     [12, 24].map((each) => ({
-      name: `${each} dB`,
+      name: String(each),
       chosen: value("slope") === each,
       onClick: () => send.setEffectValue(place, slot, "slope", each),
     })),
   );
-
-  let followWords = $derived.by(() => {
-    const octaves = value("follow_octaves");
-    if (octaves === 0) {
-      return "";
-    }
-    let sign = "";
-    if (octaves > 0) {
-      sign = "+";
-    }
-    return `${sign}${octaves} oct when loud`;
-  });
 </script>
 
 <div class="mix-effect">
@@ -140,17 +130,17 @@
           <path class="sound-lit-soft is-faint" d={followed} />
         {/if}
         <path class="sound-lit is-fine" d={curve} />
-        <text class="sound-axis" x={EDGE + 4} y={EDGE + 10}>{followWords}</text>
         <SoundHandle
           x={squareX}
           y={squareY}
           ringed={isPicked(picked, cutoff.id) || isPicked(picked, resonance.id)}
+          tip="Cutoff and resonance"
           onGrab={() => onPick(pickedOf(cutoff))}
           onMove={moveSquare}
         />
       </svg>
     </div>
-    <MixChoice tiles={slopeTiles} label="Slope, an octave" />
+    <MixChoice tiles={slopeTiles} icon="slope" tip="dB an octave" />
   </div>
   <div class="mix-fields">
     <div class="mix-wide">
@@ -163,6 +153,6 @@
     <SoundValue setting={attack} dots={9} {picked} {onPick} dim={value("follow_octaves") === 0} />
     <SoundValue setting={release} dots={9} {picked} {onPick} dim={value("follow_octaves") === 0} />
     <SoundValue setting={mix} dots={9} {picked} {onPick} />
-    <MixListensTo {place} {slot} {effect} {view} {send} label="Follows" />
+    <MixListensTo {place} {slot} {effect} {view} {send} />
   </div>
 </div>

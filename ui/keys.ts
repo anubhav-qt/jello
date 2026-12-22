@@ -64,6 +64,9 @@ export function layoutOfMapping(view: MappingView, layout: KeyLayout): KeyLayout
   return { ...layout, notes, chords, drums: {}, next_drums_keys: [], drum_mode: false };
 }
 
+// The mark on a locked key, which ui/Key.svelte draws as a padlock.
+export const LOCK_MARK = "lock";
+
 // The keyboard's layout with `view`'s guitar on it: the shape keys' names, and
 // what the strings play with `shape` held, or open with null.
 export function layoutOfGuitar(view: MappingView, layout: KeyLayout, shape: string | null): KeyLayout {
@@ -122,17 +125,29 @@ export function isBlackNote(note: number): boolean {
 // The home notes to pick from, by pitch, spelled the usual way.
 export const HOME_NOTES = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
 
-// The kinds of scale, as Rust's ScaleKind::word says them.
-export const SCALE_KINDS = [
-  "major",
-  "minor",
-  "dorian",
-  "mixolydian",
-  "lydian",
-  "harmonic minor",
-  "melodic minor",
-  "phrygian",
-  "major pentatonic",
-  "minor pentatonic",
-  "blues",
+// The kinds of scale, as Rust's ScaleKind::word says them, each with its
+// notes in half steps from the home note (ScaleShape's core in
+// src-tauri/src/scales.rs).
+export const SCALES = [
+  { kind: "major", notes: [0, 2, 4, 5, 7, 9, 11] },
+  { kind: "minor", notes: [0, 2, 3, 5, 7, 8, 10, 11] },
+  { kind: "dorian", notes: [0, 2, 3, 5, 7, 9, 10] },
+  { kind: "mixolydian", notes: [0, 2, 4, 5, 7, 9, 10] },
+  { kind: "lydian", notes: [0, 2, 4, 6, 7, 9, 11] },
+  { kind: "harmonic minor", notes: [0, 2, 3, 5, 7, 8, 11] },
+  { kind: "melodic minor", notes: [0, 2, 3, 5, 7, 9, 11] },
+  { kind: "phrygian", notes: [0, 1, 3, 5, 7, 8, 10] },
+  { kind: "major pentatonic", notes: [0, 2, 4, 7, 9] },
+  { kind: "minor pentatonic", notes: [0, 3, 5, 7, 10] },
+  { kind: "blues", notes: [0, 3, 5, 6, 7, 10] },
 ];
+
+// The pitches, from 0 (C) to 11 (B), of scale `kind` from home note `home`.
+// None for a kind that isn't in the list.
+export function pitchesOf(home: number, kind: string): number[] {
+  const scale = SCALES.find((each) => each.kind === kind);
+  if (scale === undefined) {
+    return [];
+  }
+  return scale.notes.map((step) => (home + step) % 12);
+}

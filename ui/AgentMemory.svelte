@@ -6,6 +6,7 @@
   import { invoke } from "@tauri-apps/api/core";
   import { listen } from "@tauri-apps/api/event";
   import { onMount } from "svelte";
+  import Icon from "./Icon.svelte";
   import { NOTE_KINDS, type MemoryNote, type MemoryView, type SkillView, type SongSkillView } from "./agent";
 
   let view: MemoryView | null = $state(null);
@@ -56,13 +57,6 @@
     } catch (error) {
       problem = String(error);
     }
-  }
-
-  function askWords(memory: MemoryView): string {
-    if (memory.ask_first) {
-      return "on";
-    }
-    return "off";
   }
 
   function notesOf(kind: string): MemoryNote[] {
@@ -128,58 +122,49 @@
 </script>
 
 <div class="agent-memory">
-  <h1>Memory</h1>
   {#if problem !== ""}
     <p class="agent-error">{problem}</p>
   {/if}
   {#if view === null}
-    <p class="agent-quiet">Reading the memory…</p>
+    <div class="agent-waiting" data-tip="Memory"><Icon name="memory" size="26px" /></div>
   {:else}
-    <h3 class="agent-chat-day">Skills</h3>
     {#each view.skills as skill (skill.area)}
-      <div class="agent-skill" class:is-unmeasured={!skill.measured}>
+      <div class="agent-skill" class:is-unmeasured={!skill.measured} data-tip={skillWords(skill)}>
         <span class="agent-skill-name">{AREA_WORDS[skill.area] ?? skill.area}</span>
         <span class="agent-skill-dots" aria-label="{level(skill)} of 10">
           {#each DOTS as dot (dot)}
             <span class:is-on={dot <= level(skill)}></span>
           {/each}
         </span>
-        <span class="agent-quiet agent-skill-words">{skillWords(skill)}</span>
       </div>
     {/each}
     {#if (view.song_skills ?? []).length > 0}
-      <h3 class="agent-chat-day">From your songs</h3>
+      <div class="agent-memory-rule"></div>
       {#each view.song_skills ?? [] as skill (skill.skill)}
-        <div class="agent-skill">
+        <div class="agent-skill" data-tip={songSkillWords(skill)}>
           <span class="agent-skill-name">{skill.skill}</span>
           <span class="agent-skill-dots" aria-label="{level(skill)} of 10">
             {#each DOTS as dot (dot)}
               <span class:is-on={dot <= level(skill)}></span>
             {/each}
           </span>
-          <span class="agent-quiet agent-skill-words">{songSkillWords(skill)}</span>
         </div>
       {/each}
     {/if}
 
     <div class="agent-memory-ask">
-      <h3 class="agent-chat-day">Notes</h3>
+      <span class="agent-grow"></span>
       <button
         type="button"
-        class="agent-button-plain"
-        class:is-open={view.ask_first}
-        title="The agent asks you before it saves a note"
-        onclick={switchAskFirst}
+        class="icon-button"
+        class:is-on={view.ask_first}
+        role="switch"
+        aria-checked={view.ask_first}
+        aria-label="Ask before saving"
+        data-tip={view.ask_first ? "Asks before saving" : "Saves without asking"}
+        onclick={switchAskFirst}><Icon name={view.ask_first ? "lock" : "unlock"} /></button
       >
-        Ask before saving: {askWords(view)}
-      </button>
     </div>
-    {#if view.notes.length === 0}
-      <p class="agent-quiet">
-        No notes yet. The agent keeps notes about how you play, what you like and what to do next, in
-        Music/Jello/Memory.
-      </p>
-    {/if}
     {#each NOTE_KINDS as kind (kind.kind)}
       {@const kept = notesOf(kind.kind)}
       {#if kept.length > 0}
@@ -188,7 +173,13 @@
           <div class="agent-memory-note">
             <span class="agent-memory-text">{note.text}</span>
             <span class="agent-step-time">{note.date}</span>
-            <button type="button" class="agent-button-plain" onclick={() => forget(note)}>Forget</button>
+            <button
+              type="button"
+              class="icon-button is-small is-danger"
+              aria-label="Forget"
+              data-tip="Forget"
+              onclick={() => forget(note)}><Icon name="trash" size="14px" /></button
+            >
           </div>
         {/each}
       {/if}

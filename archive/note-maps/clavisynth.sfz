@@ -1,0 +1,124 @@
+// name FM Clavinet
+// family electric keys
+// role keys
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 250
+// fetch 1302739 Electrophones/TX81Z/Clavisynth/Clavisynth_C0_vl1.wav
+// fetch 1589821 Electrophones/TX81Z/Clavisynth/Clavisynth_C0_vl2.wav
+// fetch 1589623 Electrophones/TX81Z/Clavisynth/Clavisynth_C0_vl3.wav
+// fetch 675238 Electrophones/TX81Z/Clavisynth/Clavisynth_C1_vl1.wav
+// fetch 972904 Electrophones/TX81Z/Clavisynth/Clavisynth_C1_vl2.wav
+// fetch 1304686 Electrophones/TX81Z/Clavisynth/Clavisynth_C1_vl3.wav
+// fetch 541426 Electrophones/TX81Z/Clavisynth/Clavisynth_C2_vl1.wav
+// fetch 795766 Electrophones/TX81Z/Clavisynth/Clavisynth_C2_vl2.wav
+// fetch 878917 Electrophones/TX81Z/Clavisynth/Clavisynth_C2_vl3.wav
+// fetch 330214 Electrophones/TX81Z/Clavisynth/Clavisynth_C3_vl1.wav
+// fetch 406438 Electrophones/TX81Z/Clavisynth/Clavisynth_C3_vl2.wav
+// fetch 474865 Electrophones/TX81Z/Clavisynth/Clavisynth_C3_vl3.wav
+// fetch 161548 Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl1.wav
+// fetch 206245 Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav
+// fetch 259261 Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl3.wav
+// fetch 83350 Electrophones/TX81Z/Clavisynth/Clavisynth_C5_vl1.wav
+// fetch 106639 Electrophones/TX81Z/Clavisynth/Clavisynth_C5_vl2.wav
+// fetch 131704 Electrophones/TX81Z/Clavisynth/Clavisynth_C5_vl3.wav
+// fetch 37906 Electrophones/TX81Z/Clavisynth/Clavisynth_C6_vl1.wav
+// fetch 50299 Electrophones/TX81Z/Clavisynth/Clavisynth_C6_vl2.wav
+// fetch 54097 Electrophones/TX81Z/Clavisynth/Clavisynth_C6_vl3.wav
+// fetch 979294 Electrophones/TX81Z/Clavisynth/Clavisynth_E0_vl1.wav
+// fetch 1543987 Electrophones/TX81Z/Clavisynth/Clavisynth_E0_vl2.wav
+// fetch 1589797 Electrophones/TX81Z/Clavisynth/Clavisynth_E0_vl3.wav
+// fetch 490165 Electrophones/TX81Z/Clavisynth/Clavisynth_E1_vl1.wav
+// fetch 748828 Electrophones/TX81Z/Clavisynth/Clavisynth_E1_vl2.wav
+// fetch 963913 Electrophones/TX81Z/Clavisynth/Clavisynth_E1_vl3.wav
+// fetch 467053 Electrophones/TX81Z/Clavisynth/Clavisynth_E2_vl1.wav
+// fetch 589024 Electrophones/TX81Z/Clavisynth/Clavisynth_E2_vl2.wav
+// fetch 683854 Electrophones/TX81Z/Clavisynth/Clavisynth_E2_vl3.wav
+// fetch 223669 Electrophones/TX81Z/Clavisynth/Clavisynth_E3_vl1.wav
+// fetch 331084 Electrophones/TX81Z/Clavisynth/Clavisynth_E3_vl2.wav
+// fetch 332743 Electrophones/TX81Z/Clavisynth/Clavisynth_E3_vl3.wav
+// fetch 126040 Electrophones/TX81Z/Clavisynth/Clavisynth_E4_vl1.wav
+// fetch 164701 Electrophones/TX81Z/Clavisynth/Clavisynth_E4_vl2.wav
+// fetch 166489 Electrophones/TX81Z/Clavisynth/Clavisynth_E4_vl3.wav
+// fetch 57829 Electrophones/TX81Z/Clavisynth/Clavisynth_E5_vl1.wav
+// fetch 82159 Electrophones/TX81Z/Clavisynth/Clavisynth_E5_vl2.wav
+// fetch 80365 Electrophones/TX81Z/Clavisynth/Clavisynth_E5_vl3.wav
+// fetch 903580 Electrophones/TX81Z/Clavisynth/Clavisynth_G#0_vl1.wav
+// fetch 1375156 Electrophones/TX81Z/Clavisynth/Clavisynth_G#0_vl2.wav
+// fetch 1588756 Electrophones/TX81Z/Clavisynth/Clavisynth_G#0_vl3.wav
+// fetch 643213 Electrophones/TX81Z/Clavisynth/Clavisynth_G#1_vl1.wav
+// fetch 772933 Electrophones/TX81Z/Clavisynth/Clavisynth_G#1_vl2.wav
+// fetch 1067884 Electrophones/TX81Z/Clavisynth/Clavisynth_G#1_vl3.wav
+// fetch 394990 Electrophones/TX81Z/Clavisynth/Clavisynth_G#2_vl1.wav
+// fetch 535240 Electrophones/TX81Z/Clavisynth/Clavisynth_G#2_vl2.wav
+// fetch 571222 Electrophones/TX81Z/Clavisynth/Clavisynth_G#2_vl3.wav
+// fetch 209800 Electrophones/TX81Z/Clavisynth/Clavisynth_G#3_vl1.wav
+// fetch 274927 Electrophones/TX81Z/Clavisynth/Clavisynth_G#3_vl2.wav
+// fetch 293407 Electrophones/TX81Z/Clavisynth/Clavisynth_G#3_vl3.wav
+// fetch 111838 Electrophones/TX81Z/Clavisynth/Clavisynth_G#4_vl1.wav
+// fetch 149374 Electrophones/TX81Z/Clavisynth/Clavisynth_G#4_vl2.wav
+// fetch 161656 Electrophones/TX81Z/Clavisynth/Clavisynth_G#4_vl3.wav
+// fetch 53227 Electrophones/TX81Z/Clavisynth/Clavisynth_G#5_vl1.wav
+// fetch 62701 Electrophones/TX81Z/Clavisynth/Clavisynth_G#5_vl2.wav
+// fetch 70228 Electrophones/TX81Z/Clavisynth/Clavisynth_G#5_vl3.wav
+
+<control> default_path=samples/
+
+<region> sample=Clavisynth_C0_vl1.wav lokey=0 hikey=26 pitch_keycenter=24 tune=-5 lovel=1 hivel=65 volume=6.1
+<region> sample=Clavisynth_C0_vl2.wav lokey=0 hikey=26 pitch_keycenter=24 tune=-5 lovel=66 hivel=99 volume=2.3 end=529199
+<region> sample=Clavisynth_C0_vl3.wav lokey=0 hikey=26 pitch_keycenter=24 tune=-4 lovel=100 hivel=127 volume=1.4 offset=484 end=529683
+<region> sample=Clavisynth_E0_vl1.wav lokey=27 hikey=30 pitch_keycenter=28 tune=-6 lovel=1 hivel=65 volume=5.2
+<region> sample=Clavisynth_E0_vl2.wav lokey=27 hikey=30 pitch_keycenter=28 tune=-5 lovel=66 hivel=99 volume=1.4 offset=264
+<region> sample=Clavisynth_E0_vl3.wav lokey=27 hikey=30 pitch_keycenter=28 tune=-4 lovel=100 hivel=127 volume=0.4 offset=308 end=529507
+<region> sample=Clavisynth_G#0_vl1.wav lokey=31 hikey=34 pitch_keycenter=32 tune=-5 lovel=1 hivel=65 volume=4.4
+<region> sample=Clavisynth_G#0_vl2.wav lokey=31 hikey=34 pitch_keycenter=32 tune=-5 lovel=66 hivel=99 volume=0.6
+<region> sample=Clavisynth_G#0_vl3.wav lokey=31 hikey=34 pitch_keycenter=32 tune=-4 lovel=100 hivel=127 volume=-0.3 offset=176 end=529375
+<region> sample=Clavisynth_C1_vl1.wav lokey=35 hikey=38 pitch_keycenter=36 tune=-4 lovel=1 hivel=65 volume=3.8
+<region> sample=Clavisynth_C1_vl2.wav lokey=35 hikey=38 pitch_keycenter=36 tune=-4 lovel=66 hivel=99
+<region> sample=Clavisynth_C1_vl3.wav lokey=35 hikey=38 pitch_keycenter=36 tune=-3 lovel=100 hivel=127 volume=-0.9 offset=132
+<region> sample=Clavisynth_E1_vl1.wav lokey=39 hikey=42 pitch_keycenter=40 tune=-4 lovel=1 hivel=65 volume=3.5
+<region> sample=Clavisynth_E1_vl2.wav lokey=39 hikey=42 pitch_keycenter=40 tune=-4 lovel=66 hivel=99 volume=-0.3
+<region> sample=Clavisynth_E1_vl3.wav lokey=39 hikey=42 pitch_keycenter=40 tune=-4 lovel=100 hivel=127 volume=-1.2
+<region> sample=Clavisynth_G#1_vl1.wav lokey=43 hikey=46 pitch_keycenter=44 tune=-3 lovel=1 hivel=65 volume=2.9
+<region> sample=Clavisynth_G#1_vl2.wav lokey=43 hikey=46 pitch_keycenter=44 tune=-3 lovel=66 hivel=99 volume=-0.9
+<region> sample=Clavisynth_G#1_vl3.wav lokey=43 hikey=46 pitch_keycenter=44 tune=-3 lovel=100 hivel=127 volume=-1.8
+<region> sample=Clavisynth_C2_vl1.wav lokey=47 hikey=50 pitch_keycenter=48 tune=-3 lovel=1 hivel=65 volume=2.5
+<region> sample=Clavisynth_C2_vl2.wav lokey=47 hikey=50 pitch_keycenter=48 tune=-3 lovel=66 hivel=99 volume=-0.6
+<region> sample=Clavisynth_C2_vl3.wav lokey=47 hikey=50 pitch_keycenter=48 tune=-3 lovel=100 hivel=127 volume=-1.4
+<region> sample=Clavisynth_E2_vl1.wav lokey=51 hikey=54 pitch_keycenter=52 tune=-3 lovel=1 hivel=65 volume=2.4
+<region> sample=Clavisynth_E2_vl2.wav lokey=51 hikey=54 pitch_keycenter=52 tune=-3 lovel=66 hivel=99 volume=-0.6
+<region> sample=Clavisynth_E2_vl3.wav lokey=51 hikey=54 pitch_keycenter=52 tune=-3 lovel=100 hivel=127 volume=-1.5
+<region> sample=Clavisynth_G#2_vl1.wav lokey=55 hikey=58 pitch_keycenter=56 tune=-2 lovel=1 hivel=65 volume=1.8
+<region> sample=Clavisynth_G#2_vl2.wav lokey=55 hikey=58 pitch_keycenter=56 tune=-2 lovel=66 hivel=99 volume=-1.2
+<region> sample=Clavisynth_G#2_vl3.wav lokey=55 hikey=58 pitch_keycenter=56 tune=-2 lovel=100 hivel=127 volume=-2.0
+<region> sample=Clavisynth_C3_vl1.wav lokey=59 hikey=62 pitch_keycenter=60 tune=-2 lovel=1 hivel=65 volume=2.3
+<region> sample=Clavisynth_C3_vl2.wav lokey=59 hikey=62 pitch_keycenter=60 tune=-2 lovel=66 hivel=99 volume=-1.4
+<region> sample=Clavisynth_C3_vl3.wav lokey=59 hikey=62 pitch_keycenter=60 tune=-2 lovel=100 hivel=127 volume=-2.2
+<region> sample=Clavisynth_E3_vl1.wav lokey=63 hikey=66 pitch_keycenter=64 tune=-2 lovel=1 hivel=65 volume=2.6
+<region> sample=Clavisynth_E3_vl2.wav lokey=63 hikey=66 pitch_keycenter=64 tune=-2 lovel=66 hivel=99 volume=-1.2
+<region> sample=Clavisynth_E3_vl3.wav lokey=63 hikey=66 pitch_keycenter=64 tune=-2 lovel=100 hivel=127 volume=-1.9
+<region> sample=Clavisynth_G#3_vl1.wav lokey=67 hikey=70 pitch_keycenter=68 tune=-1 lovel=1 hivel=65 volume=2.2
+<region> sample=Clavisynth_G#3_vl2.wav lokey=67 hikey=70 pitch_keycenter=68 tune=-1 lovel=66 hivel=99 volume=-0.8
+<region> sample=Clavisynth_G#3_vl3.wav lokey=67 hikey=70 pitch_keycenter=68 tune=-1 lovel=100 hivel=127 volume=-1.6
+<region> sample=Clavisynth_C4_vl1.wav lokey=71 hikey=74 pitch_keycenter=72 tune=-1 lovel=1 hivel=65 volume=2.9
+<region> sample=Clavisynth_C4_vl2.wav lokey=71 hikey=74 pitch_keycenter=72 tune=-1 lovel=66 hivel=99 volume=-0.8
+<region> sample=Clavisynth_C4_vl3.wav lokey=71 hikey=74 pitch_keycenter=72 tune=-1 lovel=100 hivel=127 volume=-1.6
+<region> sample=Clavisynth_E4_vl1.wav lokey=75 hikey=78 pitch_keycenter=76 tune=-2 lovel=1 hivel=65 volume=3.5
+<region> sample=Clavisynth_E4_vl2.wav lokey=75 hikey=78 pitch_keycenter=76 tune=-2 lovel=66 hivel=99 volume=0.5
+<region> sample=Clavisynth_E4_vl3.wav lokey=75 hikey=78 pitch_keycenter=76 tune=-2 lovel=100 hivel=127 volume=-0.2
+<region> sample=Clavisynth_G#4_vl1.wav lokey=79 hikey=82 pitch_keycenter=80 lovel=1 hivel=65 volume=4.1
+<region> sample=Clavisynth_G#4_vl2.wav lokey=79 hikey=82 pitch_keycenter=80 lovel=66 hivel=99 volume=0.3
+<region> sample=Clavisynth_G#4_vl3.wav lokey=79 hikey=82 pitch_keycenter=80 lovel=100 hivel=127 volume=-0.4
+<region> sample=Clavisynth_C5_vl1.wav lokey=83 hikey=86 pitch_keycenter=84 lovel=1 hivel=65 volume=5.1
+<region> sample=Clavisynth_C5_vl2.wav lokey=83 hikey=86 pitch_keycenter=84 lovel=66 hivel=99 volume=2.1
+<region> sample=Clavisynth_C5_vl3.wav lokey=83 hikey=86 pitch_keycenter=84 lovel=100 hivel=127 volume=1.4
+<region> sample=Clavisynth_E5_vl1.wav lokey=87 hikey=90 pitch_keycenter=88 tune=-1 lovel=1 hivel=65 volume=5.4
+<region> sample=Clavisynth_E5_vl2.wav lokey=87 hikey=90 pitch_keycenter=88 tune=-1 lovel=66 hivel=99 volume=3.9
+<region> sample=Clavisynth_E5_vl3.wav lokey=87 hikey=90 pitch_keycenter=88 tune=-1 lovel=100 hivel=127 volume=3.1
+<region> sample=Clavisynth_G#5_vl1.wav lokey=91 hikey=94 pitch_keycenter=92 lovel=1 hivel=65 volume=6.0
+<region> sample=Clavisynth_G#5_vl2.wav lokey=91 hikey=94 pitch_keycenter=92 lovel=66 hivel=99 volume=3.7
+<region> sample=Clavisynth_G#5_vl3.wav lokey=91 hikey=94 pitch_keycenter=92 lovel=100 hivel=127 volume=3.5
+<region> sample=Clavisynth_C6_vl1.wav lokey=95 hikey=127 pitch_keycenter=96 lovel=1 hivel=65 volume=7.5
+<region> sample=Clavisynth_C6_vl2.wav lokey=95 hikey=127 pitch_keycenter=96 lovel=66 hivel=99 volume=5.1
+<region> sample=Clavisynth_C6_vl3.wav lokey=95 hikey=127 pitch_keycenter=96 lovel=100 hivel=127 volume=4.6

@@ -75,6 +75,14 @@ A message may begin with "Learn is on for this song." or "Learn is off for this 
 - Learn on: teach on the player's own song. Answer with hints, checks and short lessons for the song's current stage, heard and played on the song: a jello_show lesson card for the topic being learned (its chords with their roles, and a line about a song the player knows), then a task card with what to play and its keys. Then check what they played (jello_look "presses") and say in one line how the try went, like "Try 2: close, G leads home softly."; never play the answer for them. Make a change to the song only when the player tells you to do it. When they pass a stage's task, mark the stage done and its topics covered with jello_path.
 - Learn off: change the song as asked, as usual.
 
+# Sketch
+
+In the Sketch tab the open song is the sketch, a scratch song of its own; the player's songs are put away until they leave it. Its parts are its sections, each with words saying what it is about.
+
+- "Split into parts:" and a story: make the parts with jello_arrange add, one per part of the story, in order (Intro, Verse, Chorus and so on), each with its bars and its words, a short line of what happens in it, taken from the story. Then draft each part so it plays: open it (jello_arrange open), make the tracks it needs with jello_tracks, put their notes in with jello_notes, and save them into it (jello_arrange save_again). Say in a line what each part has.
+- A part's words may change later: read them with jello_arrange's sections before redrafting it.
+- Open in Compose turns the sketch into a new song; the player does that, never you.
+
 # Producing
 
 Help finish the song's sound: tracks, their sounds, effects and the mix (jello_mix), and measure renders with jello_listen. When something you change is not open, the take lands there anyway and the rail names where; say it in a few words.`;

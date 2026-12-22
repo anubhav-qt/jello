@@ -1,23 +1,30 @@
 // Sampled instruments (docs/design.md#sampler): recordings of a real
 // instrument, kept as folders in Music/Jello/Instruments. A folder holds
 // either an SFZ file, which says which recording plays which notes, or
-// WAV or FLAC files named by the note they were recorded at (C4.wav,
+// WAV, FLAC or OGG files named by the note they were recorded at (C4.wav,
 // F#2.flac) or by the drum they are (kick.wav, closed hat.wav).
 //
 // Reading one takes a while, so it is done once and kept: every engine
 // that plays an instrument shares the one read. The recordings are turned
 // into what the engine plays: 48,000 frames a second, one or two channels,
 // at most MOST_LAYERS velocity layers, each cut to 15 seconds unless it loops,
-// and the whole instrument made as loud as the others. The recordings of keys
+// and the whole instrument made as loud as the others. A note recorded more
+// than once keeps up to MOST_REPEATS of them, which take turns, so a note
+// played again never sounds exactly the same. One hit recorded by several
+// microphones is mixed into one recording. The recordings of keys
 // coming up and of the pedal are kept beside the notes
 // (docs/adr/0048-the-grand-piano.md).
 
 use std::collections::{HashMap, HashSet};
 use std::fs;
-use std::io::Read;
+use std::io::Cursor;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::thread;
+
+use lewton::inside_ogg::OggStreamReader;
+use lewton::samples::InterleavedSamples;
+use lewton::VorbisError;
 
 use crate::drums::{gm_notes_of, pad_named};
 
@@ -34,10 +41,21 @@ const MEDIUM_VELOCITY: u8 = 80;
 // keys can only pick one at a time.
 const MOST_LAYERS: usize = 6;
 
+// The most repeats kept of each note at each touch: enough that the ear can't
+// follow them round, few enough to stay small in memory.
+const MOST_REPEATS: usize = 6;
+
 // How long a recording that plays once is kept, and how long it fades out
 // over where it is cut, so a low piano note, still ringing there, dies away.
 const LONGEST_SECONDS: u64 = 15;
 const CUT_FADE_MS: u64 = 1000;
+
+// A recording that plays once and is still louder than this share of its
+// peak where it stops (60 dB down) was cut while it sounded. It fades out
+// over its last quarter, at most CUT_FADE_MS, so it never ends in a click.
+const STILL_SOUNDS: f32 = 0.001;
+const STOP_FADE_PART: usize = 4;
+const STOP_LOOK_FRAMES: usize = 240;
 
 // How long a recording fades in when its start is skipped, so starting it
 // partway through never clicks.
@@ -49,8 +67,13 @@ const PEAK: f32 = 0.9;
 // How deep SFZ files can #include one another.
 const MOST_INCLUDES: usize = 8;
 
+// The size of a WAV file's plain format chunk, and the other sizes hound
+// reads.
+const PLAIN_FORMAT_BYTES: usize = 16;
+const KNOWN_FORMAT_BYTES: [usize; 2] = [18, 40];
+
 // The files that hold recordings.
-const AUDIO_EXTENSIONS: [&str; 2] = ["wav", "flac"];
+const AUDIO_EXTENSIONS: [&str; 3] = ["wav", "flac", "ogg"];
 
 // One recording and the notes it plays (`JelloSampleZone` in
 // engine/include/jello_engine.h).
@@ -71,7 +94,10 @@ pub struct Zone {
     pub touch_share: f32,
     // 1 or 2; in stereo left and right take turns.
     pub channels: u16,
-    pub frames: Vec<f32>,
+    // Shared by every zone that plays the same recording the same way.
+    pub frames: Arc<Vec<f32>>,
+    // How loud it plays: every frame times this.
+    pub gain: f32,
     // Where its loop starts and ends, in frames; the same for none.
     pub loop_start: u64,
     pub loop_end: u64,
@@ -80,6 +106,15 @@ pub struct Zone {
 impl Zone {
     pub fn frame_count(&self) -> u64 {
         self.frames.len() as u64 / u64::from(self.channels)
+    }
+
+    // Its loudest frame, as it plays.
+    pub fn peak(&self) -> f32 {
+        let mut loudest: f32 = 0.0;
+        for sample in self.frames.iter() {
+            loudest = loudest.max(sample.abs());
+        }
+        loudest * self.gain
     }
 
     fn plays_touch(&self, touch: u8) -> bool {
@@ -114,20 +149,19 @@ pub struct Instrument {
 }
 
 impl Instrument {
-    // The first zone a drum pad on `note` plays, or None.
-    pub fn exact_zone(&self, note: u8) -> Option<&Zone> {
+    // Every zone that starts `note`, soft to hard with their repeats: what a
+    // drum pad on `note` plays.
+    pub fn zones_on(&self, note: u8) -> Vec<&Zone> {
+        let mut found = Vec::new();
         for zone in &self.zones {
             if zone.trigger != Trigger::Attack {
                 continue;
             }
-            if !zone.plays_touch(MEDIUM_VELOCITY) {
-                continue;
-            }
             if zone.lowest <= note && note <= zone.highest {
-                return Some(zone);
+                found.push(zone);
             }
         }
-        None
+        found
     }
 }
 
@@ -188,7 +222,14 @@ pub fn list() -> Vec<String> {
     let Some(folder) = folder else {
         return Vec::new();
     };
-    let Ok(entries) = fs::read_dir(&folder) else {
+    names_in(&folder)
+}
+
+// The name of every instrument in `folder`: each folder in it that isn't
+// hidden, in name order with upper and lower case together, and none if
+// the folder can't be read.
+pub fn names_in(folder: &Path) -> Vec<String> {
+    let Ok(entries) = fs::read_dir(folder) else {
         return Vec::new();
     };
     let mut names = Vec::new();
@@ -206,14 +247,33 @@ pub fn list() -> Vec<String> {
     names
 }
 
-// Where instrument `name`'s folder is, if the Instruments folder is known
-// and the name stays inside it. The folder may not exist.
+// Where instrument `name`'s folder is, in Instruments or put away in the
+// archive, if the Instruments folder is known and the name stays inside it.
+// The folder may not exist.
 pub fn folder_of(name: &str) -> Option<PathBuf> {
     if !is_plain_name(name) {
         return None;
     }
     let folder = library().lock().unwrap().folder.clone()?;
-    Some(folder.join(name))
+    Some(place_of(&folder, name))
+}
+
+// Where instrument `name` is kept: in `folder`, or else put away in
+// Archive/Instruments beside it. Songs still play an instrument that is put
+// away, but nothing lists it.
+fn place_of(folder: &Path, name: &str) -> PathBuf {
+    let listed = folder.join(name);
+    if listed.is_dir() {
+        return listed;
+    }
+    let Some(jello) = folder.parent() else {
+        return listed;
+    };
+    let put_away = jello.join("Archive").join("Instruments").join(name);
+    if put_away.is_dir() {
+        return put_away;
+    }
+    listed
 }
 
 // Lets instrument `name` be read again if it failed, say once its files
@@ -322,7 +382,7 @@ fn read_named(folder: &Path, name: &str) -> Result<Instrument, String> {
     if !is_plain_name(name) {
         return Err(format!("there is no instrument called {name}"));
     }
-    let path = folder.join(name);
+    let path = place_of(folder, name);
     if !path.is_dir() {
         return Err(format!("there is no instrument called {name}"));
     }
@@ -361,10 +421,63 @@ struct Region {
     // From the SFZ file: loop it, play it once, or as the file says.
     looping: Looping,
     loop_points: Option<(u64, u64)>,
+    // How long the loop's end blends into its start, in seconds, so going
+    // round is never heard; 0 for not at all.
+    loop_crossfade: f64,
     // Where in the recording it starts and ends, in frames; None for its
     // end.
     offset: u64,
     end: Option<u64>,
+    // Its place among the note's repeats: the SFZ file's seq_position, then
+    // its lorand.
+    sequence: u32,
+    random_from: f64,
+    // Other microphones' recordings of the same hit, mixed into this one.
+    mixed_with: Vec<Region>,
+}
+
+impl Region {
+    // Whether `other` plays the same recording from start to end the same way,
+    // so one copy of its frames does for both.
+    fn plays_the_same_frames(&self, other: &Region) -> bool {
+        if self.sample != other.sample || self.mixed_with != other.mixed_with {
+            return false;
+        }
+        if !self.mixed_with.is_empty() && self.gain != other.gain {
+            return false;
+        }
+        if self.offset != other.offset || self.end != other.end {
+            return false;
+        }
+        if self.looping != other.looping || self.loop_points != other.loop_points {
+            return false;
+        }
+        self.loop_crossfade == other.loop_crossfade
+    }
+
+    // Whether `other` is this same hit through another microphone, so the two
+    // sound at once and can be mixed: the same touches and turn, tuned alike,
+    // and neither one looping.
+    fn sounds_with(&self, other: &Region) -> bool {
+        if !self.is_same_turn(other) {
+            return false;
+        }
+        if self.root != other.root || self.tune_cents != other.tune_cents {
+            return false;
+        }
+        self.looping != Looping::Loops && other.looping != Looping::Loops
+    }
+
+    fn is_same_turn(&self, other: &Region) -> bool {
+        if !self.is_same_layer(other) {
+            return false;
+        }
+        self.sequence == other.sequence && self.random_from == other.random_from
+    }
+
+    fn is_same_layer(&self, other: &Region) -> bool {
+        self.lowest_touch == other.lowest_touch && self.highest_touch == other.highest_touch
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -385,15 +498,28 @@ pub fn read_instrument(folder: &Path) -> Result<Instrument, String> {
     }
 
     let recordings = decode_all(&regions)?;
-    let mut zones = Vec::new();
+    let mut zones: Vec<Zone> = Vec::new();
+    let mut made: Vec<&Region> = Vec::new();
     for region in &regions {
-        let Some(recording) = recordings.get(&region.sample) else {
-            continue;
+        let same = made.iter().position(|other| region.plays_the_same_frames(other));
+        let zone = match same {
+            Some(place) => zone_sharing(region, &zones[place]),
+            None => whole_zone_of(region, &recordings),
         };
-        zones.push(zone_of(region, recording));
+        made.push(region);
+        zones.push(zone);
     }
     make_as_loud(&mut zones);
     Ok(Instrument { zones })
+}
+
+// The zone `region` plays, with its other microphones mixed in.
+fn whole_zone_of(region: &Region, recordings: &HashMap<PathBuf, Recording>) -> Zone {
+    let mut zone = zone_of(region, &recordings[&region.sample]);
+    for other in &region.mixed_with {
+        zone = mixed(zone, zone_of(other, &recordings[&other.sample]));
+    }
+    zone
 }
 
 // Every recording `regions` name, read on as many threads as there are
@@ -402,6 +528,9 @@ fn decode_all(regions: &[Region]) -> Result<HashMap<PathBuf, Recording>, String>
     let mut paths = HashSet::new();
     for region in regions {
         paths.insert(&region.sample);
+        for other in &region.mixed_with {
+            paths.insert(&other.sample);
+        }
     }
     let paths: Vec<&PathBuf> = paths.into_iter().collect();
     let threads = thread::available_parallelism().map_or(1, |count| count.get());
@@ -437,10 +566,10 @@ fn decode_all(regions: &[Region]) -> Result<HashMap<PathBuf, Recording>, String>
     Ok(recordings)
 }
 
-// `regions` with at most MOST_LAYERS velocity layers of each group of notes.
-// The layers kept meet with no gaps, from velocity 1 to 127, so every touch
-// plays one. Only the notes have layers: a key coming up or the pedal keep
-// the velocities their file gives.
+// `regions` with at most MOST_LAYERS velocity layers of each group of notes,
+// and at most MOST_REPEATS of each layer. The layers kept meet with no gaps,
+// from velocity 1 to 127, so every touch plays one. Only the notes have
+// layers: a key coming up or the pedal keep the velocities their file gives.
 fn with_few_layers(regions: Vec<Region>) -> Vec<Region> {
     let mut kept = Vec::new();
     let mut groups: Vec<((u8, u8), Vec<Region>)> = Vec::new();
@@ -458,27 +587,73 @@ fn with_few_layers(regions: Vec<Region>) -> Vec<Region> {
 
     let mut notes = Vec::new();
     for (_, mut group) in groups {
-        group.sort_by_key(|region| (region.lowest_touch, region.highest_touch));
-        group.dedup_by_key(|region| (region.lowest_touch, region.highest_touch));
-        let chosen = evenly_chosen(group);
+        group.sort_by(|a, b| {
+            let layers = (a.lowest_touch, a.highest_touch).cmp(&(b.lowest_touch, b.highest_touch));
+            let sequences = a.sequence.cmp(&b.sequence);
+            layers.then(sequences).then(a.random_from.total_cmp(&b.random_from))
+        });
+        let chosen = evenly_chosen(rising(layers_of(group)));
         let mut next_touch = 1;
         let last = chosen.len() - 1;
-        for (place, mut region) in chosen.into_iter().enumerate() {
-            region.lowest_touch = next_touch;
+        for (place, layer) in chosen.into_iter().enumerate() {
+            let lowest_touch = next_touch;
+            let mut highest_touch = layer[0].highest_touch;
             if place == last {
-                region.highest_touch = 127;
+                highest_touch = 127;
             }
-            next_touch = region.highest_touch.saturating_add(1);
-            notes.push(region);
+            next_touch = highest_touch.saturating_add(1);
+            for mut region in layer {
+                region.lowest_touch = lowest_touch;
+                region.highest_touch = highest_touch;
+                notes.push(region);
+            }
         }
     }
     notes.extend(kept);
     notes
 }
 
+// One group of notes' `regions`, sorted by touch and then by turn, as layers,
+// each its repeats in turn. The microphones of one hit become one region, and
+// a second recording for the same turn that can't be mixed in is left out.
+fn layers_of(regions: Vec<Region>) -> Vec<Vec<Region>> {
+    let mut layers: Vec<Vec<Region>> = Vec::new();
+    for region in regions {
+        let Some(layer) = layers.last_mut() else {
+            layers.push(vec![region]);
+            continue;
+        };
+        let last = layer.len() - 1;
+        if !layer[last].is_same_layer(&region) {
+            layers.push(vec![region]);
+        } else if layer[last].is_same_turn(&region) {
+            if layer[last].sounds_with(&region) {
+                layer[last].mixed_with.push(region);
+            }
+        } else if layer.len() < MOST_REPEATS {
+            layer.push(region);
+        }
+    }
+    layers
+}
+
+// `layers`, sorted by touch, without the ones that end no harder than one
+// before them: layers may overlap in a file, and those have no touch left.
+fn rising(layers: Vec<Vec<Region>>) -> Vec<Vec<Region>> {
+    let mut hardest = 0;
+    let mut kept = Vec::new();
+    for layer in layers {
+        if layer[0].highest_touch > hardest {
+            hardest = layer[0].highest_touch;
+            kept.push(layer);
+        }
+    }
+    kept
+}
+
 // At most MOST_LAYERS of `layers`, the first, the last and those evenly
 // between them.
-fn evenly_chosen(layers: Vec<Region>) -> Vec<Region> {
+fn evenly_chosen(layers: Vec<Vec<Region>>) -> Vec<Vec<Region>> {
     if layers.len() <= MOST_LAYERS {
         return layers;
     }
@@ -576,8 +751,12 @@ fn plain_region(sample: PathBuf, lowest: u8, highest: u8, root: u8) -> Region {
         gain: 1.0,
         looping: Looping::AsRecorded,
         loop_points: None,
+        loop_crossfade: 0.0,
         offset: 0,
         end: None,
+        sequence: 1,
+        random_from: 0.0,
+        mixed_with: Vec::new(),
     }
 }
 
@@ -644,9 +823,9 @@ fn key_of(value: &str) -> Option<u8> {
 // The SFZ file at `path` read into regions. Only the parts Jello plays are
 // read: which recording, its notes and the note it was recorded at, the
 // velocities it is for, its tuning and volume, its loop and where it starts
-// and ends, and whether it plays as a key comes up or the pedal moves. A
-// round robin past the first is left out, but for the pedal's, which take
-// turns.
+// and ends, and whether it plays as a key comes up or the pedal moves. Its
+// repeats, by seq_position or lorand, are kept for the notes and the pedal; a
+// key coming up keeps only the first.
 fn read_sfz(path: &Path) -> Result<Vec<Region>, String> {
     let mut defines = Vec::new();
     let folder = path.parent().unwrap_or(Path::new("."));
@@ -734,15 +913,16 @@ fn region_of(opcodes: &HashMap<String, String>, control: &HashMap<String, String
     let trigger = trigger_of(opcodes)?;
     let from_pedal = trigger == Trigger::PedalDown || trigger == Trigger::PedalUp;
     if !from_pedal {
-        if number_or(opcodes, "lorand", 0.0) > 0.0 {
-            return None;
-        }
         if !controllers_allow(opcodes, control) {
             return None;
         }
     }
-    if number_or(opcodes, "seq_position", 1.0) != 1.0 {
-        return None;
+    let random_from = number_or(opcodes, "lorand", 0.0);
+    let sequence = number_or(opcodes, "seq_position", 1.0).max(1.0) as u32;
+    if trigger == Trigger::Release {
+        if random_from > 0.0 || sequence > 1 {
+            return None;
+        }
     }
 
     let lowest_touch = number_or(opcodes, "lovel", 1.0).clamp(1.0, 127.0) as u8;
@@ -821,8 +1001,12 @@ fn region_of(opcodes: &HashMap<String, String>, control: &HashMap<String, String
         gain,
         looping,
         loop_points,
+        loop_crossfade: number_or(opcodes, "loop_crossfade", 0.0).max(0.0),
         offset: start_of(opcodes, control),
         end: whole_number(opcodes, "end").map(|last| last + 1),
+        sequence,
+        random_from,
+        mixed_with: Vec::new(),
     })
 }
 
@@ -1108,12 +1292,17 @@ fn decode(path: &Path) -> Result<Recording, String> {
     if extension == "flac" {
         return decode_flac(path);
     }
-    Err(format!("{} is not a WAV or FLAC file", path.display()))
+    if extension == "ogg" {
+        return decode_ogg(path);
+    }
+    Err(format!("{} is not a WAV, FLAC or OGG file", path.display()))
 }
 
 fn decode_wav(path: &Path) -> Result<Recording, String> {
     let cant = |error: hound::Error| format!("{} can't be read: {error}", path.display());
-    let mut reader = hound::WavReader::open(path).map_err(cant)?;
+    let bytes = fs::read(path).map_err(|error| format!("{} can't be read: {error}", path.display()))?;
+    let bytes = with_known_format(bytes);
+    let mut reader = hound::WavReader::new(bytes.as_slice()).map_err(cant)?;
     let spec = reader.spec();
     let mut samples = Vec::new();
     if spec.sample_format == hound::SampleFormat::Float {
@@ -1131,7 +1320,7 @@ fn decode_wav(path: &Path) -> Result<Recording, String> {
         channels,
         rate: spec.sample_rate,
         frames,
-        loop_points: wav_loop(path),
+        loop_points: wav_loop(&bytes),
     })
 }
 
@@ -1153,6 +1342,24 @@ fn decode_flac(path: &Path) -> Result<Recording, String> {
     })
 }
 
+// Reads the Vorbis sound of an OGG file.
+fn decode_ogg(path: &Path) -> Result<Recording, String> {
+    let cant = |error: VorbisError| format!("{} can't be read: {error}", path.display());
+    let bytes = fs::read(path).map_err(|error| format!("{} can't be read: {error}", path.display()))?;
+    let mut reader = OggStreamReader::new(Cursor::new(bytes)).map_err(cant)?;
+    let mut samples = Vec::new();
+    while let Some(packet) = reader.read_dec_packet_generic::<InterleavedSamples<f32>>().map_err(cant)? {
+        samples.extend(packet.samples);
+    }
+    let (channels, frames) = first_two_channels(samples, u16::from(reader.ident_hdr.audio_channels));
+    Ok(Recording {
+        channels,
+        rate: reader.ident_hdr.audio_sample_rate,
+        frames,
+        loop_points: None,
+    })
+}
+
 // Interleaved `samples` with `channels` channels, keeping at most the first
 // two.
 fn first_two_channels(samples: Vec<f32>, channels: u16) -> (u16, Vec<f32>) {
@@ -1169,35 +1376,57 @@ fn first_two_channels(samples: Vec<f32>, channels: u16) -> (u16, Vec<f32>) {
     (2, kept)
 }
 
-// The first loop in a WAV file's sampler ("smpl") chunk, or None.
-fn wav_loop(path: &Path) -> Option<(u64, u64)> {
-    let mut bytes = Vec::new();
-    fs::File::open(path).ok()?.read_to_end(&mut bytes).ok()?;
+// Where the chunk called `name` is in a WAV file's `bytes`: its body's
+// place and size, or None.
+fn wav_chunk(bytes: &[u8], name: &[u8; 4]) -> Option<(usize, usize)> {
     if bytes.len() < 12 || &bytes[0..4] != b"RIFF" || &bytes[8..12] != b"WAVE" {
         return None;
     }
     let mut place = 12;
     while place + 8 <= bytes.len() {
-        let id = &bytes[place..place + 4];
-        let size = u32_at(&bytes, place + 4)? as usize;
+        let size = u32_at(bytes, place + 4)? as usize;
         let body = place + 8;
-        if id == b"smpl" {
-            let loop_count = u32_at(&bytes, body + 28)?;
-            if loop_count == 0 {
-                return None;
-            }
-            // Each loop: id, type, start, end (its last frame), ...
-            let start = u32_at(&bytes, body + 36 + 8)?;
-            let end = u32_at(&bytes, body + 36 + 12)?;
-            if end < start {
-                return None;
-            }
-            return Some((u64::from(start), u64::from(end) + 1));
+        if &bytes[place..place + 4] == name {
+            return Some((body, size));
         }
         // Chunks are padded to an even length.
         place = body + size + (size % 2);
     }
     None
+}
+
+// `bytes`, a WAV file, with a format chunk of a size hound can read. Some
+// recorders write a few empty bytes after the format, and hound refuses the
+// file for it. They say nothing, so they are taken out.
+fn with_known_format(mut bytes: Vec<u8>) -> Vec<u8> {
+    let Some((body, size)) = wav_chunk(&bytes, b"fmt ") else {
+        return bytes;
+    };
+    let end = body + size + (size % 2);
+    if size <= PLAIN_FORMAT_BYTES || KNOWN_FORMAT_BYTES.contains(&size) || end > bytes.len() {
+        return bytes;
+    }
+    bytes.drain(body + PLAIN_FORMAT_BYTES..end);
+    bytes[body - 4..body].copy_from_slice(&(PLAIN_FORMAT_BYTES as u32).to_le_bytes());
+    let whole = bytes.len() as u32 - 8;
+    bytes[4..8].copy_from_slice(&whole.to_le_bytes());
+    bytes
+}
+
+// The first loop in a WAV file's sampler ("smpl") chunk, or None.
+fn wav_loop(bytes: &[u8]) -> Option<(u64, u64)> {
+    let (body, _) = wav_chunk(bytes, b"smpl")?;
+    let loop_count = u32_at(bytes, body + 28)?;
+    if loop_count == 0 {
+        return None;
+    }
+    // Each loop: id, type, start, end (its last frame), ...
+    let start = u32_at(bytes, body + 36 + 8)?;
+    let end = u32_at(bytes, body + 36 + 12)?;
+    if end < start {
+        return None;
+    }
+    Some((u64::from(start), u64::from(end) + 1))
 }
 
 fn u32_at(bytes: &[u8], place: usize) -> Option<u32> {
@@ -1206,8 +1435,8 @@ fn u32_at(bytes: &[u8], place: usize) -> Option<u32> {
 }
 
 // The zone `region` plays from `recording`: cut to where the region starts
-// and ends, at 48,000 frames a second, at its gain, and, unless it loops,
-// at most LONGEST_SECONDS long.
+// and ends, at 48,000 frames a second and, unless it loops, at most
+// LONGEST_SECONDS long.
 fn zone_of(region: &Region, recording: &Recording) -> Zone {
     let channels = usize::from(recording.channels);
     let count = recording.frame_count();
@@ -1215,9 +1444,6 @@ fn zone_of(region: &Region, recording: &Recording) -> Zone {
     let end = region.end.unwrap_or(count).clamp(start, count);
     let cut = &recording.frames[start as usize * channels..end as usize * channels];
     let mut frames = resampled(cut, recording.channels, recording.rate);
-    for sample in frames.iter_mut() {
-        *sample *= region.gain;
-    }
     if start > 0 {
         fade_in(&mut frames, recording.channels);
     }
@@ -1236,10 +1462,14 @@ fn zone_of(region: &Region, recording: &Recording) -> Zone {
         if after > first {
             loop_start = first;
             loop_end = after;
+            let crossfade = (region.loop_crossfade * f64::from(SAMPLE_RATE)) as u64;
+            blend_loop(&mut frames, recording.channels, first, after, crossfade);
+            // A note never gets past its loop, so the rest isn't kept.
+            frames.truncate(after as usize * channels);
         }
     }
     if loop_end == loop_start {
-        cut_long(&mut frames, recording.channels);
+        end_quietly(&mut frames, recording.channels);
     }
 
     Zone {
@@ -1253,10 +1483,103 @@ fn zone_of(region: &Region, recording: &Recording) -> Zone {
         fade_db_per_second: region.fade_db_per_second,
         touch_share: region.touch_share,
         channels: recording.channels,
-        frames,
+        frames: Arc::new(frames),
+        gain: region.gain,
         loop_start,
         loop_end,
     }
+}
+
+// The zone `region` plays from the frames `made` already plays, which are the
+// same ones (Region::plays_the_same_frames).
+fn zone_sharing(region: &Region, made: &Zone) -> Zone {
+    let mut gain = region.gain;
+    if !region.mixed_with.is_empty() {
+        gain = made.gain;
+    }
+    Zone {
+        lowest: region.lowest,
+        highest: region.highest,
+        root: region.root,
+        tune_cents: region.tune_cents,
+        lowest_touch: region.lowest_touch,
+        highest_touch: region.highest_touch,
+        trigger: region.trigger,
+        fade_db_per_second: region.fade_db_per_second,
+        touch_share: region.touch_share,
+        gain,
+        ..made.clone()
+    }
+}
+
+// `zone` with `other`'s sound added to it, each at its own gain, as long as
+// the longer of the two, and in stereo if either is.
+fn mixed(zone: Zone, other: Zone) -> Zone {
+    let channels = zone.channels.max(other.channels);
+    let mut frames = played_frames(&zone, channels);
+    let added = played_frames(&other, channels);
+    if added.len() > frames.len() {
+        frames.resize(added.len(), 0.0);
+    }
+    for (sample, more) in frames.iter_mut().zip(&added) {
+        *sample += more;
+    }
+    Zone {
+        channels,
+        frames: Arc::new(frames),
+        gain: 1.0,
+        ..zone
+    }
+}
+
+// `zone`'s frames at its gain, as `channels` channels: a mono recording goes
+// to both sides.
+fn played_frames(zone: &Zone, channels: u16) -> Vec<f32> {
+    let mut played = Vec::with_capacity(zone.frame_count() as usize * usize::from(channels));
+    for sample in zone.frames.iter() {
+        played.push(sample * zone.gain);
+        if zone.channels < channels {
+            played.push(sample * zone.gain);
+        }
+    }
+    played
+}
+
+// Blends the last `length` frames before a loop's end into those before its
+// start, so the end runs into the start as if the recording went straight on.
+// At most the loop itself and what comes before it are blended.
+fn blend_loop(frames: &mut [f32], channels: u16, loop_start: u64, loop_end: u64, length: u64) {
+    let channels = usize::from(channels);
+    let length = length.min(loop_start).min(loop_end - loop_start) as usize;
+    let before_start = (loop_start as usize - length) * channels;
+    let before_end = (loop_end as usize - length) * channels;
+    let samples = length * channels;
+    let coming = frames[before_start..before_start + samples].to_vec();
+    let going = &mut frames[before_end..before_end + samples];
+
+    let alike = likeness(&coming, going);
+    for (place, sample) in going.iter_mut().enumerate() {
+        let share = (place / channels + 1) as f32 / (length + 1) as f32;
+        let left = 1.0 - share;
+        // Two sounds that differ add up quieter than either halfway, and two
+        // that match don't, so the blend is made as loud as they are alike.
+        let loudness = (share * share + left * left + 2.0 * share * left * alike).sqrt();
+        *sample = (*sample * left + coming[place] * share) / loudness;
+    }
+}
+
+// How alike `a` and `b` move, from 0 (not at all) to 1 (the same).
+fn likeness(a: &[f32], b: &[f32]) -> f32 {
+    let mut together = 0.0;
+    let mut power = 0.0;
+    for (first, second) in a.iter().zip(b) {
+        together += f64::from(first * second);
+        power += f64::from(first * first + second * second) / 2.0;
+    }
+    if power == 0.0 {
+        return 1.0;
+    }
+    (together / power).clamp(0.0, 1.0) as f32
 }
 
 // Fades the first SKIPPED_START_FADE_FRAMES frames of `frames` in.
@@ -1319,23 +1642,35 @@ fn hermite(before: f64, a: f64, b: f64, after: f64, t: f64) -> f64 {
     ((c3 * t + c2) * t + c1) * t + a
 }
 
-// Cuts a recording longer than LONGEST_SECONDS to that, fading out over
-// its last CUT_FADE_MS.
-fn cut_long(frames: &mut Vec<f32>, channels: u16) {
+// Cuts a recording longer than LONGEST_SECONDS to that, and fades it out if
+// it stops while it still sounds, there or where the recording itself ends.
+fn end_quietly(frames: &mut Vec<f32>, channels: u16) {
     let channels = usize::from(channels);
     let longest = LONGEST_SECONDS as usize * SAMPLE_RATE as usize;
-    if frames.len() / channels <= longest {
+    frames.truncate(longest * channels);
+    let count = frames.len() / channels;
+    let look = STOP_LOOK_FRAMES.min(count) * channels;
+    let last = loudest_of(&frames[frames.len() - look..]);
+    if last <= loudest_of(frames) * STILL_SOUNDS {
         return;
     }
-    frames.truncate(longest * channels);
-    let fade = (CUT_FADE_MS * u64::from(SAMPLE_RATE) / 1000) as usize;
+    let longest_fade = (CUT_FADE_MS * u64::from(SAMPLE_RATE) / 1000) as usize;
+    let fade = longest_fade.min(count / STOP_FADE_PART);
     for step in 0..fade {
-        let frame = longest - fade + step;
+        let frame = count - fade + step;
         let left = (fade - step) as f32 / fade as f32;
         for channel in 0..channels {
             frames[frame * channels + channel] *= left;
         }
     }
+}
+
+fn loudest_of(frames: &[f32]) -> f32 {
+    let mut loudest: f32 = 0.0;
+    for sample in frames {
+        loudest = loudest.max(sample.abs());
+    }
+    loudest
 }
 
 // Makes every zone louder or quieter by the same amount, so the loudest
@@ -1348,18 +1683,14 @@ fn make_as_loud(zones: &mut [Zone]) {
         if zone.trigger != Trigger::Attack || !zone.plays_touch(MEDIUM_VELOCITY) {
             continue;
         }
-        for sample in &zone.frames {
-            loudest = loudest.max(sample.abs());
-        }
+        loudest = loudest.max(zone.peak());
     }
     if loudest == 0.0 {
         return;
     }
     let gain = PEAK / loudest;
     for zone in zones.iter_mut() {
-        for sample in zone.frames.iter_mut() {
-            *sample *= gain;
-        }
+        zone.gain *= gain;
     }
 }
 
@@ -1381,6 +1712,13 @@ pub mod testing {
     pub const PIANO: &str = "Test piano";
     pub const STRINGS: &str = "Test strings";
     pub const NOTES: &str = "Test notes";
+    // Middle C recorded three times, each told apart by pitch, and a kick
+    // recorded soft once and hard twice.
+    pub const REPEATS: &str = "Test repeats";
+    pub const REPEAT_HZ: [f64; 3] = [400.0, 800.0, 1600.0];
+    pub const LAYERED_KIT: &str = "Test layered kit";
+    pub const SOFT_KICK_HZ: f64 = 200.0;
+    pub const HARD_KICK_HZ: [f64; 2] = [400.0, 800.0];
     pub const SOFT_HZ: f64 = 261.6256;
     pub const HARD_HZ: f64 = 523.2511;
 
@@ -1426,6 +1764,28 @@ pub mod testing {
                 write_wav(&piano.join("down.wav"), &sine(3000.0, KICK_FRAMES));
                 write_wav(&piano.join("up.wav"), &sine(5000.0, KICK_FRAMES));
             }
+
+            let repeats = folder.join(REPEATS);
+            fs::create_dir_all(&repeats).unwrap();
+            for (place, hz) in REPEAT_HZ.iter().enumerate() {
+                write_wav(&repeats.join(format!("{place}.wav")), &sine(*hz, TONE_FRAMES));
+            }
+            let sfz = "<group> lokey=48 hikey=72 pitch_keycenter=60 seq_length=3\n\
+                       <region> sample=1.wav seq_position=2\n\
+                       <region> sample=2.wav seq_position=3\n\
+                       <region> sample=0.wav seq_position=1\n";
+            fs::write(repeats.join("repeats.sfz"), sfz).unwrap();
+
+            let layered = folder.join(LAYERED_KIT);
+            fs::create_dir_all(&layered).unwrap();
+            write_wav(&layered.join("soft.wav"), &sine(SOFT_KICK_HZ, KICK_FRAMES));
+            write_wav(&layered.join("hard1.wav"), &sine(HARD_KICK_HZ[0], KICK_FRAMES));
+            write_wav(&layered.join("hard2.wav"), &sine(HARD_KICK_HZ[1], KICK_FRAMES));
+            let sfz = "<global> key=36\n\
+                       <region> sample=soft.wav hivel=60\n\
+                       <region> sample=hard1.wav lovel=61 hirand=0.5\n\
+                       <region> sample=hard2.wav lovel=61 lorand=0.5\n";
+            fs::write(layered.join("kit.sfz"), sfz).unwrap();
             folder
         });
         set_folder(folder.clone());
@@ -1554,8 +1914,10 @@ mod tests {
         )
         .unwrap();
         let regions = read_sfz(&folder.join("piano.sfz")).unwrap();
-        // Both layers, the release and the first round robin of more.sfz.
-        assert_eq!(regions.len(), 4);
+        // Both layers, the release, and more.sfz's note with its repeats.
+        assert_eq!(regions.len(), 6);
+        assert_eq!((regions[4].sequence, regions[4].random_from), (2, 0.0));
+        assert_eq!((regions[5].sequence, regions[5].random_from), (1, 0.5));
         assert_eq!(regions[0].sample, folder.join("samples/low soft.wav"));
         assert_eq!((regions[0].lowest_touch, regions[0].highest_touch), (1, 64));
         assert_eq!(regions[2].trigger, Trigger::Release);
@@ -1650,6 +2012,123 @@ mod tests {
         assert_eq!(few.len(), 2);
         assert_eq!((few[0].lowest_touch, few[0].highest_touch), (1, 2));
         assert_eq!((few[1].lowest_touch, few[1].highest_touch), (3, 127));
+    }
+
+    #[test]
+    fn repeats_take_turns_in_order_and_only_so_many_are_kept() {
+        let mut regions = Vec::new();
+        for turn in (1..=9).rev() {
+            regions.push(Region {
+                sequence: turn,
+                ..plain_region(PathBuf::from(format!("turn{turn}.wav")), 60, 61, 60)
+            });
+        }
+        // A softer layer has its own repeats, by chance.
+        for (name, random_from) in [("late", 0.6), ("early", 0.0), ("middle", 0.3)] {
+            regions.push(Region {
+                highest_touch: 50,
+                random_from,
+                ..plain_region(PathBuf::from(format!("{name}.wav")), 60, 61, 60)
+            });
+        }
+        let kept = with_few_layers(regions);
+        let names: Vec<String> = kept.iter().map(|region| region.sample.display().to_string()).collect();
+        let soft = ["early.wav", "middle.wav", "late.wav"];
+        let hard = ["turn1.wav", "turn2.wav", "turn3.wav", "turn4.wav", "turn5.wav", "turn6.wav"];
+        assert_eq!(names, [&soft[..], &hard[..]].concat());
+        // Every repeat of a layer has the layer's touches, so none is ever
+        // skipped, and the layers meet.
+        for region in &kept[..3] {
+            assert_eq!((region.lowest_touch, region.highest_touch), (1, 50));
+        }
+        for region in &kept[3..] {
+            assert_eq!((region.lowest_touch, region.highest_touch), (51, 127));
+        }
+    }
+
+    #[test]
+    fn one_hit_s_microphones_are_mixed_into_one_recording() {
+        let folder = scratch("sfz-microphones");
+        write_wav(&folder.join("close.wav"), &[0.5; 100]);
+        let mut room = Vec::new();
+        for _ in 0..200 {
+            room.extend([0.25, -0.25]);
+        }
+        write_wav_at(&folder.join("room.wav"), &room, 2, SAMPLE_RATE);
+        write_wav(&folder.join("again.wav"), &[0.1; 100]);
+        fs::write(
+            folder.join("kit.sfz"),
+            "<global> key=38\n\
+             <region> sample=close.wav seq_position=1\n\
+             <region> sample=room.wav seq_position=1\n\
+             <region> sample=again.wav seq_position=2\n",
+        )
+        .unwrap();
+        let instrument = read_instrument(&folder).unwrap();
+        assert_eq!(instrument.zones.len(), 2);
+        let hit = &instrument.zones[0];
+        // As long as the room, in stereo, the close one on both sides.
+        assert_eq!((hit.channels, hit.frame_count()), (2, 200));
+        assert!((hit.frames[0] * hit.gain - PEAK).abs() < 0.001);
+        assert!((hit.frames[1] * hit.gain - PEAK / 3.0).abs() < 0.001);
+        // The close one is over by now, and the room not yet fading out.
+        assert!((hit.frames[261] * hit.gain - PEAK / 3.0).abs() > 0.1);
+        assert!((hit.frames[261 + 1] * hit.gain - PEAK / 3.0).abs() < 0.001);
+        assert_eq!(instrument.zones[1].channels, 1);
+    }
+
+    #[test]
+    fn layers_that_overlap_still_give_every_touch_one_layer() {
+        let folder = scratch("sfz-overlap");
+        write_wav(&folder.join("a.wav"), &sine(400.0, 480));
+        fs::write(
+            folder.join("a.sfz"),
+            "<global> sample=a.wav key=60\n\
+             <region> lovel=1 hivel=80\n\
+             <region> lovel=1 hivel=60\n\
+             <region> lovel=61 hivel=110\n\
+             <region> lovel=70 hivel=90\n\
+             <region> lovel=81 hivel=127\n\
+             <region> lovel=111 hivel=127\n",
+        )
+        .unwrap();
+        let mut touches = Vec::new();
+        for zone in read_instrument(&folder).unwrap().zones {
+            touches.push((zone.lowest_touch, zone.highest_touch));
+        }
+        assert_eq!(touches, vec![(1, 60), (61, 80), (81, 110), (111, 127)]);
+    }
+
+    #[test]
+    fn zones_playing_the_same_recording_share_one_copy() {
+        let folder = scratch("sfz-shared");
+        write_wav(&folder.join("a.wav"), &sine(400.0, 4800));
+        fs::write(
+            folder.join("a.sfz"),
+            "<region> sample=a.wav lokey=0 hikey=60 pitch_keycenter=60\n\
+             <region> sample=a.wav lokey=61 hikey=70 pitch_keycenter=60 volume=-6 tune=20\n\
+             <region> sample=a.wav lokey=71 hikey=127 pitch_keycenter=60 offset=100\n",
+        )
+        .unwrap();
+        let zones = read_instrument(&folder).unwrap().zones;
+        assert!(Arc::ptr_eq(&zones[0].frames, &zones[1].frames));
+        assert!(!Arc::ptr_eq(&zones[0].frames, &zones[2].frames));
+        // Each keeps its own loudness, tuning and notes.
+        assert!((zones[1].gain / zones[0].gain - 0.501).abs() < 0.001);
+        assert_eq!((zones[1].lowest, zones[1].highest, zones[1].tune_cents), (61, 70, -20.0));
+    }
+
+    #[test]
+    fn a_loop_and_another_tuning_are_never_mixed() {
+        let plain = plain_region(PathBuf::from("a.wav"), 60, 60, 60);
+        let mut looping = plain.clone();
+        looping.looping = Looping::Loops;
+        let mut tuned = plain.clone();
+        tuned.tune_cents = 5.0;
+        for other in [looping, tuned] {
+            let kept = with_few_layers(vec![plain.clone(), other]);
+            assert_eq!(kept, std::slice::from_ref(&plain));
+        }
     }
 
     #[test]
@@ -1761,27 +2240,27 @@ mod tests {
 
         let mut release = whole.clone();
         release.trigger = Trigger::Release;
-        release.frames = vec![1.0; 10];
+        release.frames = Arc::new(vec![1.0; 10]);
         let mut zones = vec![whole, release];
         make_as_loud(&mut zones);
-        assert!((zones[0].frames[0] - PEAK).abs() < 0.001);
-        assert!((zones[1].frames[0] - 2.0 * PEAK).abs() < 0.001);
+        assert!((zones[0].peak() - PEAK).abs() < 0.001);
+        assert!((zones[1].peak() - 2.0 * PEAK).abs() < 0.001);
 
         // So do the medium hits alone: a hard one goes past them.
         let mut hard = zones[0].clone();
         hard.lowest_touch = 100;
-        hard.frames = vec![1.0; 10];
+        hard.frames = Arc::new(vec![1.0; 10]);
         let mut medium = zones[0].clone();
         medium.highest_touch = 99;
-        medium.frames = vec![0.5; 10];
+        medium.frames = Arc::new(vec![0.5; 10]);
         let mut zones = vec![medium, hard];
         make_as_loud(&mut zones);
-        assert!((zones[0].frames[0] - PEAK).abs() < 0.001);
-        assert!((zones[1].frames[0] - 2.0 * PEAK).abs() < 0.001);
+        assert!((zones[0].peak() - PEAK).abs() < 0.001);
+        assert!((zones[1].peak() - 2.0 * PEAK).abs() < 0.001);
     }
 
     #[test]
-    fn a_drum_pad_plays_the_medium_hit() {
+    fn a_drum_pad_has_every_layer_and_no_release() {
         let folder = scratch("sfz-kit");
         for name in ["soft.wav", "medium.wav", "hard.wav", "off.wav"] {
             write_wav(&folder.join(name), &sine(100.0, 100));
@@ -1797,9 +2276,13 @@ mod tests {
         .unwrap();
         let instrument = read_instrument(&folder).unwrap();
         assert_eq!(instrument.zones.len(), 4);
-        let pad = instrument.exact_zone(36).unwrap();
-        assert_eq!((pad.lowest_touch, pad.highest_touch), (41, 90));
-        assert_eq!(pad.trigger, Trigger::Attack);
+        let mut touches = Vec::new();
+        for zone in instrument.zones_on(36) {
+            assert_eq!(zone.trigger, Trigger::Attack);
+            touches.push((zone.lowest_touch, zone.highest_touch));
+        }
+        assert_eq!(touches, [(1, 40), (41, 90), (91, 127)]);
+        assert!(instrument.zones_on(37).is_empty());
     }
 
     #[test]
@@ -1817,8 +2300,7 @@ mod tests {
         let rises = rises(&zone.frames);
         assert!((440..=442).contains(&rises), "{rises} rises in a second");
         // Made as loud as an instrument is.
-        let loudest = zone.frames.iter().fold(0.0f32, |most, s| most.max(s.abs()));
-        assert!((loudest - PEAK).abs() < 0.001);
+        assert!((zone.peak() - PEAK).abs() < 0.001);
     }
 
     #[test]
@@ -1840,7 +2322,7 @@ mod tests {
     #[test]
     fn a_long_recording_is_cut_with_a_fade_unless_it_loops() {
         let mut long = vec![0.5f32; (LONGEST_SECONDS as usize + 2) * SAMPLE_RATE as usize];
-        cut_long(&mut long, 1);
+        end_quietly(&mut long, 1);
         assert_eq!(long.len(), LONGEST_SECONDS as usize * SAMPLE_RATE as usize);
         assert!(long[long.len() - 1] < 0.001);
         assert_eq!(long[0], 0.5);
@@ -1857,8 +2339,118 @@ mod tests {
             loop_points: None,
         };
         let zone = zone_of(&region, &recording);
-        assert_eq!(zone.frame_count(), recording.frame_count());
+        // What comes after the loop is never heard, so it isn't kept.
+        assert_eq!(zone.frame_count(), 200);
         assert_eq!((zone.loop_start, zone.loop_end), (100, 200));
+    }
+
+    #[test]
+    fn a_recording_that_stops_while_it_sounds_fades_out_and_a_finished_one_is_left_alone() {
+        // Stereo, 4,000 frames: the last 1,000 fade.
+        let mut stopped = vec![0.5f32; 8000];
+        end_quietly(&mut stopped, 2);
+        assert_eq!(stopped.len(), 8000);
+        assert_eq!(stopped[5999], 0.5);
+        assert!((stopped[7000] - 0.25).abs() < 0.001);
+        assert_eq!(stopped[7000], stopped[7001]);
+        assert!(stopped[7999] < 0.001);
+
+        // One whose last frames are 60 dB down or more has died away.
+        let mut finished = vec![0.5f32; 4000];
+        finished[3700..].fill(0.0004);
+        let before = finished.clone();
+        end_quietly(&mut finished, 1);
+        assert_eq!(finished, before);
+
+        end_quietly(&mut Vec::new(), 1);
+        let mut one = vec![0.5f32];
+        end_quietly(&mut one, 1);
+        assert_eq!(one, vec![0.5]);
+    }
+
+    #[test]
+    fn a_wav_with_empty_bytes_after_its_format_is_read() {
+        let folder = scratch("long format");
+        let path = folder.join("C4.wav");
+        let spec = hound::WavSpec {
+            channels: 1,
+            sample_rate: SAMPLE_RATE,
+            bits_per_sample: 16,
+            sample_format: hound::SampleFormat::Int,
+        };
+        let mut writer = hound::WavWriter::create(&path, spec).unwrap();
+        for sample in [16384i16, -16384, 0, 8192] {
+            writer.write_sample(sample).unwrap();
+        }
+        writer.finalize().unwrap();
+
+        // Four empty bytes more, as some recorders write.
+        let mut bytes = fs::read(&path).unwrap();
+        let (body, size) = wav_chunk(&bytes, b"fmt ").unwrap();
+        bytes.splice(body + size..body + size, [0; 4]);
+        bytes[body - 4..body].copy_from_slice(&(size as u32 + 4).to_le_bytes());
+        assert!(hound::WavReader::new(bytes.as_slice()).is_err());
+        fs::write(&path, &bytes).unwrap();
+        let recording = decode_wav(&path).unwrap();
+        assert_eq!(recording.frames, vec![0.5, -0.5, 0.0, 0.25]);
+
+        // Half a file is refused, not read past its end.
+        fs::write(&path, &bytes[..body + 6]).unwrap();
+        assert!(decode_wav(&path).is_err());
+    }
+
+    #[test]
+    fn a_loop_with_a_crossfade_goes_round_without_a_jump() {
+        // Two different steady tones, so the loop's ends never match.
+        let mut frames = sine(200.0, 24000);
+        frames.extend(sine(331.0, 24000));
+        let recording = Recording {
+            channels: 1,
+            rate: SAMPLE_RATE,
+            frames,
+            loop_points: None,
+        };
+        let region = Region {
+            looping: Looping::Loops,
+            loop_points: Some((12000, 40013)),
+            loop_crossfade: 0.1,
+            ..plain_region(PathBuf::new(), 0, 127, 60)
+        };
+        let zone = zone_of(&region, &recording);
+        assert_eq!((zone.loop_start, zone.loop_end), (12000, 40013));
+        // The frame before the loop's end runs on into its start as the
+        // recording itself does there.
+        let last = zone.frames[40012];
+        assert!((last - recording.frames[11999]).abs() < 0.005, "{last}");
+        // What comes before the blend is untouched.
+        assert_eq!(zone.frames[..35212], recording.frames[..35212]);
+        // Halfway through, two sounds that differ are as loud as before.
+        let mut power = 0.0;
+        for sample in &zone.frames[36400..38800] {
+            power += sample * sample;
+        }
+        let loudness = (power / 2400.0).sqrt();
+        assert!((loudness - 0.354).abs() < 0.04, "{loudness}");
+
+        // Longer than what comes before the loop, it stops at the start.
+        let early = Region {
+            loop_points: Some((100, 40000)),
+            loop_crossfade: 9.0,
+            ..region
+        };
+        assert_eq!(zone_of(&early, &recording).loop_start, 100);
+    }
+
+    #[test]
+    fn the_same_sound_blends_at_its_own_loudness() {
+        // A tone whose loop is a whole number of its cycles: blending it
+        // with itself changes nothing.
+        let mut frames = sine(480.0, 10000);
+        let before = frames.clone();
+        blend_loop(&mut frames, 1, 4000, 9000, 1000);
+        for (blended, plain) in frames.iter().zip(&before) {
+            assert!((blended - plain).abs() < 0.001);
+        }
     }
 
     #[test]
@@ -1879,7 +2471,7 @@ mod tests {
         bytes[4..8].copy_from_slice(&riff_size.to_le_bytes());
         fs::write(&path, bytes).unwrap();
 
-        assert_eq!(wav_loop(&path), Some((100, 900)));
+        assert_eq!(wav_loop(&fs::read(&path).unwrap()), Some((100, 900)));
         let instrument = read_instrument(&folder).unwrap();
         assert_eq!((instrument.zones[0].loop_start, instrument.zones[0].loop_end), (100, 900));
     }
@@ -1898,12 +2490,56 @@ mod tests {
     }
 
     #[test]
+    fn an_ogg_file_is_read() {
+        let folder = scratch("ogg");
+        fs::write(folder.join("A4.ogg"), include_bytes!("test_data/a4.ogg")).unwrap();
+        let instrument = read_instrument(&folder).unwrap();
+        let zone = &instrument.zones[0];
+        assert_eq!(zone.root, 69);
+        // Half a second of 440 Hz, at 44,100 frames a second. So short a file
+        // can keep a few of the empty frames its last block was filled with.
+        assert!((24000..24100).contains(&zone.frame_count()), "{}", zone.frame_count());
+        let rises = rises(&zone.frames);
+        assert!((218..=221).contains(&rises), "{rises} rises");
+    }
+
+    #[test]
+    fn an_ogg_file_that_is_cut_short_or_no_ogg_never_crashes() {
+        let folder = scratch("broken ogg");
+        let whole = include_bytes!("test_data/a4.ogg");
+        fs::write(folder.join("none.ogg"), b"").unwrap();
+        fs::write(folder.join("words.ogg"), b"not a recording").unwrap();
+        fs::write(folder.join("header.ogg"), &whole[..40]).unwrap();
+        for name in ["none.ogg", "words.ogg", "header.ogg"] {
+            let problem = decode(&folder.join(name)).unwrap_err();
+            assert!(problem.contains("can't be read"), "{name}: {problem}");
+        }
+    }
+
+    #[test]
     fn an_empty_or_missing_instrument_says_why() {
         let folder = scratch("empty");
         let empty = read_instrument(&folder);
         assert!(empty.unwrap_err().contains("no recordings"));
         let missing = read_named(&folder, "Nothing here");
         assert_eq!(missing.unwrap_err(), "there is no instrument called Nothing here");
+    }
+
+    #[test]
+    fn an_instrument_put_away_still_plays_but_is_not_listed() {
+        let jello = scratch("put-away");
+        let folder = jello.join("Instruments");
+        let archive = jello.join("Archive").join("Instruments");
+        for place in [folder.join("Kept"), archive.join("Old"), archive.join("Kept")] {
+            fs::create_dir_all(&place).unwrap();
+        }
+        write_wav(&archive.join("Old").join("c4.wav"), &sine(440.0, 480));
+
+        assert_eq!(names_in(&folder), vec!["Kept"]);
+        assert!(read_named(&folder, "Old").is_ok());
+        assert_eq!(place_of(&folder, "Old"), archive.join("Old"));
+        assert_eq!(place_of(&folder, "Kept"), folder.join("Kept"));
+        assert_eq!(place_of(&folder, "Nowhere"), folder.join("Nowhere"));
     }
 
     #[test]

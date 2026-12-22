@@ -1,0 +1,18 @@
+// name Wine Glasses
+// family mallets and bells
+// role keys
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 900
+// fetch 6688724 Idiophones/Friction Idiophones/Wine Glasses/Sustains/Slow/glass1_D#4_Slow_1_Main.wav
+// fetch 4148594 Idiophones/Friction Idiophones/Wine Glasses/Sustains/Slow/glass2_F#4_Slow_1_Main.wav
+// fetch 4637750 Idiophones/Friction Idiophones/Wine Glasses/Sustains/Slow/glass3_A#4_Slow_1_Main.wav
+// fetch 3106922 Idiophones/Friction Idiophones/Wine Glasses/Sustains/Slow/glass4_D5_Slow_2_Main.wav
+
+<control> default_path=samples/
+
+<region> sample=glass1_D#4_Slow_1_Main.wav lokey=0 hikey=76 pitch_keycenter=75 tune=-27 volume=-1.2 loop_mode=loop_continuous loop_start=271332 loop_end=895058 loop_crossfade=0.250
+<region> sample=glass2_F#4_Slow_1_Main.wav lokey=77 hikey=80 pitch_keycenter=78 tune=13 volume=1.2 loop_mode=loop_continuous loop_start=148182 loop_end=633926 loop_crossfade=0.250
+<region> sample=glass3_A#4_Slow_1_Main.wav lokey=81 hikey=84 pitch_keycenter=82 tune=-57 volume=-1.6 loop_mode=loop_continuous loop_start=244581 loop_end=566036 loop_crossfade=0.250
+<region> sample=glass4_D5_Slow_2_Main.wav lokey=85 hikey=127 pitch_keycenter=86 tune=-7 volume=2.1 loop_mode=loop_continuous loop_start=47280 loop_end=360206 loop_crossfade=0.250

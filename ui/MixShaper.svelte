@@ -219,7 +219,7 @@
   let beatMarks = $derived.by(() => {
     const marks: { x: number; words: string }[] = [];
     for (let at = 0; at < CYCLES; at += 1) {
-      marks.push({ x: xOf(at, 0, CYCLES), words: `cycle ${at + 1}` });
+      marks.push({ x: xOf(at, 0, CYCLES), words: String(at + 1) });
     }
     return marks;
   });
@@ -231,7 +231,7 @@
       <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none">
         <!-- svelte-ignore a11y_click_events_have_key_events -->
         <!-- svelte-ignore a11y_no_static_element_interactions -->
-        <rect class="mix-add-area" x="0" y="0" width={WIDTH} height={HEIGHT} onclick={addPoint} />
+        <rect class="mix-add-area" data-tip="Add a point" x="0" y="0" width={WIDTH} height={HEIGHT} onclick={addPoint} />
         {#each beatMarks as mark (mark.x)}
           <path class="sound-lit-soft is-faint" d={pathOf([[mark.x, EDGE], [mark.x, HEIGHT - EDGE]])} />
           <text class="sound-axis" x={mark.x + 4} y={EDGE + 8}>{mark.words}</text>
@@ -246,6 +246,7 @@
               y={yOf(each.level, 0, 1)}
               solid={point === at + 1}
               ringed={point === at + 1 && (isPicked(picked, placeOfPoint.id) || isPicked(picked, bend.id))}
+              tip="Double-click removes"
               onGrab={() => grabPoint(at + 1)}
               onMove={(x, y) => movePoint(at + 1, x, y)}
             />
@@ -253,16 +254,11 @@
         {/each}
       </svg>
     </div>
-    <p class="mix-note">Click to add a point · double-click one to remove it</p>
   </div>
   <div class="mix-fields">
     <SoundValue setting={cycle} dots={9} {picked} {onPick} />
     <SoundValue setting={depth} dots={9} {picked} {onPick} />
     <SoundValue setting={placeOfPoint} dots={9} {picked} {onPick} />
     <SoundValue setting={bend} dots={9} {picked} {onPick} />
-    <div class="mix-readout">
-      <div class="sound-value-name">Points</div>
-      <div class="sound-value-number">{count} <small>of {SHAPER_MOST_POINTS}</small></div>
-    </div>
   </div>
 </div>

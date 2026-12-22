@@ -1,0 +1,45 @@
+// name Balafon
+// role keys
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 500
+// fetch 216936 Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C#3_vl1_rr1_Mid.wav
+// fetch 184820 Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C#3_vl2_rr1_Mid.wav
+// fetch 285056 Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C#3_vl3_rr1_Mid.wav
+// fetch 121528 Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C4_vl1_rr1_Mid.wav
+// fetch 160356 Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C4_vl2_rr1_Mid.wav
+// fetch 184944 Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C4_vl3_rr1_Mid.wav
+// fetch 146576 Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C5_vl1_rr1_Mid.wav
+// fetch 137996 Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C5_vl2_rr1_Mid.wav
+// fetch 211132 Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C5_vl3_rr1_Mid.wav
+// fetch 153036 Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F3_vl1_rr1_Mid.wav
+// fetch 186680 Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F3_vl2_rr1_Mid.wav
+// fetch 225676 Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F3_vl3_rr1_Mid.wav
+// fetch 146900 Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F4_vl1_rr1_Mid.wav
+// fetch 149236 Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F4_vl2_rr1_Mid.wav
+// fetch 219700 Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F4_vl3_rr1_Mid.wav
+// fetch 124208 Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F5_vl1_rr1_Mid.wav
+// fetch 153092 Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F5_vl2_rr1_Mid.wav
+// fetch 219952 Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F5_vl3_rr1_Mid.wav
+
+<control> default_path=samples/
+
+<region> sample=EthnicXylo_tradM_C#3_vl1_rr1_Mid.wav lokey=0 hikey=63 pitch_keycenter=61 tune=-11 lovel=1 hivel=65 volume=1.6 offset=220 end=50493
+<region> sample=EthnicXylo_tradM_C#3_vl2_rr1_Mid.wav lokey=0 hikey=63 pitch_keycenter=61 tune=-11 lovel=66 hivel=99 volume=4.5 offset=220 end=41673
+<region> sample=EthnicXylo_tradM_C#3_vl3_rr1_Mid.wav lokey=0 hikey=63 pitch_keycenter=61 tune=-10 lovel=100 hivel=127 volume=-5.2 offset=220 end=50493
+<region> sample=EthnicXylo_tradM_F3_vl1_rr1_Mid.wav lokey=64 hikey=68 pitch_keycenter=65 tune=-19 lovel=1 hivel=65 volume=0.7 offset=220 end=35499
+<region> sample=EthnicXylo_tradM_F3_vl2_rr1_Mid.wav lokey=64 hikey=68 pitch_keycenter=65 tune=-20 lovel=66 hivel=99 volume=-1.5 offset=220 end=39909
+<region> sample=EthnicXylo_tradM_F3_vl3_rr1_Mid.wav lokey=64 hikey=68 pitch_keycenter=65 tune=-14 lovel=100 hivel=127 volume=-10.8 offset=220 end=33735
+<region> sample=EthnicXylo_tradM_C4_vl1_rr1_Mid.wav lokey=69 hikey=74 pitch_keycenter=72 tune=3 lovel=1 hivel=65 volume=-0.4 offset=220 end=28443
+<region> sample=EthnicXylo_tradM_C4_vl2_rr1_Mid.wav lokey=69 hikey=74 pitch_keycenter=72 tune=3 lovel=66 hivel=99 volume=2.5 offset=220 end=36381
+<region> sample=EthnicXylo_tradM_C4_vl3_rr1_Mid.wav lokey=69 hikey=74 pitch_keycenter=72 tune=3 lovel=100 hivel=127 volume=-1.4 offset=220 end=33735
+<region> sample=EthnicXylo_tradM_F4_vl1_rr1_Mid.wav lokey=75 hikey=80 pitch_keycenter=77 lovel=1 hivel=65 volume=0.1 offset=264 end=33779
+<region> sample=EthnicXylo_tradM_F4_vl2_rr1_Mid.wav lokey=75 hikey=80 pitch_keycenter=77 lovel=66 hivel=99 volume=1.5 offset=220 end=33735
+<region> sample=EthnicXylo_tradM_F4_vl3_rr1_Mid.wav lokey=75 hikey=80 pitch_keycenter=77 lovel=100 hivel=127 volume=-3.5 offset=220 end=40791
+<region> sample=EthnicXylo_tradM_C5_vl1_rr1_Mid.wav lokey=81 hikey=86 pitch_keycenter=84 tune=-2 lovel=1 hivel=65 volume=-3.8 offset=220 end=33735
+<region> sample=EthnicXylo_tradM_C5_vl2_rr1_Mid.wav lokey=81 hikey=86 pitch_keycenter=84 tune=-2 lovel=66 hivel=99 volume=-9.4 offset=220 end=27561
+<region> sample=EthnicXylo_tradM_C5_vl3_rr1_Mid.wav lokey=81 hikey=86 pitch_keycenter=84 lovel=100 hivel=127 volume=-9.1 offset=220 end=31971
+<region> sample=EthnicXylo_tradM_F5_vl1_rr1_Mid.wav lokey=87 hikey=127 pitch_keycenter=89 tune=13 lovel=1 hivel=65 volume=-7.9 offset=220 end=28443
+<region> sample=EthnicXylo_tradM_F5_vl2_rr1_Mid.wav lokey=87 hikey=127 pitch_keycenter=89 tune=14 lovel=66 hivel=99 volume=-9.3 offset=220 end=29325
+<region> sample=EthnicXylo_tradM_F5_vl3_rr1_Mid.wav lokey=87 hikey=127 pitch_keycenter=89 tune=15 lovel=100 hivel=127 volume=-11.2 offset=220 end=28443

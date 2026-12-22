@@ -11,7 +11,7 @@
     "tauri": "tauri",
     "app": "node tools/bundle-agent.mjs && tauri build --config src-tauri/tauri.bundle.conf.json",
     "test:agent": "node --test tools/tests/agent-host.test.mjs tools/tests/bundle-agent.test.mjs",
-    "test:ui": "node --test tools/tests/ui.test.mjs",
+    "test:ui": "node --test tools/tests/ui.test.mjs tools/tests/ui-icons.test.mjs",
     "check": "npm run test:agent && npm run test:ui && npm run build && cd src-tauri && cargo test"
   },
   "dependencies": {

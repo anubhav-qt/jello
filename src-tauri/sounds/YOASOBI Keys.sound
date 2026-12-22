@@ -1,5 +1,6 @@
 # A Jello sound. Any value left out takes a new song's.
 # Bright glassy keys that ring and fade, for fast piano lines.
+role = "keys"
 
 tuning_hz = 440
 glide_ms = 0

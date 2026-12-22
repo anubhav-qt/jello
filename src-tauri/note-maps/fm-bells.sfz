@@ -1,0 +1,141 @@
+// name FM Bell Piano
+// role keys
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 250
+// fetch 355021 Electrophones/TX81Z/Piano 1/Piano 1_C0_vl1.wav
+// fetch 617665 Electrophones/TX81Z/Piano 1/Piano 1_C0_vl2.wav
+// fetch 573472 Electrophones/TX81Z/Piano 1/Piano 1_C0_vl3.wav
+// fetch 458419 Electrophones/TX81Z/Piano 1/Piano 1_C1_vl1.wav
+// fetch 567754 Electrophones/TX81Z/Piano 1/Piano 1_C1_vl2.wav
+// fetch 727858 Electrophones/TX81Z/Piano 1/Piano 1_C1_vl3.wav
+// fetch 527740 Electrophones/TX81Z/Piano 1/Piano 1_C2_vl1.wav
+// fetch 550057 Electrophones/TX81Z/Piano 1/Piano 1_C2_vl2.wav
+// fetch 671182 Electrophones/TX81Z/Piano 1/Piano 1_C2_vl3.wav
+// fetch 550300 Electrophones/TX81Z/Piano 1/Piano 1_C3_vl1.wav
+// fetch 669646 Electrophones/TX81Z/Piano 1/Piano 1_C3_vl2.wav
+// fetch 742294 Electrophones/TX81Z/Piano 1/Piano 1_C3_vl3.wav
+// fetch 507832 Electrophones/TX81Z/Piano 1/Piano 1_C4_vl1.wav
+// fetch 596533 Electrophones/TX81Z/Piano 1/Piano 1_C4_vl2.wav
+// fetch 640318 Electrophones/TX81Z/Piano 1/Piano 1_C4_vl3.wav
+// fetch 509317 Electrophones/TX81Z/Piano 1/Piano 1_C5_vl1.wav
+// fetch 597349 Electrophones/TX81Z/Piano 1/Piano 1_C5_vl2.wav
+// fetch 639856 Electrophones/TX81Z/Piano 1/Piano 1_C5_vl3.wav
+// fetch 408676 Electrophones/TX81Z/Piano 1/Piano 1_C6_vl1.wav
+// fetch 478222 Electrophones/TX81Z/Piano 1/Piano 1_C6_vl2.wav
+// fetch 457312 Electrophones/TX81Z/Piano 1/Piano 1_C6_vl3.wav
+// fetch 406093 Electrophones/TX81Z/Piano 1/Piano 1_C7_vl1.wav
+// fetch 477052 Electrophones/TX81Z/Piano 1/Piano 1_C7_vl2.wav
+// fetch 529327 Electrophones/TX81Z/Piano 1/Piano 1_C7_vl3.wav
+// fetch 432097 Electrophones/TX81Z/Piano 1/Piano 1_E0_vl1.wav
+// fetch 557458 Electrophones/TX81Z/Piano 1/Piano 1_E0_vl2.wav
+// fetch 574228 Electrophones/TX81Z/Piano 1/Piano 1_E0_vl3.wav
+// fetch 448921 Electrophones/TX81Z/Piano 1/Piano 1_E1_vl1.wav
+// fetch 508429 Electrophones/TX81Z/Piano 1/Piano 1_E1_vl2.wav
+// fetch 662242 Electrophones/TX81Z/Piano 1/Piano 1_E1_vl3.wav
+// fetch 481441 Electrophones/TX81Z/Piano 1/Piano 1_E2_vl1.wav
+// fetch 607543 Electrophones/TX81Z/Piano 1/Piano 1_E2_vl2.wav
+// fetch 661198 Electrophones/TX81Z/Piano 1/Piano 1_E2_vl3.wav
+// fetch 509041 Electrophones/TX81Z/Piano 1/Piano 1_E3_vl1.wav
+// fetch 596623 Electrophones/TX81Z/Piano 1/Piano 1_E3_vl2.wav
+// fetch 640444 Electrophones/TX81Z/Piano 1/Piano 1_E3_vl3.wav
+// fetch 508615 Electrophones/TX81Z/Piano 1/Piano 1_E4_vl1.wav
+// fetch 597772 Electrophones/TX81Z/Piano 1/Piano 1_E4_vl2.wav
+// fetch 640633 Electrophones/TX81Z/Piano 1/Piano 1_E4_vl3.wav
+// fetch 407716 Electrophones/TX81Z/Piano 1/Piano 1_E5_vl1.wav
+// fetch 477361 Electrophones/TX81Z/Piano 1/Piano 1_E5_vl2.wav
+// fetch 531691 Electrophones/TX81Z/Piano 1/Piano 1_E5_vl3.wav
+// fetch 402598 Electrophones/TX81Z/Piano 1/Piano 1_E6_vl1.wav
+// fetch 476842 Electrophones/TX81Z/Piano 1/Piano 1_E6_vl2.wav
+// fetch 528823 Electrophones/TX81Z/Piano 1/Piano 1_E6_vl3.wav
+// fetch 468079 Electrophones/TX81Z/Piano 1/Piano 1_G#0_vl1.wav
+// fetch 570100 Electrophones/TX81Z/Piano 1/Piano 1_G#0_vl2.wav
+// fetch 595741 Electrophones/TX81Z/Piano 1/Piano 1_G#0_vl3.wav
+// fetch 486334 Electrophones/TX81Z/Piano 1/Piano 1_G#1_vl1.wav
+// fetch 559174 Electrophones/TX81Z/Piano 1/Piano 1_G#1_vl2.wav
+// fetch 674956 Electrophones/TX81Z/Piano 1/Piano 1_G#1_vl3.wav
+// fetch 546769 Electrophones/TX81Z/Piano 1/Piano 1_G#2_vl1.wav
+// fetch 598321 Electrophones/TX81Z/Piano 1/Piano 1_G#2_vl2.wav
+// fetch 745702 Electrophones/TX81Z/Piano 1/Piano 1_G#2_vl3.wav
+// fetch 509728 Electrophones/TX81Z/Piano 1/Piano 1_G#3_vl1.wav
+// fetch 592288 Electrophones/TX81Z/Piano 1/Piano 1_G#3_vl2.wav
+// fetch 638839 Electrophones/TX81Z/Piano 1/Piano 1_G#3_vl3.wav
+// fetch 510937 Electrophones/TX81Z/Piano 1/Piano 1_G#4_vl1.wav
+// fetch 597046 Electrophones/TX81Z/Piano 1/Piano 1_G#4_vl2.wav
+// fetch 640054 Electrophones/TX81Z/Piano 1/Piano 1_G#4_vl3.wav
+// fetch 407440 Electrophones/TX81Z/Piano 1/Piano 1_G#5_vl1.wav
+// fetch 477244 Electrophones/TX81Z/Piano 1/Piano 1_G#5_vl2.wav
+// fetch 529603 Electrophones/TX81Z/Piano 1/Piano 1_G#5_vl3.wav
+// fetch 405541 Electrophones/TX81Z/Piano 1/Piano 1_G#6_vl1.wav
+// fetch 477142 Electrophones/TX81Z/Piano 1/Piano 1_G#6_vl2.wav
+// fetch 530884 Electrophones/TX81Z/Piano 1/Piano 1_G#6_vl3.wav
+
+<control> default_path=samples/
+
+<region> sample=Piano 1_C0_vl1.wav lokey=0 hikey=26 pitch_keycenter=24 lovel=1 hivel=65 volume=-11.6
+<region> sample=Piano 1_C0_vl2.wav lokey=0 hikey=26 pitch_keycenter=24 lovel=66 hivel=99 volume=8.2
+<region> sample=Piano 1_C0_vl3.wav lokey=0 hikey=26 pitch_keycenter=24 tune=1 lovel=100 hivel=127 volume=6.9
+<region> sample=Piano 1_E0_vl1.wav lokey=27 hikey=30 pitch_keycenter=28 tune=1 lovel=1 hivel=65 volume=6.4
+<region> sample=Piano 1_E0_vl2.wav lokey=27 hikey=30 pitch_keycenter=28 tune=2 lovel=66 hivel=99 volume=5.4
+<region> sample=Piano 1_E0_vl3.wav lokey=27 hikey=30 pitch_keycenter=28 tune=2 lovel=100 hivel=127 volume=4.7
+<region> sample=Piano 1_G#0_vl1.wav lokey=31 hikey=34 pitch_keycenter=32 lovel=1 hivel=65 volume=3.5
+<region> sample=Piano 1_G#0_vl2.wav lokey=31 hikey=34 pitch_keycenter=32 lovel=66 hivel=99 volume=2.9
+<region> sample=Piano 1_G#0_vl3.wav lokey=31 hikey=34 pitch_keycenter=32 lovel=100 hivel=127 volume=2.6
+<region> sample=Piano 1_C1_vl1.wav lokey=35 hikey=38 pitch_keycenter=36 lovel=1 hivel=65 volume=1.4
+<region> sample=Piano 1_C1_vl2.wav lokey=35 hikey=38 pitch_keycenter=36 lovel=66 hivel=99 volume=0.9
+<region> sample=Piano 1_C1_vl3.wav lokey=35 hikey=38 pitch_keycenter=36 lovel=100 hivel=127 volume=0.8
+<region> sample=Piano 1_E1_vl1.wav lokey=39 hikey=42 pitch_keycenter=40 lovel=1 hivel=65 volume=0.6
+<region> sample=Piano 1_E1_vl2.wav lokey=39 hikey=42 pitch_keycenter=40 lovel=66 hivel=99 volume=0.2
+<region> sample=Piano 1_E1_vl3.wav lokey=39 hikey=42 pitch_keycenter=40 lovel=100 hivel=127 volume=0.2
+<region> sample=Piano 1_G#1_vl1.wav lokey=43 hikey=46 pitch_keycenter=44 lovel=1 hivel=65
+<region> sample=Piano 1_G#1_vl2.wav lokey=43 hikey=46 pitch_keycenter=44 lovel=66 hivel=99 volume=-0.4
+<region> sample=Piano 1_G#1_vl3.wav lokey=43 hikey=46 pitch_keycenter=44 lovel=100 hivel=127 volume=-0.3
+<region> sample=Piano 1_C2_vl1.wav lokey=47 hikey=50 pitch_keycenter=48 lovel=1 hivel=65
+<region> sample=Piano 1_C2_vl2.wav lokey=47 hikey=50 pitch_keycenter=48 lovel=66 hivel=99 volume=-0.5
+<region> sample=Piano 1_C2_vl3.wav lokey=47 hikey=50 pitch_keycenter=48 lovel=100 hivel=127 volume=-0.5
+<region> sample=Piano 1_E2_vl1.wav lokey=51 hikey=54 pitch_keycenter=52 lovel=1 hivel=65 volume=-0.1
+<region> sample=Piano 1_E2_vl2.wav lokey=51 hikey=54 pitch_keycenter=52 lovel=66 hivel=99 volume=-0.5
+<region> sample=Piano 1_E2_vl3.wav lokey=51 hikey=54 pitch_keycenter=52 lovel=100 hivel=127 volume=-0.5
+<region> sample=Piano 1_G#2_vl1.wav lokey=55 hikey=58 pitch_keycenter=56 lovel=1 hivel=65
+<region> sample=Piano 1_G#2_vl2.wav lokey=55 hikey=58 pitch_keycenter=56 lovel=66 hivel=99 volume=-0.5
+<region> sample=Piano 1_G#2_vl3.wav lokey=55 hikey=58 pitch_keycenter=56 lovel=100 hivel=127 volume=-0.4
+<region> sample=Piano 1_C3_vl1.wav lokey=59 hikey=62 pitch_keycenter=60 lovel=1 hivel=65
+<region> sample=Piano 1_C3_vl2.wav lokey=59 hikey=62 pitch_keycenter=60 lovel=66 hivel=99 volume=-0.4
+<region> sample=Piano 1_C3_vl3.wav lokey=59 hikey=62 pitch_keycenter=60 lovel=100 hivel=127 volume=-0.4
+<region> sample=Piano 1_E3_vl1.wav lokey=63 hikey=66 pitch_keycenter=64 lovel=1 hivel=65 volume=0.5
+<region> sample=Piano 1_E3_vl2.wav lokey=63 hikey=66 pitch_keycenter=64 lovel=66 hivel=99
+<region> sample=Piano 1_E3_vl3.wav lokey=63 hikey=66 pitch_keycenter=64 lovel=100 hivel=127
+<region> sample=Piano 1_G#3_vl1.wav lokey=67 hikey=70 pitch_keycenter=68 lovel=1 hivel=65 volume=0.6
+<region> sample=Piano 1_G#3_vl2.wav lokey=67 hikey=70 pitch_keycenter=68 lovel=66 hivel=99 volume=0.1
+<region> sample=Piano 1_G#3_vl3.wav lokey=67 hikey=70 pitch_keycenter=68 lovel=100 hivel=127
+<region> sample=Piano 1_C4_vl1.wav lokey=71 hikey=74 pitch_keycenter=72 lovel=1 hivel=65 volume=0.6
+<region> sample=Piano 1_C4_vl2.wav lokey=71 hikey=74 pitch_keycenter=72 lovel=66 hivel=99 volume=0.1
+<region> sample=Piano 1_C4_vl3.wav lokey=71 hikey=74 pitch_keycenter=72 lovel=100 hivel=127
+<region> sample=Piano 1_E4_vl1.wav lokey=75 hikey=78 pitch_keycenter=76 lovel=1 hivel=65 volume=0.5
+<region> sample=Piano 1_E4_vl2.wav lokey=75 hikey=78 pitch_keycenter=76 lovel=66 hivel=99
+<region> sample=Piano 1_E4_vl3.wav lokey=75 hikey=78 pitch_keycenter=76 lovel=100 hivel=127
+<region> sample=Piano 1_G#4_vl1.wav lokey=79 hikey=82 pitch_keycenter=80 lovel=1 hivel=65 volume=0.3
+<region> sample=Piano 1_G#4_vl2.wav lokey=79 hikey=82 pitch_keycenter=80 lovel=66 hivel=99 volume=-0.1
+<region> sample=Piano 1_G#4_vl3.wav lokey=79 hikey=82 pitch_keycenter=80 lovel=100 hivel=127 volume=-0.1
+<region> sample=Piano 1_C5_vl1.wav lokey=83 hikey=86 pitch_keycenter=84 lovel=1 hivel=65 volume=0.1
+<region> sample=Piano 1_C5_vl2.wav lokey=83 hikey=86 pitch_keycenter=84 lovel=66 hivel=99 volume=-0.3
+<region> sample=Piano 1_C5_vl3.wav lokey=83 hikey=86 pitch_keycenter=84 lovel=100 hivel=127 volume=-0.3
+<region> sample=Piano 1_E5_vl1.wav lokey=87 hikey=90 pitch_keycenter=88 lovel=1 hivel=65 volume=0.6
+<region> sample=Piano 1_E5_vl2.wav lokey=87 hikey=90 pitch_keycenter=88 lovel=66 hivel=99 volume=0.2
+<region> sample=Piano 1_E5_vl3.wav lokey=87 hikey=90 pitch_keycenter=88 lovel=100 hivel=127 volume=0.2
+<region> sample=Piano 1_G#5_vl1.wav lokey=91 hikey=94 pitch_keycenter=92 lovel=1 hivel=65 volume=0.4
+<region> sample=Piano 1_G#5_vl2.wav lokey=91 hikey=94 pitch_keycenter=92 lovel=66 hivel=99
+<region> sample=Piano 1_G#5_vl3.wav lokey=91 hikey=94 pitch_keycenter=92 lovel=100 hivel=127
+<region> sample=Piano 1_C6_vl1.wav lokey=95 hikey=98 pitch_keycenter=96 lovel=1 hivel=65 volume=0.3
+<region> sample=Piano 1_C6_vl2.wav lokey=95 hikey=98 pitch_keycenter=96 lovel=66 hivel=99 volume=-0.1
+<region> sample=Piano 1_C6_vl3.wav lokey=95 hikey=98 pitch_keycenter=96 lovel=100 hivel=127
+<region> sample=Piano 1_E6_vl1.wav lokey=99 hikey=102 pitch_keycenter=100 lovel=1 hivel=65 volume=0.2
+<region> sample=Piano 1_E6_vl2.wav lokey=99 hikey=102 pitch_keycenter=100 lovel=66 hivel=99 volume=-0.1
+<region> sample=Piano 1_E6_vl3.wav lokey=99 hikey=102 pitch_keycenter=100 lovel=100 hivel=127
+<region> sample=Piano 1_G#6_vl1.wav lokey=103 hikey=106 pitch_keycenter=104 lovel=1 hivel=65 volume=0.3
+<region> sample=Piano 1_G#6_vl2.wav lokey=103 hikey=106 pitch_keycenter=104 lovel=66 hivel=99
+<region> sample=Piano 1_G#6_vl3.wav lokey=103 hikey=106 pitch_keycenter=104 lovel=100 hivel=127
+<region> sample=Piano 1_C7_vl1.wav lokey=107 hikey=127 pitch_keycenter=108 lovel=1 hivel=65 volume=0.5
+<region> sample=Piano 1_C7_vl2.wav lokey=107 hikey=127 pitch_keycenter=108 lovel=66 hivel=99 volume=0.1
+<region> sample=Piano 1_C7_vl3.wav lokey=107 hikey=127 pitch_keycenter=108 lovel=100 hivel=127 volume=0.3

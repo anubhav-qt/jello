@@ -5,7 +5,8 @@
      comes. What an answer changes is one take, shown as a chip under it:
      flip (right Command), Keep (Return), Drop (Esc), or drop one part.
      Stop, or Escape, ends a run. Before a model is signed in to, the rail
-     shows where to sign in. -->
+     shows where to sign in. Its buttons are icons that say what they do on
+     hover (ui/tip.ts). -->
 <script lang="ts">
   import { invoke } from "@tauri-apps/api/core";
   import { listen } from "@tauri-apps/api/event";
@@ -18,6 +19,7 @@
   import AgentCard from "./AgentCard.svelte";
   import AgentMemory from "./AgentMemory.svelte";
   import AgentOptions from "./AgentOptions.svelte";
+  import Icon from "./Icon.svelte";
   import Markdown from "./Markdown.svelte";
   import { colorForNote } from "./note-colors";
   import {
@@ -40,6 +42,7 @@
     type AttachmentCard,
     type Card,
     type ChatView,
+    type ToolStep,
     type HostEvent,
     type ModelView,
     type ProviderView,
@@ -80,14 +83,10 @@
   let { visible, platform, place, onSongChanged, onTake, onSent, learn, onLearn }: Props = $props();
 
   // What the message box and the take's flip button say about the talk key.
-  let askHint = $derived(platform === "mac" ? "Ask, or hold right ⌘ and talk" : "Ask Jello AI");
-  let flipHint = $derived.by(() => {
-    if (platform === "mac") {
-      return "Right ⌘ flips between your version and the take";
-    }
-    return "Flips between your version and the take";
-  });
-  let keepHint = $derived(platform === "mac" ? "Return keeps it" : "Enter keeps it");
+  // The keys that do what a button does, for its hover label.
+  let talkKeys = $derived(platform === "mac" ? "Right ⌘" : "");
+  let flipKeys = $derived(platform === "mac" ? "Right ⌘" : "Right Alt");
+  let keepKeys = $derived(platform === "mac" ? "Return" : "Enter");
 
   interface Status {
     models: ModelView[];
@@ -401,6 +400,8 @@
   // and whether files are being dragged over the window.
   let waiting: AttachmentCard[] = $state([]);
   let attaching = $state(false);
+  // The window that picks files is open.
+  let pickingFiles = $state(false);
   let dropping = $state(false);
 
   async function attach(paths: string[]) {
@@ -419,19 +420,26 @@
 
   // The paperclip: the player picks files.
   async function pickFiles() {
-    const picked = await openPicker({
-      multiple: true,
-      directory: false,
-      filters: [{ name: "Pictures, PDFs, videos, sound and text", extensions: ATTACHABLE_ENDINGS }],
-    });
-    if (picked === null) {
+    // A quick second click waits, so only one file window opens.
+    if (pickingFiles) {
       return;
     }
-    if (Array.isArray(picked)) {
-      await attach(picked);
-    } else {
-      await attach([picked]);
+    pickingFiles = true;
+    try {
+      const picked = await openPicker({
+        multiple: true,
+        directory: false,
+        filters: [{ name: "Pictures, PDFs, videos, sound and text", extensions: ATTACHABLE_ENDINGS }],
+      });
+      if (Array.isArray(picked)) {
+        await attach(picked);
+      } else if (picked !== null) {
+        await attach([picked]);
+      }
+    } catch (error) {
+      problem = String(error);
     }
+    pickingFiles = false;
   }
 
   async function unattach(card: AttachmentCard) {
@@ -837,7 +845,8 @@
   function keyGuessOf(reading: string): string {
     for (const line of reading.split("\n")) {
       if (line.startsWith("Key guess")) {
-        return line;
+        const key = line.replace("Key guess: ", "");
+        return key.split(" (")[0];
       }
     }
     return "";
@@ -1003,6 +1012,12 @@
   // the next message.
   export function coach(number: number) {
     send(`Coach me on try ${number}.`);
+  }
+
+  // A button elsewhere on the page sends `text` as the player's message,
+  // as Sketch's Split into parts does (docs/design.md#sketch).
+  export function sendMessage(text: string) {
+    send(text);
   }
 
   async function newChat() {
@@ -1210,7 +1225,6 @@
     modelsOpen = false;
     if (chatsOpen) {
       chatsOpen = false;
-    memoryOpen = false;
       return;
     }
     chatsOpen = true;
@@ -1235,7 +1249,6 @@
     }
     if (chat.path === openChatPath) {
       chatsOpen = false;
-    memoryOpen = false;
       return;
     }
     try {
@@ -1409,6 +1422,11 @@
     return `${(ms / 1000).toFixed(1)} s`;
   }
 
+  // A step that only drew a card needs no row of its own: the card says it.
+  function showsOnlyItsCard(step: ToolStep): boolean {
+    return step.card !== null && !step.failed && step.changes.length === 0;
+  }
+
   const STARTERS: { label: string; text: string }[] = [
     { label: "Start a song", text: "Help me start a song: suggest a key and a few chords, and play them." },
     { label: "What comes next", text: "Play me three chords that could come next in my song." },
@@ -1419,55 +1437,53 @@
 
 <section class="agent-panel" class:is-hidden={!visible} aria-label="Jello AI">
   <header class="agent-top">
-    <h2>Jello AI</h2>
-    <div class="agent-top-buttons">
-      <button
-        type="button"
-        class="agent-learn"
-        class:is-on={learn === true}
-        role="switch"
-        aria-checked={learn === true}
-        disabled={learn === null}
-        title="Learn: hints, checks and lessons on this song instead of takes"
-        onclick={() => onLearn(learn !== true)}
-      >
-        Learn <span class="agent-learn-box" aria-hidden="true"></span>
-      </button>
-      <button
-        type="button"
-        class="agent-button-plain"
-        class:is-open={chatsOpen}
-        disabled={status === null || working}
-        onclick={switchChats}>Chats</button
-      >
-      <button
-        type="button"
-        class="agent-button-plain"
-        class:is-open={memoryOpen}
-        disabled={status === null || working}
-        onclick={switchMemory}>Memory</button
-      >
-      <button
-        type="button"
-        class="agent-button-plain"
-        disabled={working || turns.length === 0}
-        onclick={newChat}>New</button
-      >
-    </div>
+    <button
+      type="button"
+      class="icon-button"
+      class:is-on={learn === true}
+      role="switch"
+      aria-checked={learn === true}
+      aria-label="Learn"
+      data-tip="Learn: hints, not takes"
+      disabled={learn === null}
+      onclick={() => onLearn(learn !== true)}><Icon name="learn" size="18px" /></button
+    >
+    <span class="agent-grow"></span>
+    <button
+      type="button"
+      class="icon-button"
+      class:is-on={chatsOpen}
+      aria-label="Chats"
+      data-tip="Chats"
+      disabled={status === null || needsSignIn || working}
+      onclick={switchChats}><Icon name="chats" /></button
+    >
+    <button
+      type="button"
+      class="icon-button"
+      class:is-on={memoryOpen}
+      aria-label="Memory"
+      data-tip="Memory"
+      disabled={status === null || working}
+      onclick={switchMemory}><Icon name="memory" /></button
+    >
+    <button
+      type="button"
+      class="icon-button"
+      aria-label="New chat"
+      data-tip="New chat"
+      disabled={working || turns.length === 0}
+      onclick={newChat}><Icon name="newChat" /></button
+    >
   </header>
 
   <div class="agent-body" bind:this={list} aria-live="polite">
     {#if status === null && problem === ""}
-      <p class="agent-quiet agent-starting">Starting the agent…</p>
+      <div class="agent-waiting" data-tip="Starting"><Icon name="spark" size="26px" /></div>
     {:else if memoryOpen && status !== null}
       <AgentMemory />
     {:else if needsSignIn && status !== null}
       <div class="agent-sign-in">
-        <h1>Sign in</h1>
-        <p class="agent-quiet">
-          Pick where the agent's model comes from. The login stays on this
-          computer, in Jello's settings.
-        </p>
         {#if signIn === null}
           {#each providersShown as provider (provider.id)}
             <div class="agent-provider">
@@ -1476,17 +1492,21 @@
                 {#if provider.browser !== null}
                   <button
                     type="button"
-                    class="agent-button-plain"
+                    class="icon-button is-framed"
+                    aria-label={`${provider.name}: ${provider.browser}`}
+                    data-tip={provider.browser}
                     onclick={() => startSignIn(provider, "oauth")}
-                    >{provider.browser}</button
+                    ><Icon name="person" /></button
                   >
                 {/if}
                 {#if provider.key}
                   <button
                     type="button"
-                    class="agent-button-plain"
+                    class="icon-button is-framed"
+                    aria-label={`${provider.name}: API key`}
+                    data-tip="API key"
                     onclick={() => startSignIn(provider, "api_key")}
-                    >API key</button
+                    ><Icon name="key" /></button
                   >
                 {/if}
               </span>
@@ -1495,17 +1515,23 @@
           {#if !allProviders && status.providers.length > FIRST_PROVIDERS_SHOWN}
             <button
               type="button"
-              class="agent-button-plain"
-              onclick={() => (allProviders = true)}>More providers</button
+              class="icon-button"
+              aria-label="More providers"
+              data-tip="More providers"
+              onclick={() => (allProviders = true)}><Icon name="down" /></button
             >
           {/if}
           {#if status.model !== null}
-            <button type="button" class="agent-button-plain" onclick={closeSignIn}
-              >Back</button
+            <button
+              type="button"
+              class="icon-button"
+              aria-label="Back"
+              data-tip="Back"
+              onclick={closeSignIn}><Icon name="left" /></button
             >
           {/if}
         {:else}
-          <p class="agent-sign-in-name">Signing in to {signIn.provider}</p>
+          <p class="agent-sign-in-name">{signIn.provider}</p>
           {#if signIn.info !== null}
             <p>{signIn.info.message}</p>
             {#if signIn.info.code !== ""}
@@ -1544,44 +1570,38 @@
                     }
                   }}
                 />
-                <button type="submit" class="agent-button-plain">Done</button>
+                <button type="submit" class="icon-button is-framed is-main" aria-label="Done" data-tip="Done"
+                  ><Icon name="check" /></button
+                >
               </form>
             {/if}
           {/if}
           {#if signIn.failed !== null}
             <p class="agent-error">{signIn.failed}</p>
-            <button type="button" class="agent-button-plain" onclick={() => (signIn = null)}
-              >Back</button
+            <button
+              type="button"
+              class="icon-button"
+              aria-label="Back"
+              data-tip="Back"
+              onclick={() => (signIn = null)}><Icon name="left" /></button
             >
           {:else}
-            <button type="button" class="agent-button-plain" onclick={cancelSignIn}
-              >Cancel</button
+            <button
+              type="button"
+              class="icon-button"
+              aria-label="Cancel"
+              data-tip="Cancel"
+              onclick={cancelSignIn}><Icon name="close" /></button
             >
           {/if}
         {/if}
       </div>
     {:else if chatsOpen && status !== null}
       <div class="agent-chats">
-        <h1>Chats</h1>
-        <input
-          class="agent-chat-search"
-          type="search"
-          bind:value={chatSearch}
-          placeholder="Search chats"
-          aria-label="Search chats"
-          autocomplete="off"
-        />
-        {#if chats === null}
-          <p class="agent-quiet">Reading the chats…</p>
-        {:else if chatGroups.length === 0}
-          <p class="agent-quiet">
-            {#if chats.length === 0}
-              No chats yet. Every chat is kept in Music/Jello/Chats.
-            {:else}
-              No chat has "{chatSearch.trim()}".
-            {/if}
-          </p>
-        {/if}
+        <label class="agent-chat-search">
+          <Icon name="search" />
+          <input type="search" bind:value={chatSearch} aria-label="Search chats" autocomplete="off" />
+        </label>
         {#each chatGroups as group (group.day)}
           <h3 class="agent-chat-day">{group.day}</h3>
           {#each group.chats as chat (chat.path)}
@@ -1604,9 +1624,11 @@
         {#each STARTERS as starter (starter.label)}
           <button
             type="button"
-            class="agent-button-plain"
-            onclick={() => send(starter.text)}>{starter.label}</button
+            class="agent-starter"
+            onclick={() => send(starter.text)}
           >
+            {starter.label}
+          </button>
         {/each}
       </div>
     {:else}
@@ -1614,7 +1636,7 @@
         {#if turn.attachments.length > 0}
           <p class="agent-attached">
             {#each turn.attachments as file, filePlace (filePlace)}
-              <span><b>{attachmentKindWord(file.kind)}</b> {file.name}</span>
+              <span data-tip={attachmentKindWord(file.kind)}>{file.name}</span>
             {/each}
           </p>
         {/if}
@@ -1629,16 +1651,15 @@
                 type="button"
                 class="agent-step agent-thought"
                 class:is-live={step.endedAt === null}
+                aria-label="Its thinking"
+                data-tip={openThoughts.includes(place) ? "Hide its thinking" : "See its thinking"}
                 onclick={() => switchThought(place)}
               >
                 <span class="agent-dot"></span>
                 <span class="agent-step-title">
-                  {#if step.endedAt === null}
-                    Thinking {thoughtSeconds(step, now)} s
-                  {:else if turn.replayed}
-                    Thought
-                  {:else}
-                    Thought for {thoughtSeconds(step, now)} s
+                  <Icon name="think" size="14px" />
+                  {#if step.endedAt === null || !turn.replayed}
+                    {thoughtSeconds(step, now)} s
                   {/if}
                 </span>
               </button>
@@ -1646,16 +1667,18 @@
                 <p class="agent-thought-text">{step.text}</p>
               {/if}
             {:else if step.kind === "tool"}
-              <div
-                class="agent-step"
-                class:is-live={!step.done}
-                class:is-failed={step.failed}
-              >
-                <span class="agent-dot"></span>
-                <span class="agent-step-title">{toolTitle(step)}</span>
-                <span class="agent-step-detail">{toolDetail(step)}</span>
-                <span class="agent-step-time">{seconds(step.ms)}</span>
-              </div>
+              {#if !showsOnlyItsCard(step)}
+                <div
+                  class="agent-step"
+                  class:is-live={!step.done}
+                  class:is-failed={step.failed}
+                  data-tip={seconds(step.ms)}
+                >
+                  <span class="agent-dot"></span>
+                  <span class="agent-step-title">{toolTitle(step)}</span>
+                  <span class="agent-step-detail">{toolDetail(step)}</span>
+                </div>
+              {/if}
               {#if step.changes.length > 0}
                 <ul class="agent-changes">
                   {#each step.changes as line, linePlace (linePlace)}
@@ -1684,7 +1707,7 @@
           {#if turn.running && turn.steps.length === 0}
             <div class="agent-step is-live">
               <span class="agent-dot"></span>
-              <span class="agent-step-title">Starting</span>
+              <span class="agent-step-title" data-tip="Starting"><Icon name="think" size="14px" /></span>
             </div>
           {/if}
           {#each turn.questions as question (question.number)}
@@ -1693,16 +1716,22 @@
               {#if question.answer === null}
                 <button
                   type="button"
-                  class="agent-button-plain is-lit"
-                  onclick={() => answerQuestion(question.number, true)}>Yes</button
+                  class="icon-button is-framed is-main"
+                  aria-label="Yes"
+                  data-tip="Yes"
+                  onclick={() => answerQuestion(question.number, true)}><Icon name="check" /></button
                 >
                 <button
                   type="button"
-                  class="agent-button-plain"
-                  onclick={() => answerQuestion(question.number, false)}>No</button
+                  class="icon-button is-framed"
+                  aria-label="No"
+                  data-tip="No"
+                  onclick={() => answerQuestion(question.number, false)}><Icon name="close" /></button
                 >
               {:else}
-                <span class="agent-quiet">{question.answer ? "Yes" : "No"}</span>
+                <span class="icon-label" data-tip={question.answer ? "Yes" : "No"}
+                  ><Icon name={question.answer ? "check" : "close"} /></span
+                >
               {/if}
             </div>
           {/each}
@@ -1712,16 +1741,18 @@
           {#if !turn.running}
             <div class="agent-run-end">
               {#if turn.stopped}
-                <span class="agent-quiet">Stopped</span>
+                <span class="icon-label" data-tip="Stopped"><Icon name="stop" size="12px" /></span>
               {/if}
               {#if cachedPercent(turn) !== null}
-                <span class="agent-quiet">Cached {cachedPercent(turn)}%</span>
+                <span class="agent-quiet" data-tip="Read from the cache">{cachedPercent(turn)}%</span>
               {/if}
             </div>
             {#if turn.take !== null}
               {@const take = turn.take}
               <div class="agent-take" class:is-open={take.state === "open"}>
-                <span class="agent-take-title">{takeTitle(take)}</span>
+                <span class="agent-take-title" data-tip={takeTitle(take)}
+                  ><Icon name="layers" size="15px" /> {take.number}</span
+                >
                 {#if take.state === "open"}
                   <span class="agent-take-parts">
                     {#each take.parts as part (part)}
@@ -1729,42 +1760,50 @@
                         type="button"
                         class="agent-take-part"
                         disabled={working}
-                        title="Drop the {part} part of this take"
+                        data-tip="Drop this part"
                         onclick={() => changeTake(turn, "drop part", part)}
-                        >{part} <span aria-hidden="true">×</span></button
+                        >{part} <Icon name="close" size="10px" /></button
                       >
                     {/each}
                   </span>
                   <span class="agent-take-buttons">
                     <button
                       type="button"
-                      class="agent-button-plain"
+                      class="icon-button is-framed"
+                      class:is-on={take.showingTake}
+                      aria-label={take.showingTake ? "Hear mine" : "Hear take"}
+                      data-tip={take.showingTake ? "Hear mine" : "Hear the take"}
+                      data-keys={flipKeys}
                       disabled={working}
-                      title={flipHint}
-                      onclick={() => changeTake(turn, "flip")}
-                      >{take.showingTake ? "Hear mine" : "Hear take"}</button
+                      onclick={() => changeTake(turn, "flip")}><Icon name="swap" /></button
                     >
                     <button
                       type="button"
-                      class="agent-button-plain is-lit"
+                      class="icon-button is-framed is-main"
+                      aria-label="Keep"
+                      data-tip="Keep"
+                      data-keys={keepKeys}
                       disabled={working}
-                      title={keepHint}
-                      onclick={() => changeTake(turn, "keep")}>Keep</button
+                      onclick={() => changeTake(turn, "keep")}><Icon name="check" /></button
                     >
                     <button
                       type="button"
-                      class="agent-button-plain"
+                      class="icon-button is-framed is-danger"
+                      aria-label="Drop"
+                      data-tip="Drop"
+                      data-keys="Esc"
                       disabled={working}
-                      title="Esc drops it"
-                      onclick={() => changeTake(turn, "drop")}>Drop</button
+                      onclick={() => changeTake(turn, "drop")}><Icon name="trash" /></button
                     >
                   </span>
                 {:else}
-                  <span class="agent-quiet">{takeStateWord(take)}</span>
+                  <span class="icon-label" data-tip={takeStateWord(take)}
+                    ><Icon name={take.state === "kept" ? "check" : "trash"} size="14px" /></span
+                  >
                 {/if}
               </div>
             {:else if changedSomething(turn) && turn.takeNumber === null && !turn.replayed}
-              <p class="agent-quiet">No take: this change can't be dropped.</p>
+              <span class="icon-label" data-tip="Can't be dropped"><Icon name="lock" size="14px" /></span>
             {/if}
           {/if}
         </div>
@@ -1782,15 +1821,16 @@
     {#if jam !== null && !chatsOpen && !memoryOpen && !needsSignIn}
       <div class="agent-jam">
         <div class="agent-jam-top">
-          <span class="agent-jam-title">From your jam</span>
-          {#if jamPicking}
-            <span class="agent-quiet">Picking</span>
-          {/if}
+          <span class="icon-label" class:is-breathing={jamPicking} data-tip={jamPicking ? "Picking the best bits" : "From your jam"}
+            ><Icon name="hands" size="18px" /></span
+          >
+          <span class="agent-grow"></span>
           <button
             type="button"
-            class="agent-button-plain"
-            title="Close the jam card"
-            onclick={() => (jam = null)}>Close</button
+            class="icon-button is-small"
+            aria-label="Close the jam card"
+            data-tip="Close"
+            onclick={() => (jam = null)}><Icon name="close" size="14px" /></button
           >
         </div>
         {#each jamShown as shown (shown.place)}
@@ -1807,30 +1847,30 @@
             <span class="agent-moment-buttons">
               <button
                 type="button"
-                class="agent-button-plain agent-moment-play"
-                class:is-open={jamPlaying === place}
+                class="icon-button is-framed"
+                class:is-on={jamPlaying === place}
+                aria-label="Play"
+                data-tip="Play"
                 disabled={jamPlaying !== null && jamPlaying !== place}
-                onclick={() => playMoment(place)}
+                onclick={() => playMoment(place)}><Icon name="play" size="13px" /></button
               >
-                {#if jamPlaying === place}
-                  Playing
-                {:else}
-                  Play
-                {/if}
-              </button>
               {#if jamKept[place] === undefined}
                 <button
                   type="button"
-                  class="agent-button-plain"
-                  onclick={() => keepMoment(place, "loop")}>Loop</button
+                  class="icon-button is-framed"
+                  aria-label="Loop it"
+                  data-tip="Loop it"
+                  onclick={() => keepMoment(place, "loop")}><Icon name="loop" /></button
                 >
                 <button
                   type="button"
-                  class="agent-button-plain"
-                  onclick={() => keepMoment(place, "section")}>Section</button
+                  class="icon-button is-framed"
+                  aria-label="Save as a section"
+                  data-tip="Save as a section"
+                  onclick={() => keepMoment(place, "section")}><Icon name="sections" /></button
                 >
               {:else}
-                <span class="agent-quiet">{jamKept[place]}</span>
+                <span class="icon-label" data-tip={jamKept[place]}><Icon name="check" /></span>
               {/if}
             </span>
           </div>
@@ -1855,7 +1895,9 @@
           class:is-on={mode === "type"}
           aria-selected={mode === "type"}
           disabled={status === null || needsSignIn || humBusy || micSwitching}
-          onclick={pickType}>Type</button
+          aria-label="Type"
+          data-tip="Type"
+          onclick={pickType}><Icon name="type" /></button
         >
         <button
           type="button"
@@ -1864,7 +1906,10 @@
           class:is-on={mode === "speak"}
           aria-selected={mode === "speak"}
           disabled={status === null || needsSignIn || humBusy || micSwitching}
-          onclick={pickSpeak}>Speak</button
+          aria-label="Speak"
+          data-tip="Speak"
+          data-keys={talkKeys}
+          onclick={pickSpeak}><Icon name="mic" /></button
         >
         <button
           type="button"
@@ -1873,7 +1918,9 @@
           class:is-on={mode === "hum"}
           aria-selected={mode === "hum"}
           disabled={status === null || needsSignIn || micSwitching}
-          onclick={pickHum}>Hum</button
+          aria-label="Hum"
+          data-tip="Hum"
+          onclick={pickHum}><Icon name="hum" /></button
         >
       </div>
 
@@ -1881,60 +1928,26 @@
         <div class="agent-files">
           {#each waiting as card (card.id)}
             <div class="agent-file">
-              <b>{attachmentKindWord(card.kind)}</b>
-              <span class="agent-file-name">{card.name}</span>
+              <span class="agent-file-name" data-tip={attachmentKindWord(card.kind)}>{card.name}</span>
               <span class="agent-quiet">{card.taken}</span>
               <button
                 type="button"
-                class="agent-button-plain agent-file-remove"
+                class="icon-button is-small"
                 aria-label={`Remove ${card.name}`}
-                onclick={() => unattach(card)}>x</button
+                data-tip="Remove"
+                onclick={() => unattach(card)}><Icon name="close" size="12px" /></button
               >
             </div>
           {/each}
-          {#if attaching}
-            <p class="agent-quiet">Reading the files…</p>
-          {:else if dropping}
-            <p class="agent-quiet">Drop to attach to your next message</p>
+          {#if attaching || dropping}
+            <div class="agent-waiting is-small"><Icon name="attach" size="20px" /></div>
           {/if}
         </div>
       {/if}
 
-      {#if mode === "speak" && speech === "off"}
+      {#if mode === "speak"}
         <div class="agent-box-part agent-row">
-          <span class="agent-quiet agent-grow">The mic turns on when you press Start.</span>
-          <button type="button" class="agent-button-plain is-lit" onclick={speak}>Start</button>
-        </div>
-      {:else if mode === "speak" && speech === "starting"}
-        <div class="agent-box-part">
-          <p class="agent-quiet">Turning the mic on…</p>
-        </div>
-      {:else if mode === "speak" && speech === "asking"}
-        <div class="agent-box-part">
-          <p>
-            Dictation turns your speech into words on this computer; the sound is never sent. It needs a
-            speech model of {speechModelMegabytes} MB from Hugging Face, downloaded once.
-          </p>
-          <div class="agent-row">
-            <button type="button" class="agent-button-plain is-lit" onclick={downloadSpeechModel}>Download</button>
-            <button type="button" class="agent-button-plain" onclick={notNow}>Not now</button>
-          </div>
-        </div>
-      {:else if mode === "speak" && speech === "downloading"}
-        <div class="agent-box-part">
-          <p class="agent-quiet">
-            Downloading the speech model, {Math.floor(downloaded / 1_000_000)} of {speechModelMegabytes} MB…
-          </p>
-        </div>
-      {:else if mode === "speak" && speech === "listening"}
-        <div class="agent-box-part agent-row">
-          {@render meter()}
-          <span class="agent-quiet agent-grow">Listening, {micSeconds.toFixed(0)} s</span>
-          <button type="button" class="agent-button-plain is-lit" onclick={finishSpeaking}>Done</button>
-        </div>
-      {:else if mode === "speak" && speech === "finishing"}
-        <div class="agent-box-part">
-          <p class="agent-quiet">Hearing the last words…</p>
+          {@render speaking()}
         </div>
       {/if}
 
@@ -1950,7 +1963,6 @@
           rows="3"
           maxlength="12000"
           readonly={speech === "listening"}
-          placeholder={mode === "hum" ? "Describe it" : askHint}
           aria-label={mode === "hum" ? "Describe the hum" : "Ask Jello AI"}
           disabled={needsSignIn || status === null}
           onkeydown={onFieldKey}
@@ -1968,17 +1980,18 @@
     <div class="agent-under">
       <button
         type="button"
-        class="agent-button-plain"
-        title="Attach pictures, PDFs, videos, sound files or text"
-        disabled={attaching || needsSignIn || status === null}
-        onclick={pickFiles}>Attach</button
+        class="icon-button"
+        aria-label="Attach"
+        data-tip="Attach files"
+        disabled={attaching || pickingFiles || needsSignIn || status === null}
+        onclick={pickFiles}><Icon name="attach" /></button
       >
       {#if status !== null && status.model !== null}
         <button
           type="button"
           class="agent-button-plain agent-model-button"
           class:is-open={modelsOpen}
-          title={modelTitle(status.model, status.thinking)}
+          data-tip={modelTitle(status.model, status.thinking)}
           onclick={() => (modelsOpen = !modelsOpen)}
         >
           <span class="agent-model-name">{status.model.name}</span>
@@ -1989,20 +2002,31 @@
       {/if}
       <span class="agent-grow"></span>
       {#if working}
-        <button type="button" class="agent-button-plain is-lit agent-send" onclick={stop}>
-          Stop <kbd>esc</kbd>
-        </button>
+        <button
+          type="button"
+          class="icon-button is-framed is-main agent-send"
+          aria-label="Stop"
+          data-tip="Stop"
+          data-keys="Esc"
+          onclick={stop}><Icon name="stop" size="14px" /></button
+        >
       {:else}
-        <button type="button" class="agent-button-plain is-lit agent-send" disabled={!canSend} onclick={sendFromBox}>
-          Send <kbd>{platform === "mac" ? "return" : "enter"}</kbd>
-        </button>
+        <button
+          type="button"
+          class="icon-button is-framed is-main agent-send"
+          aria-label="Send"
+          data-tip="Send"
+          data-keys={keepKeys}
+          disabled={!canSend}
+          onclick={sendFromBox}><Icon name="up" /></button
+        >
       {/if}
     </div>
     {#if modelsOpen && status !== null}
       <div class="agent-models">
         {#if status.model !== null && canThink(status.model)}
           <div class="agent-thinking" role="group" aria-label="How hard it thinks">
-            <span class="agent-quiet">Thinking</span>
+            <span class="icon-label" data-tip="How hard it thinks"><Icon name="think" /></span>
             <div class="agent-thinking-levels">
               {#each status.model.thinking as level (level)}
                 <button
@@ -2026,9 +2050,13 @@
             <span class="agent-quiet">{model.provider}</span>
           </button>
         {/each}
-        <button type="button" class="agent-models-more" onclick={openSignIn}>
-          Sign in to another provider
-        </button>
+        <button
+          type="button"
+          class="agent-models-more"
+          aria-label="Another provider"
+          data-tip="Another provider"
+          onclick={openSignIn}><Icon name="plus" /></button
+        >
       </div>
     {/if}
   </footer>
@@ -2043,46 +2071,90 @@
   </span>
 {/snippet}
 
+<!-- The Speak tab: the mic waits for a press; then its level and Done. -->
+{#snippet speaking()}
+  {#if speech === "off" || speech === "starting"}
+    <button
+      type="button"
+      class="agent-mic-button"
+      class:is-breathing={speech === "starting"}
+      aria-label="Start speaking"
+      data-tip="Start"
+      disabled={speech === "starting"}
+      onclick={speak}><Icon name="mic" size="20px" /></button
+    >
+  {:else if speech === "asking"}
+    <!-- The speech model comes once, from Hugging Face; the voice itself is
+         read on this computer and never sent. -->
+    <button
+      type="button"
+      class="agent-mic-button is-wide"
+      aria-label="Download the speech model"
+      data-tip="Speech model from Hugging Face"
+      onclick={downloadSpeechModel}
+    >
+      <Icon name="save" size="18px" />
+      {speechModelMegabytes} MB
+    </button>
+    <button type="button" class="icon-button" aria-label="Not now" data-tip="Not now" onclick={notNow}
+      ><Icon name="close" /></button
+    >
+  {:else if speech === "downloading"}
+    <span
+      class="agent-mic-button is-wide is-downloading"
+      style:--got={`${Math.min(100, downloaded / (speechModelMegabytes * 10_000))}%`}
+    >
+      {Math.floor(downloaded / 1_000_000)}/{speechModelMegabytes} MB
+    </span>
+  {:else if speech === "listening"}
+    {@render meter()}
+    <span class="agent-quiet agent-grow">{micSeconds.toFixed(0)} s</span>
+    <button type="button" class="icon-button is-framed is-main" aria-label="Done" data-tip="Done" onclick={finishSpeaking}
+      ><Icon name="check" /></button
+    >
+  {:else}
+    <div class="agent-waiting is-small"><Icon name="ear" size="20px" /></div>
+  {/if}
+{/snippet}
+
 <!-- The Hum tab: Ready, Count in, Listening, Reading, then the notes read,
      described in the message below. -->
 {#snippet humming()}
   <div class="agent-box-part agent-hum">
     {#if humStep === "ready"}
       <div class="agent-row">
-        <b>Tempo</b>
-        <button type="button" class="agent-button-plain" class:is-lit={!humFree} onclick={() => (humFree = false)}
-          >The song's</button
-        >
-        <button type="button" class="agent-button-plain" class:is-lit={humFree} onclick={() => (humFree = true)}
-          >Free</button
-        >
+        <span class="icon-label" data-tip="Tempo"><Icon name="tempo" /></span>
+        <div class="agent-words">
+          <button type="button" class:is-picked={!humFree} onclick={() => (humFree = false)}>Song</button>
+          <button type="button" class:is-picked={humFree} onclick={() => (humFree = true)}>Free</button>
+        </div>
       </div>
       {#if !humFree}
         <div class="agent-row">
-          <b>Count in</b>
-          {#each [0, 1, 2] as bars (bars)}
-            <button
-              type="button"
-              class="agent-button-plain"
-              class:is-lit={humCountIn === bars}
-              onclick={() => (humCountIn = bars)}>{bars === 1 ? "1 bar" : `${bars} bars`}</button
-            >
-          {/each}
-        </div>
-        <div class="agent-row">
-          <b>Click</b>
-          <button type="button" class="agent-button-plain" class:is-lit={humClick} onclick={() => (humClick = true)}
-            >On</button
-          >
-          <button type="button" class="agent-button-plain" class:is-lit={!humClick} onclick={() => (humClick = false)}
-            >Off</button
+          <span class="icon-label" data-tip="Bars counted in"><Icon name="bars" /></span>
+          <div class="agent-words">
+            {#each [0, 1, 2] as bars (bars)}
+              <button type="button" class:is-picked={humCountIn === bars} onclick={() => (humCountIn = bars)}
+                >{bars}</button
+              >
+            {/each}
+          </div>
+          <span class="agent-grow"></span>
+          <button
+            type="button"
+            class="icon-button is-framed"
+            class:is-on={humClick}
+            aria-label="Click"
+            aria-pressed={humClick}
+            data-tip={humClick ? "Mute the click" : "Hear the click"}
+            onclick={() => (humClick = !humClick)}><Icon name={humClick ? "volume" : "mute"} /></button
           >
         </div>
       {/if}
       <div class="agent-row">
-        <b>Mic</b>
+        <span class="icon-label" data-tip="Mic"><Icon name="mic" /></span>
         <select class="agent-mic-pick" bind:value={micChoice} aria-label="Mic">
-          <option value="">The system's pick</option>
+          <option value="">Default</option>
           {#each mics as name, place (place)}
             <option value={String(place)}>{name}</option>
           {/each}
@@ -2092,30 +2164,37 @@
         <p class="agent-error">{humProblem}</p>
       {/if}
       <div class="agent-row">
-        <button type="button" class="agent-button-plain is-lit" onclick={startHum}>Start</button>
-        <button type="button" class="agent-button-plain" onclick={cancelHum}>Cancel</button>
+        <button type="button" class="agent-mic-button" aria-label="Start humming" data-tip="Start" onclick={startHum}
+          ><Icon name="hum" size="20px" /></button
+        >
+        {@render cancelHumming()}
       </div>
     {:else if humStep === "counting" && humStarted !== null}
       <div class="agent-row">
-        <b>Count in</b>
         <span class="agent-hum-beat">{humBeat}</span>
-        <span class="agent-quiet agent-grow">of {humStarted.count_in_beats}, at {humStarted.tempo} BPM</span>
-        <button type="button" class="agent-button-plain" onclick={cancelHum}>Cancel</button>
+        <span class="agent-count agent-grow">
+          {#each { length: humStarted.count_in_beats } as _, beat (beat)}
+            <i class:is-lit={beat < humBeat}></i>
+          {/each}
+        </span>
+        {@render cancelHumming()}
       </div>
     {:else if humStep === "listening"}
       <div class="agent-row">
         {@render meter()}
-        <span class="agent-quiet agent-grow">Hum one note at a time, {humSeconds().toFixed(0)} s</span>
-        <button type="button" class="agent-button-plain is-lit" onclick={finishHum}>Done</button>
-        <button type="button" class="agent-button-plain" onclick={cancelHum}>Cancel</button>
+        <span class="agent-quiet agent-grow">{humSeconds().toFixed(0)} s</span>
+        <button type="button" class="icon-button is-framed is-main" aria-label="Done" data-tip="Done" onclick={finishHum}
+          ><Icon name="check" /></button
+        >
+        {@render cancelHumming()}
       </div>
     {:else if humStep === "reading"}
-      <p class="agent-quiet">Reading the notes…</p>
+      <div class="agent-waiting is-small"><Icon name="hum" size="20px" /></div>
     {:else if humRead !== null}
       <div class="agent-hum-roll" aria-label="The notes heard">
         {#each rollOf(humRead.notes) as drawn, place (place)}
           <span
-            title={drawn.name}
+            data-tip={drawn.name}
             style:left={drawn.left}
             style:width={drawn.width}
             style:bottom={drawn.bottom}
@@ -2125,12 +2204,18 @@
       </div>
       <div class="agent-row">
         <span class="agent-file-name">{humRead.card.taken}</span>
-        <span class="agent-quiet">{keyGuessOf(humRead.reading)}</span>
-      </div>
-      <div class="agent-row">
-        <button type="button" class="agent-button-plain" onclick={humAgain}>Hum again</button>
-        <button type="button" class="agent-button-plain" onclick={cancelHum}>Cancel</button>
+        <span class="agent-quiet agent-grow">{keyGuessOf(humRead.reading)}</span>
+        <button type="button" class="icon-button" aria-label="Hum again" data-tip="Hum again" onclick={humAgain}
+          ><Icon name="reset" /></button
+        >
+        {@render cancelHumming()}
       </div>
     {/if}
   </div>
+{/snippet}
+
+{#snippet cancelHumming()}
+  <button type="button" class="icon-button" aria-label="Cancel" data-tip="Cancel" onclick={cancelHum}
+    ><Icon name="close" /></button
+  >
 {/snippet}

@@ -1,0 +1,53 @@
+// name Trumpet
+// role leads
+// license CC0 1.0
+// credit Versilian Studios, VSCO 2 Community Edition, Sam Gossner
+// from https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/
+// release 180
+// fetch 1122252 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A#3_v1_rr1.wav
+// fetch 926408 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A#3_v2_rr1.wav
+// fetch 825976 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A2_v1_rr1.wav
+// fetch 764780 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A2_v2_rr1.wav
+// fetch 1249260 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A4_v1_rr1.wav
+// fetch 960964 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_A4_v2_rr1.wav
+// fetch 811752 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_C3_v1_rr1.wav
+// fetch 824692 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_C3_v2_rr1.wav
+// fetch 1094804 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_C5_v1_rr1.wav
+// fetch 1307068 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_C5_v2_rr1.wav
+// fetch 1209520 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_D#3_v1_rr1.wav
+// fetch 875568 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_D#3_v2_rr1.wav
+// fetch 994124 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_D4_v1_rr1.wav
+// fetch 912916 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_D4_v2_rr1.wav
+// fetch 757128 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F2_v1_rr1.wav
+// fetch 1048748 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F2_v2_rr1.wav
+// fetch 977788 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F3_v1_rr1.wav
+// fetch 805084 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F3_v2_rr1.wav
+// fetch 1007616 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F4_v1_rr1.wav
+// fetch 990092 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_F4_v2_rr1.wav
+// fetch 1269840 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_G3_v1_rr1.wav
+// fetch 854568 Brass/Trumpet/susvib/Sum_SHTrumpet_susvib_G3_v2_rr1.wav
+
+<control> default_path=samples/
+
+<region> sample=Sum_SHTrumpet_susvib_F2_v1_rr1.wav lokey=0 hikey=55 pitch_keycenter=53 tune=11 lovel=1 hivel=62 volume=4.1 loop_mode=loop_continuous loop_start=66258 loop_end=134852 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_F2_v2_rr1.wav lokey=0 hikey=55 pitch_keycenter=53 tune=5 lovel=63 hivel=127 volume=5.2 loop_mode=loop_continuous loop_start=77425 loop_end=195341 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_A2_v1_rr1.wav lokey=56 hikey=58 pitch_keycenter=57 tune=-2 lovel=1 hivel=62 volume=3.6 loop_mode=loop_continuous loop_start=65737 loop_end=165623 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_A2_v2_rr1.wav lokey=56 hikey=58 pitch_keycenter=57 lovel=63 hivel=127 volume=9.9 loop_mode=loop_continuous loop_start=60828 loop_end=112379 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_C3_v1_rr1.wav lokey=59 hikey=61 pitch_keycenter=60 lovel=1 hivel=62 volume=4.2 loop_mode=loop_continuous loop_start=54345 loop_end=140468 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_C3_v2_rr1.wav lokey=59 hikey=61 pitch_keycenter=60 tune=4 lovel=63 hivel=127 volume=5.6 loop_mode=loop_continuous loop_start=46893 loop_end=128525 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_D#3_v1_rr1.wav lokey=62 hikey=64 pitch_keycenter=63 tune=2 lovel=1 hivel=62 volume=4.2 loop_mode=loop_continuous loop_start=105030 loop_end=201446 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_D#3_v2_rr1.wav lokey=62 hikey=64 pitch_keycenter=63 tune=-6 lovel=63 hivel=127 volume=3.9 loop_mode=loop_continuous loop_start=73137 loop_end=140468 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_F3_v1_rr1.wav lokey=65 hikey=66 pitch_keycenter=65 tune=-4 lovel=1 hivel=62 volume=-2.0 loop_mode=loop_continuous loop_start=80936 loop_end=159410 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_F3_v2_rr1.wav lokey=65 hikey=66 pitch_keycenter=65 tune=-9 lovel=63 hivel=127 volume=-2.0 loop_mode=loop_continuous loop_start=63750 loop_end=120371 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_G3_v1_rr1.wav lokey=67 hikey=68 pitch_keycenter=67 lovel=1 hivel=62 volume=8.3 loop_mode=loop_continuous loop_start=103434 loop_end=269075 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_G3_v2_rr1.wav lokey=67 hikey=68 pitch_keycenter=67 tune=2 lovel=63 hivel=127 loop_mode=loop_continuous loop_start=66177 loop_end=148271 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_A#3_v1_rr1.wav lokey=69 hikey=72 pitch_keycenter=70 lovel=1 hivel=62 volume=-1.2 loop_mode=loop_continuous loop_start=93033 loop_end=206105 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_A#3_v2_rr1.wav lokey=69 hikey=72 pitch_keycenter=70 lovel=63 hivel=127 volume=0.2 loop_mode=loop_continuous loop_start=57249 loop_end=146282 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_D4_v1_rr1.wav lokey=73 hikey=75 pitch_keycenter=74 lovel=1 hivel=62 volume=1.9 loop_mode=loop_continuous loop_start=81680 loop_end=177482 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_D4_v2_rr1.wav lokey=73 hikey=75 pitch_keycenter=74 tune=5 lovel=63 hivel=127 volume=-4.1 offset=264 loop_mode=loop_continuous loop_start=58308 loop_end=138206 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_F4_v1_rr1.wav lokey=76 hikey=79 pitch_keycenter=77 tune=-5 lovel=1 hivel=62 volume=2.1 loop_mode=loop_continuous loop_start=81252 loop_end=163229 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_F4_v2_rr1.wav lokey=76 hikey=79 pitch_keycenter=77 lovel=63 hivel=127 volume=-2.8 loop_mode=loop_continuous loop_start=50205 loop_end=159452 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_A4_v1_rr1.wav lokey=80 hikey=82 pitch_keycenter=81 lovel=1 hivel=62 volume=-2.0 loop_mode=loop_continuous loop_start=89721 loop_end=205718 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_A4_v2_rr1.wav lokey=80 hikey=82 pitch_keycenter=81 lovel=63 hivel=127 volume=-3.6 loop_mode=loop_continuous loop_start=37527 loop_end=157685 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_C5_v1_rr1.wav lokey=83 hikey=127 pitch_keycenter=84 lovel=1 hivel=62 volume=-4.3 offset=748 loop_mode=loop_continuous loop_start=43500 loop_end=176726 loop_crossfade=0.250
+<region> sample=Sum_SHTrumpet_susvib_C5_v2_rr1.wav lokey=83 hikey=127 pitch_keycenter=84 tune=3 lovel=63 hivel=127 volume=-3.6 loop_mode=loop_continuous loop_start=59919 loop_end=235850 loop_crossfade=0.250

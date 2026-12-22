@@ -1,0 +1,84 @@
+# A Jello sound. Any value left out takes a new song's.
+# A thin singing one-note lead that slides.
+role = "leads"
+
+tuning_hz = 440
+glide_ms = 70
+
+[[oscillators]]
+kind = "saw"
+level = 85
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[[oscillators]]
+kind = "square"
+level = 55
+octaves = 0
+half_steps = 0
+cents = 7
+width = 30
+
+[[oscillators]]
+kind = "saw"
+level = 30
+octaves = 1
+half_steps = 0
+cents = -5
+width = 50
+
+[loudness]
+attack_ms = 6
+decay_ms = 300
+sustain = 85
+release_ms = 160
+
+[filter]
+type = "low-pass"
+cutoff_hz = 2600
+resonance = 34
+key_tracking = 55
+
+[filter_envelope]
+amount = 1.0
+attack_ms = 4
+decay_ms = 420
+sustain = 45
+release_ms = 200
+
+[unison]
+copies = 1
+detune_cents = 0
+spread = 0
+
+[[lfos]]
+shape = "sine"
+per_note = true
+speed = "hz"
+hz = 5.5
+
+[[connections]]
+index = 1
+source = "lfo 1"
+target = "pitch"
+amount = 30
+one_way = false
+snap = false
+scaled_by = "vibrato key"
+
+[[lfos]]
+shape = "smooth random"
+per_note = false
+speed = "hz"
+hz = 1.1
+
+[[connections]]
+index = 2
+source = "lfo 2"
+target = "pitch"
+amount = 5
+one_way = false
+snap = false
+scaled_by = "none"

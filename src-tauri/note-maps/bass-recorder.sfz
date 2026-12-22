@@ -1,0 +1,37 @@
+// name Bass Recorder
+// role leads
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 120
+// fetch 809936 Aerophones/Edge-blown Aerophones/Baroque Bass Recorder/SusVib/BassRecorder_SusVib_A2_rr1_Main.wav
+// fetch 904364 Aerophones/Edge-blown Aerophones/Baroque Bass Recorder/SusVib/BassRecorder_SusVib_A3_rr1_Main.wav
+// fetch 779796 Aerophones/Edge-blown Aerophones/Baroque Bass Recorder/SusVib/BassRecorder_SusVib_B2_rr1_Main.wav
+// fetch 830016 Aerophones/Edge-blown Aerophones/Baroque Bass Recorder/SusVib/BassRecorder_SusVib_B3_rr1_Main.wav
+// fetch 849792 Aerophones/Edge-blown Aerophones/Baroque Bass Recorder/SusVib/BassRecorder_SusVib_C3_rr1_Main.wav
+// fetch 841652 Aerophones/Edge-blown Aerophones/Baroque Bass Recorder/SusVib/BassRecorder_SusVib_C4_rr1_Main.wav
+// fetch 1050200 Aerophones/Edge-blown Aerophones/Baroque Bass Recorder/SusVib/BassRecorder_SusVib_D3_rr1_Main.wav
+// fetch 847248 Aerophones/Edge-blown Aerophones/Baroque Bass Recorder/SusVib/BassRecorder_SusVib_D4_rr1_Main.wav
+// fetch 897304 Aerophones/Edge-blown Aerophones/Baroque Bass Recorder/SusVib/BassRecorder_SusVib_E3_rr1_Main.wav
+// fetch 825712 Aerophones/Edge-blown Aerophones/Baroque Bass Recorder/SusVib/BassRecorder_SusVib_E4_rr1_Main.wav
+// fetch 813816 Aerophones/Edge-blown Aerophones/Baroque Bass Recorder/SusVib/BassRecorder_SusVib_F2_rr1_Main.wav
+// fetch 890480 Aerophones/Edge-blown Aerophones/Baroque Bass Recorder/SusVib/BassRecorder_SusVib_F3_rr1_Main.wav
+// fetch 896160 Aerophones/Edge-blown Aerophones/Baroque Bass Recorder/SusVib/BassRecorder_SusVib_G2_rr1_Main.wav
+// fetch 915988 Aerophones/Edge-blown Aerophones/Baroque Bass Recorder/SusVib/BassRecorder_SusVib_G3_rr1_Main.wav
+
+<control> default_path=samples/
+
+<region> sample=BassRecorder_SusVib_F2_rr1_Main.wav lokey=0 hikey=54 pitch_keycenter=53 tune=-6 volume=15.9 offset=2928 loop_mode=loop_continuous loop_start=44585 loop_end=135791 loop_crossfade=0.250
+<region> sample=BassRecorder_SusVib_G2_rr1_Main.wav lokey=55 hikey=56 pitch_keycenter=55 volume=9.7 offset=432 loop_mode=loop_continuous loop_start=26436 loop_end=150575 loop_crossfade=0.250
+<region> sample=BassRecorder_SusVib_A2_rr1_Main.wav lokey=57 hikey=58 pitch_keycenter=57 tune=5 volume=7.1 offset=1296 loop_mode=loop_continuous loop_start=35099 loop_end=139343 loop_crossfade=0.250
+<region> sample=BassRecorder_SusVib_B2_rr1_Main.wav lokey=59 hikey=59 pitch_keycenter=59 tune=-6 volume=12.6 offset=576 loop_mode=loop_continuous loop_start=39259 loop_end=153295 loop_crossfade=0.250
+<region> sample=BassRecorder_SusVib_C3_rr1_Main.wav lokey=60 hikey=61 pitch_keycenter=60 tune=-8 volume=1.2 offset=624 loop_mode=loop_continuous loop_start=73927 loop_end=142127 loop_crossfade=0.250
+<region> sample=BassRecorder_SusVib_D3_rr1_Main.wav lokey=62 hikey=63 pitch_keycenter=62 tune=-6 offset=1824 loop_mode=loop_continuous loop_start=82916 loop_end=180371 loop_crossfade=0.250
+<region> sample=BassRecorder_SusVib_E3_rr1_Main.wav lokey=64 hikey=64 pitch_keycenter=64 tune=6 offset=480 loop_mode=loop_continuous loop_start=28980 loop_end=165055 loop_crossfade=0.250
+<region> sample=BassRecorder_SusVib_F3_rr1_Main.wav lokey=65 hikey=66 pitch_keycenter=65 tune=2 volume=0.1 offset=864 loop_mode=loop_continuous loop_start=36620 loop_end=193343 loop_crossfade=0.250
+<region> sample=BassRecorder_SusVib_G3_rr1_Main.wav lokey=67 hikey=68 pitch_keycenter=67 tune=4 volume=-1.8 offset=480 loop_mode=loop_continuous loop_start=83087 loop_end=197759 loop_crossfade=0.250
+<region> sample=BassRecorder_SusVib_A3_rr1_Main.wav lokey=69 hikey=70 pitch_keycenter=69 tune=2 volume=-11.2 offset=720 loop_mode=loop_continuous loop_start=66804 loop_end=154959 loop_crossfade=0.250
+<region> sample=BassRecorder_SusVib_B3_rr1_Main.wav lokey=71 hikey=71 pitch_keycenter=71 tune=1 volume=-3.8 offset=288 loop_mode=loop_continuous loop_start=66365 loop_end=171103 loop_crossfade=0.250
+<region> sample=BassRecorder_SusVib_C4_rr1_Main.wav lokey=72 hikey=73 pitch_keycenter=72 tune=3 volume=-11.6 offset=432 loop_mode=loop_continuous loop_start=65668 loop_end=135023 loop_crossfade=0.250
+<region> sample=BassRecorder_SusVib_D4_rr1_Main.wav lokey=74 hikey=75 pitch_keycenter=74 tune=-7 volume=-2.6 offset=480 loop_mode=loop_continuous loop_start=71331 loop_end=144003 loop_crossfade=0.250
+<region> sample=BassRecorder_SusVib_E4_rr1_Main.wav lokey=76 hikey=127 pitch_keycenter=76 volume=-9.3 offset=576 loop_mode=loop_continuous loop_start=35808 loop_end=145883 loop_crossfade=0.250

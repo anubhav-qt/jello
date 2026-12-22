@@ -1,0 +1,51 @@
+// name Soft Organ
+// role pads
+// license CC0 1.0
+// credit Versilian Studios, VSCO 2 Community Edition, Sam Gossner
+// from https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/
+// release 400
+// fetch 2037594 Keys/Organ/Quiet/NT5_Man3Quiet_122_rr1.wav
+// fetch 2052106 Keys/Organ/Quiet/NT5_Man3Quiet_125_rr1.wav
+// fetch 2144350 Keys/Organ/Quiet/NT5_Man3Quiet_128_rr1.wav
+// fetch 2041310 Keys/Organ/Quiet/NT5_Man3Quiet_131_rr1.wav
+// fetch 2202602 Keys/Organ/Quiet/NT5_Man3Quiet_134_rr1.wav
+// fetch 2289266 Keys/Organ/Quiet/NT5_Man3Quiet_137_rr1.wav
+// fetch 2139942 Keys/Organ/Quiet/NT5_Man3Quiet_140_rr1.wav
+// fetch 2181262 Keys/Organ/Quiet/NT5_Man3Quiet_143_rr1.wav
+// fetch 2140890 Keys/Organ/Quiet/NT5_Man3Quiet_146_rr1.wav
+// fetch 2257726 Keys/Organ/Quiet/NT5_Man3Quiet_149_rr1.wav
+// fetch 2163146 Keys/Organ/Quiet/NT5_Man3Quiet_152_rr1.wav
+// fetch 2141122 Keys/Organ/Quiet/NT5_Man3Quiet_155_rr1.wav
+// fetch 2143034 Keys/Organ/Quiet/NT5_Man3Quiet_158_rr1.wav
+// fetch 2149910 Keys/Organ/Quiet/NT5_Man3Quiet_161_rr1.wav
+// fetch 2127098 Keys/Organ/Quiet/NT5_Man3Quiet_164_rr1.wav
+// fetch 2168318 Keys/Organ/Quiet/NT5_Man3Quiet_167_rr1.wav
+// fetch 2165234 Keys/Organ/Quiet/NT5_Man3Quiet_170_rr1.wav
+// fetch 2120150 Keys/Organ/Quiet/NT5_Man3Quiet_173_rr1.wav
+// fetch 2069298 Keys/Organ/Quiet/NT5_Man3Quiet_176_rr1.wav
+// fetch 2016978 Keys/Organ/Quiet/NT5_Man3Quiet_179_rr1.wav
+// fetch 2115962 Keys/Organ/Quiet/NT5_Man3Quiet_182_rr1.wav
+
+<control> default_path=samples/
+
+<region> sample=NT5_Man3Quiet_122_rr1.wav lokey=0 hikey=37 pitch_keycenter=36 tune=6 volume=15.9 loop_mode=loop_continuous loop_start=175683 loop_end=421778 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_125_rr1.wav lokey=38 hikey=40 pitch_keycenter=39 tune=-1 volume=3.9 loop_mode=loop_continuous loop_start=85770 loop_end=387056 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_128_rr1.wav lokey=41 hikey=43 pitch_keycenter=42 tune=3 volume=10.3 offset=2200 loop_mode=loop_continuous loop_start=29403 loop_end=474950 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_131_rr1.wav lokey=44 hikey=46 pitch_keycenter=45 tune=-1 volume=-6.7 offset=3036 loop_mode=loop_continuous loop_start=73533 loop_end=329903 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_134_rr1.wav lokey=47 hikey=49 pitch_keycenter=48 volume=-6.7 offset=2112 loop_mode=loop_continuous loop_start=59373 loop_end=330566 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_137_rr1.wav lokey=50 hikey=52 pitch_keycenter=51 offset=3344 loop_mode=loop_continuous loop_start=186186 loop_end=376469 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_140_rr1.wav lokey=53 hikey=55 pitch_keycenter=54 tune=-4 volume=-12.1 offset=2288 loop_mode=loop_continuous loop_start=128655 loop_end=327566 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_143_rr1.wav lokey=56 hikey=58 pitch_keycenter=57 tune=-4 volume=3.1 offset=1716 loop_mode=loop_continuous loop_start=97566 loop_end=330170 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_146_rr1.wav lokey=59 hikey=61 pitch_keycenter=60 tune=-1 volume=4.3 offset=1892 loop_mode=loop_continuous loop_start=94875 loop_end=338282 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_149_rr1.wav lokey=62 hikey=64 pitch_keycenter=63 volume=-4.6 offset=3168 loop_mode=loop_continuous loop_start=96579 loop_end=328448 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_152_rr1.wav lokey=65 hikey=67 pitch_keycenter=66 volume=-5.3 offset=2376 loop_mode=loop_continuous loop_start=96132 loop_end=321305 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_155_rr1.wav lokey=68 hikey=70 pitch_keycenter=69 tune=3 volume=3.9 offset=1936 loop_mode=loop_continuous loop_start=65871 loop_end=331976 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_158_rr1.wav lokey=71 hikey=73 pitch_keycenter=72 tune=4 volume=2.8 offset=1452 loop_mode=loop_continuous loop_start=43821 loop_end=341468 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_161_rr1.wav lokey=74 hikey=76 pitch_keycenter=75 tune=3 volume=-3.6 offset=1936 loop_mode=loop_continuous loop_start=173145 loop_end=352616 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_164_rr1.wav lokey=77 hikey=79 pitch_keycenter=78 volume=0.4 loop_mode=loop_continuous loop_start=172911 loop_end=379877 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_167_rr1.wav lokey=80 hikey=82 pitch_keycenter=81 volume=-1.6 offset=1804 loop_mode=loop_continuous loop_start=153885 loop_end=333746 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_170_rr1.wav lokey=83 hikey=85 pitch_keycenter=84 tune=3 volume=-4.5 offset=1980 loop_mode=loop_continuous loop_start=79758 loop_end=320909 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_173_rr1.wav lokey=86 hikey=88 pitch_keycenter=87 tune=8 volume=0.8 offset=1716 loop_mode=loop_continuous loop_start=107889 loop_end=396779 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_176_rr1.wav lokey=89 hikey=91 pitch_keycenter=90 tune=4 volume=-1.9 offset=1892 loop_mode=loop_continuous loop_start=62166 loop_end=350759 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_179_rr1.wav lokey=92 hikey=94 pitch_keycenter=93 tune=2 volume=-1.5 offset=1628 loop_mode=loop_continuous loop_start=58113 loop_end=406958 loop_crossfade=0.250
+<region> sample=NT5_Man3Quiet_182_rr1.wav lokey=95 hikey=127 pitch_keycenter=96 tune=1 volume=4.9 offset=1804 loop_mode=loop_continuous loop_start=155892 loop_end=331844 loop_crossfade=0.250

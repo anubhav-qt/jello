@@ -1,9 +1,10 @@
 <!-- Right Shift's face (docs/adr/0024-the-looper-s-look.md): four beat
-     lights, what the looper is doing in a few words, and a bar along the
-     key's bottom edge that fills as the loop goes round, red while
+     lights, an icon and a number for what the looper is doing, and a bar
+     along the key's bottom edge that fills as the loop goes round, red while
      recording the first loop or a layer. -->
 <script lang="ts">
-  import { isRecording, litBeat, looperFill, looperWords, type SoundView } from "./sound";
+  import Icon from "./Icon.svelte";
+  import { isRecording, litBeat, looperFace, looperFill, type SoundView } from "./sound";
 
   interface Props {
     // The sound, the tempo and the looper, or null until Rust has said.
@@ -48,11 +49,11 @@
     return beat < lit;
   }
 
-  let words = $derived.by(() => {
+  let face = $derived.by(() => {
     if (sound === null) {
-      return "looper";
+      return null;
     }
-    return looperWords(sound, beats);
+    return looperFace(sound, beats);
   });
 
   let fill = $derived.by(() => {
@@ -69,9 +70,13 @@
       <span class="looper-beat" class:is-on={beat === lit} class:is-counted={isCounted(beat)}></span>
     {/each}
   </span>
-  {#if recording}
-    <span class="looper-rec"></span>
+  {#if face !== null}
+    <span class="looper-doing" class:is-recording={recording}>
+      <Icon name={face.icon} size="100%" />
+    </span>
+    {#if face.number !== null}
+      <span class="looper-number">{face.number}</span>
+    {/if}
   {/if}
-  <span class="looper-words">{words}</span>
 </span>
 <span class="looper-bar" class:is-recording={recording} style:width={`${fill * 100}%`}></span>

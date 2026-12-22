@@ -1,0 +1,33 @@
+// name Alto Recorder
+// role leads
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 120
+// fetch 1933336 Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_A#3_rr1_Main.wav
+// fetch 2168388 Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_A#4_rr1_Main.wav
+// fetch 1937020 Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_C4_rr1_Main.wav
+// fetch 2452944 Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_C5_rr1_Main.wav
+// fetch 2412116 Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_D4_rr1_Main.wav
+// fetch 2104308 Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_D5_rr1_Main.wav
+// fetch 2573704 Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_E4_rr1_Main.wav
+// fetch 1953236 Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_E5_rr1_Main.wav
+// fetch 2189192 Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_F#4_rr1_Main.wav
+// fetch 2059240 Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_F3_rr1_Main.wav
+// fetch 1869112 Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_G#3_rr1_Main.wav
+// fetch 2192436 Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/SusVib/AltRecorder_SusVib_G#4_rr1_Main.wav
+
+<control> default_path=samples/
+
+<region> sample=AltRecorder_SusVib_F3_rr1_Main.wav lokey=0 hikey=66 pitch_keycenter=65 tune=-6 volume=18.0 offset=1248 loop_mode=loop_continuous loop_start=170236 loop_end=373431 loop_crossfade=0.250
+<region> sample=AltRecorder_SusVib_G#3_rr1_Main.wav lokey=67 hikey=69 pitch_keycenter=68 tune=-5 volume=13.3 offset=1296 loop_mode=loop_continuous loop_start=156736 loop_end=359775 loop_crossfade=0.250
+<region> sample=AltRecorder_SusVib_A#3_rr1_Main.wav lokey=70 hikey=71 pitch_keycenter=70 volume=5.9 offset=480 loop_mode=loop_continuous loop_start=146032 loop_end=373679 loop_crossfade=0.250
+<region> sample=AltRecorder_SusVib_C4_rr1_Main.wav lokey=72 hikey=73 pitch_keycenter=72 volume=2.4 offset=384 loop_mode=loop_continuous loop_start=177236 loop_end=349347 loop_crossfade=0.250
+<region> sample=AltRecorder_SusVib_D4_rr1_Main.wav lokey=74 hikey=75 pitch_keycenter=74 volume=-1.0 offset=624 loop_mode=loop_continuous loop_start=36236 loop_end=427247 loop_crossfade=0.250
+<region> sample=AltRecorder_SusVib_E4_rr1_Main.wav lokey=76 hikey=77 pitch_keycenter=76 tune=-8 volume=-8.1 offset=576 loop_mode=loop_continuous loop_start=219784 loop_end=453119 loop_crossfade=0.250
+<region> sample=AltRecorder_SusVib_F#4_rr1_Main.wav lokey=78 hikey=79 pitch_keycenter=78 tune=-5 volume=-4.1 offset=384 loop_mode=loop_continuous loop_start=137968 loop_end=401787 loop_crossfade=0.250
+<region> sample=AltRecorder_SusVib_G#4_rr1_Main.wav lokey=80 hikey=81 pitch_keycenter=80 tune=-3 volume=2.0 offset=528 loop_mode=loop_continuous loop_start=131876 loop_end=385679 loop_crossfade=0.250
+<region> sample=AltRecorder_SusVib_A#4_rr1_Main.wav lokey=82 hikey=83 pitch_keycenter=82 tune=-2 volume=1.0 offset=336 loop_mode=loop_continuous loop_start=170876 loop_end=415911 loop_crossfade=0.250
+<region> sample=AltRecorder_SusVib_C5_rr1_Main.wav lokey=84 hikey=85 pitch_keycenter=84 tune=-4 volume=-8.7 offset=432 loop_mode=loop_continuous loop_start=181872 loop_end=430263 loop_crossfade=0.250
+<region> sample=AltRecorder_SusVib_D5_rr1_Main.wav lokey=86 hikey=87 pitch_keycenter=86 tune=-7 volume=-7.3 offset=480 loop_mode=loop_continuous loop_start=161528 loop_end=378023 loop_crossfade=0.250
+<region> sample=AltRecorder_SusVib_E5_rr1_Main.wav lokey=88 hikey=127 pitch_keycenter=88 volume=-8.8 offset=480 loop_mode=loop_continuous loop_start=142600 loop_end=338975 loop_crossfade=0.250

@@ -131,6 +131,7 @@ struct RawSampleZone {
     trigger: c_int,
     fade_db_per_second: f32,
     touch_share: f32,
+    gain: f32,
 }
 
 // What jello_engine_add_sample_set returns when it makes no set.
@@ -200,6 +201,11 @@ unsafe extern "C" {
         pickup: f32,
         body: f32,
         pickup_tone: f32,
+        breath: f32,
+        flute_tone: f32,
+        chiff: f32,
+        vibrato: f32,
+        vibrato_hz: f32,
     );
     // Practice's click (src/practice.rs).
     fn jello_engine_start_click(engine: *mut JelloEngine);
@@ -293,6 +299,7 @@ unsafe extern "C" {
     fn jello_engine_add_sample_set(engine: *mut JelloEngine, zones: *const RawSampleZone, count: c_int) -> c_int;
     fn jello_engine_forget_sample_set(engine: *mut JelloEngine, set: c_int);
     fn jello_engine_tidy_sample_sets(engine: *mut JelloEngine);
+    fn jello_engine_keeps_sample_set(engine: *const JelloEngine, set: c_int) -> bool;
     #[cfg(test)]
     fn jello_engine_sample_sets_kept(engine: *mut JelloEngine) -> c_int;
     fn jello_engine_set_instrument(engine: *mut JelloEngine, track: c_int, index: c_int, set: c_int) -> bool;
@@ -305,6 +312,7 @@ unsafe extern "C" {
         half_steps: c_int,
         pan: f32,
         group: c_int,
+        touch: c_int,
     );
     fn jello_engine_sample_rate(engine: *mut JelloEngine) -> c_int;
     fn jello_engine_render(engine: *mut JelloEngine, out: *mut f32, frames: c_int);
@@ -445,6 +453,8 @@ pub enum EffectKind {
     Chorus = 7,
     Delay = 8,
     Reverb = 9,
+    Phaser = 10,
+    Flanger = 11,
 }
 
 // "Listens to", the sidechain value of the compressor, the gate and the
@@ -455,7 +465,7 @@ pub const LISTEN_TO_OWN: f32 = -1.0;
 // Each effect's values by number, as `jello_engine_set_effect_value` takes
 // them (`JELLO_EQ_`, `JELLO_FILTER_EFFECT_`, `JELLO_SATURATION_`,
 // `JELLO_COMPRESSOR_`, `JELLO_GATE_`, `JELLO_SHAPER_`, `JELLO_CHORUS_`,
-// `JELLO_DELAY_` and `JELLO_REVERB_`). An EQ band's
+// `JELLO_DELAY_`, `JELLO_REVERB_`, `JELLO_PHASER_` and `JELLO_FLANGER_`). An EQ band's
 // value is band * EQ_BAND_VALUES + one of the EQ_BAND_ ones, and a volume
 // shaper point's point * SHAPER_POINT_VALUES + one of the SHAPER_POINT_
 // ones.
@@ -551,6 +561,24 @@ pub const REVERB_MODULATION: i32 = 6;
 pub const REVERB_WIDTH: i32 = 7;
 pub const REVERB_FREEZE: i32 = 8;
 pub const REVERB_MIX: i32 = 9;
+pub const PHASER_STAGES: i32 = 0;
+pub const PHASER_SPEED: i32 = 1;
+pub const PHASER_CYCLE: i32 = 2;
+pub const PHASER_ON_BEAT: i32 = 3;
+pub const PHASER_DEPTH: i32 = 4;
+pub const PHASER_CENTER: i32 = 5;
+pub const PHASER_FEEDBACK: i32 = 6;
+pub const PHASER_SPREAD: i32 = 7;
+pub const PHASER_MIX: i32 = 8;
+pub const FLANGER_SPEED: i32 = 0;
+pub const FLANGER_CYCLE: i32 = 1;
+pub const FLANGER_ON_BEAT: i32 = 2;
+pub const FLANGER_DEPTH: i32 = 3;
+pub const FLANGER_DELAY: i32 = 4;
+pub const FLANGER_FEEDBACK: i32 = 5;
+pub const FLANGER_THROUGH_ZERO: i32 = 6;
+pub const FLANGER_SPREAD: i32 = 7;
+pub const FLANGER_MIX: i32 = 8;
 
 // How much of a new chorus, delay or reverb is heard off a bus
 // (`JELLO_EFFECT_START_MIX_PERCENT`); on a bus, all of it.
@@ -957,10 +985,12 @@ pub enum Kind {
     Sample,
     // A plucked string, made as it plays (docs/design.md#guitar).
     String,
+    // A blown flute, made as it plays (docs/design.md#flute).
+    Flute,
 }
 
 impl Kind {
-    pub const ALL: [Kind; 7] = [
+    pub const ALL: [Kind; 8] = [
         Kind::Sine,
         Kind::Triangle,
         Kind::Square,
@@ -968,6 +998,7 @@ impl Kind {
         Kind::Noise,
         Kind::Sample,
         Kind::String,
+        Kind::Flute,
     ];
 
     // The kind after this one: sine, triangle, square, saw, noise, then sine
@@ -982,6 +1013,7 @@ impl Kind {
             Kind::Noise => Kind::Sine,
             Kind::Sample => Kind::Sine,
             Kind::String => Kind::Sine,
+            Kind::Flute => Kind::Sine,
         }
     }
 
@@ -995,6 +1027,7 @@ impl Kind {
             Kind::Noise => "noise",
             Kind::Sample => "sample",
             Kind::String => "string",
+            Kind::Flute => "flute",
         }
     }
 
@@ -1019,6 +1052,7 @@ impl Kind {
             Kind::Noise => 4,
             Kind::Sample => 5,
             Kind::String => 6,
+            Kind::Flute => 7,
         }
     }
 }
@@ -1062,6 +1096,51 @@ pub struct Oscillator {
     pub touch: u32,
     // How a string kind sounds. The other kinds leave it be.
     pub string: StringSound,
+    // How a flute kind sounds. The other kinds leave it be.
+    pub flute: FluteSound,
+}
+
+// How a blown flute sounds (docs/design.md#flute). How firmly it is blown is
+// the note's velocity.
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct FluteSound {
+    // How much air noise rides on its tone, in percent: 0 is none at all.
+    pub breath: u32,
+    // How bright its tube is, in percent: 0 is dark wood, 100 bright metal.
+    pub tone: u32,
+    // How breathy and slow a tongued start is, in percent.
+    pub chiff: u32,
+    // How deep its breathing vibrato is, in percent.
+    pub vibrato: u32,
+    // How fast that vibrato is, in tenths of a Hz, from
+    // FLUTE_SLOWEST_VIBRATO_TENTHS to FLUTE_FASTEST_VIBRATO_TENTHS.
+    pub vibrato_tenths_hz: u32,
+}
+
+// The slowest and fastest a flute's vibrato goes, in tenths of a Hz
+// (`JELLO_FLUTE_SLOWEST_VIBRATO_HZ` and `JELLO_FLUTE_FASTEST_VIBRATO_HZ`).
+pub const FLUTE_SLOWEST_VIBRATO_TENTHS: u32 = 30;
+pub const FLUTE_FASTEST_VIBRATO_TENTHS: u32 = 80;
+
+// How a flute sounds in a new song, until its sound says otherwise.
+pub const START_FLUTE: FluteSound = FluteSound {
+    breath: 0,
+    tone: 50,
+    chiff: 50,
+    vibrato: 40,
+    vibrato_tenths_hz: 50,
+};
+
+fn flute_within_ranges(flute: FluteSound) -> FluteSound {
+    FluteSound {
+        breath: flute.breath.min(FULL_PERCENT),
+        tone: flute.tone.min(FULL_PERCENT),
+        chiff: flute.chiff.min(FULL_PERCENT),
+        vibrato: flute.vibrato.min(FULL_PERCENT),
+        vibrato_tenths_hz: flute
+            .vibrato_tenths_hz
+            .clamp(FLUTE_SLOWEST_VIBRATO_TENTHS, FLUTE_FASTEST_VIBRATO_TENTHS),
+    }
 }
 
 // How a plucked string sounds (docs/design.md#guitar).
@@ -1130,6 +1209,7 @@ const SILENT_OSCILLATOR: Oscillator = Oscillator {
     width: SQUARE_WIDTH_PERCENT,
     touch: START_TOUCH,
     string: START_STRING,
+    flute: START_FLUTE,
 };
 
 // Where the C++ engine's oscillators start: the first a triangle at full
@@ -1155,6 +1235,7 @@ fn oscillator_within_ranges(oscillator: Oscillator) -> Oscillator {
         width: oscillator.width.clamp(PULSE_NARROWEST_PERCENT, PULSE_WIDEST_PERCENT),
         touch: oscillator.touch.clamp(TOUCH_SOFTEST, TOUCH_HARDEST),
         string: string_within_ranges(oscillator.string),
+        flute: flute_within_ranges(oscillator.flute),
     }
 }
 
@@ -1329,6 +1410,9 @@ pub struct Engine {
     // Every set the engine keeps for this engine, with the instrument it
     // came from and whether it was made as a drum kit.
     sets: Vec<SentSet>,
+    // Sets let go of that a note may still ring on. The engine plays their
+    // recordings from here, so each stays until the engine is done with it.
+    leaving: Vec<SentSet>,
     // True for the live engine, which reads instruments on another thread
     // so a key is never kept waiting; false for a render, which waits.
     loads_in_background: bool,
@@ -1380,6 +1464,7 @@ impl Engine {
             playing_sets: [[None; OSCILLATOR_COUNT]; TRACK_COUNT],
             kit_set: [None; TRACK_COUNT],
             sets: Vec::new(),
+            leaving: Vec::new(),
             loads_in_background: false,
             lookahead_frames: 0,
             strums: Strums::default(),
@@ -1830,6 +1915,11 @@ impl Engine {
                 share_of(oscillator.string.pickup) as f32,
                 share_of(oscillator.string.body) as f32,
                 share_of(oscillator.string.pickup_tone) as f32,
+                share_of(oscillator.flute.breath) as f32,
+                share_of(oscillator.flute.tone) as f32,
+                share_of(oscillator.flute.chiff) as f32,
+                share_of(oscillator.flute.vibrato) as f32,
+                oscillator.flute.vibrato_tenths_hz as f32 / 10.0,
             )
         };
         oscillator
@@ -1914,6 +2004,7 @@ impl Engine {
                 settings.half_steps as c_int,
                 pan,
                 settings.group as c_int,
+                settings.touch as c_int,
             )
         };
         settings
@@ -1959,6 +2050,9 @@ impl Engine {
             }
         }
 
+        // Frees every set the engine is done with first, so their numbers
+        // are free for this one.
+        self.tidy_sample_sets();
         let mut raw_zones = Vec::new();
         if as_kit {
             for (pad, zone) in kit_zones(&instrument) {
@@ -1969,9 +2063,9 @@ impl Engine {
                 raw_zones.push(raw_zone_of(zone, zone.lowest, zone.highest, zone.root));
             }
         }
-        // SAFETY: `raw` points to a live engine until Drop, and every zone
-        // points at frames that live until the call returns; the engine
-        // keeps a copy.
+        // SAFETY: `raw` points to a live engine until Drop. Every zone points
+        // at frames of `instrument`, which never change and which `sets`,
+        // then `leaving`, hold for as long as the engine keeps the set.
         let id = unsafe { jello_engine_add_sample_set(self.raw, raw_zones.as_ptr(), raw_zones.len() as c_int) };
         if id == NO_SET {
             return None;
@@ -2000,6 +2094,7 @@ impl Engine {
             } else {
                 // SAFETY: `raw` points to a live engine until Drop.
                 unsafe { jello_engine_forget_sample_set(self.raw, sent.id) };
+                self.leaving.push(sent);
             }
         }
         self.sets = kept;
@@ -2012,6 +2107,9 @@ impl Engine {
     pub fn tidy_sample_sets(&mut self) {
         // SAFETY: `raw` points to a live engine until Drop.
         unsafe { jello_engine_tidy_sample_sets(self.raw) };
+        let raw = self.raw;
+        // SAFETY: as above.
+        self.leaving.retain(|sent| unsafe { jello_engine_keeps_sample_set(raw, sent.id) });
         instruments::let_go_of_unused();
     }
 
@@ -3247,20 +3345,25 @@ fn raw_zone_of(zone: &Zone, lowest: u8, highest: u8, root: u8) -> RawSampleZone 
         trigger: zone.trigger.number(),
         fade_db_per_second: zone.fade_db_per_second,
         touch_share: zone.touch_share,
+        gain: zone.gain,
     }
 }
 
 // `instrument`'s drums as a kit: for each pad it has, the pad's number and
-// the recording made for the first of its General MIDI notes the
-// instrument plays (drums::gm_notes_of).
+// each recording, soft to hard with their repeats, of the first of its
+// General MIDI notes the instrument plays (drums::gm_notes_of).
 fn kit_zones(instrument: &Instrument) -> Vec<(u8, &Zone)> {
     let mut zones = Vec::new();
     for pad in 0..DRUM_PAD_COUNT {
         for note in gm_notes_of(pad) {
-            if let Some(zone) = instrument.exact_zone(*note) {
-                zones.push((pad as u8, zone));
-                break;
+            let recorded = instrument.zones_on(*note);
+            if recorded.is_empty() {
+                continue;
             }
+            for zone in recorded {
+                zones.push((pad as u8, zone));
+            }
+            break;
         }
     }
     zones
@@ -4553,7 +4656,7 @@ mod tests {
         engine.set_first_kind(Kind::Sine);
         let (index, kind, level, octaves, half_steps, cents, width) = call;
         // SAFETY: `raw` points to a live engine until Drop.
-        unsafe { jello_engine_set_oscillator(engine.raw, 0, index, kind, level, octaves, half_steps, cents, width, START_TOUCH as c_int, 4.0, 0.6, 0.2, 0.0, 0.0, 0.6) };
+        unsafe { jello_engine_set_oscillator(engine.raw, 0, index, kind, level, octaves, half_steps, cents, width, START_TOUCH as c_int, 4.0, 0.6, 0.2, 0.0, 0.0, 0.6, 0.3, 0.5, 0.5, 0.4, 5.0) };
         hold(&mut engine, A4, VELOCITY)
     }
 
@@ -4572,6 +4675,7 @@ mod tests {
                 width: SQUARE_WIDTH_PERCENT,
                 touch: START_TOUCH,
                 string,
+                flute: START_FLUTE,
             },
         );
         engine.set_loudness_envelope(LoudnessEnvelope {
@@ -4678,6 +4782,280 @@ mod tests {
         assert_eq!(rms_of(&render_left(&mut engine, 50)), 0.0);
         engine.note_on(A4, VELOCITY);
         assert!(rms_of(&render_left(&mut engine, 50)) > 0.01);
+    }
+
+    // An engine whose first oscillator is a flute sounding as `flute`, held at
+    // full loudness while blown.
+    fn flute_engine(flute: FluteSound) -> Engine {
+        let mut engine = Engine::new().unwrap();
+        engine.set_oscillator(
+            0,
+            Oscillator {
+                kind: Kind::Flute,
+                level: FULL_PERCENT,
+                octaves: 0,
+                half_steps: 0,
+                cents: 0,
+                width: SQUARE_WIDTH_PERCENT,
+                touch: START_TOUCH,
+                string: START_STRING,
+                flute,
+            },
+        );
+        engine.set_loudness_envelope(LoudnessEnvelope {
+            attack_ms: LOUDNESS_SHORTEST_MS,
+            decay_ms: LOUDNESS_SHORTEST_MS,
+            sustain: 100,
+            release_ms: 50,
+        });
+        engine
+    }
+
+    // A flute with no vibrato, so its pitch holds still to be measured.
+    const STRAIGHT_FLUTE: FluteSound = FluteSound {
+        vibrato: 0,
+        ..START_FLUTE
+    };
+
+    // A note's pitch in Hz at A4 = 440.
+    fn hz_of(note: u8) -> f64 {
+        440.0 * 2f64.powf((f64::from(note) - 69.0) / 12.0)
+    }
+
+    #[test]
+    fn a_flute_plays_in_tune_on_every_note_of_a_flute() {
+        for note in [55u8, 60, 64, 67, 72, 76, 79, 84, 88, 91, 96] {
+            for tone in [0, 50, 100] {
+                let flute = FluteSound { tone, ..STRAIGHT_FLUTE };
+                let mut engine = flute_engine(flute);
+                engine.note_on(note, VELOCITY);
+                render_left(&mut engine, 300);
+                let samples = render_left(&mut engine, 300);
+                let wanted = hz_of(note);
+                let cents = 1200.0 * (pitch_near(&samples, wanted) / wanted).log2();
+                assert!(cents.abs() < 8.0, "note {note} tone {tone} is {cents} cents out");
+            }
+        }
+    }
+
+    #[test]
+    fn a_flute_is_about_as_loud_as_a_triangle() {
+        let mut triangle = Engine::new().unwrap();
+        triangle.set_first_kind(Kind::Triangle);
+        triangle.set_loudness_envelope(LoudnessEnvelope {
+            attack_ms: LOUDNESS_SHORTEST_MS,
+            decay_ms: LOUDNESS_SHORTEST_MS,
+            sustain: 100,
+            release_ms: 50,
+        });
+        let mut flute = flute_engine(START_FLUTE);
+        for engine in [&mut triangle, &mut flute] {
+            engine.note_on(A4, VELOCITY);
+            render_left(engine, 300);
+        }
+        let triangle = rms_of(&render_left(&mut triangle, 500));
+        let flute = rms_of(&render_left(&mut flute, 500));
+        let difference_db = 20.0 * (flute / triangle).log10();
+        assert!(difference_db.abs() < 3.0, "the flute is {difference_db} dB from a triangle");
+    }
+
+    #[test]
+    fn a_flute_sounds_only_while_blown() {
+        let mut engine = flute_engine(START_FLUTE);
+        engine.note_on(A4, VELOCITY);
+        render_left(&mut engine, 300);
+        assert!(rms_of(&render_left(&mut engine, 100)) > 0.05);
+        engine.note_off(A4);
+        render_left(&mut engine, 200);
+        assert_eq!(rms_of(&render_left(&mut engine, 50)), 0.0);
+
+        // Blown again, it sounds again.
+        engine.note_on(A4, VELOCITY);
+        render_left(&mut engine, 200);
+        assert!(rms_of(&render_left(&mut engine, 100)) > 0.05);
+    }
+
+    #[test]
+    fn a_flute_slurs_to_a_new_note_without_starting_again() {
+        let mut engine = flute_engine(STRAIGHT_FLUTE);
+        engine.note_on(72, VELOCITY);
+        render_left(&mut engine, 300);
+        engine.move_string(72, 74);
+        render_left(&mut engine, 200);
+        let samples = render_left(&mut engine, 300);
+        let wanted = hz_of(74);
+        let cents = 1200.0 * (pitch_near(&samples, wanted) / wanted).log2();
+        assert!(cents.abs() < 8.0, "the slur landed {cents} cents out");
+
+        // The breath never stopped, so it never fell quiet on the way.
+        engine.move_string(74, 76);
+        let across = render_left(&mut engine, 100);
+        for window in across.chunks(480) {
+            assert!(rms_of(window) > 0.02, "the slur fell quiet");
+        }
+    }
+
+    #[test]
+    fn a_flute_steady_tone_is_not_one_plain_wave() {
+        // Breath noise and drift move it, so one period never repeats exactly.
+        let mut engine = flute_engine(START_FLUTE);
+        engine.note_on(A4, VELOCITY);
+        render_left(&mut engine, 500);
+        let samples = render_left(&mut engine, 100);
+        let period = (48_000.0 / A4_HZ).round() as usize;
+        let mut differs = 0.0;
+        for at in 0..samples.len() - period {
+            differs += f64::from((samples[at] - samples[at + period]).abs());
+        }
+        assert!(differs / samples.len() as f64 > 0.001);
+    }
+
+    #[test]
+    fn two_flute_notes_are_never_alike() {
+        let mut first = flute_engine(START_FLUTE);
+        let mut second = flute_engine(START_FLUTE);
+        first.note_on(A4, VELOCITY);
+        second.note_on(A4, VELOCITY);
+        second.note_off(A4);
+        render_left(&mut second, 200);
+        second.note_on(A4, VELOCITY);
+        let first = render_left(&mut first, 200);
+        let second = render_left(&mut second, 200);
+        assert_ne!(first, second);
+    }
+
+    // How loud each of harmonics `from` to `to` of a held A4 is next to its
+    // 1st, in dB, on a flute sounding as `flute`.
+    fn flute_harmonics_db(flute: FluteSound, from: u32, to: u32) -> Vec<f64> {
+        let mut engine = flute_engine(flute);
+        engine.note_on(A4, VELOCITY);
+        render_left(&mut engine, 500);
+        let samples = render_left(&mut engine, 100);
+        let first = tone_size(&engine, &samples, A4_HZ);
+        let mut levels = Vec::new();
+        for harmonic in from..=to {
+            let size = tone_size(&engine, &samples, A4_HZ * f64::from(harmonic));
+            levels.push(20.0 * (size / first).log10());
+        }
+        levels
+    }
+
+    #[test]
+    fn a_flute_starts_nearly_pure_like_a_bansuri() {
+        // A bansuri's 4th harmonic and up sit more than 30 dB under its 1st
+        // (measured, docs/design.md#flute); the flute starts near that.
+        let levels = flute_harmonics_db(STRAIGHT_FLUTE, 4, 8);
+        for (at, level) in levels.iter().enumerate() {
+            assert!(*level < -25.0, "harmonic {} is {level} dB", at + 4);
+        }
+    }
+
+    #[test]
+    fn a_flute_s_tone_brightens_it() {
+        let dark = flute_harmonics_db(FluteSound { tone: 0, ..STRAIGHT_FLUTE }, 3, 6);
+        let bright = flute_harmonics_db(FluteSound { tone: 100, ..STRAIGHT_FLUTE }, 3, 6);
+        for (at, level) in dark.iter().enumerate() {
+            assert!(bright[at] > level + 6.0, "harmonic {}: dark {level}, bright {}", at + 3, bright[at]);
+        }
+    }
+
+    #[test]
+    fn a_flute_s_tone_follows_a_slur() {
+        // Slurred two octaves up, the note keeps the tone it has blown fresh,
+        // so the softening has moved up with it.
+        let mut slurred = flute_engine(STRAIGHT_FLUTE);
+        slurred.note_on(60, VELOCITY);
+        render_left(&mut slurred, 300);
+        slurred.move_string(60, 84);
+        render_left(&mut slurred, 300);
+        let slurred = rms_of(&render_left(&mut slurred, 300));
+
+        let mut fresh = flute_engine(STRAIGHT_FLUTE);
+        fresh.note_on(84, VELOCITY);
+        render_left(&mut fresh, 600);
+        let fresh = rms_of(&render_left(&mut fresh, 300));
+
+        let difference_db = 20.0 * (slurred / fresh).log10();
+        assert!(difference_db.abs() < 2.0, "the slurred note is {difference_db} dB from a fresh one");
+    }
+
+    #[test]
+    fn a_flute_s_slur_slides_over_the_glide_time() {
+        let mut engine = flute_engine(STRAIGHT_FLUTE);
+        engine.set_glide_time(200);
+        engine.note_on(72, VELOCITY);
+        render_left(&mut engine, 300);
+
+        // Halfway through the slide from C5 to E5, it sounds near D5.
+        engine.move_string(72, 76);
+        render_left(&mut engine, 90);
+        let samples = render_left(&mut engine, 20);
+        let middle = hz_of(74);
+        let cents = 1200.0 * (pitch_near(&samples, middle) / middle).log2();
+        assert!(cents.abs() < 60.0, "halfway, the slide is {cents} cents from D5");
+
+        // Once the glide time is up, it sits on E5.
+        render_left(&mut engine, 200);
+        let samples = render_left(&mut engine, 200);
+        let wanted = hz_of(76);
+        let cents = 1200.0 * (pitch_near(&samples, wanted) / wanted).log2();
+        assert!(cents.abs() < 8.0, "the slide landed {cents} cents out");
+    }
+
+    // How loud the air halfway between a held A4's harmonics is, next to its
+    // 1st, in dB, on a flute sounding as `flute`. A Hann window keeps the
+    // harmonics from leaking in.
+    fn flute_air_db(flute: FluteSound) -> f64 {
+        let mut engine = flute_engine(flute);
+        engine.note_on(A4, VELOCITY);
+        render_left(&mut engine, 500);
+        let samples = render_left(&mut engine, 200);
+        let count = samples.len();
+        let mut shaped = Vec::new();
+        for (at, sample) in samples.iter().enumerate() {
+            let hann = 0.5 - 0.5 * (2.0 * PI * at as f64 / (count - 1) as f64).cos();
+            shaped.push((f64::from(*sample) * hann) as f32);
+        }
+        let first = tone_size(&engine, &shaped, A4_HZ);
+        let mut air = 0.0;
+        for harmonic in 1..=5 {
+            air += tone_size(&engine, &shaped, A4_HZ * (f64::from(harmonic) + 0.5));
+        }
+        20.0 * (air / 5.0 / first).log10()
+    }
+
+    #[test]
+    fn a_flute_with_no_breath_has_no_air_noise() {
+        let none = flute_air_db(FluteSound { breath: 0, ..STRAIGHT_FLUTE });
+        let full = flute_air_db(FluteSound { breath: 100, ..STRAIGHT_FLUTE });
+        assert!(none < -80.0, "with no breath the air is {none} dB");
+        assert!(full > none + 20.0, "full breath {full} dB, no breath {none} dB");
+    }
+
+    #[test]
+    fn a_flute_stays_finite_at_every_edge_of_its_settings() {
+        for breath in [0, 100] {
+            for tone in [0, 100] {
+                for chiff in [0, 100] {
+                    let flute = FluteSound {
+                        breath,
+                        tone,
+                        chiff,
+                        vibrato: 100,
+                        vibrato_tenths_hz: FLUTE_FASTEST_VIBRATO_TENTHS,
+                    };
+                    let mut engine = flute_engine(flute);
+                    for note in [0u8, 36, 108, 127] {
+                        engine.note_on(note, 127);
+                        let samples = render_left(&mut engine, 100);
+                        engine.note_off(note);
+                        for sample in samples {
+                            assert!(sample.is_finite() && sample.abs() <= 1.0, "{flute:?} note {note}");
+                        }
+                    }
+                }
+            }
+        }
     }
 
     #[test]
@@ -5153,6 +5531,73 @@ mod tests {
         }
     }
 
+    // A4 held on a new engine playing a sine, after a flute on the second
+    // oscillator reached the C API as `kind` with `flute`'s breath, tone,
+    // chiff, vibrato and vibrato speed.
+    fn sine_after_flute(kind: c_int, flute: [f32; 5]) -> Vec<f32> {
+        let mut engine = Engine::new().unwrap();
+        engine.set_first_kind(Kind::Sine);
+        let [breath, tone, chiff, vibrato, vibrato_hz] = flute;
+        // SAFETY: `raw` points to a live engine until Drop.
+        unsafe {
+            jello_engine_set_oscillator(
+                engine.raw,
+                0,
+                1,
+                kind,
+                1.0,
+                1,
+                0,
+                0.0,
+                0.5,
+                START_TOUCH as c_int,
+                4.0,
+                0.6,
+                0.2,
+                0.0,
+                0.0,
+                0.6,
+                breath,
+                tone,
+                chiff,
+                vibrato,
+                vibrato_hz,
+            )
+        };
+        hold(&mut engine, A4, VELOCITY)
+    }
+
+    #[test]
+    fn the_engine_ignores_a_flute_with_any_value_out_of_range() {
+        let plain = sine_after((1, 0, 0.0, 0, 0, 0.0, 0.5));
+        let flute = Kind::Flute.number();
+        let fine = [0.3, 0.5, 0.5, 0.4, 5.0];
+        assert!(sine_after_flute(flute, fine) != plain, "a flute in range was ignored");
+        let odd_calls: [(&str, c_int, [f32; 5]); 11] = [
+            ("kind 8", 8, fine),
+            ("breath -0.1", flute, [-0.1, 0.5, 0.5, 0.4, 5.0]),
+            ("breath 1.1", flute, [1.1, 0.5, 0.5, 0.4, 5.0]),
+            ("tone NaN", flute, [0.3, f32::NAN, 0.5, 0.4, 5.0]),
+            ("tone 1.1", flute, [0.3, 1.1, 0.5, 0.4, 5.0]),
+            ("chiff -0.1", flute, [0.3, 0.5, -0.1, 0.4, 5.0]),
+            ("chiff 1.1", flute, [0.3, 0.5, 1.1, 0.4, 5.0]),
+            ("vibrato 1.1", flute, [0.3, 0.5, 0.5, 1.1, 5.0]),
+            ("vibrato NaN", flute, [0.3, 0.5, 0.5, f32::NAN, 5.0]),
+            ("vibrato 2.9 Hz", flute, [0.3, 0.5, 0.5, 0.4, 2.9]),
+            ("vibrato 8.1 Hz", flute, [0.3, 0.5, 0.5, 0.4, 8.1]),
+        ];
+        for (what, kind, values) in odd_calls {
+            assert!(sine_after_flute(kind, values) == plain, "a flute with {what} changed the sound");
+        }
+
+        // Each edge Rust sends is taken.
+        let slowest = FLUTE_SLOWEST_VIBRATO_TENTHS as f32 / 10.0;
+        let fastest = FLUTE_FASTEST_VIBRATO_TENTHS as f32 / 10.0;
+        for edge in [[0.0, 0.0, 0.0, 0.0, slowest], [1.0, 1.0, 1.0, 1.0, fastest]] {
+            assert!(sine_after_flute(flute, edge) != plain, "a flute at {edge:?} was ignored");
+        }
+    }
+
     #[test]
     fn the_engine_takes_every_oscillator_edge_rust_sends() {
         // A saw at each edge of a range, on the second oscillator, changes
@@ -5168,6 +5613,7 @@ mod tests {
             width: SQUARE_WIDTH_PERCENT,
             touch: START_TOUCH,
             string: START_STRING,
+            flute: START_FLUTE,
         };
         let edges = [
             Oscillator { kind: Kind::Noise, ..saw_on_the_note },
@@ -5234,6 +5680,7 @@ mod tests {
                 width: SQUARE_WIDTH_PERCENT,
                 touch: START_TOUCH,
                 string: START_STRING,
+                flute: START_FLUTE,
             };
             let mut engine = second_oscillator_engine(tuned);
             let held = hold(&mut engine, A4, VELOCITY);
@@ -5271,6 +5718,7 @@ mod tests {
             width: SQUARE_WIDTH_PERCENT,
             touch: START_TOUCH,
             string: START_STRING,
+            flute: START_FLUTE,
         };
         engine.set_oscillator(1, octave_up);
         let held = hold(&mut engine, A4, VELOCITY);
@@ -5294,6 +5742,7 @@ mod tests {
             width: SQUARE_WIDTH_PERCENT,
             touch: START_TOUCH,
             string: START_STRING,
+            flute: START_FLUTE,
         };
         let noise = Oscillator {
             kind: Kind::Noise,
@@ -5316,6 +5765,7 @@ mod tests {
         width: SQUARE_WIDTH_PERCENT,
         touch: START_TOUCH,
         string: START_STRING,
+        flute: START_FLUTE,
     };
 
     // A new engine playing `oscillators`, one after another from the first.
@@ -5481,6 +5931,7 @@ mod tests {
             width: SQUARE_WIDTH_PERCENT,
             touch: START_TOUCH,
             string: START_STRING,
+            flute: START_FLUTE,
         },
         Oscillator {
             kind: Kind::Square,
@@ -5491,6 +5942,7 @@ mod tests {
             width: SQUARE_WIDTH_PERCENT,
             touch: START_TOUCH,
             string: START_STRING,
+            flute: START_FLUTE,
         },
         Oscillator {
             kind: Kind::Triangle,
@@ -5501,6 +5953,7 @@ mod tests {
             width: SQUARE_WIDTH_PERCENT,
             touch: START_TOUCH,
             string: START_STRING,
+            flute: START_FLUTE,
         },
     ];
     const THREE_THE_OTHER_WAY: [Oscillator; OSCILLATOR_COUNT] = [
@@ -5513,6 +5966,7 @@ mod tests {
             width: SQUARE_WIDTH_PERCENT,
             touch: START_TOUCH,
             string: START_STRING,
+            flute: START_FLUTE,
         },
         Oscillator {
             kind: Kind::Noise,
@@ -5523,6 +5977,7 @@ mod tests {
             width: SQUARE_WIDTH_PERCENT,
             touch: START_TOUCH,
             string: START_STRING,
+            flute: START_FLUTE,
         },
         Oscillator {
             kind: Kind::Saw,
@@ -5533,6 +5988,7 @@ mod tests {
             width: SQUARE_WIDTH_PERCENT,
             touch: START_TOUCH,
             string: START_STRING,
+            flute: START_FLUTE,
         },
     ];
 
@@ -11034,6 +11490,7 @@ mod tests {
             width: SQUARE_WIDTH_PERCENT,
             touch: START_TOUCH,
             string: START_STRING,
+            flute: START_FLUTE,
         }
     }
 
@@ -12660,7 +13117,8 @@ mod tests {
 
     use crate::drums::pad_named;
     use crate::instruments::testing::{
-        HARD_HZ, KIT, NOTES, OPEN_HAT_FRAMES, PIANO, SOFT_HZ, STRINGS, TONE, use_test_folder,
+        HARD_HZ, HARD_KICK_HZ, KIT, LAYERED_KIT, NOTES, OPEN_HAT_FRAMES, PIANO, REPEAT_HZ, REPEATS, SOFT_HZ,
+        SOFT_KICK_HZ, STRINGS, TONE, use_test_folder,
     };
 
     const D4_HZ: f64 = 293.6648;
@@ -12886,7 +13344,7 @@ mod tests {
         for touch in [0, 128, -1] {
             let mut odd = piano_engine(NOTES, 100);
             // SAFETY: `raw` points to a live engine until Drop.
-            unsafe { jello_engine_set_oscillator(odd.raw, 0, 0, Kind::Sample.number(), 1.0, 0, 0, 0.0, 0.5, touch, 4.0, 0.6, 0.2, 0.0, 0.0, 0.6) };
+            unsafe { jello_engine_set_oscillator(odd.raw, 0, 0, Kind::Sample.number(), 1.0, 0, 0, 0.0, 0.5, touch, 4.0, 0.6, 0.2, 0.0, 0.0, 0.6, 0.3, 0.5, 0.5, 0.4, 5.0) };
             odd.note_on(MIDDLE_C, VELOCITY);
             plain.note_on(MIDDLE_C, VELOCITY);
             let odd_wave = render_left(&mut odd, 100);
@@ -12969,10 +13427,11 @@ mod tests {
 
     #[test]
     fn the_pedal_s_last_sound_fades_under_its_next_one() {
-        let steps = [(0, HoldPedal), (2_400, LetGoOfPedal)];
+        let steps = [(0, HoldPedal), (1_200, LetGoOfPedal)];
         let wave = play(&mut piano_engine(PIANO, 100), &steps, 9_600);
         let down_at_first = strength_at(&wave[..1_200], 3000.0);
-        let down_later = strength_at(&wave[3_600..4_800], 3000.0);
+        // The recording fades out by itself from frame 3,600 on.
+        let down_later = strength_at(&wave[2_400..3_600], 3000.0);
         // Halfway through its window the fade has taken over a third of it.
         let ratio = down_later / down_at_first;
         assert!((0.5..0.75).contains(&ratio), "{ratio}");
@@ -13118,6 +13577,100 @@ mod tests {
         assert!((peak(&again) - peak(&hit)).abs() < 0.01);
     }
 
+    // Which of `choices`, in Hz, `wave` sounds nearest to, by its rises.
+    fn heard_of(wave: &[f32], choices: &[f64]) -> f64 {
+        let mut rises = 0;
+        for pair in wave.windows(2) {
+            if pair[0] < 0.0 && pair[1] >= 0.0 {
+                rises += 1;
+            }
+        }
+        let hz = f64::from(rises) * 48000.0 / wave.len() as f64;
+        let mut nearest = choices[0];
+        for choice in choices {
+            if (hz - choice).abs() < (hz - nearest).abs() {
+                nearest = *choice;
+            }
+        }
+        nearest
+    }
+
+    // What each of `count` presses of middle C on "Test repeats" plays.
+    fn repeats_heard(count: usize) -> Vec<f64> {
+        let mut engine = piano_engine(REPEATS, START_TOUCH);
+        let mut heard = Vec::new();
+        for _ in 0..count {
+            engine.note_on(MIDDLE_C, VELOCITY);
+            let wave = render_left(&mut engine, 200);
+            heard.push(heard_of(&wave[2400..], &REPEAT_HZ));
+            engine.note_off(MIDDLE_C);
+            render_left(&mut engine, 500);
+        }
+        heard
+    }
+
+    #[test]
+    fn a_note_played_again_plays_its_next_recording_the_same_way_every_time() {
+        let heard = repeats_heard(7);
+        for pair in heard.windows(2) {
+            assert_ne!(pair[0], pair[1], "{heard:?}");
+        }
+        for three in heard.chunks_exact(3) {
+            let mut sorted = three.to_vec();
+            sorted.sort_by(f64::total_cmp);
+            assert_eq!(sorted, REPEAT_HZ);
+        }
+        assert_eq!(heard, repeats_heard(7));
+    }
+
+    #[test]
+    fn a_pad_s_touch_picks_soft_or_hard_and_its_repeats_take_turns() {
+        use_test_folder();
+        let mut engine = Engine::new().unwrap();
+        engine.set_drum_kit(Some(LAYERED_KIT));
+        let kick = pad_named("kick").unwrap();
+        let mut settings = crate::drums::Drums::new().pads[kick];
+        let every = [SOFT_KICK_HZ, HARD_KICK_HZ[0], HARD_KICK_HZ[1]];
+
+        let mut hit = |touch: u32| {
+            settings.touch = touch;
+            engine.set_drum_pad(kick, settings);
+            engine.note_on(drum_note(kick), VELOCITY);
+            let wave = render_left(&mut engine, 100);
+            heard_of(&wave, &every)
+        };
+        assert_eq!(hit(TOUCH_SOFTEST), SOFT_KICK_HZ);
+        assert_eq!(hit(60), SOFT_KICK_HZ);
+        let first = hit(61);
+        let second = hit(TOUCH_HARDEST);
+        let third = hit(START_TOUCH);
+        assert!(HARD_KICK_HZ.contains(&first));
+        assert!(HARD_KICK_HZ.contains(&second));
+        assert_ne!(first, second);
+        assert_eq!(first, third);
+    }
+
+    #[test]
+    fn an_instrument_s_recordings_stay_until_no_note_plays_them() {
+        let mut engine = piano_engine(NOTES, START_TOUCH);
+        let held = Arc::downgrade(&instruments::load(NOTES).unwrap());
+        engine.note_on(MIDDLE_C, VELOCITY);
+        render_left(&mut engine, 50);
+
+        // Let go of with a note still ringing: the engine reads them on.
+        engine.set_instrument(0, None);
+        render_left(&mut engine, 50);
+        engine.tidy_sample_sets();
+        assert_eq!(engine.leaving.len(), 1);
+        assert!(held.upgrade().is_some());
+
+        engine.note_off(MIDDLE_C);
+        render_left(&mut engine, 2000);
+        engine.tidy_sample_sets();
+        assert!(engine.leaving.is_empty());
+        assert_eq!(engine.sample_sets_kept(), 0);
+    }
+
     #[test]
     fn a_pad_with_no_recording_and_a_kit_with_none_are_silent() {
         let mut engine = kit_engine();
@@ -13136,6 +13689,7 @@ mod tests {
             half_steps: 0,
             pan: 0,
             group: 1,
+            touch: START_TOUCH,
         };
         for choked in [false, true] {
             let mut engine = kit_engine();
@@ -13170,6 +13724,7 @@ mod tests {
             half_steps: 12,
             pan: -100,
             group: 0,
+            touch: START_TOUCH,
         };
         moved.set_drum_pad(0, quiet_left_up);
         moved.note_on(pad("kick"), VELOCITY);
@@ -13261,6 +13816,27 @@ mod tests {
         assert_eq!(engine.drum_kit(), (Some(KIT), true));
     }
 
+    // A voice gone silent still knew the freed instrument it last played, and
+    // the next note on it read that memory: a crash now and then, or one every
+    // time with clang's address sanitizer.
+    #[test]
+    fn a_note_after_an_instrument_is_freed_never_reads_it() {
+        let mut engine = tone_engine();
+        engine.note_on(MIDDLE_C, VELOCITY);
+        render_left(&mut engine, 50);
+        engine.note_off(MIDDLE_C);
+        render_left(&mut engine, 1000);
+        engine.set_instrument(0, None);
+        render_left(&mut engine, 20);
+        engine.tidy_sample_sets();
+        assert_eq!(engine.sample_sets_kept(), 0);
+
+        engine.set_first_kind(Kind::Sine);
+        engine.note_on(MIDDLE_C, VELOCITY);
+        let wave = render_left(&mut engine, 100);
+        assert!(peak(&wave) > 0.1);
+    }
+
     #[test]
     fn drum_pads_out_of_range_are_brought_within_them_or_ignored() {
         let mut engine = kit_engine();
@@ -13269,6 +13845,7 @@ mod tests {
             half_steps: 99,
             pan: -500,
             group: 50,
+            touch: 0,
         };
         let sent = engine.set_drum_pad(0, wild);
         assert_eq!(sent, wild.within_ranges());
@@ -16045,6 +16622,45 @@ mod tests {
         check(EffectKind::Chorus, &wrong_chorus);
         check(EffectKind::Delay, &wrong_delay);
         check(EffectKind::Reverb, &wrong_reverb);
+
+        let wrong_phaser = [
+            (PHASER_STAGES, 1.0),
+            (PHASER_STAGES, 13.0),
+            (PHASER_STAGES, 4.5),
+            (PHASER_SPEED, 0.005),
+            (PHASER_SPEED, 11.0),
+            (PHASER_CYCLE, 1.0 / 32.0),
+            (PHASER_CYCLE, 33.0),
+            (PHASER_ON_BEAT, 2.0),
+            (PHASER_DEPTH, 1.1),
+            (PHASER_CENTER, 49.0),
+            (PHASER_CENTER, 10001.0),
+            (PHASER_FEEDBACK, -0.1),
+            (PHASER_FEEDBACK, 0.96),
+            (PHASER_SPREAD, 1.1),
+            (PHASER_MIX, -0.1),
+            (PHASER_MIX + 1, 0.0),
+            (PHASER_CENTER, f32::NAN),
+        ];
+        let wrong_flanger = [
+            (FLANGER_SPEED, 0.005),
+            (FLANGER_SPEED, 11.0),
+            (FLANGER_CYCLE, 1.0 / 32.0),
+            (FLANGER_CYCLE, 33.0),
+            (FLANGER_ON_BEAT, 0.5),
+            (FLANGER_DEPTH, -0.1),
+            (FLANGER_DELAY, 0.05),
+            (FLANGER_DELAY, 21.0),
+            (FLANGER_FEEDBACK, -0.96),
+            (FLANGER_FEEDBACK, 0.96),
+            (FLANGER_THROUGH_ZERO, 2.0),
+            (FLANGER_SPREAD, 1.1),
+            (FLANGER_MIX, 1.1),
+            (FLANGER_MIX + 1, 0.0),
+            (FLANGER_DELAY, f32::NAN),
+        ];
+        check(EffectKind::Phaser, &wrong_phaser);
+        check(EffectKind::Flanger, &wrong_flanger);
     }
 
     #[test]
@@ -16080,6 +16696,264 @@ mod tests {
         chord_through(&mut first);
         chord_through(&mut second);
         assert_same_samples(&render_stereo(&mut first, 1500), &render_stereo(&mut second, 1500));
+    }
+
+    // Phaser and flanger (docs/design.md#mix-in-the-engine).
+
+    // A sine engine with an effect of `kind` in track 0's first slot, its
+    // swing still, no feedback, and `values` set, glided there in silence.
+    fn still_with(kind: EffectKind, values: &[(i32, f32)]) -> Engine {
+        let mut engine = sine_with(kind);
+        if kind == EffectKind::Phaser {
+            engine.set_effect_value(0, 0, PHASER_DEPTH, 0.0);
+        } else {
+            engine.set_effect_value(0, 0, FLANGER_DEPTH, 0.0);
+            engine.set_effect_value(0, 0, FLANGER_FEEDBACK, 0.0);
+        }
+        for (value, number) in values {
+            engine.set_effect_value(0, 0, *value, *number);
+        }
+        render_left(&mut engine, 30);
+        engine
+    }
+
+    // How much louder a held A4 is through `engine` than on its own, in dB.
+    fn a4_boost_db(engine: Engine) -> f64 {
+        boost_db(engine, A4, A4_HZ, VELOCITY)
+    }
+
+    // The flanger delay that makes its copy `cycles` of A4 late: a copy is
+    // always 2 samples later than the delay says.
+    fn cycles_late_ms(cycles: f64) -> f32 {
+        let engine = Engine::new().unwrap();
+        let second = f64::from(engine.sample_rate());
+        let samples = cycles * second / A4_HZ - 2.0;
+        (1000.0 * samples / second) as f32
+    }
+
+    #[test]
+    fn a_new_phaser_or_flanger_is_mixed_half_everywhere() {
+        // A flanger's copy has not come back in a note's first ms, so only
+        // half the dry sound plays.
+        for chain in [0, MASTER_CHAIN] {
+            let mut engine = sine_engine();
+            assert!(engine.set_effect(chain, 0, EffectKind::Flanger));
+            engine.set_effect_value(chain, 0, FLANGER_DEPTH, 0.0);
+            let mut plain = sine_engine();
+            engine.note_on(A4, VELOCITY);
+            plain.note_on(A4, VELOCITY);
+            let wave = render_left(&mut engine, 1);
+            let expected: Vec<f32> = render_left(&mut plain, 1).iter().map(|sample| sample * 0.5).collect();
+            assert_close_samples(&wave, &expected, 1e-6);
+        }
+
+        // Half mixed is where a phaser's notch reaches silence.
+        let notched = still_with(EffectKind::Phaser, &[(PHASER_STAGES, 2.0), (PHASER_CENTER, 440.0)]);
+        assert!(a4_boost_db(notched) < -50.0);
+    }
+
+    #[test]
+    fn every_two_phaser_stages_carve_a_notch() {
+        // Each stage turns the center a quarter round, so 2 and 6 stages
+        // cancel it, and 4 and 8 leave it as it was.
+        for (stages, silent) in [(2.0, true), (4.0, false), (6.0, true), (8.0, false), (10.0, true), (12.0, false)] {
+            let engine = still_with(EffectKind::Phaser, &[(PHASER_STAGES, stages), (PHASER_CENTER, 440.0)]);
+            let boost = a4_boost_db(engine);
+            if silent {
+                assert!(boost < -50.0, "{stages} stages: {boost} dB");
+            } else {
+                assert_db(boost, 0.0, 0.05);
+            }
+        }
+
+        // 4 stages carve their two notches where each stage turns 45 and
+        // 135 degrees: 0.414 and 2.414 times the center.
+        for center in [440.0 / 0.41421, 440.0 / 2.41421] {
+            let engine = still_with(EffectKind::Phaser, &[(PHASER_CENTER, center)]);
+            let boost = a4_boost_db(engine);
+            assert!(boost < -40.0, "center {center}: {boost} dB");
+        }
+    }
+
+    #[test]
+    fn phaser_feedback_sharpens_what_is_left_and_stays_as_loud() {
+        // All wet with 4 stages, the center comes round in step: half
+        // feedback lifts it 1 / (1 - 0.5), turned down by the root of 0.75.
+        let wet = [(PHASER_CENTER, 440.0), (PHASER_MIX, 1.0), (PHASER_FEEDBACK, 0.5)];
+        let lifted = a4_boost_db(still_with(EffectKind::Phaser, &wet));
+        assert_db(lifted, 20.0 * (2.0 * 0.75_f64.sqrt()).log10(), 0.1);
+        // Between two of its peaks it is as much quieter: 1 / (1 + 0.5).
+        let between = [(PHASER_STAGES, 2.0), (PHASER_CENTER, 440.0), (PHASER_MIX, 1.0), (PHASER_FEEDBACK, 0.5)];
+        let cut = a4_boost_db(still_with(EffectKind::Phaser, &between));
+        assert_db(cut, 20.0 * (0.75_f64.sqrt() / 1.5).log10(), 0.1);
+    }
+
+    // The quietest `ms` of `wave` against its loudest, in dB.
+    fn deepest_dip_db(engine: &Engine, wave: &[f32], ms: u32) -> f64 {
+        let mut quietest = f64::MAX;
+        let mut loudest: f64 = 0.0;
+        for piece in wave.chunks_exact(frames_in_ms(engine, ms)) {
+            quietest = quietest.min(rms(piece));
+            loudest = loudest.max(rms(piece));
+        }
+        20.0 * (quietest / loudest).log10()
+    }
+
+    #[test]
+    fn a_phaser_swings_its_notch_two_octaves_at_full_depth() {
+        // 2 stages carve one notch, at the center. From two octaves above
+        // A4 only a full depth brings it down to A4.
+        let swinging = |depth: f32| {
+            let mut engine = still_with(
+                EffectKind::Phaser,
+                &[(PHASER_STAGES, 2.0), (PHASER_CENTER, 1760.0), (PHASER_SPEED, 1.0), (PHASER_DEPTH, depth)],
+            );
+            let wave = hold(&mut engine, A4, VELOCITY);
+            deepest_dip_db(&engine, &wave, 10)
+        };
+        let full = swinging(1.0);
+        assert!(full < -30.0, "full depth dips {full} dB");
+        let shallow = swinging(0.5);
+        assert!(shallow > -10.0, "half depth dips {shallow} dB");
+    }
+
+    #[test]
+    fn a_flanger_cancels_what_is_half_a_cycle_late() {
+        let half = still_with(EffectKind::Flanger, &[(FLANGER_DELAY, cycles_late_ms(0.5))]);
+        let silent = a4_boost_db(half);
+        assert!(silent < -50.0, "half a cycle late: {silent} dB");
+        let whole = still_with(EffectKind::Flanger, &[(FLANGER_DELAY, cycles_late_ms(1.0))]);
+        assert_db(a4_boost_db(whole), 0.0, 0.05);
+    }
+
+    #[test]
+    fn flanger_feedback_rings_and_below_zero_rings_hollow() {
+        // One cycle late, half feedback lifts A4 by 1 / (1 - 0.5) and below
+        // zero cuts it by 1 / (1 + 0.5), both turned down by the root of
+        // 0.75 to stay as loud.
+        for (feedback, gain) in [(0.5, 2.0), (-0.5, 1.0 / 1.5)] {
+            let values = [(FLANGER_DELAY, cycles_late_ms(1.0)), (FLANGER_MIX, 1.0), (FLANGER_FEEDBACK, feedback)];
+            let boost = a4_boost_db(still_with(EffectKind::Flanger, &values));
+            assert_db(boost, 20.0 * (gain * 0.75_f64.sqrt()).log10(), 0.1);
+        }
+    }
+
+    #[test]
+    fn a_flanger_through_zero_lets_the_copy_overtake_the_sound() {
+        // Still, the copy and the late dry sound are one: the sound itself,
+        // its delay and 2 samples late.
+        let mut engine = still_with(EffectKind::Flanger, &[(FLANGER_THROUGH_ZERO, 1.0), (FLANGER_DELAY, 10.0)]);
+        let (left, right, plain) = sides_and_plain(&mut engine, 300);
+        let late = frames_in_ms(&engine, 10) + 2;
+        assert_eq!(peak(&left[..late]), 0.0);
+        assert_close_samples(&left[late..], &plain[..plain.len() - late], 1e-6);
+        assert_same_samples(&right, &left);
+    }
+
+    #[test]
+    fn phaser_and_flanger_swing_the_sides_apart_by_their_spread() {
+        let sides = |kind: EffectKind, spread: (i32, f32), depth: i32, speed: i32| {
+            let mut engine = still_with(kind, &[spread, (depth, 1.0), (speed, 1.0)]);
+            let (left, right, _) = sides_and_plain(&mut engine, 1000);
+            let apart: Vec<f32> = left.iter().zip(&right).map(|(l, r)| l - r).collect();
+            peak(&apart)
+        };
+        for (kind, spread, depth, speed) in [
+            (EffectKind::Phaser, PHASER_SPREAD, PHASER_DEPTH, PHASER_SPEED),
+            (EffectKind::Flanger, FLANGER_SPREAD, FLANGER_DEPTH, FLANGER_SPEED),
+        ] {
+            assert_eq!(sides(kind, (spread, 0.0), depth, speed), 0.0, "{kind:?}");
+            assert!(sides(kind, (spread, 1.0), depth, speed) > 0.01, "{kind:?}");
+        }
+    }
+
+    #[test]
+    fn phaser_and_flanger_keep_each_side_to_itself() {
+        // Track 0 plays only on the left: nothing leaks to the right.
+        for kind in [EffectKind::Phaser, EffectKind::Flanger] {
+            let mut engine = sine_engine();
+            engine.set_track_pan(0, -100);
+            assert!(engine.set_effect(MASTER_CHAIN, 0, kind));
+            render_left(&mut engine, 100);
+            engine.note_on(A4, VELOCITY);
+            let (left, right) = render_sides(&mut engine, 300);
+            assert!(peak(&left) > 0.01, "{kind:?}");
+            assert!(peak(&right) < 1e-6, "{kind:?} leaks {}", peak(&right));
+        }
+    }
+
+    #[test]
+    fn phaser_and_flanger_swing_once_a_cycle_on_the_beat() {
+        // As the chorus does: a cycle of half a beat repeats exactly.
+        let on_beat = [
+            (EffectKind::Phaser, [(PHASER_ON_BEAT, 1.0), (PHASER_CYCLE, 0.5), (PHASER_DEPTH, 1.0)]),
+            (EffectKind::Flanger, [(FLANGER_ON_BEAT, 1.0), (FLANGER_CYCLE, 0.5), (FLANGER_DEPTH, 1.0)]),
+        ];
+        for (kind, values) in on_beat {
+            let mut engine = still_with(kind, &values);
+            engine.set_tempo(120);
+            render_left(&mut engine, 1100);
+            let wave = hold(&mut engine, A4, VELOCITY);
+            let cycle = frames_in_ms(&engine, 250);
+            let length = frames_in_ms(&engine, 400);
+            assert_close_samples(&wave[cycle..cycle + length], &wave[..length], 1e-4);
+            let apart: Vec<f32> = (0..length).map(|i| wave[i + cycle / 2] - wave[i]).collect();
+            assert!(peak(&apart) > 0.01, "{kind:?}: apart by {}", peak(&apart));
+        }
+    }
+
+    #[test]
+    fn changing_a_phaser_or_flanger_never_clicks() {
+        // Each change under a held note steps no more than the note's own
+        // steepest slope does, given some room for the swing.
+        let changes: [(EffectKind, &[(i32, f32)]); 2] = [
+            (
+                EffectKind::Phaser,
+                &[
+                    (PHASER_STAGES, 12.0),
+                    (PHASER_CENTER, 4000.0),
+                    (PHASER_FEEDBACK, 0.7),
+                    (PHASER_ON_BEAT, 1.0),
+                    (PHASER_CYCLE, 1.0),
+                    (PHASER_MIX, 0.0),
+                ],
+            ),
+            (
+                EffectKind::Flanger,
+                &[
+                    (FLANGER_THROUGH_ZERO, 1.0),
+                    (FLANGER_FEEDBACK, -0.7),
+                    (FLANGER_ON_BEAT, 1.0),
+                    (FLANGER_CYCLE, 1.0),
+                    (FLANGER_MIX, 0.0),
+                ],
+            ),
+        ];
+        for (kind, values) in changes {
+            let mut engine = sine_with(kind);
+            let steady = biggest_step(&hold(&mut sine_engine(), A4, VELOCITY));
+            hold(&mut engine, A4, VELOCITY);
+            for (value, number) in values {
+                engine.set_effect_value(0, 0, *value, *number);
+                let step = biggest_step(&render_left(&mut engine, 60));
+                assert!(step < steady * 2.5, "{kind:?} value {value}: a step of {step}, {steady} is usual");
+            }
+        }
+    }
+
+    #[test]
+    fn phaser_and_flanger_at_their_wildest_stay_bounded() {
+        for (kind, values) in [
+            (EffectKind::Phaser, vec![(PHASER_FEEDBACK, 0.95), (PHASER_STAGES, 12.0), (PHASER_DEPTH, 1.0), (PHASER_SPEED, 10.0), (PHASER_CENTER, 10000.0)]),
+            (EffectKind::Flanger, vec![(FLANGER_FEEDBACK, 0.95), (FLANGER_DEPTH, 1.0), (FLANGER_SPEED, 10.0), (FLANGER_DELAY, 20.0)]),
+            (EffectKind::Flanger, vec![(FLANGER_FEEDBACK, -0.95), (FLANGER_DEPTH, 1.0), (FLANGER_SPEED, 10.0), (FLANGER_DELAY, 0.1)]),
+        ] {
+            let mut engine = still_with(kind, &values);
+            chord_through(&mut engine);
+            let wave = render_left(&mut engine, 3000);
+            assert!(wave.iter().all(|sample| sample.is_finite()));
+            assert!(peak(&wave) < 2.0, "{kind:?} peaks at {}", peak(&wave));
+        }
     }
 
     // LFOs and connections on effects (docs/design.md#mix-in-the-engine,
@@ -16172,7 +17046,7 @@ mod tests {
             engine.set_effect_value(0, 0, DELAY_RIGHT_MS, 100.0);
         };
         let first_bend = SHAPER_POINT_BEND;
-        let cases: [(EffectKind, &dyn Fn(&mut Engine), i32, f32, f32); 7] = [
+        let cases: [(EffectKind, &dyn Fn(&mut Engine), i32, f32, f32); 9] = [
             (EffectKind::Compressor, &squashed, COMPRESSOR_RATIO, 2.0, 6.0),
             (EffectKind::Eq, &boosted, EQ_BAND_WIDTH, 1.0, 2.0),
             (EffectKind::Chorus, &untouched, CHORUS_DELAY, 3.0, 10.0),
@@ -16180,6 +17054,8 @@ mod tests {
             (EffectKind::VolumeShaper, &pumping, first_bend, 0.25, 0.75),
             (EffectKind::Saturation, &louder, SATURATION_OUTPUT, 3.0, 9.0),
             (EffectKind::Delay, &apart, DELAY_RIGHT_MS, 50.0, 150.0),
+            (EffectKind::Phaser, &untouched, PHASER_CENTER, 400.0, 1200.0),
+            (EffectKind::Flanger, &untouched, FLANGER_DELAY, 2.0, 5.0),
         ];
         for (kind, setup, value, amount, number) in cases {
             let mut moved = sine_with(kind);

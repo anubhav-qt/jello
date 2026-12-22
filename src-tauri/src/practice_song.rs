@@ -504,6 +504,7 @@ mod tests {
             used.push(SectionLayer { track: *track, layer: *layer });
         }
         SongSection {
+            words: String::new(),
             name: String::from("Verse"),
             bars,
             tempo: 100,

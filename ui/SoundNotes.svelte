@@ -23,6 +23,7 @@
     type SoundView,
     type Unison,
   } from "./sound";
+  import KeyUpMark from "./KeyUpMark.svelte";
   import SoundHandle from "./SoundHandle.svelte";
   import SoundValue from "./SoundValue.svelte";
 
@@ -219,18 +220,17 @@
   <div class="sound-module">
     <div class="sound-module-top">
       <span class="sound-label">Loudness</span>
-      <span class="sound-hint">how each note rises and fades</span>
     </div>
     <div class="sound-drawing">
       <svg viewBox="0 0 303 140" preserveAspectRatio="xMidYMid meet">
-        <path class="sound-lit-soft" d="M{KEY_UP_X} 10 L {KEY_UP_X} 130" />
-        <text class="sound-axis" x={KEY_UP_X + 5} y="20">KEY UP</text>
+        <KeyUpMark x={KEY_UP_X} />
         <path class="sound-lit" d={envelopePath} />
         <SoundHandle
           x={peakX}
           y={TOP_Y}
           solid
           ringed={isPicked(picked, attack.id)}
+          tip={attack.name}
           onGrab={() => onPick(pickedOf(attack))}
           onMove={(x) => attack.set(stageMs(x - START_X))}
         />
@@ -239,6 +239,7 @@
           y={holdY}
           solid
           ringed={isPicked(picked, decay.id)}
+          tip={decay.name}
           onGrab={() => onPick(pickedOf(decay))}
           onMove={moveDecayCorner}
         />
@@ -246,6 +247,7 @@
           x={KEY_UP_X}
           y={holdY}
           ringed={isPicked(picked, sustain.id)}
+          tip={sustain.name}
           onGrab={() => onPick(pickedOf(sustain))}
           onMove={(_x, y) => sustain.set(sustainAt(y))}
         />
@@ -253,6 +255,7 @@
           x={releaseX}
           y={BOTTOM_Y}
           ringed={isPicked(picked, release.id)}
+          tip={release.name}
           onGrab={() => onPick(pickedOf(release))}
           onMove={(x) => release.set(stageMs(x - KEY_UP_X))}
         />
@@ -269,7 +272,6 @@
   <div class="sound-module">
     <div class="sound-module-top">
       <span class="sound-label">Unison</span>
-      <span class="sound-hint">copies of each note</span>
     </div>
     <div class="sound-drawing">
       <svg viewBox="0 0 213 140" preserveAspectRatio="xMidYMid meet">
@@ -277,8 +279,8 @@
         <path class="sound-lit-soft" d="M14 70 L 199 70" />
         <text class="sound-axis" x="6" y="132">L</text>
         <text class="sound-axis" x="200" y="132">R</text>
-        <text class="sound-axis" x="112" y="20">HIGHER</text>
-        <text class="sound-axis" x="112" y="128">LOWER</text>
+        <text class="sound-axis is-sign" x="112" y="21">♯</text>
+        <text class="sound-axis is-sign" x="112" y="129">♭</text>
         {#each copyDots as dot}
           <circle class="sound-copy" class:is-middle={dot.middle} cx={dot.x} cy={dot.y} r={dot.size} />
         {/each}
@@ -293,8 +295,7 @@
 
   <div class="sound-module">
     <div class="sound-module-top">
-      <span class="sound-label">Tuning</span>
-      <span class="sound-hint">A4's pitch</span>
+      <span class="sound-label">Tuning A4</span>
     </div>
     <SoundValue setting={tuning} dots={23} {picked} {onPick} big />
 

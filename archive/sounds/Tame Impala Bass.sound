@@ -1,0 +1,68 @@
+# A Jello sound. Any value left out takes a new song's.
+# A thumpy old flatwound bass, dark and close.
+role = "bass"
+
+tuning_hz = 440
+glide_ms = 0
+
+[[oscillators]]
+kind = "sample"
+instrument = "Flatwound Bass"
+level = 100
+octaves = 0
+half_steps = 0
+cents = 0
+touch = 70
+
+[[oscillators]]
+kind = "triangle"
+level = 0
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[[oscillators]]
+kind = "triangle"
+level = 0
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[loudness]
+attack_ms = 1
+decay_ms = 1400
+sustain = 55
+release_ms = 90
+
+[filter]
+type = "low-pass"
+cutoff_hz = 1500
+resonance = 6
+key_tracking = 20
+
+[amp]
+on = true
+gain = 22
+bass = 58
+middle = 56
+treble = 38
+presence = 30
+speaker = 60
+volume = 74
+
+[[lfos]]
+shape = "sine"
+per_note = true
+speed = "hz"
+hz = 5.5
+
+[[connections]]
+index = 1
+source = "lfo 1"
+target = "pitch"
+amount = 30
+one_way = false
+snap = false
+scaled_by = "vibrato key"

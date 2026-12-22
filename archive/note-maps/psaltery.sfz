@@ -1,0 +1,32 @@
+// name Psaltery
+// family strings
+// role leads
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 300
+// fetch 2029394 Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_A#3_Main_LongBow_rr2.wav
+// fetch 1540940 Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_A#4_Main_LongBow_rr2.wav
+// fetch 2226584 Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_C4_Main_LongBow_rr1.wav
+// fetch 1727012 Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_C5_Main_LongBow_rr1.wav
+// fetch 1672514 Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_D4_Main_LongBow_rr1.wav
+// fetch 1502318 Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_D5_Main_LongBow_rr2.wav
+// fetch 2036780 Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_E4_Main_LongBow_rr2.wav
+// fetch 1424648 Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_E5_Main_LongBow_rr2.wav
+// fetch 1990082 Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_F#4_Main_LongBow_rr1.wav
+// fetch 1257752 Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_F#5_Main_LongBow_rr2.wav
+// fetch 1785356 Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_G#4_Main_LongBow_rr1.wav
+
+<control> default_path=samples/
+
+<region> sample=BowedPsaltery_A#3_Main_LongBow_rr2.wav lokey=0 hikey=71 pitch_keycenter=70 volume=4.3 loop_mode=loop_continuous loop_start=26530 loop_end=194912 loop_crossfade=0.250
+<region> sample=BowedPsaltery_C4_Main_LongBow_rr1.wav lokey=72 hikey=73 pitch_keycenter=72 tune=3 volume=0.6 loop_mode=loop_continuous loop_start=25395 loop_end=178127 loop_crossfade=0.250
+<region> sample=BowedPsaltery_D4_Main_LongBow_rr1.wav lokey=74 hikey=75 pitch_keycenter=74 tune=7 volume=-5.8 offset=2992 loop_mode=loop_continuous loop_start=40059 loop_end=113219 loop_crossfade=0.250
+<region> sample=BowedPsaltery_E4_Main_LongBow_rr2.wav lokey=76 hikey=77 pitch_keycenter=76 volume=1.5 loop_mode=loop_continuous loop_start=26874 loop_end=139823 loop_crossfade=0.250
+<region> sample=BowedPsaltery_F#4_Main_LongBow_rr1.wav lokey=78 hikey=79 pitch_keycenter=78 tune=-1 volume=-1.0 offset=836 loop_mode=loop_continuous loop_start=46437 loop_end=134417 loop_crossfade=0.250
+<region> sample=BowedPsaltery_G#4_Main_LongBow_rr1.wav lokey=80 hikey=81 pitch_keycenter=80 volume=0.6
+<region> sample=BowedPsaltery_A#4_Main_LongBow_rr2.wav lokey=82 hikey=83 pitch_keycenter=82 tune=-2 offset=1452
+<region> sample=BowedPsaltery_C5_Main_LongBow_rr1.wav lokey=84 hikey=85 pitch_keycenter=84 volume=2.2 offset=572 loop_mode=loop_continuous loop_start=47049 loop_end=112949 loop_crossfade=0.250
+<region> sample=BowedPsaltery_D5_Main_LongBow_rr2.wav lokey=86 hikey=87 pitch_keycenter=86 volume=-4.4 offset=3168 loop_mode=loop_continuous loop_start=93896 loop_end=208133 loop_crossfade=0.250
+<region> sample=BowedPsaltery_E5_Main_LongBow_rr2.wav lokey=88 hikey=89 pitch_keycenter=88 tune=-2 volume=-6.1 offset=2200
+<region> sample=BowedPsaltery_F#5_Main_LongBow_rr2.wav lokey=90 hikey=127 pitch_keycenter=90 tune=-2 volume=-3.8 offset=1408

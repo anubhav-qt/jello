@@ -1,7 +1,7 @@
-<!-- "+ Add effect", open on the Mix panel's right: every kind of effect as
-     a tile, with what it does. A click puts it in the slot. -->
+<!-- The effects to add, open on the Mix panel's right: every kind as a tile
+     with its name, and what it does on hover. A click puts it in the slot. -->
 <script lang="ts">
-  import { clickThenLetGo } from "./dom";
+  import { clickOnceThenLetGo } from "./dom";
   import { KINDS } from "./mix";
 
   interface Props {
@@ -16,10 +16,10 @@
     <button
       type="button"
       class="mix-add-kind"
-      onclick={(event) => clickThenLetGo(event, () => onChoose(each.kind))}
+      data-tip={each.tip}
+      onclick={(event) => clickOnceThenLetGo(event, () => onChoose(each.kind))}
     >
-      <span class="mix-add-name">{each.name}</span>
-      <span class="mix-add-words">{each.words}</span>
+      {each.name}
     </button>
   {/each}
 </div>

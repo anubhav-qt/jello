@@ -27,6 +27,15 @@ export function clickThenLetGo(event: Event, action: () => void) {
   control.blur();
 }
 
+// The same for a button that makes or removes something: the second click of
+// a double click does nothing, so it never makes two or removes the next.
+export function clickOnceThenLetGo(event: MouseEvent, action: () => void) {
+  if (event.detail > 1) {
+    return;
+  }
+  clickThenLetGo(event, action);
+}
+
 // Follows a drag that starts on `event`'s element inside an SVG drawing,
 // calling `move` with where the pointer is, in the drawing's own units
 // (its viewBox), each time it moves, until it lets go.

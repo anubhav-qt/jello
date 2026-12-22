@@ -1,10 +1,11 @@
 <!-- The Mix panel (docs/design.md#mix): the song's mix, set while the
      keyboard keeps playing. It opens in Compose's tape's place, like the
-     sound panel. On the left, every track, bus and the master as a thin
-     strip; a click picks one, as left Cmd and a number pick a track. In the
-     middle, the picked strip's 8 slots and its Out. On the right, the open
-     effect, its Out, or the list of effects to add. Clicking empty space
-     lets go of the value picked. -->
+     sound panel, headed by the picked strip's name. On the left, every
+     track, bus and the master as a thin strip over the song's loudness; a
+     click picks one, as left Cmd and a number pick a track. In the middle,
+     the picked strip's effects and its Out. On the right, the open effect,
+     its Out, or the effects to add. Clicking empty space lets go of the
+     value picked. -->
 <script lang="ts">
   import { invoke } from "@tauri-apps/api/core";
   import { onMount, untrack } from "svelte";
@@ -12,9 +13,7 @@
     decibelsOf,
     EFFECT_SLOTS,
     FIRST_BUS_CHAIN,
-    kindName,
     MASTER_CHAIN,
-    panWords,
     type MetersView,
     type MixSender,
     type MixView,
@@ -27,14 +26,18 @@
   import MixDelay from "./MixDelay.svelte";
   import MixEq from "./MixEq.svelte";
   import MixFilter from "./MixFilter.svelte";
+  import MixFlanger from "./MixFlanger.svelte";
   import MixGate from "./MixGate.svelte";
   import MixLevels from "./MixLevels.svelte";
   import MixLimiter from "./MixLimiter.svelte";
   import MixOut from "./MixOut.svelte";
+  import MixPhaser from "./MixPhaser.svelte";
   import MixReverb from "./MixReverb.svelte";
   import MixSaturation from "./MixSaturation.svelte";
   import MixShaper from "./MixShaper.svelte";
-  import { clickThenLetGo } from "./dom";
+  import { clickOnceThenLetGo } from "./dom";
+  import Icon from "./Icon.svelte";
+  import { instrumentIcon } from "./icons";
   import PickHint from "./PickHint.svelte";
   import type { SoundSender, SoundView } from "./sound";
   import type { Picked } from "./sound-scales";
@@ -259,7 +262,9 @@
       all.push({
         place: `track ${track}`,
         label: String(track),
-        title: `${track}. ${view.name}`,
+        icon: instrumentIcon(view.name, view.drums),
+        name: view.name,
+        keys: `${adjustModifier}+${track}`,
         volume: view.volume,
         pan: mix.tracks[track - 1]?.pan ?? 0,
         db: shownDb[track - 1],
@@ -271,7 +276,9 @@
       all.push({
         place: `bus ${bus}`,
         label: `B${bus}`,
-        title: `Bus ${bus}: ${view.name}`,
+        icon: "bus",
+        name: view.name,
+        keys: "",
         volume: view.volume,
         pan: view.pan,
         db: shownDb[FIRST_BUS_CHAIN + bus - 1],
@@ -280,8 +287,10 @@
     }
     all.push({
       place: "master",
-      label: "M",
-      title: "The master",
+      label: "",
+      icon: "output",
+      name: "Master",
+      keys: "",
       volume: null,
       pan: null,
       db: shownDb[MASTER_CHAIN],
@@ -290,52 +299,8 @@
     return all;
   });
 
-  // The picked strip's name, for the tab at the top.
-  let title = $derived.by(() => {
-    if (place === "master") {
-      return "Master";
-    }
-    const number = Number(place.split(" ")[1]);
-    if (place.startsWith("bus ")) {
-      return `B${number} ${mix?.buses[number - 1]?.name ?? ""}`;
-    }
-    return `${number}. ${sound.tracks[number - 1]?.name ?? ""}`;
-  });
-
-  // What Out reads: a track's volume, pan and sends, a bus's volume and
-  // pan, the master's limiter.
-  let outWords = $derived.by(() => {
-    if (mix === null) {
-      return "";
-    }
-    if (place === "master") {
-      return `limiter ${mix.master.limiter.ceiling_db} dB`;
-    }
-    const number = Number(place.split(" ")[1]);
-    if (place.startsWith("bus ")) {
-      const bus = mix.buses[number - 1];
-      if (bus === undefined) {
-        return "";
-      }
-      return `${bus.volume} · ${panWords(bus.pan)}`;
-    }
-    const track = mix.tracks[number - 1];
-    const volume = sound.tracks[number - 1]?.volume ?? 0;
-    if (track === undefined) {
-      return "";
-    }
-    let sends = 0;
-    for (const amount of track.sends) {
-      if (amount > 0) {
-        sends += 1;
-      }
-    }
-    let sendWords = `${sends} sends`;
-    if (sends === 1) {
-      sendWords = "1 send";
-    }
-    return `${volume} · ${panWords(track.pan)} · ${sendWords}`;
-  });
+  // The picked strip, whose name heads the panel.
+  let pickedStrip = $derived(strips.find((strip) => strip.place === place));
 
   let outVolume = $derived.by(() => {
     const number = Number(place.split(" ")[1]);
@@ -347,42 +312,23 @@
 
   let reductions = $derived(meters?.reductions ?? new Array(EFFECT_SLOTS).fill(0));
 
-  let lufsWords = $derived.by(() => {
+  // The song's loudness now, in LUFS.
+  let loudness = $derived.by(() => {
     if (meters === null || meters.short_term_lufs <= -70) {
-      return "-inf LUFS";
+      return "-∞";
     }
-    return `${meters.short_term_lufs.toFixed(1)} LUFS`;
+    return meters.short_term_lufs.toFixed(1);
   });
 
-  // The right module's name and hint.
-  let openName = $derived.by(() => {
-    if (open === "add") {
-      return `${adding}. Add effect`;
+  // The master's Out is its limiter, always last.
+  let outName = $derived.by(() => {
+    if (place === "master") {
+      return "Limiter";
     }
-    if (open === "out" || openEffect === null) {
-      if (place === "master") {
-        return "Out: limiter";
-      }
-      return "Out";
-    }
-    return `${open}. ${kindName(openEffect.kind)}`;
+    return "Out";
   });
 
-  let openHint = $derived.by(() => {
-    if (open === "add") {
-      return "the sound runs through the slots top to bottom";
-    }
-    if (open === "out" || openEffect === null) {
-      if (place === "master") {
-        return "always last, can't be removed";
-      }
-      if (place.startsWith("bus ")) {
-        return "volume and pan";
-      }
-      return "volume, pan, sends";
-    }
-    return "";
-  });
+  let showsOut = $derived(open === "out" || (open !== "add" && openEffect === null));
 
   // Pressing on the panel anywhere but a value, a drawing's square or a
   // button lets go of the value picked.
@@ -398,11 +344,10 @@
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <section class="sound-panel mix-panel" style:--keys-across={keysAcross} onpointerdown={letGoOutside}>
   <div class="sound-panel-top">
-    <span class="sound-panel-title">Mix</span>
-    <span class="sound-page-tab is-open">{title}</span>
-    {#if picked === null}
-      <span class="sound-panel-note">Click a strip to pick it · {adjustModifier} + number picks a track</span>
-    {:else}
+    {#if pickedStrip !== undefined}
+      <span class="sound-panel-track">{pickedStrip.name}</span>
+    {/if}
+    {#if picked !== null}
       <PickHint name={picked.name} {adjustModifier} />
     {/if}
   </div>
@@ -411,24 +356,17 @@
     {#if mix !== null}
       <div class="sound-modules mix-modules">
         <div class="sound-module mix-levels-module">
-          <div class="sound-module-top">
-            <span class="sound-label">Levels</span>
-            <span class="sound-hint">{lufsWords}</span>
-          </div>
           <MixLevels {strips} picked={place} onPick={pickStrip} onVolume={setVolume} />
+          <span class="mix-loudness" data-tip="Loudness now">{loudness} <small>LUFS</small></span>
         </div>
 
         <div class="sound-module mix-chain-module">
-          <div class="sound-module-top">
-            <span class="sound-label">Chain</span>
-            <span class="sound-hint">top to bottom</span>
-          </div>
           <MixChain
             {chain}
             {open}
             {adding}
             {reductions}
-            {outWords}
+            {outName}
             onOpen={openSlot}
             onAdd={startAdding}
             onSwitch={(slot, on) => send.setEffectOn(place, slot, on)}
@@ -437,21 +375,27 @@
         </div>
 
         <div class="sound-module mix-open-module">
-          <div class="sound-module-top">
-            <span class="sound-label">{openName}</span>
-            {#if typeof open === "number" && openEffect !== null}
-              <button
-                type="button"
-                class="sound-hint sound-hint-button"
-                title="Empties this slot"
-                onclick={(event) => clickThenLetGo(event, removeEffect)}
-              >
-                Remove
-              </button>
-            {:else}
-              <span class="sound-hint">{openHint}&nbsp;</span>
-            {/if}
-          </div>
+          {#if typeof open === "number" && openEffect !== null}
+            <button
+              type="button"
+              class="icon-button is-danger mix-remove"
+              aria-label="Remove effect"
+              data-tip="Remove"
+              onclick={(event) => clickOnceThenLetGo(event, removeEffect)}
+            >
+              <Icon name="trash" />
+            </button>
+          {:else if showsOut && place.startsWith("bus ")}
+            <button
+              type="button"
+              class="icon-button is-danger mix-remove"
+              aria-label="Remove bus"
+              data-tip="Remove bus"
+              onclick={(event) => clickOnceThenLetGo(event, () => send.removeBus(Number(place.split(" ")[1])))}
+            >
+              <Icon name="trash" />
+            </button>
+          {/if}
           <div class="mix-open">
             {#if open === "add"}
               <MixAdd onChoose={addEffect} />
@@ -472,6 +416,10 @@
                   <MixSaturation {place} {slot} {effect} {picked} {onPick} {send} />
                 {:else if effect.kind === "chorus"}
                   <MixChorus {place} {slot} {effect} {picked} {onPick} {send} />
+                {:else if effect.kind === "phaser"}
+                  <MixPhaser {place} {slot} {effect} {picked} {onPick} {send} />
+                {:else if effect.kind === "flanger"}
+                  <MixFlanger {place} {slot} {effect} {picked} {onPick} {send} />
                 {:else if effect.kind === "delay"}
                   <MixDelay {place} {slot} {effect} {picked} {onPick} {send} />
                 {:else if effect.kind === "reverb"}

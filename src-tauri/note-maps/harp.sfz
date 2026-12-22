@@ -1,0 +1,55 @@
+// name Harp
+// role leads
+// license CC0 1.0
+// credit Versilian Studios, VSCO 2 Community Edition, Sam Gossner
+// from https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/
+// release 900
+// fetch 2007670 Strings/Harp/KSHarp_A2_mf.wav
+// fetch 2143618 Strings/Harp/KSHarp_A4_mf.wav
+// fetch 636870 Strings/Harp/KSHarp_A6_mf.wav
+// fetch 2284022 Strings/Harp/KSHarp_B1_mf.wav
+// fetch 1981130 Strings/Harp/KSHarp_B3_mf.wav
+// fetch 779058 Strings/Harp/KSHarp_B5_mf.wav
+// fetch 483966 Strings/Harp/KSHarp_B6_mf.wav
+// fetch 1586172 Strings/Harp/KSHarp_C3_mf.wav
+// fetch 1237142 Strings/Harp/KSHarp_C5_mf.wav
+// fetch 1741118 Strings/Harp/KSHarp_D2_mf.wav
+// fetch 1921690 Strings/Harp/KSHarp_D4_mf.wav
+// fetch 687750 Strings/Harp/KSHarp_D6_mf.wav
+// fetch 396134 Strings/Harp/KSHarp_D7_f.wav
+// fetch 4001190 Strings/Harp/KSHarp_E1_f.wav
+// fetch 2461138 Strings/Harp/KSHarp_E3_mf.wav
+// fetch 1171586 Strings/Harp/KSHarp_E5_mf.wav
+// fetch 3086590 Strings/Harp/KSHarp_F2_mf.wav
+// fetch 1913498 Strings/Harp/KSHarp_F4_mf.wav
+// fetch 413126 Strings/Harp/KSHarp_F6_mf.wav
+// fetch 332482 Strings/Harp/KSHarp_F7_f.wav
+// fetch 1189890 Strings/Harp/KSHarp_G1_mp.wav
+// fetch 1806874 Strings/Harp/KSHarp_G3_mf.wav
+// fetch 1049778 Strings/Harp/KSHarp_G5_mf.wav
+
+<control> default_path=samples/
+
+<region> sample=KSHarp_E1_f.wav lokey=0 hikey=29 pitch_keycenter=28 tune=20 volume=1.0 offset=704 end=529903
+<region> sample=KSHarp_G1_mp.wav lokey=30 hikey=33 pitch_keycenter=31 tune=23 volume=22.1
+<region> sample=KSHarp_B1_mf.wav lokey=34 hikey=36 pitch_keycenter=35 tune=15 volume=9.9 offset=836 end=530035
+<region> sample=KSHarp_D2_mf.wav lokey=37 hikey=39 pitch_keycenter=38 tune=6 volume=5.1 offset=1628
+<region> sample=KSHarp_F2_mf.wav lokey=40 hikey=43 pitch_keycenter=41 tune=7 volume=7.9 offset=1320 end=530519
+<region> sample=KSHarp_A2_mf.wav lokey=44 hikey=46 pitch_keycenter=45 tune=4 offset=1540
+<region> sample=KSHarp_C3_mf.wav lokey=47 hikey=50 pitch_keycenter=48 tune=3 volume=4.9
+<region> sample=KSHarp_E3_mf.wav lokey=51 hikey=53 pitch_keycenter=52 tune=4 volume=1.4 offset=2068 end=531267
+<region> sample=KSHarp_G3_mf.wav lokey=54 hikey=57 pitch_keycenter=55 tune=9 volume=-5.2 offset=2816 end=450871
+<region> sample=KSHarp_B3_mf.wav lokey=58 hikey=60 pitch_keycenter=59 tune=13 volume=-4.7 offset=1364
+<region> sample=KSHarp_D4_mf.wav lokey=61 hikey=63 pitch_keycenter=62 tune=13 volume=-5.1 offset=1012 end=476409
+<region> sample=KSHarp_F4_mf.wav lokey=64 hikey=67 pitch_keycenter=65 tune=1 volume=-8.8 offset=484 end=466179
+<region> sample=KSHarp_A4_mf.wav lokey=68 hikey=70 pitch_keycenter=69 tune=9 volume=-4.6 offset=792 end=495593
+<region> sample=KSHarp_C5_mf.wav lokey=71 hikey=74 pitch_keycenter=72 tune=11 volume=-3.8 offset=1012 end=305301
+<region> sample=KSHarp_E5_mf.wav lokey=75 hikey=77 pitch_keycenter=76 tune=11 volume=-7.6 offset=924 end=290219
+<region> sample=KSHarp_G5_mf.wav lokey=78 hikey=81 pitch_keycenter=79 tune=6 volume=2.3 offset=792
+<region> sample=KSHarp_B5_mf.wav lokey=82 hikey=84 pitch_keycenter=83 tune=8 volume=-0.9 offset=792
+<region> sample=KSHarp_D6_mf.wav lokey=85 hikey=87 pitch_keycenter=86 tune=7 volume=-0.9 offset=792 end=141029
+<region> sample=KSHarp_F6_mf.wav lokey=88 hikey=91 pitch_keycenter=89 tune=6 volume=5.9 offset=308
+<region> sample=KSHarp_A6_mf.wav lokey=92 hikey=94 pitch_keycenter=93 tune=19 volume=4.5 offset=1188 end=159065
+<region> sample=KSHarp_B6_mf.wav lokey=95 hikey=96 pitch_keycenter=95 tune=10 volume=8.0 offset=880
+<region> sample=KSHarp_D7_f.wav lokey=97 hikey=99 pitch_keycenter=98 tune=7 volume=-3.0 offset=2288 end=62263
+<region> sample=KSHarp_F7_f.wav lokey=100 hikey=127 pitch_keycenter=101 tune=30 volume=-3.2 offset=1452 end=29675

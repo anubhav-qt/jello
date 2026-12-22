@@ -6,10 +6,10 @@
 #include "stereo.h"
 
 // A sampled instrument's recordings (docs/design.md#sampler): a piano, a
-// drum kit, anything recorded. Rust reads the files and sends them in, all
-// at the engine's rate; the engine keeps its own copy. A set is made and
-// freed off the audio thread and never changes in between, so the audio
-// thread only ever reads it.
+// drum kit, anything recorded. Rust reads the files and keeps them, all at
+// the engine's rate; the engine plays them where they are, so a big
+// instrument is in memory once. A set is made and freed off the audio thread
+// and never changes in between, so the audio thread only ever reads it.
 
 // When a recording plays: as a note starts, as its key comes up, or as the
 // pedal goes down or up.
@@ -40,6 +40,8 @@ struct SampleZone {
     float touch_share = 0.0f;
     // How far off that note the recording is, in cents, to tune it back.
     float tune_cents = 0.0f;
+    // How loud it plays: every frame times this.
+    float gain = 1.0f;
     // 1 for mono, 2 for stereo (left, right, left, ...).
     int channels = 1;
     std::uint64_t frame_count = 0;
@@ -47,7 +49,9 @@ struct SampleZone {
     // before loop_end. A loop_end of 0 is no loop: it plays once.
     std::uint64_t loop_start = 0;
     std::uint64_t loop_end = 0;
-    std::vector<float> frames;
+    // The recording itself, kept by the caller for as long as the engine
+    // keeps the set (jello_engine_keeps_sample_set).
+    const float* frames = nullptr;
 
     bool loops() const;
 };
@@ -60,19 +64,21 @@ public:
 
     int id() const;
 
-    // Adds a zone, copying `frame_count` frames of `channels` channels
-    // from `frames`. Returns false, adding nothing, if anything is out of
+    // Adds a zone. Returns false, adding nothing, if anything is out of
     // range. Never on the audio thread: it allocates.
-    bool add_zone(const SampleZone& settings, const float* frames);
+    bool add_zone(const SampleZone& zone);
 
     // The zone that plays `note` at `touch`: the first that includes both,
     // or else the one nearest to the note, one made for the touch first.
-    // nullptr when the set has no zones.
-    const SampleZone* zone_for(int note, int touch) const;
+    // nullptr when the set has no zones. Zones for the same notes and the
+    // same touches are the same note recorded again: they take turns, and
+    // `turn`, counting up from any number, says whose turn it is.
+    const SampleZone* zone_for(int note, int touch, std::uint32_t turn) const;
 
-    // The zone that plays exactly `note`, or nullptr. For drum pads, where
-    // the nearest one would be a different drum.
-    const SampleZone* exact_zone_for(int note) const;
+    // The zone that plays exactly `note` at `touch`, taking turns the same
+    // way, or nullptr. For drum pads, where the nearest one would be a
+    // different drum.
+    const SampleZone* exact_zone_for(int note, int touch, std::uint32_t turn) const;
 
     // The zones that play as a key comes up, and as the pedal goes down or
     // up. Every release zone for a note and touch plays at once.
@@ -83,6 +89,9 @@ public:
     static bool plays(const SampleZone& zone, int note, int touch);
 
 private:
+    // `first` or, when it was recorded more than once, the one whose turn it is.
+    const SampleZone* taking_turns(const SampleZone& first, std::uint32_t turn) const;
+
     int id_;
     std::vector<SampleZone> zones_;
     std::vector<SampleZone> release_zones_;

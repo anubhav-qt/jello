@@ -1,0 +1,85 @@
+# A Jello sound. Any value left out takes a new song's.
+# Early digital bells over a soft breath of strings.
+role = "keys"
+
+tuning_hz = 440
+glide_ms = 0
+
+[[oscillators]]
+kind = "sample"
+instrument = "FM Bell Piano"
+level = 85
+octaves = 0
+half_steps = 0
+cents = 0
+touch = 80
+
+[[oscillators]]
+kind = "saw"
+level = 22
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[[oscillators]]
+kind = "saw"
+level = 18
+octaves = 1
+half_steps = 0
+cents = 8
+width = 50
+
+[loudness]
+attack_ms = 2
+decay_ms = 2600
+sustain = 45
+release_ms = 600
+
+[filter]
+type = "low-pass"
+cutoff_hz = 4200
+resonance = 6
+key_tracking = 40
+
+[filter_envelope]
+amount = 0.6
+attack_ms = 20
+decay_ms = 900
+sustain = 40
+release_ms = 600
+
+[unison]
+copies = 2
+detune_cents = 9
+spread = 75
+
+[[lfos]]
+shape = "sine"
+per_note = true
+speed = "hz"
+hz = 5.5
+
+[[connections]]
+index = 1
+source = "lfo 1"
+target = "pitch"
+amount = 30
+one_way = false
+snap = false
+scaled_by = "vibrato key"
+
+[[lfos]]
+shape = "smooth random"
+per_note = false
+speed = "hz"
+hz = 0.5
+
+[[connections]]
+index = 2
+source = "lfo 2"
+target = "pitch"
+amount = 5
+one_way = false
+snap = false
+scaled_by = "none"

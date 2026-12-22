@@ -1,7 +1,9 @@
 <!-- The Mix panel's levels (docs/design.md#mix): every track, bus and the
      master as a thin strip, with its meter, its volume as a column of dots
-     to drag, the volume's number and its pan. A click on a strip picks it. -->
+     to drag, the volume's number and its pan, under its instrument's icon and
+     its number. A click on a strip picks it. -->
 <script lang="ts">
+  import Icon from "./Icon.svelte";
   import type { Strip } from "./mix";
   import { litDots } from "./sound-scales";
 
@@ -89,9 +91,11 @@
       class="mix-strip"
       class:is-picked={strip.place === picked}
       class:has-gap={strip.gap}
-      title={strip.title}
+      data-tip={strip.name}
+      data-keys={strip.keys}
       onclick={() => onPick(strip.place)}
     >
+      <Icon name={strip.icon} />
       <span class="mix-strip-name">{strip.label}</span>
       <div class="mix-strip-columns">
         <div class="mix-meter">

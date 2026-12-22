@@ -1,0 +1,61 @@
+// name String Machine
+// family strings
+// role pads
+// license Public domain
+// credit MFbay, Wikimedia Commons, an ARP Solina String Ensemble of 1976 played by its owner
+// from https://upload.wikimedia.org/wikipedia/commons/
+// attack 25
+// release 400
+// fetch 1515480 7/73/ARP-Solina_ViolaViolin_modulated_Stair.ogg
+
+<control> default_path=samples/
+
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=0 hikey=36 pitch_keycenter=36 tune=7 volume=2.1 offset=511780 end=546006 loop_mode=loop_continuous loop_start=527909 loop_end=545505 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=37 hikey=37 pitch_keycenter=37 tune=8 volume=1.9 offset=551470 end=576962 loop_mode=loop_continuous loop_start=558572 loop_end=576461 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=38 hikey=38 pitch_keycenter=38 tune=9 volume=1.9 offset=583222 end=606459 loop_mode=loop_continuous loop_start=588470 loop_end=605958 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=39 hikey=39 pitch_keycenter=39 tune=7 volume=1.6 offset=613651 end=637727 loop_mode=loop_continuous loop_start=619581 loop_end=637226 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=40 hikey=40 pitch_keycenter=40 tune=7 volume=1.7 offset=643639 end=665973 loop_mode=loop_continuous loop_start=647747 loop_end=665472 loop_crossfade=0.088
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=41 hikey=41 pitch_keycenter=41 tune=8 volume=1.4 offset=672745 end=698256 loop_mode=loop_continuous loop_start=680517 loop_end=697755 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=42 hikey=42 pitch_keycenter=42 tune=3 volume=1.4 offset=703174 end=725603 loop_mode=loop_continuous loop_start=707396 loop_end=725102 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=43 hikey=43 pitch_keycenter=43 tune=10 volume=1.0 offset=731398 end=754543 loop_mode=loop_continuous loop_start=736426 loop_end=754042 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=44 hikey=44 pitch_keycenter=44 tune=3 volume=1.0 offset=760063 end=781818 loop_mode=loop_continuous loop_start=764263 loop_end=781317 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=45 hikey=45 pitch_keycenter=45 tune=12 volume=3.6 offset=787405 end=807259 loop_mode=loop_continuous loop_start=794686 loop_end=806758 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=46 hikey=46 pitch_keycenter=46 tune=4 volume=1.6 offset=812101 end=837297 loop_mode=loop_continuous loop_start=819325 loop_end=836796 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=47 hikey=47 pitch_keycenter=47 tune=1 volume=1.5 offset=842089 end=869185 loop_mode=loop_continuous loop_start=851477 loop_end=868684 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=48 hikey=48 pitch_keycenter=48 tune=8 volume=1.7 offset=875605 end=920982 loop_mode=loop_continuous loop_start=885968 loop_end=920481 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=49 hikey=49 pitch_keycenter=49 tune=7 volume=1.6 offset=927202 end=948636 loop_mode=loop_continuous loop_start=931204 loop_end=948135 loop_crossfade=0.086
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=50 hikey=50 pitch_keycenter=50 tune=6 volume=1.3 offset=953662 end=974075 loop_mode=loop_continuous loop_start=964530 loop_end=973574 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=51 hikey=51 pitch_keycenter=51 tune=5 volume=1.1 offset=979681 end=1001230 loop_mode=loop_continuous loop_start=983652 loop_end=1000729 loop_crossfade=0.086
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=52 hikey=52 pitch_keycenter=52 tune=9 volume=1.1 offset=1006582 end=1026486 loop_mode=loop_continuous loop_start=1017124 loop_end=1025985 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=53 hikey=53 pitch_keycenter=53 tune=3 volume=1.2 offset=1031278 end=1050965 loop_mode=loop_continuous loop_start=1035257 loop_end=1050464 loop_crossfade=0.086
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=54 hikey=54 pitch_keycenter=54 tune=13 volume=1.1 offset=1055974 end=1075878 loop_mode=loop_continuous loop_start=1063893 loop_end=1075377 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=55 hikey=55 pitch_keycenter=55 volume=0.4 offset=1080670 end=1099601 loop_mode=loop_continuous loop_start=1087112 loop_end=1099100 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=56 hikey=56 pitch_keycenter=56 tune=15 volume=0.2 offset=1106689 end=1128772 loop_mode=loop_continuous loop_start=1110792 loop_end=1128271 loop_crossfade=0.088
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=57 hikey=57 pitch_keycenter=57 tune=-5 volume=0.3 offset=1133590 end=1156140 loop_mode=loop_continuous loop_start=1138738 loop_end=1155639 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=58 hikey=58 pitch_keycenter=58 tune=18 volume=0.0 offset=1160932 end=1183030 loop_mode=loop_continuous loop_start=1165249 loop_end=1182529 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=59 hikey=59 pitch_keycenter=59 tune=-6 volume=0.1 offset=1189156 end=1208137 loop_mode=loop_continuous loop_start=1198674 loop_end=1207636 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=60 hikey=60 pitch_keycenter=60 tune=16 volume=-0.4 offset=1214293 end=1259040 loop_mode=loop_continuous loop_start=1222841 loop_end=1258539 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=61 hikey=61 pitch_keycenter=61 tune=10 volume=-0.3 offset=1265890 end=1284719 loop_mode=loop_continuous loop_start=1272560 loop_end=1284218 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=62 hikey=62 pitch_keycenter=62 tune=5 volume=-0.5 offset=1291468 end=1313766 loop_mode=loop_continuous loop_start=1295478 loop_end=1313265 loop_crossfade=0.086
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=63 hikey=63 pitch_keycenter=63 tune=5 volume=-0.6 offset=1318810 end=1337402 loop_mode=loop_continuous loop_start=1325234 loop_end=1336901 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=64 hikey=64 pitch_keycenter=64 tune=10 volume=-0.6 offset=1344829 end=1365599 loop_mode=loop_continuous loop_start=1348847 loop_end=1365098 loop_crossfade=0.087
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=65 hikey=65 pitch_keycenter=65 tune=3 volume=-0.2 offset=1370407 end=1392888 loop_mode=loop_continuous loop_start=1375023 loop_end=1392387 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=66 hikey=66 pitch_keycenter=66 tune=12 volume=-0.4 offset=1398190 end=1419508 loop_mode=loop_continuous loop_start=1410154 loop_end=1419007 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=67 hikey=67 pitch_keycenter=67 tune=-2 volume=-0.1 offset=1424650 end=1446633 loop_mode=loop_continuous loop_start=1428630 loop_end=1446132 loop_crossfade=0.086
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=68 hikey=68 pitch_keycenter=68 tune=21 volume=-0.9 offset=1451551 end=1474164 loop_mode=loop_continuous loop_start=1456077 loop_end=1473663 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=69 hikey=69 pitch_keycenter=69 tune=-7 volume=-1.1 offset=1479775 end=1500561 loop_mode=loop_continuous loop_start=1489492 loop_end=1500060 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=70 hikey=70 pitch_keycenter=70 tune=18 volume=-1.5 offset=1505353 end=1527389 loop_mode=loop_continuous loop_start=1509323 loop_end=1526888 loop_crossfade=0.086
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=71 hikey=71 pitch_keycenter=71 tune=-4 volume=-1.0 offset=1534018 end=1554906 loop_mode=loop_continuous loop_start=1545250 loop_end=1554405 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=72 hikey=72 pitch_keycenter=72 tune=1 volume=-1.3 offset=1560919 end=1611683 loop_mode=loop_continuous loop_start=1576246 loop_end=1611182 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=73 hikey=73 pitch_keycenter=73 tune=8 volume=-2.1 offset=1616485 end=1638738 loop_mode=loop_continuous loop_start=1620669 loop_end=1638237 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=74 hikey=74 pitch_keycenter=74 tune=16 volume=-1.5 offset=1643827 end=1665558 loop_mode=loop_continuous loop_start=1647796 loop_end=1665057 loop_crossfade=0.085
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=75 hikey=75 pitch_keycenter=75 tune=30 volume=-0.8 offset=1671169 end=1691116 loop_mode=loop_continuous loop_start=1676292 loop_end=1690615 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=76 hikey=76 pitch_keycenter=76 tune=18 volume=-0.5 offset=1697188 end=1721502 loop_mode=loop_continuous loop_start=1704876 loop_end=1721001 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=77 hikey=77 pitch_keycenter=77 tune=-10 volume=-1.3 offset=1726294 end=1747451 loop_mode=loop_continuous loop_start=1732341 loop_end=1746950 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=78 hikey=78 pitch_keycenter=78 tune=7 volume=-1.3 offset=1754077 end=1776088 loop_mode=loop_continuous loop_start=1758180 loop_end=1775587 loop_crossfade=0.088
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=79 hikey=79 pitch_keycenter=79 tune=5 volume=-1.5 offset=1783183 end=1807007 loop_mode=loop_continuous loop_start=1793210 loop_end=1806506 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=80 hikey=80 pitch_keycenter=80 tune=8 volume=0.1 offset=1813612 end=1835511 loop_mode=loop_continuous loop_start=1817584 loop_end=1835010 loop_crossfade=0.086
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=81 hikey=81 pitch_keycenter=81 tune=20 volume=-1.1 offset=1840513 end=1864902 loop_mode=loop_continuous loop_start=1846645 loop_end=1864401 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=82 hikey=82 pitch_keycenter=82 tune=10 volume=-1.3 offset=1871824 end=1895992 loop_mode=loop_continuous loop_start=1877831 loop_end=1895491 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=83 hikey=83 pitch_keycenter=83 tune=-6 volume=-1.8 offset=1902694 end=1926461 loop_mode=loop_continuous loop_start=1915930 loop_end=1925960 loop_crossfade=0.090
+<region> sample=ARP-Solina_ViolaViolin_modulated_Stair.ogg lokey=84 hikey=127 pitch_keycenter=84 tune=16 volume=-1.5 offset=1933123 end=2047301 loop_mode=loop_continuous loop_start=1956061 loop_end=2046800 loop_crossfade=0.090

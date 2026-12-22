@@ -1,0 +1,86 @@
+# A Jello sound. Any value left out takes a new song's.
+# A reedy, slightly wobbly old organ.
+role = "pads"
+
+tuning_hz = 440
+glide_ms = 0
+
+[[oscillators]]
+kind = "square"
+level = 100
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[[oscillators]]
+kind = "square"
+level = 45
+octaves = 1
+half_steps = 0
+cents = 0
+width = 35
+
+[[oscillators]]
+kind = "sine"
+level = 50
+octaves = -1
+half_steps = 0
+cents = 0
+width = 50
+
+[loudness]
+attack_ms = 4
+decay_ms = 1
+sustain = 100
+release_ms = 120
+
+[filter]
+type = "low-pass"
+cutoff_hz = 2600
+resonance = 6
+key_tracking = 45
+
+[filter_envelope]
+amount = 0
+attack_ms = 5
+decay_ms = 300
+sustain = 0
+release_ms = 300
+
+[unison]
+copies = 1
+detune_cents = 0
+spread = 0
+
+[[lfos]]
+shape = "sine"
+per_note = true
+speed = "hz"
+hz = 5.5
+
+[[connections]]
+index = 1
+source = "lfo 1"
+target = "pitch"
+amount = 30
+one_way = false
+snap = false
+scaled_by = "vibrato key"
+
+[[lfos]]
+shape = "sine"
+per_note = false
+speed = "hz"
+hz = 6.1
+delay_ms = 0
+fade_ms = 0
+
+[[connections]]
+index = 2
+source = "lfo 2"
+target = "pitch"
+amount = 6
+one_way = false
+snap = false
+scaled_by = "none"

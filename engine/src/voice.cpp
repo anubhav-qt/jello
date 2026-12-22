@@ -104,9 +104,10 @@ double one_way(double both_ways) {
 
 // `kind` moved `steps` steps through sine, triangle, square, saw and
 // noise, round and round. Steps are rounded to whole ones. A sample stays a
-// sample, since only it has an instrument, and a string stays a string.
+// sample, since only it has an instrument, a string stays a string and a
+// flute a flute.
 Kind moved_kind(Kind kind, double steps) {
-    if (kind == Kind::sample || kind == Kind::string) {
+    if (kind == Kind::sample || kind == Kind::string || kind == Kind::flute) {
         return kind;
     }
     int index = static_cast<int>(kind) + static_cast<int>(std::round(steps));
@@ -188,8 +189,9 @@ Voice::Voice(int sample_rate)
       envelope_(sample_rate),
       filter_(sample_rate),
       volume_step_(1000.0f / static_cast<float>(sample_rate * volume_ease_ms)) {
-    // Left unwritten, so nothing real is used until a string first plays.
-    int string_size = PluckedString::memory_size(sample_rate);
+    // Left unwritten, so nothing real is used until a string or a flute
+    // first plays. Each oscillator's string and flute share their piece.
+    int string_size = std::max(PluckedString::memory_size(sample_rate), FluteTube::memory_size(sample_rate));
     string_memory_.reset(new float[static_cast<std::size_t>(string_size) * unison_most_copies * oscillator_count]);
 
     // The first copy starts at 0, so a note of one copy starts where it
@@ -200,6 +202,7 @@ Voice::Voice(int sample_rate)
             copies_[i].phases[o] = start - std::floor(start);
             std::size_t place = static_cast<std::size_t>(i * oscillator_count + o) * string_size;
             copies_[i].strings[o].attach(string_memory_.get() + place, string_size, sample_rate);
+            copies_[i].flutes[o].attach(string_memory_.get() + place, string_size, sample_rate);
         }
     }
     gain_.head_to(1.0, 0);
@@ -208,12 +211,16 @@ Voice::Voice(int sample_rate)
 void Voice::start(int note, int velocity, const NoteStart& start, float volume, const FilterTargets& filter,
                   const NoteSound& sound, const Routing& routing) {
     // Where the sound was heading next on each side: the old wave, plus what
-    // is left of any earlier gap.
+    // is left of any earlier gap. A silent voice is not asked: the instrument
+    // it last played may be freed by now (add_sets_in_use).
     bool was_sounding = !is_free();
-    Stereo old_height = height_now();
-    Stereo old_gap = gap_now();
-    old_height.left += old_gap.left;
-    old_height.right += old_gap.right;
+    Stereo old_height;
+    if (was_sounding) {
+        old_height = height_now();
+        Stereo old_gap = gap_now();
+        old_height.left += old_gap.left;
+        old_height.right += old_gap.right;
+    }
 
     note_ = note;
     held_by_pedal_ = false;
@@ -258,7 +265,7 @@ void Voice::start(int note, int velocity, const NoteStart& start, float volume, 
         sets_[o] = nullptr;
         zones_[o] = nullptr;
         if (oscillator.kind == Kind::sample) {
-            start_sample(o, note, oscillator, moved.instruments[o]);
+            start_sample(o, note, start.turn, oscillator, moved.instruments[o]);
         } else {
             // A voice that just played a recording is far into it: a wave
             // starts from that share of its cycle instead.
@@ -302,6 +309,7 @@ void Voice::start(int note, int velocity, const NoteStart& start, float volume, 
     // tunes and places the copies.
     head_for(moves, 0, start_sample_);
     pluck_strings(velocity, moved);
+    blow_flutes(velocity, moved);
 
     // The new kinds can be at a different height here. The gap makes up the
     // difference, so the sound carries on from where it was, then shrinks
@@ -344,6 +352,20 @@ void Voice::pluck_strings(int velocity, const NoteSound& sound) {
     }
     only_strings_ = any_string && !any_other;
     quiet_samples_ = 0;
+}
+
+void Voice::blow_flutes(int velocity, const NoteSound& sound) {
+    double firmness = static_cast<double>(velocity) / 127.0;
+    for (int o = 0; o < oscillator_count; o++) {
+        if (kinds_[o] != Kind::flute) {
+            continue;
+        }
+        for (int c = 0; c < copy_count_; c++) {
+            Copy& copy = copies_[c];
+            std::uint64_t place = noise_what + static_cast<std::uint64_t>(c * oscillator_count + o);
+            copy.flutes[o].blow(copy.phase_steps[o].value, firmness, sound.oscillators[o].flute, press_number_, place);
+        }
+    }
 }
 
 void Voice::end_when_rung_away(const Stereo& height) {
@@ -513,6 +535,15 @@ void Voice::release() {
     held_by_pedal_ = false;
     envelope_.release();
     filter_.release();
+
+    // The breath stops, and each flute quiets with it.
+    for (int c = 0; c < copy_count_; c++) {
+        for (int o = 0; o < oscillator_count; o++) {
+            if (kinds_[o] == Kind::flute) {
+                copies_[c].flutes[o].stop();
+            }
+        }
+    }
 }
 
 bool Voice::is_free() const {
@@ -521,6 +552,15 @@ bool Voice::is_free() const {
 
 bool Voice::is_releasing() const {
     return envelope_.is_releasing();
+}
+
+bool Voice::blows_a_flute() const {
+    for (int o = 0; o < oscillator_count; o++) {
+        if (kinds_[o] == Kind::flute) {
+            return true;
+        }
+    }
+    return false;
 }
 
 double Voice::level() const {
@@ -563,11 +603,12 @@ void Voice::add_sets_in_use(std::uint32_t& sets) const {
     }
 }
 
-void Voice::start_sample(int index, int note, const OscillatorSettings& oscillator, const SampleSet* set) {
+void Voice::start_sample(int index, int note, std::uint32_t turn, const OscillatorSettings& oscillator,
+                         const SampleSet* set) {
     if (set == nullptr) {
         return;
     }
-    const SampleZone* zone = set->zone_for(zone_note(note, oscillator), oscillator.touch);
+    const SampleZone* zone = set->zone_for(zone_note(note, oscillator), oscillator.touch, turn);
     if (zone == nullptr) {
         return;
     }
@@ -639,6 +680,8 @@ void Voice::render(float* out, int frames, float volume, const FilterTargets& fi
                     move_sample(copy, o);
                 } else if (kinds_[o] == Kind::string) {
                     copy.strings[o].advance(copy.phase_steps[o].value);
+                } else if (kinds_[o] == Kind::flute) {
+                    copy.flutes[o].advance(copy.phase_steps[o].value);
                 } else {
                     copy.phases[o] += copy.phase_steps[o].value;
                     if (copy.phases[o] >= 1.0) {
@@ -897,6 +940,8 @@ Stereo Voice::oscillator_height(const Copy& copy, int index) const {
     double mono = 0.0;
     if (kind == Kind::string) {
         mono = copy.strings[index].height();
+    } else if (kind == Kind::flute) {
+        mono = copy.flutes[index].height();
     } else if (kind == Kind::noise) {
         mono = copy.noises[index].height() * noise_trim;
     } else {

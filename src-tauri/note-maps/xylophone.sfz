@@ -1,0 +1,41 @@
+// name Xylophone
+// role keys
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 500
+// fetch 897126 Idiophones/Struck Idiophones/Xylophone/Medium Mallets/Xylo_Medium_C4_ff_01_far.wav
+// fetch 586296 Idiophones/Struck Idiophones/Xylophone/Medium Mallets/Xylo_Medium_C4_pp_01_far.wav
+// fetch 504372 Idiophones/Struck Idiophones/Xylophone/Medium Mallets/Xylo_Medium_C5_ff_01_far.wav
+// fetch 496566 Idiophones/Struck Idiophones/Xylophone/Medium Mallets/Xylo_Medium_C5_pp_01_far.wav
+// fetch 393930 Idiophones/Struck Idiophones/Xylophone/Medium Mallets/Xylo_Medium_C6_ff_01_far.wav
+// fetch 338118 Idiophones/Struck Idiophones/Xylophone/Medium Mallets/Xylo_Medium_C6_pp_01_far.wav
+// fetch 306732 Idiophones/Struck Idiophones/Xylophone/Medium Mallets/Xylo_Medium_C7_ff_01_far.wav
+// fetch 241332 Idiophones/Struck Idiophones/Xylophone/Medium Mallets/Xylo_Medium_C7_pp_01_far.wav
+// fetch 963174 Idiophones/Struck Idiophones/Xylophone/Medium Mallets/Xylo_Medium_G3_ff_01_far.wav
+// fetch 883338 Idiophones/Struck Idiophones/Xylophone/Medium Mallets/Xylo_Medium_G3_pp_01_far.wav
+// fetch 669186 Idiophones/Struck Idiophones/Xylophone/Medium Mallets/Xylo_Medium_G4_ff_01_far.wav
+// fetch 551346 Idiophones/Struck Idiophones/Xylophone/Medium Mallets/Xylo_Medium_G4_pp_01_far.wav
+// fetch 432828 Idiophones/Struck Idiophones/Xylophone/Medium Mallets/Xylo_Medium_G5_ff_01_far.wav
+// fetch 354978 Idiophones/Struck Idiophones/Xylophone/Medium Mallets/Xylo_Medium_G5_pp_01_far.wav
+// fetch 371682 Idiophones/Struck Idiophones/Xylophone/Medium Mallets/Xylo_Medium_G6_ff_01_far.wav
+// fetch 270420 Idiophones/Struck Idiophones/Xylophone/Medium Mallets/Xylo_Medium_G6_pp_01_far.wav
+
+<control> default_path=samples/
+
+<region> sample=Xylo_Medium_G3_pp_01_far.wav lokey=0 hikey=57 pitch_keycenter=55 tune=-13 lovel=1 hivel=83 volume=6.7 end=59975
+<region> sample=Xylo_Medium_G3_ff_01_far.wav lokey=0 hikey=57 pitch_keycenter=55 tune=-13 lovel=84 hivel=127 volume=-5.0 end=79379
+<region> sample=Xylo_Medium_C4_pp_01_far.wav lokey=58 hikey=63 pitch_keycenter=60 tune=-12 lovel=1 hivel=83 volume=-1.7 end=70559
+<region> sample=Xylo_Medium_C4_ff_01_far.wav lokey=58 hikey=63 pitch_keycenter=60 tune=-12 lovel=84 hivel=127 volume=-7.7 end=86435
+<region> sample=Xylo_Medium_G4_pp_01_far.wav lokey=64 hikey=69 pitch_keycenter=67 tune=-14 lovel=1 hivel=83 volume=-0.6 end=61739
+<region> sample=Xylo_Medium_G4_ff_01_far.wav lokey=64 hikey=69 pitch_keycenter=67 tune=-14 lovel=84 hivel=127 volume=-9.5 end=67031
+<region> sample=Xylo_Medium_C5_pp_01_far.wav lokey=70 hikey=75 pitch_keycenter=72 tune=-15 lovel=1 hivel=83 volume=-1.9 end=50273
+<region> sample=Xylo_Medium_C5_ff_01_far.wav lokey=70 hikey=75 pitch_keycenter=72 tune=-15 lovel=84 hivel=127 volume=-10.0 end=49391
+<region> sample=Xylo_Medium_G5_pp_01_far.wav lokey=76 hikey=81 pitch_keycenter=79 tune=-16 lovel=1 hivel=83 volume=-0.9 end=32633
+<region> sample=Xylo_Medium_G5_ff_01_far.wav lokey=76 hikey=81 pitch_keycenter=79 tune=-16 lovel=84 hivel=127 volume=-8.9 end=30869
+<region> sample=Xylo_Medium_C6_pp_01_far.wav lokey=82 hikey=87 pitch_keycenter=84 tune=-17 lovel=1 hivel=83 volume=0.6 end=25577
+<region> sample=Xylo_Medium_C6_ff_01_far.wav lokey=82 hikey=87 pitch_keycenter=84 tune=-17 lovel=84 hivel=127 volume=-8.6 end=26459
+<region> sample=Xylo_Medium_G6_pp_01_far.wav lokey=88 hikey=93 pitch_keycenter=91 tune=-19 lovel=1 hivel=83 volume=2.0 end=17639
+<region> sample=Xylo_Medium_G6_ff_01_far.wav lokey=88 hikey=93 pitch_keycenter=91 tune=-18 lovel=84 hivel=127 volume=-6.5 end=23813
+<region> sample=Xylo_Medium_C7_pp_01_far.wav lokey=94 hikey=127 pitch_keycenter=96 tune=-17 lovel=1 hivel=83 volume=1.4 end=21167
+<region> sample=Xylo_Medium_C7_ff_01_far.wav lokey=94 hikey=127 pitch_keycenter=96 tune=-17 lovel=84 hivel=127 volume=-9.4 end=21167

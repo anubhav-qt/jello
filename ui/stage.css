@@ -44,6 +44,12 @@
 .stage .topbar {
   position: relative;
   z-index: 1;
+  /* The middle takes what both ends leave, so the song's name stays in the
+     middle of the window whatever the ends hold. */
+  display: grid;
+  grid-template-columns: auto minmax(max-content, 1fr) minmax(0, 2fr) minmax(max-content, 1fr);
+  align-items: center;
+  height: 56px;
   padding: 0 20px;
   background: rgba(var(--page-rgb), 0.8);
 }
@@ -60,25 +66,12 @@
   background-repeat: repeat-x;
 }
 
-.stage .topbar-row {
-  height: 56px;
-}
-
-.stage .crumbs {
-  gap: 10px;
-  font-family: "Doto", monospace;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 /* The logo: four rows of four lavender dots, glowing brighter while notes
    play. */
 .stage .logo {
   width: 20px;
   height: 20px;
-  margin-right: 4px;
+  margin-right: 28px;
   background-image: radial-gradient(circle, rgb(var(--accent)) 1.7px, transparent 2.2px);
   background-size: 5px 5px;
   filter: drop-shadow(0 0 3px rgba(var(--accent), 0.5));
@@ -90,53 +83,85 @@
   transition: filter 40ms;
 }
 
-.stage .crumb-divider {
-  color: var(--text-3);
-}
-
-.stage .crumb.is-current {
-  color: var(--text-2);
+/* The song's name and the messages share the middle, one over the other. */
+.stage .topbar-middle {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
 }
 
 /* The open song's name: a button that opens the Songs panel, lavender
    while it is open. */
-.stage .crumb-song {
-  max-width: 40vw;
-  padding: 0;
-  border: none;
+.stage .topbar-song {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
   background: transparent;
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
+  color: var(--text-2);
+  font-family: "Doto", monospace;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: default;
+  transition:
+    color 600ms ease-out,
+    opacity 200ms ease-out,
+    background-color 600ms ease-out;
+}
+
+.stage .topbar-song-name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  cursor: default;
-  transition: color 600ms ease-out;
 }
 
-.stage .crumb-song:hover {
+.stage .topbar-song .icon {
+  opacity: 0.5;
+  transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.stage .topbar-song:hover {
   color: var(--text);
-  transition: color 40ms;
+  background-color: rgba(var(--ink), 0.05);
+  transition:
+    color 40ms,
+    background-color 40ms;
 }
 
-.stage .crumb-song.is-open {
+.stage .topbar-song.is-open {
   color: rgb(var(--accent));
 }
 
-/* Messages, typed out after the title with a blinking cursor, on up to
-   two lines. They take the room between the title and the buttons, and
-   never squeeze the buttons. */
+.stage .topbar-song.is-open .icon {
+  transform: rotate(180deg);
+}
+
+/* A message has the middle to itself while it is up. */
+.stage .topbar-song.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Messages, typed out with a blinking cursor, on up to two lines. */
 .stage .topbar-message {
-  flex: 1 1 0;
-  min-width: 0;
-  margin: 0 32px;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  position: absolute;
+  inset: 0;
+  align-content: center;
+  margin: auto 0;
+  max-height: 36px;
   overflow: hidden;
   font-size: 13px;
   line-height: 18px;
+  text-align: center;
   color: var(--text);
   overflow-wrap: anywhere;
   opacity: 0;
@@ -160,11 +185,12 @@
 }
 
 .stage .actions {
+  justify-content: flex-end;
   gap: 6px;
 }
 
 /* Buttons: squircle icons with no outline, lit faintly under the pointer
-   and in lavender while their panel is open. Their names are in the hints. */
+   and in lavender while their panel is open. */
 .stage .action {
   justify-content: center;
   flex: none;
@@ -182,18 +208,14 @@
 
 /* A true squircle where the webview draws one; a rounded square elsewhere. */
 @supports (corner-shape: squircle) {
-  .stage .action {
+  .stage .action,
+  .stage .topbar-drums {
     border-radius: 17px;
     corner-shape: squircle;
   }
 }
 
-.stage .action-icon {
-  width: 18px;
-  height: 18px;
-}
-
-.stage .action:hover {
+.stage .action:hover:not(:disabled) {
   color: var(--text);
   background-color: rgba(var(--ink), 0.07);
   transition:
@@ -201,57 +223,41 @@
     background-color 40ms;
 }
 
-.stage .action:active {
+.stage .action:active:not(:disabled) {
   background-color: rgba(var(--ink), 0.12);
 }
 
-.stage .action.is-open {
+.stage .action.is-open,
+.stage .action.is-open:hover:not(:disabled) {
   color: rgb(var(--accent));
   background-color: rgba(var(--accent), 0.13);
 }
 
-/* DRUMS, lit while drum mode is on, with the key that switches it. */
+.stage .action:disabled {
+  opacity: 0.35;
+}
+
+/* The drum, lit while the letters hit drums. */
 .stage .topbar-drums {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  width: 34px;
   height: 34px;
-  padding: 0 12px;
-  margin-right: 4px;
   border-radius: 11px;
-  background-color: rgba(var(--accent), 0.13);
-}
-
-.stage .topbar-drums .action-name {
   color: rgb(var(--accent));
-}
-
-.stage .topbar-drums-key {
-  font-size: 11px;
-  color: var(--text-2);
-}
-
-.stage .action-name {
-  font-family: "Doto", monospace;
-  font-size: 16px;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.stage .action-name {
-  color: var(--text);
+  filter: drop-shadow(0 0 5px rgba(var(--accent), 0.6));
 }
 
 .stage .tabs {
-  gap: 24px;
-  height: 40px;
+  align-self: stretch;
+  gap: 26px;
 }
 
 /* Tabs: the open one lit in lavender, the others grey until pointed at. */
 .stage .tab {
   position: relative;
   align-self: stretch;
-  gap: 8px;
   margin: 0;
   padding: 0 2px;
   border: none;
@@ -281,6 +287,7 @@
   left: 0;
   right: 0;
   bottom: -2px;
+  z-index: 1;
   height: 4px;
   background-color: rgb(var(--page-rgb));
   background-image: radial-gradient(circle, rgb(var(--accent)) 1.2px, transparent 1.7px);
@@ -410,40 +417,60 @@
   color: var(--text-3);
 }
 
-/* Keys that do something other than play: the wave key, the vibrato and
-   glide keys, the pedal, the beat keys, the drum mode key and the open tab's action
-   keys. Drum and strum keys say what they do the same way. */
-.stage .key[data-kind="wave"] .key-note,
-.stage .key[data-kind="vibrato"] .key-note,
-.stage .key[data-kind="glide"] .key-note,
-.stage .key[data-kind="pedal"] .key-note,
-.stage .key[data-kind="beat"] .key-note,
-.stage .key[data-kind="drum"] .key-note,
-.stage .key[data-kind="drum mode"] .key-note,
-.stage .key[data-kind="strum"] .key-note,
-.stage .key[data-kind="action"] .key-note {
-  font-size: calc(var(--u) * 0.15);
-  text-transform: uppercase;
+/* Keys that do something other than play show it as a drawing
+   (ui/key-face.ts): a wave, the held effects, the beat, the open tab's
+   action keys. */
+.stage .key-face {
+  --face: calc(var(--u) * 0.27);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 0.08);
+  margin-top: calc(var(--u) * 0.05);
   color: var(--text-2);
 }
 
-/* A drum's name can be two words, like "closed hat", and wraps. So does
-   "strum down". */
-.stage .key[data-kind="drum"] .key-note,
-.stage .key[data-kind="strum"] .key-note {
+.stage .key.is-half .key-face,
+.stage .keyboard-row.is-short .key-face {
+  --face: calc(var(--u) * 0.2);
+  margin-top: 0;
+}
+
+.stage .key-face .key-wave {
+  width: calc(var(--face) * 1.6);
+  height: var(--face);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.stage .key.is-held .key-face {
+  color: rgb(var(--accent));
+}
+
+.stage .key[data-kind="beat"] .key-note,
+.stage .key[data-kind="drum"] .key-note {
+  font-size: calc(var(--u) * 0.15);
+  color: var(--text-2);
+}
+
+/* A drum's name can be two words, like "closed hat", and wraps. */
+.stage .key[data-kind="drum"] .key-note {
   line-height: 1.05;
   text-align: center;
+  text-transform: uppercase;
   white-space: normal;
 }
 
 /* While drum mode is on, its key is lit in lavender. */
-.stage .key.is-drum-mode .key-note {
+.stage .key.is-drum-mode .key-face {
   color: rgb(var(--accent));
 }
 
 /* Right Shift's face (docs/adr/0024-the-looper-s-look.md): four beat
-   lights beside a few words, and a bar along the key's bottom edge that
-   fills as the loop goes round, never over the words. */
+   lights beside an icon and a number, and a bar along the key's bottom edge
+   that fills as the loop goes round. */
 .stage .key.is-looper {
   overflow: hidden;
 }
@@ -479,12 +506,18 @@
   box-shadow: 0 0 8px rgba(var(--accent), 0.9);
 }
 
-.stage .looper-rec {
-  width: calc(var(--u) * 0.12);
-  height: calc(var(--u) * 0.12);
-  border-radius: 1px;
-  background-color: rgb(var(--rec));
-  box-shadow: 0 0 8px rgba(var(--rec), 0.8);
+.stage .looper-doing {
+  width: calc(var(--u) * 0.2);
+  height: calc(var(--u) * 0.2);
+}
+
+.stage .looper-doing.is-recording {
+  color: rgb(var(--rec));
+  filter: drop-shadow(0 0 4px rgba(var(--rec), 0.8));
+}
+
+.stage .looper-number {
+  font-size: calc(var(--u) * 0.22);
 }
 
 .stage .looper-bar {
@@ -674,13 +707,6 @@
     0 0 10px rgba(191, 165, 255, 0.25);
 }
 
-/* The agent's button at the right end of the tabs. */
-.tabs-end {
-  display: flex;
-  align-items: center;
-  margin-left: auto;
-}
-
 /* Compose's tape (ui/ComposeTape.svelte): the key, the song and the chord
    tried last, between the tabs and the keyboard. */
 
@@ -807,20 +833,30 @@
 
 .topic-map-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 14px;
-  margin: 0;
 }
 
-.topic-map-count {
-  font-size: 12px;
-  color: var(--text);
+.topic-progress {
+  flex: 1 1 0;
+  padding: 8px 0;
 }
 
-.topic-map-hint {
-  margin-left: auto;
-  font-size: 11px;
-  color: var(--text-3);
+.topic-progress::before {
+  content: "";
+  display: block;
+  height: 3px;
+  margin-bottom: -3px;
+  border-radius: 2px;
+  background: rgba(var(--ink), 0.12);
+}
+
+.topic-progress span {
+  position: relative;
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(var(--ink), 0.9);
 }
 
 .topic-areas {
@@ -862,32 +898,14 @@
   color: rgb(var(--accent));
 }
 
-/* With the stage strip on top, Key, Song and Trying sit closer under it,
-   so the tape's rows still fit in the same height. */
-.tape.has-path .tape-top {
-  height: 30px;
-}
-
-/* Key, Song and Trying, each a small label over its value. */
+/* The scale, then the chord tried and what to play next. */
 .tape-top {
   flex: none;
   display: flex;
-  align-items: flex-end;
-  gap: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
   height: 38px;
-}
-
-.tape-field {
-  flex: none;
-}
-
-/* Trying sits on the right and gives way first: its words end in "..."
-   before they run into Song. */
-.tape-field.is-trying {
-  flex: 0 1 auto;
-  min-width: 0;
-  margin-left: auto;
-  text-align: right;
 }
 
 .tape-label {
@@ -903,7 +921,10 @@
 
 /* Chord and key names keep their case, as on the keys: "Am", not "AM". */
 .tape-key {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
   margin: 0;
   padding: 0;
   border: none;
@@ -917,81 +938,71 @@
   cursor: default;
 }
 
-.tape-key.is-unpicked {
-  color: rgba(var(--ink), 0.55);
-}
-
-.tape-key-arrow {
-  font-size: 14px;
+.tape-key .icon {
   color: rgba(var(--ink), 0.4);
+  transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-.tape-key:hover .tape-key-arrow {
+.tape-key:hover .icon {
   color: var(--text);
 }
 
-.tape-value {
-  margin: 0;
-  font-size: 12px;
-  line-height: 20px;
-  color: rgba(var(--ink), 0.7);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.tape-key.is-open .icon {
+  transform: rotate(180deg);
 }
 
-.tape-value.is-quiet {
-  color: var(--text-2);
-}
-
-.tape-trying-name {
-  font-family: "Doto", monospace;
-  font-size: 14px;
-  font-weight: 800;
-  color: rgb(var(--accent));
-}
-
-/* The song lane, or the key picker in its place. */
-.tape-slot {
-  height: 58px;
-}
-
-/* Two rows of 12 keys, major above minor, each in its home note's color. */
-.tape-picker {
-  display: grid;
-  grid-template-columns: 60px repeat(12, 1fr);
-  align-items: center;
-  gap: 4px;
-  height: 100%;
-}
-
-.tape-cell {
-  height: 27px;
-  margin: 0;
-  padding: 0;
-  border: 1px solid rgba(var(--ink), 0.12);
-  border-radius: 3px;
-  background: none;
-  font-family: "Doto", monospace;
-  font-size: 13px;
-  font-weight: 800;
-  color: rgb(var(--accent));
-  cursor: default;
-}
-
-.tape-cell:hover {
-  border-color: rgba(var(--accent), 0.6);
-}
-
-.tape-empty {
+.tape-guide {
   display: flex;
   align-items: center;
-  height: 100%;
-  margin: 0;
-  padding: 0 14px;
-  border: 1px dashed rgba(var(--ink), 0.2);
+  gap: 8px;
+  min-width: 0;
+}
+
+/* The chord tried is outlined as its key is: solid in the key, dashed when
+   it can work, faint outside it. */
+.tape-tried-chord,
+.tape-next-chord {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 4px 11px;
+  border: 1px solid rgba(var(--accent), 0.3);
+  border-radius: 8px;
+  font-family: "Doto", monospace;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 20px;
+  color: rgb(var(--accent));
+}
+
+.tape-tried-chord {
+  border: 2px solid rgba(var(--accent), 0.85);
+  background: rgba(var(--accent), 0.12);
+}
+
+.tape-tried-chord[data-fit="can_work"] {
+  border-style: dashed;
+  background: none;
+}
+
+.tape-tried-chord[data-fit="outside"] {
+  border-color: rgba(var(--ink), 0.14);
+  background: none;
+  color: rgba(var(--accent), 0.5);
+}
+
+.tape-next-rank {
+  font-size: 11px;
+  color: rgba(var(--ink), 0.45);
+}
+
+.tape-next-chord kbd {
+  padding: 0 5px;
+  border: 1px solid rgba(var(--ink), 0.2);
   border-radius: 4px;
-  font-size: 12px;
+  font: 600 10px "Open Sans", sans-serif;
+  line-height: 15px;
   color: var(--text-2);
 }
 
@@ -1002,27 +1013,48 @@
   height: 100%;
 }
 
-.tape-play {
+.tape-play,
+.tape-add {
   flex: none;
-  width: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
   height: 100%;
   margin: 0;
   padding: 0;
   border: 1px solid rgba(var(--ink), 0.2);
-  border-radius: 4px;
+  border-radius: 8px;
   background: none;
-  font-size: 14px;
   color: var(--text);
   cursor: default;
 }
 
-.tape-play:hover {
+.tape-play:hover:not(:disabled) {
   border-color: rgba(var(--ink), 0.45);
 }
 
-/* It scrolls with a trackpad or Shift and the wheel, with no scrollbar. */
+/* The next block to come. */
+.tape-add {
+  width: 52px;
+  border-style: dashed;
+  color: var(--text-2);
+}
+
+.tape-add:hover:not(:disabled) {
+  border-color: rgba(var(--accent), 0.7);
+  color: rgb(var(--accent));
+}
+
+.tape-play:disabled,
+.tape-add:disabled {
+  opacity: 0.4;
+}
+
+/* It scrolls with a trackpad or Shift and the wheel, with no scrollbar. The
+   dashed plus follows the last block. */
 .tape-scroller {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
@@ -1040,20 +1072,21 @@
   height: 100%;
 }
 
-/* One chord: as wide as it was held, but never narrower than its name and
-   length, outlined and tinted in its root's color. */
+/* One chord: as wide as it was held, but never narrower than its name,
+   outlined and tinted in its root's color. */
 .tape-block {
   position: relative;
   flex: none;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
   min-width: max-content;
   height: 100%;
   margin: 0;
-  padding: 6px 7px;
+  padding: 6px 10px;
   border: 1px solid rgb(var(--accent));
-  border-radius: 4px;
+  border-radius: 8px;
   background: rgba(var(--accent), 0.1);
   overflow: hidden;
   font: inherit;
@@ -1078,12 +1111,6 @@
   color: rgb(var(--accent));
 }
 
-.tape-block-length {
-  font-size: 11px;
-  line-height: 15px;
-  color: var(--text-2);
-}
-
 /* The chord held right now that isn't in the song yet: dashed, growing at
    the end. */
 .tape-block.is-holding {
@@ -1094,10 +1121,6 @@
 
 .tape-block.is-holding .tape-block-name {
   color: rgba(var(--accent), 0.75);
-}
-
-.tape-block.is-holding .tape-block-length {
-  color: rgba(var(--ink), 0.45);
 }
 
 /* The playhead: a thin white line, --played of the way through the chord
@@ -1332,46 +1355,46 @@
   box-shadow: 0 0 8px rgba(var(--rec), 0.95);
 }
 
-/* The right end: how long the loop is, and the Keys switch. */
+/* The right end: how long the loop is, its play button and the switch that
+   lights the keys. */
 .lane-side {
   flex: none;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 6px;
-  width: 104px;
+  gap: 5px;
+  width: 62px;
 }
 
-.lane-side-line {
+.lane-reading {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
   margin: 0;
-  white-space: nowrap;
+  color: var(--text-3);
 }
 
-.lane-label {
-  font-family: "Doto", monospace;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(var(--ink), 0.38);
+.lane-reading.is-recording {
+  color: rgb(var(--rec));
 }
 
 .lane-value {
-  font-size: 12px;
-  line-height: 15px;
-  color: rgba(var(--ink), 0.7);
+  font-family: "Doto", monospace;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 18px;
+  color: rgba(var(--ink), 0.9);
 }
 
-/* Play and pause: two white bars while it plays, a triangle while paused.
-   Under each knob, small and borderless; beside Snap, a square like it. */
+.lane-side-buttons {
+  display: flex;
+  gap: 5px;
+}
+
+/* A layer's play and pause, small and borderless under its knob. */
 .lane-play {
   display: flex;
-  align-items: center;
-  justify-content: center;
   flex: none;
   padding: 0;
   border: none;
@@ -1379,16 +1402,6 @@
   color: rgba(var(--ink), 0.62);
   cursor: default;
   transition: color 600ms ease-out;
-}
-
-.lane-play svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.lane-play path {
-  fill: currentColor;
 }
 
 .lane-play:hover {
@@ -1404,89 +1417,6 @@
 .lane-loops.is-stacked .lane-play.is-layer {
   width: 9px;
   height: 9px;
-}
-
-.lane-play.is-loop {
-  box-sizing: border-box;
-  width: 24px;
-  height: 24px;
-  padding: 6px;
-  border: 1px solid rgba(var(--ink), 0.16);
-  border-radius: 4px;
-  color: var(--text);
-  transition:
-    border-color 600ms ease-out,
-    background-color 600ms ease-out;
-}
-
-.lane-play.is-loop:hover {
-  border-color: rgba(var(--accent), 0.75);
-  transition:
-    border-color 40ms,
-    background-color 40ms;
-}
-
-.lane-play.is-loop:active {
-  background-color: rgba(var(--accent), 0.2);
-}
-
-/* The Keys switch and, once there is a loop, its play and pause button,
-   side by side. */
-.lane-side-buttons {
-  display: flex;
-  gap: 6px;
-}
-
-/* The Keys switch, styled like the top bar's Wave button. */
-.lane-switch {
-  box-sizing: border-box;
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 24px;
-  padding: 0 8px;
-  border: 1px solid rgba(var(--ink), 0.16);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  cursor: default;
-  transition:
-    border-color 600ms ease-out,
-    background-color 600ms ease-out;
-}
-
-.lane-switch:hover {
-  border-color: rgba(var(--accent), 0.75);
-  transition:
-    border-color 40ms,
-    background-color 40ms;
-}
-
-.lane-switch:active {
-  background-color: rgba(var(--accent), 0.2);
-}
-
-.lane-switch-label {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-2);
-}
-
-.lane-switch-value {
-  font-family: "Doto", monospace;
-  font-size: 14px;
-  font-weight: 800;
-  text-transform: uppercase;
-  color: rgb(var(--accent));
-}
-
-.lane-switch.is-off .lane-switch-value {
-  color: var(--text-2);
 }
 
 @keyframes stage-blink {

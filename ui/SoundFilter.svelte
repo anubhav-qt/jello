@@ -9,7 +9,6 @@
     evenScale,
     FILTER_TYPES,
     filterDb,
-    filterHint,
     isFilterOpen,
     isPicked,
     PERCENT,
@@ -28,6 +27,7 @@
     type SoundView,
   } from "./sound";
   import { clickThenLetGo } from "./dom";
+  import KeyUpMark from "./KeyUpMark.svelte";
   import SoundHandle from "./SoundHandle.svelte";
   import SoundValue from "./SoundValue.svelte";
 
@@ -182,21 +182,6 @@
     return curve(peakHz);
   });
 
-  // ENVELOPE PEAK sits over its curve's bump, kept inside the drawing.
-  let peakWordsX = $derived.by(() => {
-    if (peakHz === null) {
-      return 0;
-    }
-    const x = xOfHz(peakHz);
-    if (x < LEFT_X + 40) {
-      return LEFT_X + 40;
-    }
-    if (x > RIGHT_X - 40) {
-      return RIGHT_X - 40;
-    }
-    return x;
-  });
-
   // The square sits on the curve at the cutoff: on its bump, or for a
   // notch at the bottom of its hole.
   let cutoffX = $derived(xOfHz(sound.filter.cutoff_hz));
@@ -256,13 +241,9 @@
     `M${START_X} ${BOTTOM_Y} L ${peakX} ${TOP_Y} L ${decayX} ${holdY} L ${KEY_UP_X} ${holdY} L ${releaseX} ${BOTTOM_Y}`,
   );
 
-  // How many octaves `octaves` is, in words, like "4 OCTAVES" or "1 OCTAVE".
+  // How many octaves `octaves` is, like "4 OCT".
   function octaveWords(octaves: number): string {
-    const rounded = Number(octaves.toFixed(1));
-    if (rounded === 1) {
-      return "1 OCTAVE";
-    }
-    return `${rounded} OCTAVES`;
+    return `${Number(octaves.toFixed(1))} OCT`;
   }
 
   let peakWords = $derived(`+${octaveWords(sound.filter.amount)}`);
@@ -291,15 +272,11 @@
 
 <div class="sound-modules" style:grid-template-columns="330fr 400fr 257fr">
   <div class="sound-module">
-    <div class="sound-module-top">
-      <span class="sound-label">Filter</span>
-      <span class="sound-hint">{filterHint(sound.filter.filter_type)}</span>
-    </div>
+    <div class="sound-module-top"></div>
     <div class="sound-drawing">
       <svg viewBox="0 0 286 140" preserveAspectRatio="xMidYMid meet">
         {#if peakHz !== null}
-          <path class="sound-lit-soft" d={peakCurve} />
-          <text class="sound-axis" text-anchor="middle" x={peakWordsX} y="24">ENVELOPE PEAK</text>
+          <path class="sound-lit-soft" d={peakCurve} data-tip="Envelope peak" />
         {/if}
         <path class="sound-lit" d={cutoffCurve} />
         <SoundHandle
@@ -307,6 +284,7 @@
           y={cutoffY}
           solid
           ringed={isPicked(picked, cutoff.id)}
+          tip="Cutoff, resonance"
           onGrab={() => onPick(pickedOf(cutoff))}
           onMove={moveCutoff}
         />
@@ -320,7 +298,8 @@
           type="button"
           class="sound-shape"
           class:is-chosen={sound.filter.filter_type === type.name}
-          title={type.name}
+          aria-label={type.name}
+          data-tip={type.name}
           onclick={(event) => clickThenLetGo(event, () => pickType(type.name))}
         >
           <svg class="sound-glyph" viewBox="0 0 20 12"><path d={type.glyph} /></svg>
@@ -335,13 +314,11 @@
 
   <div class="sound-module">
     <div class="sound-module-top">
-      <span class="sound-label">Filter envelope</span>
-      <span class="sound-hint">opens it as each note starts</span>
+      <span class="sound-label">Envelope</span>
     </div>
     <div class="sound-drawing">
       <svg viewBox="0 0 356 140" preserveAspectRatio="xMidYMid meet">
-        <path class="sound-lit-soft" d="M{KEY_UP_X} 10 L {KEY_UP_X} 130" />
-        <text class="sound-axis" x={KEY_UP_X + 5} y="20">KEY UP</text>
+        <KeyUpMark x={KEY_UP_X} />
         <text class="sound-axis" x={peakX + 10} y="20">{peakWords}</text>
         <text class="sound-axis" text-anchor="end" x={KEY_UP_X - 6} y={holdY - 6}>{holdWords}</text>
         <path class="sound-lit" d={envelopePath} />
@@ -350,6 +327,7 @@
           y={TOP_Y}
           solid
           ringed={isPicked(picked, attack.id)}
+          tip={attack.name}
           onGrab={() => onPick(pickedOf(attack))}
           onMove={(x) => attack.set(stageMs(x - START_X))}
         />
@@ -357,6 +335,7 @@
           x={decayX}
           y={holdY}
           ringed={isPicked(picked, decay.id)}
+          tip={decay.name}
           onGrab={() => onPick(pickedOf(decay))}
           onMove={moveDecayCorner}
         />
@@ -364,6 +343,7 @@
           x={KEY_UP_X}
           y={holdY}
           ringed={isPicked(picked, sustain.id)}
+          tip={sustain.name}
           onGrab={() => onPick(pickedOf(sustain))}
           onMove={(_x, y) => sustain.set(sustainAt(y))}
         />
@@ -371,6 +351,7 @@
           x={releaseX}
           y={BOTTOM_Y}
           ringed={isPicked(picked, release.id)}
+          tip={release.name}
           onGrab={() => onPick(pickedOf(release))}
           onMove={(x) => release.set(stageMs(x - KEY_UP_X))}
         />
@@ -386,10 +367,7 @@
   </div>
 
   <div class="sound-module">
-    <div class="sound-module-top">
-      <span class="sound-label">Key tracking</span>
-      <span class="sound-hint">follows the note</span>
-    </div>
+    <div class="sound-module-top"></div>
     <div class="sound-drawing">
       <svg viewBox="0 0 213 140" preserveAspectRatio="xMidYMid meet">
         <path class="sound-lit-soft" d="M14 126 L 199 14" />
@@ -398,17 +376,18 @@
         <text class="sound-axis" text-anchor="end" x="199" y="84">0%</text>
         <path class="sound-lit" d="M14 {TRACK_MIDDLE_Y + trackY} L 199 {TRACK_MIDDLE_Y - trackY}" />
         <circle class="sound-middle-c" cx="106.5" cy={TRACK_MIDDLE_Y} r="3.5" />
-        <text class="sound-axis" x="20" y="64">MIDDLE C</text>
+        <text class="sound-axis" x="100" y="62">C4</text>
         <SoundHandle
           x={199}
           y={TRACK_MIDDLE_Y - trackY}
           solid
           ringed={isPicked(picked, keyTracking.id)}
+          tip="Key tracking"
           onGrab={() => onPick(pickedOf(keyTracking))}
           onMove={moveKeyTracking}
         />
-        <text class="sound-axis" x="14" y="134">LOW NOTES</text>
-        <text class="sound-axis" text-anchor="end" x="199" y="134">HIGH</text>
+        <text class="sound-axis" x="14" y="138">LOW</text>
+        <text class="sound-axis" text-anchor="end" x="199" y="138">HIGH</text>
       </svg>
     </div>
     <div class="sound-fields" style:grid-template-columns="1fr">

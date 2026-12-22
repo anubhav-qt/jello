@@ -50,11 +50,12 @@ void DrumKit::hit(int pad, int velocity, Source source, int layer) {
     if (kit_ == nullptr) {
         return;
     }
-    const SampleZone* zone = kit_->exact_zone_for(pad);
+    const DrumPad& settings = pads_[pad];
+    const SampleZone* zone = kit_->exact_zone_for(pad, settings.touch, turns_[pad]);
     if (zone == nullptr) {
         return;
     }
-    const DrumPad& settings = pads_[pad];
+    turns_[pad] += 1;
 
     // Every other hit sounding in its choke group fades out.
     if (settings.group != 0) {

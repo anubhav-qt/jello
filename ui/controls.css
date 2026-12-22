@@ -1,0 +1,110 @@
+/* The page's shared controls: icon buttons, the switch between a few
+   choices, and rows headed by an icon. Every icon says what it is on hover
+   (ui/tip.ts), so none has its name beside it. */
+
+/* An icon on its own: no outline, lit faintly under the pointer. */
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  cursor: default;
+  transition:
+    color 300ms ease-out,
+    background-color 300ms ease-out,
+    border-color 300ms ease-out;
+}
+.icon-button.is-small {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+.icon-button:hover:not(:disabled) {
+  color: var(--text);
+  background-color: rgba(var(--ink), 0.07);
+  transition-duration: 40ms;
+}
+.icon-button:active:not(:disabled) {
+  background-color: rgba(var(--ink), 0.13);
+}
+.icon-button:disabled {
+  opacity: 0.28;
+}
+/* On, or open. */
+.icon-button.is-on,
+.icon-button.is-on:hover:not(:disabled) {
+  color: rgb(var(--accent));
+  background-color: rgba(var(--accent), 0.13);
+}
+/* With a box around it: the one thing to press in its row. */
+.icon-button.is-framed {
+  border-color: rgba(var(--ink), 0.16);
+}
+.icon-button.is-framed:hover:not(:disabled) {
+  border-color: rgba(var(--ink), 0.4);
+}
+/* The main action: outlined in lavender. */
+.icon-button.is-main:not(:disabled) {
+  border-color: rgba(var(--accent), 0.6);
+  color: rgb(var(--accent));
+}
+.icon-button.is-main:hover:not(:disabled) {
+  background-color: rgba(var(--accent), 0.15);
+}
+/* Takes something away. */
+.icon-button.is-danger:hover:not(:disabled) {
+  color: rgb(var(--rec));
+  background-color: rgba(var(--rec), 0.1);
+}
+
+/* An icon that heads a row or names a value, in its label's place. */
+.icon-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--text-3);
+}
+.icon-label:hover {
+  color: var(--text-2);
+}
+
+/* A few choices side by side, one picked. */
+.choices {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid rgba(var(--ink), 0.1);
+  border-radius: 10px;
+}
+.choices .icon-button {
+  border-radius: 7px;
+}
+
+@supports (corner-shape: squircle) {
+  .icon-button {
+    border-radius: 13px;
+    corner-shape: squircle;
+  }
+  .icon-button.is-small {
+    border-radius: 10px;
+    corner-shape: squircle;
+  }
+  .choices {
+    border-radius: 15px;
+    corner-shape: squircle;
+  }
+  .choices .icon-button {
+    border-radius: 12px;
+  }
+}

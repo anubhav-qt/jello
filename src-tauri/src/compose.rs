@@ -1860,6 +1860,7 @@ mod tests {
         let main = composer.main_keys().clone();
         let own = KeyMapping::default_for(a_minor);
         let section = SongSection {
+            words: String::new(),
             keys: Some(own.clone()),
             name: String::from("Verse"),
             bars: 1,

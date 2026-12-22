@@ -1,0 +1,99 @@
+# A Jello sound. Any value left out takes a new song's.
+# Wide warm chords that drift like an old synth.
+role = "pads"
+
+tuning_hz = 440
+glide_ms = 0
+
+[[oscillators]]
+kind = "saw"
+level = 70
+octaves = 0
+half_steps = 0
+cents = 0
+width = 50
+
+[[oscillators]]
+kind = "square"
+level = 55
+octaves = 0
+half_steps = 0
+cents = 0
+width = 42
+
+[[oscillators]]
+kind = "square"
+level = 35
+octaves = -1
+half_steps = 0
+cents = 0
+width = 50
+
+[loudness]
+attack_ms = 120
+decay_ms = 900
+sustain = 85
+release_ms = 700
+
+[filter]
+type = "low-pass"
+cutoff_hz = 1900
+resonance = 10
+key_tracking = 40
+
+[filter_envelope]
+amount = 0.8
+attack_ms = 300
+decay_ms = 1600
+sustain = 55
+release_ms = 800
+
+[unison]
+copies = 3
+detune_cents = 11
+spread = 85
+
+[[lfos]]
+shape = "sine"
+per_note = true
+speed = "hz"
+hz = 5.5
+
+[[connections]]
+index = 1
+source = "lfo 1"
+target = "pitch"
+amount = 30
+one_way = false
+snap = false
+scaled_by = "vibrato key"
+
+[[lfos]]
+shape = "smooth random"
+per_note = false
+speed = "hz"
+hz = 0.6
+
+[[connections]]
+index = 2
+source = "lfo 2"
+target = "pitch"
+amount = 7
+one_way = false
+snap = false
+scaled_by = "none"
+
+[[lfos]]
+shape = "triangle"
+per_note = false
+speed = "hz"
+hz = 0.5
+
+[[connections]]
+index = 3
+source = "lfo 3"
+target = "osc 2 width"
+amount = 18
+one_way = false
+snap = false
+scaled_by = "none"

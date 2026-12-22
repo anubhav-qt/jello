@@ -72,14 +72,6 @@
   let peaksLine = $derived(lineOf(peaks, null));
   let cutLine = $derived(lineOf(peaks, cuts));
   let ceilingY = $derived(yOf(limiter.ceiling_db, LOWEST_DB, 0));
-  // The ceiling's words sit over its line, or under it near the top.
-  let ceilingWordsY = $derived.by(() => {
-    if (ceilingY < 24) {
-      return ceilingY + 14;
-    }
-    return ceilingY - 6;
-  });
-
   function moveCeiling(_x: number, y: number) {
     const db = valueOfY(y, LOWEST_DB, 0);
     const within = Math.max(-12, Math.min(0, db));
@@ -109,12 +101,11 @@
         <path class="sound-lit-soft is-faint" d={cutLine} />
         <path class="sound-lit is-fine" d={peaksLine} />
         <path class="sound-lit-soft" d={pathOf([[EDGE, ceilingY], [WIDTH - EDGE, ceilingY]])} />
-        <text class="sound-axis" x={EDGE + 4} y={ceilingWordsY}>ceiling {ceiling.scale.words(limiter.ceiling_db)} dB</text>
-        <text class="sound-axis" x={EDGE + 4} y={HEIGHT - 12}>last 4 s</text>
         <SoundHandle
           x={WIDTH - EDGE}
           y={ceilingY}
           ringed={isPicked(picked, ceiling.id)}
+          tip="Ceiling"
           onGrab={() => onPick(pickedOf(ceiling))}
           onMove={moveCeiling}
         />

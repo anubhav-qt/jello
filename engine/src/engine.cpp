@@ -19,6 +19,8 @@
 #include "compressor.h"
 #include "eq.h"
 #include "chorus.h"
+#include "flanger.h"
+#include "phaser.h"
 #include "delay.h"
 #include "filter_effect.h"
 #include "reverb.h"
@@ -149,7 +151,9 @@ static_assert(JELLO_OSCILLATOR_MOST_CENTS == static_cast<int>(oscillator_most_ce
               "the C API and the oscillators tune as many cents");
 static_assert(JELLO_KIND_NOISE == static_cast<int>(Kind::noise), "noise is the same kind");
 static_assert(JELLO_KIND_SAMPLE == static_cast<int>(Kind::sample), "the sample is the same kind");
-static_assert(JELLO_KIND_STRING + 1 == kind_count, "every kind has a number");
+static_assert(JELLO_KIND_FLUTE + 1 == kind_count, "every kind has a number");
+static_assert(JELLO_FLUTE_SLOWEST_VIBRATO_HZ == flute_slowest_vibrato_hz, "the C API and the flute agree");
+static_assert(JELLO_FLUTE_FASTEST_VIBRATO_HZ == flute_fastest_vibrato_hz, "the C API and the flute agree");
 
 // The C API and the sampler agree on how many sets there are, and on the
 // drum pads.
@@ -226,7 +230,9 @@ static_assert(JELLO_MASTER_CHAIN == Mixer::master_chain, "the same master chain"
 static_assert(JELLO_CHAIN_COUNT == Mixer::chain_count, "the same chains");
 static_assert(JELLO_EFFECT_VOLUME_SHAPER == static_cast<int>(EffectKind::volume_shaper), "the same kinds");
 static_assert(JELLO_EFFECT_REVERB == static_cast<int>(EffectKind::reverb), "the same kinds");
-static_assert(JELLO_EFFECT_REVERB + 1 == effect_kind_count, "every kind has a number");
+static_assert(JELLO_EFFECT_PHASER == static_cast<int>(EffectKind::phaser), "the same kinds");
+static_assert(JELLO_EFFECT_FLANGER == static_cast<int>(EffectKind::flanger), "the same kinds");
+static_assert(JELLO_EFFECT_FLANGER + 1 == effect_kind_count, "every kind has a number");
 static_assert(JELLO_EFFECT_START_MIX_PERCENT == static_cast<int>(effect_start_mix * 100.0 + 0.5), "the same start mix");
 static_assert(JELLO_LISTEN_TO_OWN == listen_to_own, "the same own input");
 static_assert(JELLO_EQ_BAND_COUNT == eq_band_count, "the same bands");
@@ -304,6 +310,23 @@ static_assert(JELLO_REVERB_LOWEST_DAMPING_HZ == static_cast<int>(reverb_lowest_d
 static_assert(JELLO_REVERB_HIGHEST_DAMPING_HZ == static_cast<int>(reverb_highest_damping_hz), "the same damping");
 static_assert(JELLO_REVERB_LOWEST_CUT_HZ == static_cast<int>(reverb_lowest_cut_hz), "the same low cut");
 static_assert(JELLO_REVERB_HIGHEST_CUT_HZ == static_cast<int>(reverb_highest_cut_hz), "the same low cut");
+static_assert(JELLO_PHASER_MIX == phaser_mix, "the same phaser values");
+static_assert(JELLO_PHASER_MIX + 1 == phaser_value_count, "every phaser value has a number");
+static_assert(JELLO_PHASER_FEWEST_STAGES == phaser_fewest_stages, "the same stages");
+static_assert(JELLO_PHASER_MOST_STAGES == phaser_most_stages, "the same stages");
+static_assert(JELLO_PHASER_FASTEST_HZ == static_cast<int>(phaser_fastest_hz), "the same speed");
+static_assert(JELLO_PHASER_LONGEST_CYCLE == static_cast<int>(phaser_longest_cycle), "the same cycle");
+static_assert(JELLO_PHASER_LOWEST_CENTER_HZ == static_cast<int>(phaser_lowest_center_hz), "the same center");
+static_assert(JELLO_PHASER_HIGHEST_CENTER_HZ == static_cast<int>(phaser_highest_center_hz), "the same center");
+static_assert(JELLO_PHASER_MOST_FEEDBACK_PERCENT == static_cast<int>(phaser_most_feedback * 100.0f + 0.5f),
+              "the same feedback");
+static_assert(JELLO_FLANGER_MIX == flanger_mix, "the same flanger values");
+static_assert(JELLO_FLANGER_MIX + 1 == flanger_value_count, "every flanger value has a number");
+static_assert(JELLO_FLANGER_FASTEST_HZ == static_cast<int>(flanger_fastest_hz), "the same speed");
+static_assert(JELLO_FLANGER_LONGEST_CYCLE == static_cast<int>(flanger_longest_cycle), "the same cycle");
+static_assert(JELLO_FLANGER_LONGEST_DELAY_MS == static_cast<int>(flanger_longest_delay_ms), "the same delay");
+static_assert(JELLO_FLANGER_MOST_FEEDBACK_PERCENT == static_cast<int>(flanger_most_feedback * 100.0f + 0.5f),
+              "the same feedback");
 
 // A chain's number, and an effect slot's.
 bool is_valid_chain(int chain) {
@@ -896,7 +919,7 @@ bool jello_engine_set_effect(JelloEngine* engine, int chain, int slot, int kind)
     if (!is_valid_effect_slot(slot)) {
         return false;
     }
-    if (!is_within_int(kind, JELLO_EFFECT_NONE, JELLO_EFFECT_REVERB)) {
+    if (!is_within_int(kind, JELLO_EFFECT_NONE, effect_kind_count - 1)) {
         return false;
     }
     EffectKind effect_kind = static_cast<EffectKind>(kind);
@@ -1024,7 +1047,8 @@ float jello_engine_gain_reduction(JelloEngine* engine, int chain, int slot) {
 
 void jello_engine_set_oscillator(JelloEngine* engine, int track, int index, int kind, float level, int octaves,
                                  int half_steps, float cents, float width, int touch, float decay_seconds, float tone,
-                                 float pick, float pickup, float body, float pickup_tone) {
+                                 float pick, float pickup, float body, float pickup_tone, float breath,
+                                 float flute_tone, float chiff, float vibrato, float vibrato_hz) {
     // Anything out of range is ignored, so nothing odd reaches the synth.
     if (!is_valid_track(track)) {
         return;
@@ -1032,7 +1056,7 @@ void jello_engine_set_oscillator(JelloEngine* engine, int track, int index, int 
     if (!is_within_int(index, 0, JELLO_OSCILLATOR_COUNT - 1)) {
         return;
     }
-    if (!is_within_int(kind, JELLO_KIND_SINE, JELLO_KIND_STRING)) {
+    if (!is_within_int(kind, JELLO_KIND_SINE, JELLO_KIND_FLUTE)) {
         return;
     }
     if (!is_within(level, 0.0f, 1.0f)) {
@@ -1065,6 +1089,15 @@ void jello_engine_set_oscillator(JelloEngine* engine, int track, int index, int 
     if (!is_within(pickup, 0.0f, 0.5f)) {
         return;
     }
+    if (!is_within(breath, 0.0f, 1.0f) || !is_within(flute_tone, 0.0f, 1.0f) || !is_within(chiff, 0.0f, 1.0f)) {
+        return;
+    }
+    if (!is_within(vibrato, 0.0f, 1.0f)) {
+        return;
+    }
+    if (!is_within(vibrato_hz, flute_slowest_vibrato_hz, flute_fastest_vibrato_hz)) {
+        return;
+    }
 
     OscillatorSettings oscillator;
     oscillator.kind = static_cast<Kind>(kind);
@@ -1080,6 +1113,11 @@ void jello_engine_set_oscillator(JelloEngine* engine, int track, int index, int 
     oscillator.string.pickup = pickup;
     oscillator.string.pickup_tone = pickup_tone;
     oscillator.string.body = body;
+    oscillator.flute.breath = breath;
+    oscillator.flute.tone = flute_tone;
+    oscillator.flute.chiff = chiff;
+    oscillator.flute.vibrato = vibrato;
+    oscillator.flute.vibrato_hz = vibrato_hz;
     engine->conductor.set_oscillator(track, index, oscillator);
 }
 
@@ -2025,7 +2063,6 @@ void jello_engine_render(JelloEngine* engine, float* out, int frames) {
 }
 
 int jello_engine_add_sample_set(JelloEngine* engine, const JelloSampleZone* zones, int count) {
-    jello_engine_tidy_sample_sets(engine);
     if (count < 0) {
         return -1;
     }
@@ -2074,7 +2111,11 @@ int jello_engine_add_sample_set(JelloEngine* engine, const JelloSampleZone* zone
         if (!is_within(given.touch_share, 0.0f, 1.0f)) {
             return -1;
         }
+        if (!is_within(given.gain, 0.0f, 1000.0f)) {
+            return -1;
+        }
         SampleZone zone;
+        zone.gain = given.gain;
         zone.lowest_note = given.lowest_note;
         zone.highest_note = given.highest_note;
         zone.root_note = given.root_note;
@@ -2088,7 +2129,8 @@ int jello_engine_add_sample_set(JelloEngine* engine, const JelloSampleZone* zone
         zone.trigger = static_cast<SampleTrigger>(given.trigger);
         zone.fade_db_per_second = given.fade_db_per_second;
         zone.touch_share = given.touch_share;
-        if (!set->add_zone(zone, given.frames)) {
+        zone.frames = given.frames;
+        if (!set->add_zone(zone)) {
             return -1;
         }
     }
@@ -2138,6 +2180,13 @@ int jello_engine_sample_sets_kept(JelloEngine* engine) {
     return kept;
 }
 
+bool jello_engine_keeps_sample_set(const JelloEngine* engine, int set) {
+    if (!is_within_int(set, 0, sample_set_most - 1)) {
+        return false;
+    }
+    return engine->sets[set] != nullptr;
+}
+
 bool jello_engine_set_instrument(JelloEngine* engine, int track, int index, int set) {
     if (!is_valid_track(track)) {
         return false;
@@ -2178,7 +2227,7 @@ bool jello_engine_set_drum_kit(JelloEngine* engine, int track, int set) {
 }
 
 void jello_engine_set_drum_pad(JelloEngine* engine, int track, int pad, float level, int half_steps, float pan,
-                               int group) {
+                               int group, int touch) {
     if (!is_valid_track(track)) {
         return;
     }
@@ -2197,11 +2246,15 @@ void jello_engine_set_drum_pad(JelloEngine* engine, int track, int pad, float le
     if (!is_within_int(group, 0, JELLO_DRUM_MOST_GROUP)) {
         return;
     }
+    if (!is_within_int(touch, JELLO_TOUCH_SOFTEST, JELLO_TOUCH_HARDEST)) {
+        return;
+    }
     DrumPad settings;
     settings.level = level;
     settings.half_steps = half_steps;
     settings.pan = pan;
     settings.group = group;
+    settings.touch = touch;
     engine->conductor.set_drum_pad(track, pad, settings);
 }
 

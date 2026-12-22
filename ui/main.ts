@@ -9,15 +9,17 @@ import { findElement, makeElement } from "./dom";
 import { detectPlatform, type KeyLayout } from "./keyboard";
 import type {
   ConnectionView,
+  FeelGroup,
   FilterEnvelope,
-  InstrumentsView,
+  InstrumentGroup,
   LfoView,
   LoudnessEnvelope,
   Oscillator,
   PadView,
-  PresetView,
+  PickKind,
   SoundSender,
   SoundView,
+  StarterDone,
   Unison,
   Amp,
 } from "./sound";
@@ -27,6 +29,7 @@ import type { MappingSender, MappingView } from "./keys";
 import type { Limiter, MixSender, MixView, Written } from "./mix";
 import type { Tab } from "./tabs";
 import type { PathView } from "./path";
+import type { SketchSender, SketchSound, SketchView } from "./sketch";
 import Stage from "./Stage.svelte";
 import { JAM_PAUSE_MS } from "./jam";
 
@@ -86,6 +89,10 @@ interface StageControls {
   // A pause in playing, for the jam card.
   jamPaused(): void;
   talkEnds(): void;
+  // What the Sketch tab shows of the sketch, as Rust answered.
+  showSketch(view: SketchView): void;
+  // Sketch could not open: back to Play.
+  leaveSketch(): void;
 }
 
 // The page, once Rust has said what each key does.
@@ -94,7 +101,7 @@ function showSound(view: SoundView) {
   if (screen !== null) {
     screen.showSound(view);
   }
-  askForLayoutIfGuitarChanged(view);
+  askForLayoutIfInstrumentChanged(view);
   askForSectionsIfLoopChanged(view);
   // Rust sends a looper message once, like "There is no layer 7".
   if (view.looper.message !== null) {
@@ -103,21 +110,37 @@ function showSound(view: SoundView) {
   keepWatchingLooper(view);
 }
 
-// Whether the picked track plays a string, as the sound said last. It makes the
-// keys a guitar, so the page asks for the keys again when that changes.
-let playsAString = false;
+// Which instrument the picked track's keys play, as the sound said last: a
+// guitar for a string, a flute for a flute, or "" for neither. A string wins,
+// as in Rust's follow_picked_track. The keys change with it, so the page asks
+// for them again when it changes.
+let keysPlay = "";
 
-function askForLayoutIfGuitarChanged(view: SoundView) {
-  let now = false;
+function instrumentTheKeysPlay(view: SoundView): string {
+  let flute = false;
   for (const oscillator of view.oscillators) {
-    if (oscillator.kind === "string" && oscillator.level > 0) {
-      now = true;
+    if (oscillator.level === 0) {
+      continue;
+    }
+    if (oscillator.kind === "string") {
+      return "string";
+    }
+    if (oscillator.kind === "flute") {
+      flute = true;
     }
   }
-  if (now === playsAString) {
+  if (flute) {
+    return "flute";
+  }
+  return "";
+}
+
+function askForLayoutIfInstrumentChanged(view: SoundView) {
+  const now = instrumentTheKeysPlay(view);
+  if (now === keysPlay) {
     return;
   }
-  playsAString = now;
+  keysPlay = now;
   void askForLayout();
 }
 
@@ -416,6 +439,7 @@ async function setOscillator(index: number, oscillator: Oscillator) {
       width: oscillator.width,
       touch: oscillator.touch,
       string: oscillator.string,
+      flute: oscillator.flute,
     });
     showSound(view);
   } catch (error) {
@@ -567,24 +591,26 @@ async function setConnection(index: number, connection: ConnectionView) {
   }
 }
 
-// It lists the presets in Music/Jello/Sounds.
-async function listPresets(): Promise<PresetView[]> {
+// The Instruments page asks for every sound there is to pick
+// (docs/design.md#instruments-page).
+async function listPicks(): Promise<FeelGroup[] | null> {
   try {
-    return await invoke<PresetView[]>("preset_list");
+    return await invoke<FeelGroup[]>("sound_picks");
   } catch (error) {
-    showStatus(`Could not list the presets: ${error}`);
-    return [];
+    showStatus(`Could not list the sounds: ${error}`);
+    return null;
   }
 }
 
-// It copies preset `name` into the song.
-async function loadPreset(name: string) {
+// It plays sound `name`. That may pick or make another track, and the keys
+// follow it, so the page asks for them again.
+async function pickSound(name: string, kind: PickKind) {
   try {
-    const view = await invoke<SoundView>("load_preset", { name });
-    showSound(view);
+    showSound(await invoke<SoundView>("pick_sound", { name, kind }));
   } catch (error) {
-    showStatus(`Could not load ${name}: ${error}`);
+    showStatus(`Could not play ${name}: ${error}`);
   }
+  await askForLayout();
 }
 
 // It saves the song's sound as preset `name`.
@@ -656,6 +682,7 @@ async function pickTrack(track: number) {
     showStatus(`Could not pick track ${track}: ${error}`);
   }
   await askForLayout();
+  await askForSketch();
 }
 
 // The track row's other changes, each counted from 1.
@@ -682,6 +709,7 @@ async function removeTrack(track: number) {
     showStatus(`Could not remove track ${track}: ${error}`);
   }
   await askForLayout();
+  await askForSketch();
 }
 
 // The track a number key picks with left Cmd (left Alt on Windows): Digit1
@@ -703,6 +731,7 @@ async function setDrumPad(pad: number, settings: PadView) {
       halfSteps: settings.half_steps,
       pan: settings.pan,
       group: settings.group,
+      touch: settings.touch,
     });
     showSound(view);
   } catch (error) {
@@ -711,9 +740,9 @@ async function setDrumPad(pad: number, settings: PadView) {
 }
 
 // The instruments in Music/Jello/Instruments, and the starters.
-async function listInstruments(): Promise<InstrumentsView | null> {
+async function listInstruments(drums: boolean): Promise<InstrumentGroup[] | null> {
   try {
-    return await invoke<InstrumentsView>("list_instruments");
+    return await invoke<InstrumentGroup[]>("list_instruments", { drums });
   } catch (error) {
     showStatus(`Could not list the instruments: ${error}`);
     return null;
@@ -733,7 +762,6 @@ async function openInstrumentsFolder() {
 async function downloadStarter(name: string) {
   try {
     await invoke("download_starter", { name });
-    showStatus(`${name} is in the Instruments folder`);
   } catch (error) {
     showStatus(`Could not download ${name}: ${error}`);
   }
@@ -825,6 +853,8 @@ async function pickScale(tonic: number, kind: string) {
     const view = await invoke<ComposeView>("pick_song_scale", { tonic, kind });
     showCompose(view);
     await askForLayout();
+    // A scale is what first makes a sketch more than empty.
+    await askForSketch();
   } catch (error) {
     showStatus(`Could not pick the scale: ${error}`);
   }
@@ -839,8 +869,20 @@ async function pickPlayScale(tonic: number, kind: string) {
   }
 }
 
-// Play has keys of its own; every other tab plays the song's.
+// The tab open now, as main.ts last heard.
+let tabNow: Tab = "play";
+
+// Play has keys of its own; every other tab plays the song's. Opening
+// Sketch sets the song aside for the sketch, and leaving it opens the song
+// again (docs/design.md#sketch).
 async function tabChanged(tab: Tab) {
+  const before = tabNow;
+  tabNow = tab;
+  if (tab === "sketch" && before !== "sketch") {
+    await openSketch();
+  } else if (before === "sketch" && tab !== "sketch") {
+    await closeSketch();
+  }
   try {
     const layout = await invoke<KeyLayout>("keys_tab_changed", { onPlay: tab === "play" });
     showLayout(layout);
@@ -848,6 +890,101 @@ async function tabChanged(tab: Tab) {
   } catch (error) {
     showStatus(`Could not change the keys: ${error}`);
   }
+}
+
+async function openSketch() {
+  try {
+    await invoke("open_sketch");
+  } catch (error) {
+    showStatus(`Could not open Sketch: ${error}`);
+    tabNow = "play";
+    screen?.leaveSketch();
+    return;
+  }
+  screen?.songOpened();
+  // Asking for the sections asks for the sketch too.
+  await askForTheWholeSong();
+}
+
+async function closeSketch() {
+  try {
+    await invoke("close_sketch");
+  } catch (error) {
+    showStatus(`Could not open the song again: ${error}`);
+  }
+  screen?.songOpened();
+  await askForTheWholeSong();
+}
+
+// Another song is open in the song's place: everything shown is asked for
+// again.
+async function askForTheWholeSong() {
+  await askForSound();
+  await askForMix();
+  await askForSections();
+  await askForSongs();
+}
+
+// What the Sketch tab shows of the sketch, while it is open.
+async function askForSketch() {
+  if (tabNow !== "sketch") {
+    return;
+  }
+  try {
+    screen?.showSketch(await invoke<SketchView>("sketch_view"));
+  } catch (error) {
+    showStatus(`Could not get the sketch: ${error}`);
+  }
+}
+
+async function listSketchSounds(): Promise<SketchSound[]> {
+  try {
+    return await invoke<SketchSound[]>("sketch_sounds");
+  } catch (error) {
+    showStatus(`Could not list the sounds: ${error}`);
+    return [];
+  }
+}
+
+// A click on a sound picks its track, made if needed, and plays its phrase
+// (src-tauri/src/sketch.rs).
+async function pickSketchSound(name: string) {
+  try {
+    screen?.showSketch(await invoke<SketchView>("pick_sketch_sound", { name }));
+  } catch (error) {
+    showStatus(`Could not pick ${name}: ${error}`);
+  }
+  await askForSound();
+  await askForMix();
+  await askForLayout();
+  await askForSections();
+}
+
+async function setSketchFlavor(flavor: string, on: boolean) {
+  try {
+    screen?.showSketch(await invoke<SketchView>("set_sketch_flavor", { flavor, on }));
+  } catch (error) {
+    showStatus(`Could not switch ${flavor}: ${error}`);
+  }
+  await askForMix();
+}
+
+// Open in Compose: the sketch becomes a new song. The page then opens
+// Compose, which finds the new song open.
+async function sketchToSong(): Promise<string | null> {
+  try {
+    return await invoke<string>("sketch_to_song");
+  } catch (error) {
+    showStatus(`Could not make the sketch a song: ${error}`);
+    return null;
+  }
+}
+
+// The phrase a sound's click plays failed on its way (src-tauri/src/sketch.rs).
+function hearTheSketch() {
+  listen<string>("sketch-phrase-failed", (event) => {
+    showStatus(`Could not play the phrase: ${event.payload}`);
+  });
 }
 
 // Asks Rust for a change to the mapping page, in order with the keys. A refusal
@@ -977,7 +1114,7 @@ function stepWithArrow(key: string, steps: number, again: boolean) {
   screen.stepPicked(steps);
 }
 
-// Whether the key went to a text field, like the Presets page's name field.
+// Whether the key went to a text field, like the Instruments page's name field.
 function isTyping(event: KeyboardEvent): boolean {
   const target = event.target;
   if (target instanceof HTMLInputElement) {
@@ -1114,8 +1251,9 @@ async function askForSections() {
     showStatus(`Could not get the sections: ${error}`);
   }
   // The path counts the song's sections and tracks, so it is asked with
-  // them.
+  // them, and a sketch with parts is no longer empty.
   await askForPath();
+  await askForSketch();
 }
 
 async function askForPath() {
@@ -1420,8 +1558,8 @@ const soundSender: SoundSender = {
   setLfo: (index, lfo) => sendInOrder(() => setLfo(index, lfo)),
   setConnection: (index, connection) =>
     sendInOrder(() => setConnection(index, connection)),
-  listPresets: () => listPresets(),
-  loadPreset: (name) => sendInOrder(() => loadPreset(name)),
+  listPicks: () => listPicks(),
+  pickSound: (name, kind) => sendInOrder(() => pickSound(name, kind)),
   savePreset: (name) => sendInOrderAndWait(() => savePreset(name)),
   presetNameProblem: (name) => presetNameProblem(name),
   markStartingPreset: (name) => markStartingPreset(name),
@@ -1429,9 +1567,9 @@ const soundSender: SoundSender = {
   setDrumKit: (name) => sendInOrder(() => setDrumKit(name)),
   addDrumsTrack: (name) => sendInOrder(() => addDrumsTrack(name)),
   setDrumPad: (pad, settings) => sendInOrder(() => setDrumPad(pad, settings)),
-  listInstruments: () => listInstruments(),
+  listInstruments: (drums) => listInstruments(drums),
   openInstrumentsFolder: () => openInstrumentsFolder(),
-  downloadStarter: (name) => downloadStarter(name),
+  downloadStarter: (name) => void downloadStarter(name),
   pickTrack: (track) => sendInOrder(() => pickTrack(track)),
   renameTrack: (track, name) => sendInOrder(() => renameTrack(track, name)),
   setTrackVolume: (track, volume) =>
@@ -1448,6 +1586,21 @@ const songSender: SongSender = {
   songNameProblem: (name) => songNameProblem(name),
 };
 
+// What the Sketch tab sends, each in order with the keys.
+const sketchSender: SketchSender = {
+  listSounds: () => listSketchSounds(),
+  pickSound: (name) => sendInOrder(() => pickSketchSound(name)),
+  setFlavor: (flavor, on) => sendInOrder(() => setSketchFlavor(flavor, on)),
+  shiftOctave: (steps) => sendInOrder(() => shiftOctave(steps)),
+  toSong: () => {
+    return new Promise((done) => {
+      sendInOrder(async () => {
+        done(await sketchToSong());
+      });
+    });
+  },
+};
+
 // Lists the songs in order with the keys, and is done with the list.
 function listSongsInOrder(): Promise<SongsView | null> {
   return new Promise((done) => {
@@ -1461,6 +1614,7 @@ function listSongsInOrder(): Promise<SongsView | null> {
 // The agent changed something, or its Undo put the song back: the page
 // asks Rust again for everything it shows.
 function redrawAfterAgent() {
+  sendInOrder(askForSketch);
   sendInOrder(askForSound);
   sendInOrder(askForMix);
   sendInOrder(askForCompose);
@@ -1525,12 +1679,23 @@ function hearTheInstruments() {
   listen("instruments-changed", () => {
     sendInOrder(askForSound);
   });
+  listen<StarterDone>("starter-done", (event) => {
+    const { name, problem } = event.payload;
+    if (problem === null) {
+      showStatus(`${name} is ready`);
+    } else {
+      showStatus(problem);
+    }
+  });
 }
 
 // Asks Rust what each key does, then shows the page.
 async function start() {
   let layout: KeyLayout;
   try {
+    // The page opens on Play, so a sketch left open, as when the page
+    // loads again, gives the song back first.
+    await invoke("close_sketch");
     layout = await invoke<KeyLayout>("key_layout");
   } catch (error) {
     page.append(makeElement("p", "start-error", `Could not start: ${error}`));
@@ -1584,9 +1749,11 @@ async function start() {
       mixSender,
       songSender,
       onSongChanged: redrawAfterAgent,
+      sketchSender,
     },
   });
   hearTheAgent();
+  hearTheSketch();
   hearTheInstruments();
   hearTheSections();
   sendInOrder(askForSound);

@@ -1,33 +1,52 @@
 <!-- A row of tiles on a Mix effect page, one of which is chosen, like a
-     saturation's curve; or switches, each lit while on. -->
+     saturation's curve; or switches, each lit while on. A tile is an icon,
+     with its name on hover, or a short word or number. -->
 <script lang="ts">
   import { clickThenLetGo } from "./dom";
+  import Icon from "./Icon.svelte";
+  import type { IconName } from "./icons";
+  import type { MixTile } from "./mix";
 
   interface Props {
-    tiles: { name: string; chosen: boolean; title?: string; onClick: () => void }[];
-    // The tiles' name above them, if any.
-    label?: string;
-    dim?: boolean;
+    tiles: MixTile[];
+    // The icon that heads the row, if any, and what it says on hover.
+    icon?: IconName;
+    tip?: string;
   }
 
-  let { tiles, label = "", dim = false }: Props = $props();
+  let { tiles, icon, tip = "" }: Props = $props();
+
+  // A tile showing only its icon says its name on hover.
+  function tipOf(tile: MixTile): string {
+    if (tile.tip !== undefined) {
+      return tile.tip;
+    }
+    if (tile.icon !== undefined) {
+      return tile.name;
+    }
+    return "";
+  }
 </script>
 
-<div class="mix-choice-group" class:is-dim={dim}>
-  {#if label !== ""}
-    <div class="sound-value-name">{label}</div>
+<div class="mix-tiles">
+  {#if icon !== undefined}
+    <span class="icon-label mix-tiles-icon" data-tip={tip}><Icon name={icon} /></span>
   {/if}
-  <div class="mix-tiles">
-    {#each tiles as tile (tile.name)}
-      <button
-        type="button"
-        class="mix-tile"
-        class:is-chosen={tile.chosen}
-        title={tile.title ?? ""}
-        onclick={(event) => clickThenLetGo(event, tile.onClick)}
-      >
+  {#each tiles as tile (tile.name)}
+    <button
+      type="button"
+      class="mix-tile"
+      class:is-chosen={tile.chosen}
+      aria-label={tipOf(tile) || tile.name}
+      aria-pressed={tile.chosen}
+      data-tip={tipOf(tile)}
+      onclick={(event) => clickThenLetGo(event, tile.onClick)}
+    >
+      {#if tile.icon === undefined}
         {tile.name}
-      </button>
-    {/each}
-  </div>
+      {:else}
+        <Icon name={tile.icon} />
+      {/if}
+    </button>
+  {/each}
 </div>

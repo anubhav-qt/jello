@@ -1,0 +1,71 @@
+// name Strings
+// role pads
+// license CC0 1.0
+// credit Versilian Studios, VSCO 2 Community Edition, Sam Gossner
+// from https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/
+// release 350
+// fetch 2372492 Strings/Cello Section/susvib/susvib_B1_v1_1.wav
+// fetch 3372962 Strings/Cello Section/susvib/susvib_B1_v3_1.wav
+// fetch 2347376 Strings/Cello Section/susvib/susvib_C1_v1_1.wav
+// fetch 3335948 Strings/Cello Section/susvib/susvib_C1_v3_1.wav
+// fetch 2550956 Strings/Cello Section/susvib/susvib_D2_v1_1.wav
+// fetch 3291368 Strings/Cello Section/susvib/susvib_D2_v3_1.wav
+// fetch 2468348 Strings/Cello Section/susvib/susvib_E1_v1_1.wav
+// fetch 2439512 Strings/Cello Section/susvib/susvib_E1_v1_2.wav
+// fetch 3080426 Strings/Cello Section/susvib/susvib_E1_v3_1.wav
+// fetch 2161700 Strings/Cello Section/susvib/susvib_G1_v1_1.wav
+// fetch 3370496 Strings/Cello Section/susvib/susvib_G1_v3_1.wav
+// fetch 2861510 Strings/Viola Section/susvib/ViolaEns_susvib_B2_v1_1.wav
+// fetch 3268364 Strings/Viola Section/susvib/ViolaEns_susvib_B2_v2_1.wav
+// fetch 2789648 Strings/Viola Section/susvib/ViolaEns_susvib_D3_v1_1.wav
+// fetch 3596756 Strings/Viola Section/susvib/ViolaEns_susvib_D3_v2_1.wav
+// fetch 2001644 Strings/Viola Section/susvib/ViolaEns_susvib_G2_v1_1.wav
+// fetch 3637364 Strings/Viola Section/susvib/ViolaEns_susvib_G2_v2_1.wav
+// fetch 1890316 Strings/Violin Section/susVib/VlnEns_susVib_A3_v1.wav
+// fetch 1671704 Strings/Violin Section/susVib/VlnEns_susVib_A3_v2.wav
+// fetch 2056964 Strings/Violin Section/susVib/VlnEns_susVib_B4_v1.wav
+// fetch 1923744 Strings/Violin Section/susVib/VlnEns_susVib_B4_v2.wav
+// fetch 2063320 Strings/Violin Section/susVib/VlnEns_susVib_C4_v1.wav
+// fetch 2017512 Strings/Violin Section/susVib/VlnEns_susVib_C4_v2.wav
+// fetch 2116352 Strings/Violin Section/susVib/VlnEns_susVib_D5_v1.wav
+// fetch 1976276 Strings/Violin Section/susVib/VlnEns_susVib_D5_v2.wav
+// fetch 2315540 Strings/Violin Section/susVib/VlnEns_susVib_E4_v1.wav
+// fetch 1702620 Strings/Violin Section/susVib/VlnEns_susVib_E4_v2.wav
+// fetch 1585612 Strings/Violin Section/susVib/VlnEns_susVib_F#3_v1.wav
+// fetch 1720800 Strings/Violin Section/susVib/VlnEns_susVib_F#3_v2.wav
+// fetch 2330236 Strings/Violin Section/susVib/VlnEns_susVib_G4_v1.wav
+// fetch 2150136 Strings/Violin Section/susVib/VlnEns_susVib_G4_v2.wav
+
+<control> default_path=samples/
+
+<region> sample=susvib_C1_v1_1.wav lokey=0 hikey=38 pitch_keycenter=36 tune=2 lovel=1 hivel=62 volume=9.3 offset=3432 loop_mode=loop_continuous loop_start=89405 loop_end=293324 loop_crossfade=0.250
+<region> sample=susvib_C1_v3_1.wav lokey=0 hikey=38 pitch_keycenter=36 lovel=63 hivel=127 loop_mode=loop_continuous loop_start=41625 loop_end=421019 loop_crossfade=0.250
+<region> sample=susvib_E1_v1_1.wav lokey=39 hikey=41 pitch_keycenter=40 tune=4 lovel=1 hivel=41 volume=2.9 offset=1320 loop_mode=loop_continuous loop_start=61647 loop_end=294296 loop_crossfade=0.250
+<region> sample=susvib_E1_v1_2.wav lokey=39 hikey=41 pitch_keycenter=40 tune=1 lovel=42 hivel=62 volume=12.9 offset=264 loop_mode=loop_continuous loop_start=88861 loop_end=286109 loop_crossfade=0.250
+<region> sample=susvib_E1_v3_1.wav lokey=39 hikey=41 pitch_keycenter=40 tune=6 lovel=63 hivel=127 volume=-1.4 offset=264 loop_mode=loop_continuous loop_start=102325 loop_end=398594 loop_crossfade=0.250
+<region> sample=susvib_G1_v1_1.wav lokey=42 hikey=45 pitch_keycenter=43 tune=3 lovel=1 hivel=62 volume=1.6 offset=5588 loop_mode=loop_continuous loop_start=105225 loop_end=253775 loop_crossfade=0.250
+<region> sample=susvib_G1_v3_1.wav lokey=42 hikey=45 pitch_keycenter=43 tune=1 lovel=63 hivel=127 volume=-4.0 loop_mode=loop_continuous loop_start=37288 loop_end=399143 loop_crossfade=0.250
+<region> sample=susvib_B1_v1_1.wav lokey=46 hikey=48 pitch_keycenter=47 tune=-2 lovel=1 hivel=62 volume=1.3 offset=4928 loop_mode=loop_continuous loop_start=139381 loop_end=288890 loop_crossfade=0.250
+<region> sample=susvib_B1_v3_1.wav lokey=46 hikey=48 pitch_keycenter=47 tune=-2 lovel=63 hivel=127 volume=-5.8 loop_mode=loop_continuous loop_start=127033 loop_end=374618 loop_crossfade=0.250
+<region> sample=susvib_D2_v1_1.wav lokey=49 hikey=52 pitch_keycenter=50 tune=-4 lovel=1 hivel=62 volume=5.9 offset=1716 loop_mode=loop_continuous loop_start=129719 loop_end=282842 loop_crossfade=0.250
+<region> sample=susvib_D2_v3_1.wav lokey=49 hikey=52 pitch_keycenter=50 lovel=63 hivel=127 volume=-5.0 loop_mode=loop_continuous loop_start=32022 loop_end=344861 loop_crossfade=0.250
+<region> sample=ViolaEns_susvib_G2_v1_1.wav lokey=53 hikey=57 pitch_keycenter=55 tune=2 lovel=1 hivel=62 volume=15.8 offset=1364 loop_mode=loop_continuous loop_start=74059 loop_end=254147 loop_crossfade=0.250
+<region> sample=ViolaEns_susvib_G2_v2_1.wav lokey=53 hikey=57 pitch_keycenter=55 tune=4 lovel=63 hivel=127 volume=-1.2 offset=220 loop_mode=loop_continuous loop_start=125047 loop_end=530267 loop_crossfade=0.250
+<region> sample=ViolaEns_susvib_B2_v1_1.wav lokey=58 hikey=60 pitch_keycenter=59 tune=1 lovel=1 hivel=62 volume=12.9 offset=1276 loop_mode=loop_continuous loop_start=149049 loop_end=378914 loop_crossfade=0.250
+<region> sample=ViolaEns_susvib_B2_v2_1.wav lokey=58 hikey=60 pitch_keycenter=59 lovel=63 hivel=127 volume=-2.4 loop_mode=loop_continuous loop_start=125163 loop_end=405020 loop_crossfade=0.250
+<region> sample=ViolaEns_susvib_D3_v1_1.wav lokey=61 hikey=64 pitch_keycenter=62 lovel=1 hivel=62 volume=14.3 offset=2376 loop_mode=loop_continuous loop_start=143235 loop_end=327791 loop_crossfade=0.250
+<region> sample=ViolaEns_susvib_D3_v2_1.wav lokey=61 hikey=64 pitch_keycenter=62 tune=5 lovel=63 hivel=127 volume=-2.5 offset=704 loop_mode=loop_continuous loop_start=182550 loop_end=437711 loop_crossfade=0.250
+<region> sample=VlnEns_susVib_F#3_v1.wav lokey=65 hikey=67 pitch_keycenter=66 lovel=1 hivel=62 volume=11.7 offset=3036 loop_mode=loop_continuous loop_start=94812 loop_end=306740 loop_crossfade=0.250
+<region> sample=VlnEns_susVib_F#3_v2.wav lokey=65 hikey=67 pitch_keycenter=66 tune=7 lovel=63 hivel=127 volume=8.8 offset=2112 loop_mode=loop_continuous loop_start=78879 loop_end=302507 loop_crossfade=0.250
+<region> sample=VlnEns_susVib_A3_v1.wav lokey=68 hikey=70 pitch_keycenter=69 tune=5 lovel=1 hivel=62 volume=9.2 offset=6512 loop_mode=loop_continuous loop_start=139425 loop_end=409427 loop_crossfade=0.250
+<region> sample=VlnEns_susVib_A3_v2.wav lokey=68 hikey=70 pitch_keycenter=69 tune=-4 lovel=63 hivel=127 volume=6.7 offset=660 loop_mode=loop_continuous loop_start=143343 loop_end=316517 loop_crossfade=0.250
+<region> sample=VlnEns_susVib_C4_v1.wav lokey=71 hikey=74 pitch_keycenter=72 tune=-2 lovel=1 hivel=62 volume=2.9 offset=2024 loop_mode=loop_continuous loop_start=91490 loop_end=467717 loop_crossfade=0.250
+<region> sample=VlnEns_susVib_C4_v2.wav lokey=71 hikey=74 pitch_keycenter=72 tune=4 lovel=63 hivel=127 volume=1.7 offset=220 loop_mode=loop_continuous loop_start=165501 loop_end=452000 loop_crossfade=0.250
+<region> sample=VlnEns_susVib_E4_v1.wav lokey=75 hikey=77 pitch_keycenter=76 tune=2 lovel=1 hivel=62 volume=11.8 offset=704 loop_mode=loop_continuous loop_start=80130 loop_end=514091 loop_crossfade=0.250
+<region> sample=VlnEns_susVib_E4_v2.wav lokey=75 hikey=77 pitch_keycenter=76 tune=3 lovel=63 hivel=127 volume=6.5 offset=2200 loop_mode=loop_continuous loop_start=59247 loop_end=291743 loop_crossfade=0.250
+<region> sample=VlnEns_susVib_G4_v1.wav lokey=78 hikey=81 pitch_keycenter=79 tune=2 lovel=1 hivel=62 volume=10.3 offset=2684 loop_mode=loop_continuous loop_start=107643 loop_end=519092 loop_crossfade=0.250
+<region> sample=VlnEns_susVib_G4_v2.wav lokey=78 hikey=81 pitch_keycenter=79 tune=5 lovel=63 hivel=127 volume=4.3 offset=2640 loop_mode=loop_continuous loop_start=174036 loop_end=436178 loop_crossfade=0.250
+<region> sample=VlnEns_susVib_B4_v1.wav lokey=82 hikey=84 pitch_keycenter=83 tune=-4 lovel=1 hivel=62 volume=11.2 offset=2992 loop_mode=loop_continuous loop_start=162438 loop_end=345089 loop_crossfade=0.250
+<region> sample=VlnEns_susVib_B4_v2.wav lokey=82 hikey=84 pitch_keycenter=83 tune=-4 lovel=63 hivel=127 volume=4.1 offset=1056 loop_mode=loop_continuous loop_start=161718 loop_end=382190 loop_crossfade=0.250
+<region> sample=VlnEns_susVib_D5_v1.wav lokey=85 hikey=127 pitch_keycenter=86 tune=-5 lovel=1 hivel=62 volume=4.2 offset=1804 loop_mode=loop_continuous loop_start=82905 loop_end=396323 loop_crossfade=0.250
+<region> sample=VlnEns_susVib_D5_v2.wav lokey=85 hikey=127 pitch_keycenter=86 tune=-5 lovel=63 hivel=127 volume=0.3 offset=2068 loop_mode=loop_continuous loop_start=71023 loop_end=420497 loop_crossfade=0.250

@@ -1,0 +1,37 @@
+// name Kalimba
+// role leads
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 700
+// fetch 949124 Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_A4_k1_vl3_rr2.wav
+// fetch 1093298 Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_B2_k8_vl3_rr2.wav
+// fetch 1414664 Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_B3_k12_vl3_rr2.wav
+// fetch 1301696 Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_B3_k3_vl3_rr2.wav
+// fetch 1319984 Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_C#3_k7_vl3_rr2.wav
+// fetch 1384778 Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_C#4_k2_vl3_rr2.wav
+// fetch 2894390 Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_D#3_k6_vl3_rr2.wav
+// fetch 2539442 Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_D#3_k9_vl3_rr2.wav
+// fetch 867080 Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_D#4_k13_vl3_rr2.wav
+// fetch 1787858 Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_F#3_k10_vl3_rr2.wav
+// fetch 1620200 Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_F#3_k5_vl3_rr2.wav
+// fetch 1187228 Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_F#4_k14_vl3_rr2.wav
+// fetch 1465850 Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_G#3_k11_vl3_rr2.wav
+// fetch 1531070 Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_G#3_k4_vl3_rr2.wav
+
+<control> default_path=samples/
+
+<region> sample=Mbira6_Normal_MainSpirit_B2_k8_vl3_rr2.wav lokey=0 hikey=60 pitch_keycenter=59 tune=9 volume=3.6 end=143039
+<region> sample=Mbira6_Normal_MainSpirit_C#3_k7_vl3_rr2.wav lokey=61 hikey=62 pitch_keycenter=61 tune=-21 volume=1.1 end=182399
+<region> sample=Mbira6_Normal_MainSpirit_D#3_k6_vl3_rr2.wav lokey=63 hikey=64 pitch_keycenter=63 tune=-8 volume=0.8 end=411839
+<region> sample=Mbira6_Normal_MainSpirit_D#3_k9_vl3_rr2.wav lokey=63 hikey=64 pitch_keycenter=63 tune=-1 seq_position=2 volume=-2.0 end=319679
+<region> sample=Mbira6_Normal_MainSpirit_F#3_k10_vl3_rr2.wav lokey=65 hikey=67 pitch_keycenter=66 tune=-14 volume=-0.2 end=212159
+<region> sample=Mbira6_Normal_MainSpirit_F#3_k5_vl3_rr2.wav lokey=65 hikey=67 pitch_keycenter=66 tune=-15 seq_position=2 volume=1.0 end=234239
+<region> sample=Mbira6_Normal_MainSpirit_G#3_k4_vl3_rr2.wav lokey=68 hikey=69 pitch_keycenter=68 tune=-43 volume=-5.4 end=151679
+<region> sample=Mbira6_Normal_MainSpirit_G#3_k11_vl3_rr2.wav lokey=68 hikey=69 pitch_keycenter=68 tune=-43 seq_position=2 volume=-3.6 end=179519
+<region> sample=Mbira6_Normal_MainSpirit_B3_k3_vl3_rr2.wav lokey=70 hikey=72 pitch_keycenter=71 tune=-18 volume=-1.3 end=154559
+<region> sample=Mbira6_Normal_MainSpirit_B3_k12_vl3_rr2.wav lokey=70 hikey=72 pitch_keycenter=71 tune=-18 seq_position=2 volume=-0.6 end=168959
+<region> sample=Mbira6_Normal_MainSpirit_C#4_k2_vl3_rr2.wav lokey=73 hikey=74 pitch_keycenter=73 tune=-21 volume=-1.6 end=182399
+<region> sample=Mbira6_Normal_MainSpirit_D#4_k13_vl3_rr2.wav lokey=75 hikey=76 pitch_keycenter=75 tune=-28 volume=1.2 end=106559
+<region> sample=Mbira6_Normal_MainSpirit_F#4_k14_vl3_rr2.wav lokey=77 hikey=79 pitch_keycenter=78 tune=-36 volume=-0.4 end=162239
+<region> sample=Mbira6_Normal_MainSpirit_A4_k1_vl3_rr2.wav lokey=80 hikey=127 pitch_keycenter=81 tune=37 volume=4.6 end=124799

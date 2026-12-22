@@ -15,13 +15,14 @@
     nameWords,
     shapeGlyph,
     speedWords,
-    targetUnit,
     TIME,
     type Picked,
     type Setting,
   } from "./sound-scales";
   import { CONNECTION_COUNT, type ConnectionView, type SoundSender, type SoundView } from "./sound";
   import { clickThenLetGo } from "./dom";
+  import Icon from "./Icon.svelte";
+  import type { IconName } from "./icons";
   import SoundValue from "./SoundValue.svelte";
 
   interface Props {
@@ -80,11 +81,11 @@
   // LFOs' speeds are the last group.
   type Group = "notes" | "oscillators" | "filter" | "lfo speed";
 
-  const GROUPS: { group: Group; name: string }[] = [
-    { group: "notes", name: "Notes" },
-    { group: "oscillators", name: "Oscillators" },
-    { group: "filter", name: "Filter" },
-    { group: "lfo speed", name: "LFO speed" },
+  const GROUPS: { group: Group; name: string; icon: IconName }[] = [
+    { group: "notes", name: "Notes", icon: "notes" },
+    { group: "oscillators", name: "Oscillators", icon: "sound" },
+    { group: "filter", name: "Filter", icon: "filter" },
+    { group: "lfo speed", name: "LFO speed", icon: "lfo" },
   ];
 
   function isAmong(targets: { words: string; target: string }[], target: string): boolean {
@@ -273,14 +274,6 @@
     return !isSharedLfo(connection.source);
   }
 
-  let unit = $derived(targetUnit(connection.target));
-  let unitWords = $derived.by(() => {
-    if (unit === "%") {
-      return "in percent";
-    }
-    return `in ${unit}`;
-  });
-
   // The picture of the move, 153 by 64: how far the target is moved over
   // a while, both ways around the middle line or one way up from the
   // bottom one.
@@ -421,30 +414,24 @@
     return "M" + points.join(" L ");
   });
 
-  // What the picture's words say: when the vibrato key is held, how fast
-  // an LFO goes, or what the source follows.
-  let pictureWords = $derived.by(() => {
-    if (!isOpen) {
-      return { x: LEFT, words: "" };
-    }
-    const shiftX = LEFT + PRESS * (RIGHT - LEFT) + 6;
+  // Where the vibrato key goes down in the picture.
+  const PRESS_X = LEFT + PRESS * (RIGHT - LEFT);
+
+  // Whether the picture holds the vibrato key.
+  let showsKey = $derived.by(() => {
     if (connection.scaled_by === "vibrato key") {
-      return { x: shiftX, words: "SHIFT HELD" };
+      return true;
     }
+    return connection.source === "vibrato key";
+  });
+
+  // How fast the LFO that moves it goes, or "" for any other source.
+  let lfoSpeed = $derived.by(() => {
     const index = lfoIndexOf(connection.source);
-    if (index !== null) {
-      return { x: LEFT, words: speedWords(sound.lfos[index]).toUpperCase() };
+    if (index === null) {
+      return "";
     }
-    if (connection.source === "vibrato key") {
-      return { x: shiftX, words: "SHIFT HELD" };
-    }
-    if (connection.source === "note height") {
-      return { x: LEFT, words: "LOW TO HIGH NOTES" };
-    }
-    if (connection.source === "random") {
-      return { x: LEFT, words: "EACH NOTE" };
-    }
-    return { x: LEFT, words: "ONE NOTE" };
+    return speedWords(sound.lfos[index]).toUpperCase();
   });
 
   let snapsPitch = $derived(isPitch(connection.target));
@@ -458,6 +445,7 @@
         type="button"
         class="sound-tile is-lfo"
         class:is-chosen={chosen === `lfo ${index + 1}`}
+        data-tip={`LFO ${index + 1}`}
         onclick={(event) => clickThenLetGo(event, () => choose(`lfo ${index + 1}`))}
       >
         <span class="sound-list-number">{index + 1}</span>
@@ -496,55 +484,58 @@
 {/snippet}
 
 <div class="sound-modules" style:grid-template-columns="210fr 158fr 262fr 199fr 158fr">
-  <div class="sound-module">
-    <div class="sound-module-top">
-      <span class="sound-label">Connections</span>
-      <span class="sound-hint">{used.length} of {CONNECTION_COUNT}</span>
-    </div>
-    <div class="sound-list">
-      {#each used as place, row (place)}
-        <div class="sound-list-row is-connection" class:is-open={isOpenRow(place)}>
-          <button
-            type="button"
-            class="sound-list-open"
-            onclick={(event) => clickThenLetGo(event, () => openConnection(place))}
-          >
-            <span class="sound-list-number">{row + 1}</span>
-            <span class="sound-list-words">
-              {nameWords(sound.connections[place].source)}
-              <b>→</b>
-              {nameWords(sound.connections[place].target)}
-            </span>
-          </button>
-          {#if isOpenRow(place)}
+  {#if isOpen || used.length > 0}
+    <div class="sound-module">
+      <div class="sound-module-top"></div>
+      <div class="sound-list">
+        {#each used as place, row (place)}
+          <div class="sound-list-row is-connection" class:is-open={isOpenRow(place)}>
             <button
               type="button"
-              class="sound-remove"
-              title="Remove this connection"
-              onclick={(event) => clickThenLetGo(event, removeConnection)}
+              class="sound-list-open"
+              onclick={(event) => clickThenLetGo(event, () => openConnection(place))}
             >
-              <svg viewBox="0 0 10 10"><path d="M2 2 L 8 8 M8 2 L 2 8" /></svg>
+              <span class="sound-list-number">{row + 1}</span>
+              <span class="sound-list-words">
+                {nameWords(sound.connections[place].source)}
+                <b>→</b>
+                {nameWords(sound.connections[place].target)}
+              </span>
             </button>
-          {/if}
-        </div>
-      {/each}
-      {#if used.length < CONNECTION_COUNT}
-        <div class="sound-list-row is-connection is-new">
-          <button type="button" class="sound-list-open" onclick={(event) => clickThenLetGo(event, addConnection)}>
-            <span class="sound-list-number">+</span>
-            <span class="sound-list-words">New connection</span>
-          </button>
-        </div>
-      {/if}
+            {#if isOpenRow(place)}
+              <button
+                type="button"
+                class="sound-remove"
+                aria-label="Remove connection"
+                data-tip="Remove"
+                onclick={(event) => clickThenLetGo(event, removeConnection)}
+              >
+                <Icon name="close" size="12px" />
+              </button>
+            {/if}
+          </div>
+        {/each}
+        {#if used.length < CONNECTION_COUNT}
+          <div class="sound-list-row is-connection is-new">
+            <button
+              type="button"
+              class="sound-list-open"
+              aria-label="New connection"
+              data-tip="New connection"
+              onclick={(event) => clickThenLetGo(event, addConnection)}
+            >
+              <Icon name="plus" size="13px" />
+            </button>
+          </div>
+        {/if}
+      </div>
     </div>
-  </div>
+  {/if}
 
   {#if isOpen}
     <div class="sound-module">
       <div class="sound-module-top">
         <span class="sound-label">Moved by</span>
-        <!-- Empty, to keep the name level with the others (sound-panel.css). -->
-        <span class="sound-hint">&nbsp;</span>
       </div>
       {@render sourceTiles(connection.source, (source) => sendConnection({ source }))}
     </div>
@@ -552,25 +543,27 @@
     <div class="sound-module">
       <div class="sound-module-top">
         <span class="sound-label">Moves</span>
-        <span class="sound-hint">
-          {#if movesLive(connection.target)}
-            moves while it sounds
-          {:else}
-            read as each note starts
-          {/if}
-        </span>
+        {#if movesLive(connection.target)}
+          <span class="icon-label" data-tip="Moves sounding notes"><Icon name="live" size="13px" /></span>
+        {:else}
+          <span class="icon-label" data-tip="Set as each note starts"
+            ><Icon name="nextNote" size="13px" /></span
+          >
+        {/if}
       </div>
-      <!-- The groups' names: the shown one lavender, the target's white. -->
+      <!-- The groups: the shown one lavender, the target's white. -->
       <div class="sound-group-tabs">
         {#each GROUPS as each (each.group)}
           <button
             type="button"
-            class="sound-group-tab"
-            class:is-open={shownGroup === each.group}
+            class="icon-button sound-group-tab"
+            class:is-on={shownGroup === each.group}
             class:has-target={targetGroup === each.group}
+            aria-label={each.name}
+            data-tip={each.name}
             onclick={(event) => clickThenLetGo(event, () => showGroup(each.group))}
           >
-            {each.name}
+            <Icon name={each.icon} />
           </button>
         {/each}
       </div>
@@ -588,6 +581,7 @@
               class="sound-tile is-number"
               class:is-chosen={connection.target === `lfo ${index + 1} speed`}
               class:is-dim={cannotMoveSpeed(index)}
+              data-tip={`LFO ${index + 1} speed`}
               onclick={(event) => clickThenLetGo(event, () => setTarget(`lfo ${index + 1} speed`))}
             >
               {index + 1}
@@ -598,10 +592,7 @@
     </div>
 
     <div class="sound-module">
-      <div class="sound-module-top">
-        <span class="sound-label">How much</span>
-        <span class="sound-hint">{unitWords}</span>
-      </div>
+      <div class="sound-module-top"></div>
       <div class="sound-drawing is-fixed" style:height="64px">
         <svg viewBox="0 0 153 64" preserveAspectRatio="xMidYMid meet">
           <path class="sound-lit-soft" d="M{LEFT} {TOP} L {RIGHT} {TOP}" />
@@ -610,7 +601,11 @@
           {/if}
           <path class="sound-lit-soft" d="M{LEFT} {BOTTOM} L {RIGHT} {BOTTOM}" />
           <path class="sound-lit is-fine" d={movePath} />
-          <text class="sound-axis" x={pictureWords.x} y="61">{pictureWords.words}</text>
+          {#if showsKey}
+            <text class="sound-axis" x={PRESS_X + 6} y="61" data-tip="Vibrato key held">⇧</text>
+          {:else}
+            <text class="sound-axis" x={LEFT} y="61">{lfoSpeed}</text>
+          {/if}
         </svg>
       </div>
       <div class="sound-fields is-amount">
@@ -620,58 +615,66 @@
         <button
           type="button"
           class:is-chosen={!connection.one_way}
+          aria-label="Both ways"
+          data-tip="Both ways"
           onclick={(event) => clickThenLetGo(event, () => sendConnection({ one_way: false }))}
         >
-          Both ways
+          <Icon name="octave" />
         </button>
         <button
           type="button"
           class:is-chosen={connection.one_way}
+          aria-label="One way"
+          data-tip="One way"
           onclick={(event) => clickThenLetGo(event, () => sendConnection({ one_way: true }))}
         >
-          One way
+          <Icon name="up" />
         </button>
       </div>
       <!-- Snap rounds a pitch move to whole half steps, so it plays notes. -->
       <button
         type="button"
-        class="lane-switch sound-snap"
-        class:is-off={!connection.snap}
+        class="icon-button is-framed sound-snap"
+        class:is-on={connection.snap}
         class:is-dim={!snapsPitch}
+        aria-label="Snap to notes"
+        aria-pressed={connection.snap}
+        data-tip="Snap to notes"
         onclick={(event) => clickThenLetGo(event, () => sendConnection({ snap: !connection.snap }))}
+        ><Icon name="scale" /></button
       >
-        <span class="lane-switch-label">Snap to notes</span>
-        <span class="lane-switch-value">
-          {#if connection.snap}
-            on
-          {:else}
-            off
-          {/if}
-        </span>
-      </button>
     </div>
 
     <div class="sound-module">
       <div class="sound-module-top">
         <span class="sound-label">Scaled by</span>
-        <!-- Empty, to keep the name level with the others (sound-panel.css). -->
-        <span class="sound-hint">&nbsp;</span>
       </div>
       <div class="sound-tiles is-words is-nothing">
         <button
           type="button"
           class="sound-tile"
           class:is-chosen={connection.scaled_by === "none"}
+          aria-label="Nothing"
+          data-tip="Nothing"
           onclick={(event) => clickThenLetGo(event, () => sendConnection({ scaled_by: "none" }))}
         >
-          nothing
+          <Icon name="none" size="12px" />
         </button>
       </div>
       {@render sourceTiles(connection.scaled_by, (source) => sendConnection({ scaled_by: source }))}
     </div>
   {:else}
     <div class="sound-module is-empty">
-      <p class="sound-empty">No connection open. "+ New connection" adds one, moving the pitch by 0.</p>
+      <button
+        type="button"
+        class="sound-first"
+        aria-label="New connection"
+        data-tip="New connection"
+        onclick={(event) => clickThenLetGo(event, addConnection)}
+      >
+        <Icon name="connections" size="26px" />
+        <Icon name="plus" size="14px" />
+      </button>
     </div>
   {/if}
 </div>

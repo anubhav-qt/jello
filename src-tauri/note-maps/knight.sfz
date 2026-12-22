@@ -1,0 +1,189 @@
+// name Knight Upright Piano
+// role keys
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 400
+// fetch 4500238 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_A-1.wav
+// fetch 4936726 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_A0.wav
+// fetch 6306106 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_A1.wav
+// fetch 5748202 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_A2.wav
+// fetch 3204940 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_A3.wav
+// fetch 3144364 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_A4.wav
+// fetch 2254930 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_A5.wav
+// fetch 633034 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_A6.wav
+// fetch 5751334 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_B-1.wav
+// fetch 6109564 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_B0.wav
+// fetch 5554372 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_B1.wav
+// fetch 4470514 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_B2.wav
+// fetch 2607616 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_B3.wav
+// fetch 2598868 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_B4.wav
+// fetch 1499404 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_B5.wav
+// fetch 632848 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_B6.wav
+// fetch 6074254 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_C#0.wav
+// fetch 6862312 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_C#1.wav
+// fetch 6180628 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_C#2.wav
+// fetch 4346848 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_C#3.wav
+// fetch 2656870 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_C#4.wav
+// fetch 2888572 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_C#5.wav
+// fetch 1425370 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_C#6.wav
+// fetch 581164 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_C7.wav
+// fetch 5233702 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_D#0.wav
+// fetch 6133414 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_D#1.wav
+// fetch 5285302 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_D#2.wav
+// fetch 4126108 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_D#3.wav
+// fetch 3320278 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_D#4.wav
+// fetch 2542840 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_D#5.wav
+// fetch 830092 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_D#6.wav
+// fetch 5625058 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_F0.wav
+// fetch 7572904 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_F1.wav
+// fetch 4643212 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_F2.wav
+// fetch 4476550 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_F3.wav
+// fetch 3008866 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_F4.wav
+// fetch 2605408 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_F5.wav
+// fetch 667948 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_F6.wav
+// fetch 5096770 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_G0.wav
+// fetch 6599956 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_G1.wav
+// fetch 4494526 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_G2.wav
+// fetch 4545196 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_G3.wav
+// fetch 3052366 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_G4.wav
+// fetch 2851384 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_G5.wav
+// fetch 621916 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_G6.wav
+// fetch 6918652 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_A-1.wav
+// fetch 6210712 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_A0.wav
+// fetch 6153220 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_A1.wav
+// fetch 5608348 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_A2.wav
+// fetch 4721116 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_A3.wav
+// fetch 3738850 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_A4.wav
+// fetch 1487410 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_A5.wav
+// fetch 472108 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_A6.wav
+// fetch 5378476 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_B-1.wav
+// fetch 8199298 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_B0.wav
+// fetch 6388654 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_B1.wav
+// fetch 5814610 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_B2.wav
+// fetch 3634996 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_B3.wav
+// fetch 3834226 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_B4.wav
+// fetch 933508 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_B5.wav
+// fetch 621826 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_B6.wav
+// fetch 6462502 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_C#0.wav
+// fetch 7063150 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_C#1.wav
+// fetch 5030746 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_C#2.wav
+// fetch 5212972 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_C#3.wav
+// fetch 3849658 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_C#4.wav
+// fetch 3372646 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_C#5.wav
+// fetch 927712 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_C#6.wav
+// fetch 615094 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_C7.wav
+// fetch 6006910 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_D#0.wav
+// fetch 6150352 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_D#1.wav
+// fetch 5321248 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_D#2.wav
+// fetch 4634740 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_D#3.wav
+// fetch 4744456 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_D#4.wav
+// fetch 3088258 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_D#5.wav
+// fetch 647284 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_D#6.wav
+// fetch 6156106 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_F0.wav
+// fetch 6946702 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_F1.wav
+// fetch 5759260 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_F2.wav
+// fetch 4898926 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_F3.wav
+// fetch 2854090 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_F4.wav
+// fetch 2808244 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_F5.wav
+// fetch 725854 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_F6.wav
+// fetch 5069236 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_G0.wav
+// fetch 5147950 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_G1.wav
+// fetch 4994812 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_G2.wav
+// fetch 5290522 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_G3.wav
+// fetch 3549430 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_G4.wav
+// fetch 2652136 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_G5.wav
+// fetch 552616 Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl2_rr1_G6.wav
+
+<control> default_path=samples/
+
+<region> sample=Player_vl1_rr1_A-1.wav lokey=0 hikey=22 pitch_keycenter=21 tune=-12 lovel=1 hivel=83 volume=-0.5 offset=176 end=705775
+<region> sample=Player_vl2_rr1_A-1.wav lokey=0 hikey=22 pitch_keycenter=21 tune=-14 lovel=84 hivel=127 volume=-0.3 offset=176 end=705775
+<region> sample=Player_vl1_rr1_B-1.wav lokey=23 hikey=24 pitch_keycenter=23 tune=-22 lovel=1 hivel=83 volume=2.1 end=705687
+<region> sample=Player_vl2_rr1_B-1.wav lokey=23 hikey=24 pitch_keycenter=23 tune=-22 lovel=84 hivel=127 volume=4.7 offset=176 end=705775
+<region> sample=Player_vl1_rr1_C#0.wav lokey=25 hikey=26 pitch_keycenter=25 tune=-7 lovel=1 hivel=83 volume=-0.9 end=705687
+<region> sample=Player_vl2_rr1_C#0.wav lokey=25 hikey=26 pitch_keycenter=25 tune=-9 lovel=84 hivel=127 volume=0.1 offset=132 end=705731
+<region> sample=Player_vl1_rr1_D#0.wav lokey=27 hikey=28 pitch_keycenter=27 lovel=1 hivel=83 volume=3.4 end=705643
+<region> sample=Player_vl2_rr1_D#0.wav lokey=27 hikey=28 pitch_keycenter=27 tune=-4 lovel=84 hivel=127 volume=0.2 offset=132 end=705731
+<region> sample=Player_vl1_rr1_F0.wav lokey=29 hikey=30 pitch_keycenter=29 tune=-8 lovel=1 hivel=83 volume=-0.5 end=705643
+<region> sample=Player_vl2_rr1_F0.wav lokey=29 hikey=30 pitch_keycenter=29 tune=-9 lovel=84 hivel=127 volume=-0.9 offset=132 end=705731
+<region> sample=Player_vl1_rr1_G0.wav lokey=31 hikey=32 pitch_keycenter=31 tune=-2 lovel=1 hivel=83 volume=-0.3 end=705599
+<region> sample=Player_vl2_rr1_G0.wav lokey=31 hikey=32 pitch_keycenter=31 tune=-2 lovel=84 hivel=127 volume=-2.1 end=705687
+<region> sample=Player_vl1_rr1_A0.wav lokey=33 hikey=34 pitch_keycenter=33 tune=3 lovel=1 hivel=83 volume=-2.8 end=705687
+<region> sample=Player_vl2_rr1_A0.wav lokey=33 hikey=34 pitch_keycenter=33 tune=3 lovel=84 hivel=127 volume=-2.8 end=705687
+<region> sample=Player_vl1_rr1_B0.wav lokey=35 hikey=36 pitch_keycenter=35 tune=6 lovel=1 hivel=83 volume=-3.1 end=705643
+<region> sample=Player_vl2_rr1_B0.wav lokey=35 hikey=36 pitch_keycenter=35 tune=6 lovel=84 hivel=127 volume=-3.1 offset=264 end=705863
+<region> sample=Player_vl1_rr1_C#1.wav lokey=37 hikey=38 pitch_keycenter=37 tune=9 lovel=1 hivel=83 volume=-6.5 end=705643
+<region> sample=Player_vl2_rr1_C#1.wav lokey=37 hikey=38 pitch_keycenter=37 tune=7 lovel=84 hivel=127 volume=-4.8 end=705599
+<region> sample=Player_vl1_rr1_D#1.wav lokey=39 hikey=40 pitch_keycenter=39 tune=2 lovel=1 hivel=83 offset=132 end=705731
+<region> sample=Player_vl2_rr1_D#1.wav lokey=39 hikey=40 pitch_keycenter=39 lovel=84 hivel=127 end=705687
+<region> sample=Player_vl1_rr1_F1.wav lokey=41 hikey=42 pitch_keycenter=41 lovel=1 hivel=83 volume=-3.9 end=705687
+<region> sample=Player_vl2_rr1_F1.wav lokey=41 hikey=42 pitch_keycenter=41 tune=-2 lovel=84 hivel=127 volume=-3.2 end=705687
+<region> sample=Player_vl1_rr1_G1.wav lokey=43 hikey=44 pitch_keycenter=43 tune=5 lovel=1 hivel=83 volume=-4.3 offset=132 end=705731
+<region> sample=Player_vl2_rr1_G1.wav lokey=43 hikey=44 pitch_keycenter=43 tune=1 lovel=84 hivel=127 volume=-3.3 offset=220 end=705819
+<region> sample=Player_vl1_rr1_A1.wav lokey=45 hikey=46 pitch_keycenter=45 tune=6 lovel=1 hivel=83 volume=-4.9 offset=176 end=705775
+<region> sample=Player_vl2_rr1_A1.wav lokey=45 hikey=46 pitch_keycenter=45 tune=5 lovel=84 hivel=127 volume=-6.2 offset=264 end=705863
+<region> sample=Player_vl1_rr1_B1.wav lokey=47 hikey=48 pitch_keycenter=47 tune=2 lovel=1 hivel=83 volume=-2.6 offset=132 end=705731
+<region> sample=Player_vl2_rr1_B1.wav lokey=47 hikey=48 pitch_keycenter=47 lovel=84 hivel=127 volume=-4.3 end=705687
+<region> sample=Player_vl1_rr1_C#2.wav lokey=49 hikey=50 pitch_keycenter=49 tune=1 lovel=1 hivel=83 volume=-3.9 offset=176 end=705775
+<region> sample=Player_vl2_rr1_C#2.wav lokey=49 hikey=50 pitch_keycenter=49 lovel=84 hivel=127 volume=-5.5 offset=176 end=705775
+<region> sample=Player_vl1_rr1_D#2.wav lokey=51 hikey=52 pitch_keycenter=51 tune=-4 lovel=1 hivel=83 volume=-4.7 offset=132 end=705731
+<region> sample=Player_vl2_rr1_D#2.wav lokey=51 hikey=52 pitch_keycenter=51 tune=-5 lovel=84 hivel=127 volume=-7.7 offset=220 end=705819
+<region> sample=Player_vl1_rr1_F2.wav lokey=53 hikey=54 pitch_keycenter=53 lovel=1 hivel=83 volume=0.7 end=705599
+<region> sample=Player_vl2_rr1_F2.wav lokey=53 hikey=54 pitch_keycenter=53 lovel=84 hivel=127 volume=-2.6 end=705687
+<region> sample=Player_vl1_rr1_G2.wav lokey=55 hikey=56 pitch_keycenter=55 lovel=1 hivel=83 volume=-4.7 end=705643
+<region> sample=Player_vl2_rr1_G2.wav lokey=55 hikey=56 pitch_keycenter=55 lovel=84 hivel=127 volume=-6.4 end=705687
+<region> sample=Player_vl1_rr1_A2.wav lokey=57 hikey=58 pitch_keycenter=57 lovel=1 hivel=83 volume=2.1 end=705643
+<region> sample=Player_vl2_rr1_A2.wav lokey=57 hikey=58 pitch_keycenter=57 tune=-3 lovel=84 hivel=127 volume=-1.4 end=705687
+<region> sample=Player_vl1_rr1_B2.wav lokey=59 hikey=60 pitch_keycenter=59 lovel=1 hivel=83 volume=-0.3 end=705599
+<region> sample=Player_vl2_rr1_B2.wav lokey=59 hikey=60 pitch_keycenter=59 tune=-2 lovel=84 hivel=127 volume=-8.3 end=705687
+<region> sample=Player_vl1_rr1_C#3.wav lokey=61 hikey=62 pitch_keycenter=61 tune=-2 lovel=1 hivel=83 volume=0.4 end=705599
+<region> sample=Player_vl2_rr1_C#3.wav lokey=61 hikey=62 pitch_keycenter=61 tune=-4 lovel=84 hivel=127 volume=-4.0 end=705643
+<region> sample=Player_vl1_rr1_D#3.wav lokey=63 hikey=64 pitch_keycenter=63 tune=-4 lovel=1 hivel=83 volume=-2.0
+<region> sample=Player_vl2_rr1_D#3.wav lokey=63 hikey=64 pitch_keycenter=63 tune=-6 lovel=84 hivel=127 volume=-2.6 end=705643
+<region> sample=Player_vl1_rr1_F3.wav lokey=65 hikey=66 pitch_keycenter=65 tune=-1 lovel=1 hivel=83 volume=-3.5 end=705643
+<region> sample=Player_vl2_rr1_F3.wav lokey=65 hikey=66 pitch_keycenter=65 tune=-3 lovel=84 hivel=127 volume=-8.0 end=705687
+<region> sample=Player_vl1_rr1_G3.wav lokey=67 hikey=68 pitch_keycenter=67 tune=-1 lovel=1 hivel=83 volume=-5.6 end=705643
+<region> sample=Player_vl2_rr1_G3.wav lokey=67 hikey=68 pitch_keycenter=67 tune=-3 lovel=84 hivel=127 volume=-9.2 end=705643
+<region> sample=Player_vl1_rr1_A3.wav lokey=69 hikey=70 pitch_keycenter=69 tune=-2 lovel=1 hivel=83 volume=-4.4
+<region> sample=Player_vl2_rr1_A3.wav lokey=69 hikey=70 pitch_keycenter=69 tune=-3 lovel=84 hivel=127 volume=-8.9 end=705687
+<region> sample=Player_vl1_rr1_B3.wav lokey=71 hikey=72 pitch_keycenter=71 tune=-7 lovel=1 hivel=83 volume=-2.0
+<region> sample=Player_vl2_rr1_B3.wav lokey=71 hikey=72 pitch_keycenter=71 tune=-8 lovel=84 hivel=127 volume=-4.5
+<region> sample=Player_vl1_rr1_C#4.wav lokey=73 hikey=74 pitch_keycenter=73 tune=-5 lovel=1 hivel=83 volume=-2.4
+<region> sample=Player_vl2_rr1_C#4.wav lokey=73 hikey=74 pitch_keycenter=73 tune=-6 lovel=84 hivel=127 volume=-4.4
+<region> sample=Player_vl1_rr1_D#4.wav lokey=75 hikey=76 pitch_keycenter=75 tune=-2 lovel=1 hivel=83 volume=3.8
+<region> sample=Player_vl2_rr1_D#4.wav lokey=75 hikey=76 pitch_keycenter=75 tune=-3 lovel=84 hivel=127 volume=-4.1 offset=132 end=705731
+<region> sample=Player_vl1_rr1_F4.wav lokey=77 hikey=78 pitch_keycenter=77 tune=-4 lovel=1 hivel=83 volume=2.7
+<region> sample=Player_vl2_rr1_F4.wav lokey=77 hikey=78 pitch_keycenter=77 tune=-4 lovel=84 hivel=127 volume=-0.8
+<region> sample=Player_vl1_rr1_G4.wav lokey=79 hikey=80 pitch_keycenter=79 tune=-3 lovel=1 hivel=83 volume=8.2
+<region> sample=Player_vl2_rr1_G4.wav lokey=79 hikey=80 pitch_keycenter=79 tune=-2 lovel=84 hivel=127 volume=2.6
+<region> sample=Player_vl1_rr1_A4.wav lokey=81 hikey=82 pitch_keycenter=81 tune=-4 lovel=1 hivel=83 volume=9.9
+<region> sample=Player_vl2_rr1_A4.wav lokey=81 hikey=82 pitch_keycenter=81 tune=-3 lovel=84 hivel=127 volume=2.3
+<region> sample=Player_vl1_rr1_B4.wav lokey=83 hikey=84 pitch_keycenter=83 tune=-8 lovel=1 hivel=83 volume=7.0
+<region> sample=Player_vl2_rr1_B4.wav lokey=83 hikey=84 pitch_keycenter=83 tune=-9 lovel=84 hivel=127 volume=-2.9
+<region> sample=Player_vl1_rr1_C#5.wav lokey=85 hikey=86 pitch_keycenter=85 tune=-11 lovel=1 hivel=83 volume=8.7
+<region> sample=Player_vl2_rr1_C#5.wav lokey=85 hikey=86 pitch_keycenter=85 tune=-11 lovel=84 hivel=127 volume=4.1
+<region> sample=Player_vl1_rr1_D#5.wav lokey=87 hikey=88 pitch_keycenter=87 tune=-6 lovel=1 hivel=83 volume=6.5
+<region> sample=Player_vl2_rr1_D#5.wav lokey=87 hikey=88 pitch_keycenter=87 tune=-6 lovel=84 hivel=127 volume=-1.3
+<region> sample=Player_vl1_rr1_F5.wav lokey=89 hikey=90 pitch_keycenter=89 tune=-12 lovel=1 hivel=83 volume=6.2
+<region> sample=Player_vl2_rr1_F5.wav lokey=89 hikey=90 pitch_keycenter=89 tune=-13 lovel=84 hivel=127 volume=-2.9
+<region> sample=Player_vl1_rr1_G5.wav lokey=91 hikey=92 pitch_keycenter=91 tune=-11 lovel=1 hivel=83 volume=0.4
+<region> sample=Player_vl2_rr1_G5.wav lokey=91 hikey=92 pitch_keycenter=91 tune=-10 lovel=84 hivel=127 volume=-7.5
+<region> sample=Player_vl1_rr1_A5.wav lokey=93 hikey=94 pitch_keycenter=93 tune=-15 lovel=1 hivel=83 volume=5.0
+<region> sample=Player_vl2_rr1_A5.wav lokey=93 hikey=94 pitch_keycenter=93 tune=-15 lovel=84 hivel=127 volume=5.3
+<region> sample=Player_vl1_rr1_B5.wav lokey=95 hikey=96 pitch_keycenter=95 tune=-15 lovel=1 hivel=83 volume=7.3
+<region> sample=Player_vl2_rr1_B5.wav lokey=95 hikey=96 pitch_keycenter=95 tune=-12 lovel=84 hivel=127 volume=2.0
+<region> sample=Player_vl1_rr1_C#6.wav lokey=97 hikey=98 pitch_keycenter=97 tune=-12 lovel=1 hivel=83 volume=1.3
+<region> sample=Player_vl2_rr1_C#6.wav lokey=97 hikey=98 pitch_keycenter=97 tune=-12 lovel=84 hivel=127 volume=4.3
+<region> sample=Player_vl1_rr1_D#6.wav lokey=99 hikey=100 pitch_keycenter=99 tune=-26 lovel=1 hivel=83 volume=8.7
+<region> sample=Player_vl2_rr1_D#6.wav lokey=99 hikey=100 pitch_keycenter=99 tune=-27 lovel=84 hivel=127 volume=7.2
+<region> sample=Player_vl1_rr1_F6.wav lokey=101 hikey=102 pitch_keycenter=101 tune=-31 lovel=1 hivel=83 volume=9.8
+<region> sample=Player_vl2_rr1_F6.wav lokey=101 hikey=102 pitch_keycenter=101 tune=-32 lovel=84 hivel=127 volume=12.1
+<region> sample=Player_vl1_rr1_G6.wav lokey=103 hikey=104 pitch_keycenter=103 tune=-32 lovel=1 hivel=83 volume=8.9
+<region> sample=Player_vl2_rr1_G6.wav lokey=103 hikey=104 pitch_keycenter=103 tune=-29 lovel=84 hivel=127 volume=6.6
+<region> sample=Player_vl1_rr1_A6.wav lokey=105 hikey=106 pitch_keycenter=105 tune=-42 lovel=1 hivel=83 volume=5.9
+<region> sample=Player_vl2_rr1_A6.wav lokey=105 hikey=106 pitch_keycenter=105 tune=-41 lovel=84 hivel=127 volume=7.3
+<region> sample=Player_vl1_rr1_B6.wav lokey=107 hikey=107 pitch_keycenter=107 tune=-56 lovel=1 hivel=83 volume=-0.3
+<region> sample=Player_vl2_rr1_B6.wav lokey=107 hikey=107 pitch_keycenter=107 tune=-56 lovel=84 hivel=127 volume=4.4
+<region> sample=Player_vl1_rr1_C7.wav lokey=108 hikey=127 pitch_keycenter=108 lovel=1 hivel=83 volume=1.6
+<region> sample=Player_vl2_rr1_C7.wav lokey=108 hikey=127 pitch_keycenter=108 lovel=84 hivel=127 volume=4.5

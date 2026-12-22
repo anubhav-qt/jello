@@ -1,0 +1,71 @@
+// name Trombone
+// role leads
+// license CC0 1.0
+// credit Versilian Studios, VSCO 2 Community Edition, Sam Gossner
+// from https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/
+// release 180
+// fetch 847440 Brass/Tenor Trombone/sus/tenortbn_sus_A#0_v1_1.wav
+// fetch 735596 Brass/Tenor Trombone/sus/tenortbn_sus_A#0_v2_1.wav
+// fetch 3153736 Brass/Tenor Trombone/sus/tenortbn_sus_A#1_v1_1.wav
+// fetch 1658240 Brass/Tenor Trombone/sus/tenortbn_sus_A#1_v2_1.wav
+// fetch 930872 Brass/Tenor Trombone/sus/tenortbn_sus_A#1_v3_1.wav
+// fetch 1313124 Brass/Tenor Trombone/sus/tenortbn_sus_C#1_v1_1.wav
+// fetch 790124 Brass/Tenor Trombone/sus/tenortbn_sus_C#1_v2_1.wav
+// fetch 3507148 Brass/Tenor Trombone/sus/tenortbn_sus_C#3_v1_1.wav
+// fetch 1899776 Brass/Tenor Trombone/sus/tenortbn_sus_C#3_v2_1.wav
+// fetch 1373392 Brass/Tenor Trombone/sus/tenortbn_sus_C#3_v3_1.wav
+// fetch 3920128 Brass/Tenor Trombone/sus/tenortbn_sus_C3_v1_1.wav
+// fetch 1612016 Brass/Tenor Trombone/sus/tenortbn_sus_C3_v2_1.wav
+// fetch 1351140 Brass/Tenor Trombone/sus/tenortbn_sus_C3_v3_1.wav
+// fetch 2080020 Brass/Tenor Trombone/sus/tenortbn_sus_D#1_v1_1.wav
+// fetch 1166532 Brass/Tenor Trombone/sus/tenortbn_sus_D#1_v2_1.wav
+// fetch 881860 Brass/Tenor Trombone/sus/tenortbn_sus_D#1_v3_1.wav
+// fetch 4283492 Brass/Tenor Trombone/sus/tenortbn_sus_D#3_v1_1.wav
+// fetch 2429760 Brass/Tenor Trombone/sus/tenortbn_sus_D#3_v2_1.wav
+// fetch 1239208 Brass/Tenor Trombone/sus/tenortbn_sus_D#3_v3_1.wav
+// fetch 2733168 Brass/Tenor Trombone/sus/tenortbn_sus_D2_v1_1.wav
+// fetch 1733144 Brass/Tenor Trombone/sus/tenortbn_sus_D2_v2_1.wav
+// fetch 1162132 Brass/Tenor Trombone/sus/tenortbn_sus_D2_v3_1.wav
+// fetch 2281664 Brass/Tenor Trombone/sus/tenortbn_sus_F1_v1_1.wav
+// fetch 1400820 Brass/Tenor Trombone/sus/tenortbn_sus_F1_v2_1.wav
+// fetch 1197948 Brass/Tenor Trombone/sus/tenortbn_sus_F1_v3_1.wav
+// fetch 3612792 Brass/Tenor Trombone/sus/tenortbn_sus_F2_v1_1.wav
+// fetch 1752628 Brass/Tenor Trombone/sus/tenortbn_sus_F2_v2_1.wav
+// fetch 1107668 Brass/Tenor Trombone/sus/tenortbn_sus_F2_v3_1.wav
+// fetch 4557044 Brass/Tenor Trombone/sus/tenortbn_sus_F3_v1_1.wav
+// fetch 2127892 Brass/Tenor Trombone/sus/tenortbn_sus_F3_v2_1.wav
+// fetch 1299872 Brass/Tenor Trombone/sus/tenortbn_sus_F3_v3_1.wav
+
+<control> default_path=samples/
+
+<region> sample=tenortbn_sus_A#0_v1_1.wav lokey=0 hikey=35 pitch_keycenter=34 lovel=1 hivel=62 volume=-1.3 loop_mode=loop_continuous loop_start=52953 loop_end=122591 loop_crossfade=0.250
+<region> sample=tenortbn_sus_A#0_v2_1.wav lokey=0 hikey=35 pitch_keycenter=34 lovel=63 hivel=127 volume=0.5 offset=132 loop_mode=loop_continuous loop_start=58152 loop_end=108104 loop_crossfade=0.250
+<region> sample=tenortbn_sus_C#1_v1_1.wav lokey=36 hikey=38 pitch_keycenter=37 lovel=1 hivel=62 volume=-2.4 loop_mode=loop_continuous loop_start=110439 loop_end=246632 loop_crossfade=0.250
+<region> sample=tenortbn_sus_C#1_v2_1.wav lokey=36 hikey=38 pitch_keycenter=37 lovel=63 hivel=127 volume=1.8 loop_mode=loop_continuous loop_start=53387 loop_end=118934 loop_crossfade=0.250
+<region> sample=tenortbn_sus_D#1_v1_1.wav lokey=39 hikey=40 pitch_keycenter=39 lovel=1 hivel=41 volume=6.0 loop_mode=loop_continuous loop_start=142556 loop_end=448163 loop_crossfade=0.250
+<region> sample=tenortbn_sus_D#1_v2_1.wav lokey=39 hikey=40 pitch_keycenter=39 lovel=42 hivel=83 volume=6.3 loop_mode=loop_continuous loop_start=91262 loop_end=172913 loop_crossfade=0.250
+<region> sample=tenortbn_sus_D#1_v3_1.wav lokey=39 hikey=40 pitch_keycenter=39 lovel=84 hivel=127 volume=4.9 loop_mode=loop_continuous loop_start=41470 loop_end=136169 loop_crossfade=0.250
+<region> sample=tenortbn_sus_F1_v1_1.wav lokey=41 hikey=43 pitch_keycenter=41 lovel=1 hivel=41 volume=3.8 loop_mode=loop_continuous loop_start=161453 loop_end=428150 loop_crossfade=0.250
+<region> sample=tenortbn_sus_F1_v2_1.wav lokey=41 hikey=43 pitch_keycenter=41 lovel=42 hivel=83 volume=4.1 loop_mode=loop_continuous loop_start=114565 loop_end=255509 loop_crossfade=0.250
+<region> sample=tenortbn_sus_F1_v3_1.wav lokey=41 hikey=43 pitch_keycenter=41 lovel=84 hivel=127 volume=4.4 loop_mode=loop_continuous loop_start=76797 loop_end=200549 loop_crossfade=0.250
+<region> sample=tenortbn_sus_A#1_v1_1.wav lokey=44 hikey=48 pitch_keycenter=46 lovel=1 hivel=41 volume=3.8 loop_mode=loop_continuous loop_start=265200 loop_end=583832 loop_crossfade=0.250
+<region> sample=tenortbn_sus_A#1_v2_1.wav lokey=44 hikey=48 pitch_keycenter=46 lovel=42 hivel=83 loop_mode=loop_continuous loop_start=73863 loop_end=288806 loop_crossfade=0.250
+<region> sample=tenortbn_sus_A#1_v3_1.wav lokey=44 hikey=48 pitch_keycenter=46 lovel=84 hivel=127 volume=-0.7 loop_mode=loop_continuous loop_start=77942 loop_end=155126 loop_crossfade=0.250
+<region> sample=tenortbn_sus_D2_v1_1.wav lokey=49 hikey=51 pitch_keycenter=50 lovel=1 hivel=41 volume=5.8 offset=132 loop_mode=loop_continuous loop_start=93363 loop_end=510023 loop_crossfade=0.250
+<region> sample=tenortbn_sus_D2_v2_1.wav lokey=49 hikey=51 pitch_keycenter=50 lovel=42 hivel=83 volume=4.3 offset=924 loop_mode=loop_continuous loop_start=72495 loop_end=283337 loop_crossfade=0.250
+<region> sample=tenortbn_sus_D2_v3_1.wav lokey=49 hikey=51 pitch_keycenter=50 lovel=84 hivel=127 volume=1.2 offset=396 loop_mode=loop_continuous loop_start=68748 loop_end=184379 loop_crossfade=0.250
+<region> sample=tenortbn_sus_F2_v1_1.wav lokey=52 hikey=56 pitch_keycenter=53 lovel=1 hivel=41 volume=4.6 loop_mode=loop_continuous loop_start=242124 loop_end=682667 loop_crossfade=0.250
+<region> sample=tenortbn_sus_F2_v2_1.wav lokey=52 hikey=56 pitch_keycenter=53 lovel=42 hivel=83 volume=-1.3 offset=440 loop_mode=loop_continuous loop_start=137514 loop_end=295868 loop_crossfade=0.250
+<region> sample=tenortbn_sus_F2_v3_1.wav lokey=52 hikey=56 pitch_keycenter=53 lovel=84 hivel=127 volume=-1.4 offset=660 loop_mode=loop_continuous loop_start=72621 loop_end=185516 loop_crossfade=0.250
+<region> sample=tenortbn_sus_C3_v1_1.wav lokey=57 hikey=60 pitch_keycenter=60 lovel=1 hivel=41 volume=-0.8 loop_mode=loop_continuous loop_start=285930 loop_end=661850 loop_crossfade=0.250
+<region> sample=tenortbn_sus_C3_v2_1.wav lokey=57 hikey=60 pitch_keycenter=60 lovel=42 hivel=83 volume=-5.6 offset=572 loop_mode=loop_continuous loop_start=130392 loop_end=259169 loop_crossfade=0.250
+<region> sample=tenortbn_sus_C3_v3_1.wav lokey=57 hikey=60 pitch_keycenter=60 lovel=84 hivel=127 volume=-3.5 offset=528 loop_mode=loop_continuous loop_start=76302 loop_end=238964 loop_crossfade=0.250
+<region> sample=tenortbn_sus_C#3_v1_1.wav lokey=61 hikey=62 pitch_keycenter=61 lovel=1 hivel=41 volume=-2.1 loop_mode=loop_continuous loop_start=64956 loop_end=687224 loop_crossfade=0.250
+<region> sample=tenortbn_sus_C#3_v2_1.wav lokey=61 hikey=62 pitch_keycenter=61 lovel=42 hivel=83 volume=-6.6 offset=132 loop_mode=loop_continuous loop_start=153984 loop_end=379274 loop_crossfade=0.250
+<region> sample=tenortbn_sus_C#3_v3_1.wav lokey=61 hikey=62 pitch_keycenter=61 lovel=84 hivel=127 volume=-6.9 offset=396 loop_mode=loop_continuous loop_start=101775 loop_end=217601 loop_crossfade=0.250
+<region> sample=tenortbn_sus_D#3_v1_1.wav lokey=63 hikey=64 pitch_keycenter=63 lovel=1 hivel=41 volume=-0.1 loop_mode=loop_continuous loop_start=362679 loop_end=741272 loop_crossfade=0.250
+<region> sample=tenortbn_sus_D#3_v2_1.wav lokey=63 hikey=64 pitch_keycenter=63 lovel=42 hivel=83 volume=-3.5 loop_mode=loop_continuous loop_start=40650 loop_end=407348 loop_crossfade=0.250
+<region> sample=tenortbn_sus_D#3_v3_1.wav lokey=63 hikey=64 pitch_keycenter=63 lovel=84 hivel=127 volume=-7.1 offset=352 loop_mode=loop_continuous loop_start=69576 loop_end=163694 loop_crossfade=0.250
+<region> sample=tenortbn_sus_F3_v1_1.wav lokey=65 hikey=127 pitch_keycenter=65 lovel=1 hivel=41 volume=-5.6 offset=176 loop_mode=loop_continuous loop_start=118224 loop_end=895646 loop_crossfade=0.250
+<region> sample=tenortbn_sus_F3_v2_1.wav lokey=65 hikey=127 pitch_keycenter=65 lovel=42 hivel=83 volume=-11.6 offset=264 loop_mode=loop_continuous loop_start=97800 loop_end=389261 loop_crossfade=0.250
+<region> sample=tenortbn_sus_F3_v3_1.wav lokey=65 hikey=127 pitch_keycenter=65 lovel=84 hivel=127 volume=-10.0 offset=528 loop_mode=loop_continuous loop_start=68871 loop_end=179747 loop_crossfade=0.250

@@ -1,0 +1,324 @@
+// name Tabla
+// family drums
+// role drums
+// license CC BY 4.0
+// credit Subodh Deolekar, Tabla strokes dataset
+// from https://zenodo.org/records/4327350/files/
+// label kick = ge
+// label snare = na
+// label rim = ka
+// label clap = ta
+// label closed hat = ti
+// label pedal hat = te
+// label open hat = tin
+// label low tom = dha
+// label mid tom = da
+// label high tom = di
+// label crash = tun
+// label ride = soft na
+// label tambourine = trr
+// label ride bell = soft ge
+// label china = soft dha
+// fetch 88248 Da_Test01.wav
+// fetch 88316 Da_Test03.wav
+// fetch 88440 Da_Test04.wav
+// fetch 88872 Da_Test05.wav
+// fetch 88252 Dh_Test01.wav
+// fetch 88272 Dh_Test02.wav
+// fetch 88260 Dh_Test03.wav
+// fetch 88300 Dh_Test04.wav
+// fetch 88300 Dh_Test08.wav
+// fetch 88376 Dh_Test09.wav
+// fetch 88312 Dh_Test15.wav
+// fetch 88352 Dh_Test16.wav
+// fetch 88636 Di_Test01.wav
+// fetch 88332 Di_Test02.wav
+// fetch 88264 Di_Test04.wav
+// fetch 88360 Di_Test05.wav
+// fetch 88276 Ge_Test01.wav
+// fetch 88252 Ge_Test02.wav
+// fetch 88308 Ge_Test04.wav
+// fetch 88284 Ge_Test05.wav
+// fetch 88260 Ge_Test06.wav
+// fetch 88248 Ge_Test07.wav
+// fetch 88252 Ge_Test10.wav
+// fetch 88248 Ge_Test15.wav
+// fetch 88256 Ka_Test01.wav
+// fetch 88256 Ka_Test03.wav
+// fetch 88248 Ka_Test04.wav
+// fetch 88244 Ka_Test05.wav
+// fetch 88260 N_Test02.wav
+// fetch 88300 N_Test03.wav
+// fetch 88268 N_Test07.wav
+// fetch 89132 N_Test08.wav
+// fetch 88252 Na_Test02.wav
+// fetch 88272 Na_Test03.wav
+// fetch 88244 Na_Test04.wav
+// fetch 88312 Na_Test05.wav
+// fetch 35372 T_Test01.wav
+// fetch 35500 T_Test02.wav
+// fetch 35500 T_Test03.wav
+// fetch 35372 T_Test04.wav
+// fetch 35500 Ta_Test01.wav
+// fetch 35884 Ta_Test02.wav
+// fetch 35884 Ta_Test03.wav
+// fetch 35756 Ta_Test05.wav
+// fetch 53160 Ti_Test01.wav
+// fetch 53064 Ti_Test02.wav
+// fetch 53164 Ti_Test03.wav
+// fetch 52472 Ti_Test04.wav
+// fetch 88620 Tin_Test01.wav
+// fetch 88364 Tin_Test02.wav
+// fetch 88620 Tin_Test03.wav
+// fetch 88620 Tin_Test04.wav
+// fetch 17692 Tr_Test02.wav
+// fetch 17696 Tr_Test04.wav
+// fetch 17724 Tr_Test05.wav
+// fetch 17704 Tr_Test06.wav
+// fetch 35324 Tu_Test05.wav
+// fetch 35328 Tu_Test06.wav
+// fetch 35324 Tu_Test07.wav
+// fetch 35324 Tu_Test08.wav
+
+<control> default_path=samples/
+
+<region> sample=Ge_Test01.wav key=36 lovel=105 hivel=127 volume=2.7
+<region> sample=Ge_Test02.wav key=36 lovel=105 hivel=127 seq_position=2 volume=3.0
+<region> sample=Ge_Test04.wav key=36 lovel=105 hivel=127 seq_position=3 volume=2.6
+<region> sample=Ge_Test05.wav key=36 lovel=105 hivel=127 seq_position=4 volume=2.8
+<region> sample=Ge_Test01.wav key=36 lovel=70 hivel=104 volume=-1.3
+<region> sample=Ge_Test02.wav key=36 lovel=70 hivel=104 seq_position=2 volume=-1.0
+<region> sample=Ge_Test04.wav key=36 lovel=70 hivel=104 seq_position=3 volume=-1.4
+<region> sample=Ge_Test05.wav key=36 lovel=70 hivel=104 seq_position=4 volume=-1.2
+<region> sample=Ge_Test01.wav key=36 lovel=40 hivel=69 volume=-8.3
+<region> sample=Ge_Test02.wav key=36 lovel=40 hivel=69 seq_position=2 volume=-8.0
+<region> sample=Ge_Test04.wav key=36 lovel=40 hivel=69 seq_position=3 volume=-8.4
+<region> sample=Ge_Test05.wav key=36 lovel=40 hivel=69 seq_position=4 volume=-8.2
+<region> sample=Ge_Test01.wav key=36 lovel=1 hivel=39 volume=-15.3
+<region> sample=Ge_Test02.wav key=36 lovel=1 hivel=39 seq_position=2 volume=-15.0
+<region> sample=Ge_Test04.wav key=36 lovel=1 hivel=39 seq_position=3 volume=-15.4
+<region> sample=Ge_Test05.wav key=36 lovel=1 hivel=39 seq_position=4 volume=-15.2
+<region> sample=Ka_Test01.wav key=37 lovel=105 hivel=127 volume=9.8
+<region> sample=Ka_Test03.wav key=37 lovel=105 hivel=127 seq_position=2 volume=9.4
+<region> sample=Ka_Test04.wav key=37 lovel=105 hivel=127 seq_position=3 volume=8.9
+<region> sample=Ka_Test05.wav key=37 lovel=105 hivel=127 seq_position=4 volume=9.4
+<region> sample=Ka_Test01.wav key=37 lovel=70 hivel=104 volume=5.8
+<region> sample=Ka_Test03.wav key=37 lovel=70 hivel=104 seq_position=2 volume=5.4
+<region> sample=Ka_Test04.wav key=37 lovel=70 hivel=104 seq_position=3 volume=4.9
+<region> sample=Ka_Test05.wav key=37 lovel=70 hivel=104 seq_position=4 volume=5.4
+<region> sample=Ka_Test01.wav key=37 lovel=40 hivel=69 volume=-1.2
+<region> sample=Ka_Test03.wav key=37 lovel=40 hivel=69 seq_position=2 volume=-1.6
+<region> sample=Ka_Test04.wav key=37 lovel=40 hivel=69 seq_position=3 volume=-2.1
+<region> sample=Ka_Test05.wav key=37 lovel=40 hivel=69 seq_position=4 volume=-1.6
+<region> sample=Ka_Test01.wav key=37 lovel=1 hivel=39 volume=-8.2
+<region> sample=Ka_Test03.wav key=37 lovel=1 hivel=39 seq_position=2 volume=-8.6
+<region> sample=Ka_Test04.wav key=37 lovel=1 hivel=39 seq_position=3 volume=-9.1
+<region> sample=Ka_Test05.wav key=37 lovel=1 hivel=39 seq_position=4 volume=-8.6
+<region> sample=Na_Test02.wav key=38 lovel=105 hivel=127 volume=11.3
+<region> sample=Na_Test03.wav key=38 lovel=105 hivel=127 seq_position=2 volume=11.0
+<region> sample=Na_Test04.wav key=38 lovel=105 hivel=127 seq_position=3 volume=10.2
+<region> sample=Na_Test05.wav key=38 lovel=105 hivel=127 seq_position=4 volume=10.1
+<region> sample=Na_Test02.wav key=38 lovel=70 hivel=104 volume=7.3
+<region> sample=Na_Test03.wav key=38 lovel=70 hivel=104 seq_position=2 volume=7.0
+<region> sample=Na_Test04.wav key=38 lovel=70 hivel=104 seq_position=3 volume=6.2
+<region> sample=Na_Test05.wav key=38 lovel=70 hivel=104 seq_position=4 volume=6.1
+<region> sample=Na_Test02.wav key=38 lovel=40 hivel=69 volume=0.3
+<region> sample=Na_Test03.wav key=38 lovel=40 hivel=69 seq_position=2
+<region> sample=Na_Test04.wav key=38 lovel=40 hivel=69 seq_position=3 volume=-0.8
+<region> sample=Na_Test05.wav key=38 lovel=40 hivel=69 seq_position=4 volume=-0.9
+<region> sample=Na_Test02.wav key=38 lovel=1 hivel=39 volume=-6.7
+<region> sample=Na_Test03.wav key=38 lovel=1 hivel=39 seq_position=2 volume=-7.0
+<region> sample=Na_Test04.wav key=38 lovel=1 hivel=39 seq_position=3 volume=-7.8
+<region> sample=Na_Test05.wav key=38 lovel=1 hivel=39 seq_position=4 volume=-7.9
+<region> sample=Ta_Test01.wav key=39 lovel=105 hivel=127 volume=7.4
+<region> sample=Ta_Test02.wav key=39 lovel=105 hivel=127 seq_position=2 volume=5.0
+<region> sample=Ta_Test03.wav key=39 lovel=105 hivel=127 seq_position=3 volume=5.1
+<region> sample=Ta_Test05.wav key=39 lovel=105 hivel=127 seq_position=4 volume=7.1 offset=484
+<region> sample=Ta_Test01.wav key=39 lovel=70 hivel=104 volume=3.4
+<region> sample=Ta_Test02.wav key=39 lovel=70 hivel=104 seq_position=2 volume=1.0
+<region> sample=Ta_Test03.wav key=39 lovel=70 hivel=104 seq_position=3 volume=1.1
+<region> sample=Ta_Test05.wav key=39 lovel=70 hivel=104 seq_position=4 volume=3.1 offset=484
+<region> sample=Ta_Test01.wav key=39 lovel=40 hivel=69 volume=-3.6
+<region> sample=Ta_Test02.wav key=39 lovel=40 hivel=69 seq_position=2 volume=-6.0
+<region> sample=Ta_Test03.wav key=39 lovel=40 hivel=69 seq_position=3 volume=-5.9
+<region> sample=Ta_Test05.wav key=39 lovel=40 hivel=69 seq_position=4 volume=-3.9 offset=484
+<region> sample=Ta_Test01.wav key=39 lovel=1 hivel=39 volume=-10.6
+<region> sample=Ta_Test02.wav key=39 lovel=1 hivel=39 seq_position=2 volume=-13.0
+<region> sample=Ta_Test03.wav key=39 lovel=1 hivel=39 seq_position=3 volume=-12.9
+<region> sample=Ta_Test05.wav key=39 lovel=1 hivel=39 seq_position=4 volume=-10.9 offset=484
+<region> sample=Dh_Test01.wav key=41 lovel=105 hivel=127 volume=-3.4
+<region> sample=Dh_Test02.wav key=41 lovel=105 hivel=127 seq_position=2 volume=-1.7
+<region> sample=Dh_Test03.wav key=41 lovel=105 hivel=127 seq_position=3 volume=-1.2
+<region> sample=Dh_Test04.wav key=41 lovel=105 hivel=127 seq_position=4 volume=-1.4
+<region> sample=Dh_Test01.wav key=41 lovel=70 hivel=104 volume=-7.4
+<region> sample=Dh_Test02.wav key=41 lovel=70 hivel=104 seq_position=2 volume=-5.7
+<region> sample=Dh_Test03.wav key=41 lovel=70 hivel=104 seq_position=3 volume=-5.2
+<region> sample=Dh_Test04.wav key=41 lovel=70 hivel=104 seq_position=4 volume=-5.4
+<region> sample=Dh_Test01.wav key=41 lovel=40 hivel=69 volume=-14.4
+<region> sample=Dh_Test02.wav key=41 lovel=40 hivel=69 seq_position=2 volume=-12.7
+<region> sample=Dh_Test03.wav key=41 lovel=40 hivel=69 seq_position=3 volume=-12.2
+<region> sample=Dh_Test04.wav key=41 lovel=40 hivel=69 seq_position=4 volume=-12.4
+<region> sample=Dh_Test01.wav key=41 lovel=1 hivel=39 volume=-21.4
+<region> sample=Dh_Test02.wav key=41 lovel=1 hivel=39 seq_position=2 volume=-19.7
+<region> sample=Dh_Test03.wav key=41 lovel=1 hivel=39 seq_position=3 volume=-19.2
+<region> sample=Dh_Test04.wav key=41 lovel=1 hivel=39 seq_position=4 volume=-19.4
+<region> sample=Ti_Test01.wav key=42 lovel=105 hivel=127 volume=-0.1
+<region> sample=Ti_Test02.wav key=42 lovel=105 hivel=127 seq_position=2 volume=-0.5 offset=220
+<region> sample=Ti_Test03.wav key=42 lovel=105 hivel=127 seq_position=3 volume=1.0
+<region> sample=Ti_Test04.wav key=42 lovel=105 hivel=127 seq_position=4 volume=-0.1
+<region> sample=Ti_Test01.wav key=42 lovel=70 hivel=104 volume=-4.1
+<region> sample=Ti_Test02.wav key=42 lovel=70 hivel=104 seq_position=2 volume=-4.5 offset=220
+<region> sample=Ti_Test03.wav key=42 lovel=70 hivel=104 seq_position=3 volume=-3.0
+<region> sample=Ti_Test04.wav key=42 lovel=70 hivel=104 seq_position=4 volume=-4.1
+<region> sample=Ti_Test01.wav key=42 lovel=40 hivel=69 volume=-11.1
+<region> sample=Ti_Test02.wav key=42 lovel=40 hivel=69 seq_position=2 volume=-11.5 offset=220
+<region> sample=Ti_Test03.wav key=42 lovel=40 hivel=69 seq_position=3 volume=-10.0
+<region> sample=Ti_Test04.wav key=42 lovel=40 hivel=69 seq_position=4 volume=-11.1
+<region> sample=Ti_Test01.wav key=42 lovel=1 hivel=39 volume=-18.1
+<region> sample=Ti_Test02.wav key=42 lovel=1 hivel=39 seq_position=2 volume=-18.5 offset=220
+<region> sample=Ti_Test03.wav key=42 lovel=1 hivel=39 seq_position=3 volume=-17.0
+<region> sample=Ti_Test04.wav key=42 lovel=1 hivel=39 seq_position=4 volume=-18.1
+<region> sample=T_Test01.wav key=44 lovel=105 hivel=127 volume=3.1
+<region> sample=T_Test02.wav key=44 lovel=105 hivel=127 seq_position=2 volume=2.0
+<region> sample=T_Test03.wav key=44 lovel=105 hivel=127 seq_position=3 volume=3.4
+<region> sample=T_Test04.wav key=44 lovel=105 hivel=127 seq_position=4 volume=2.6
+<region> sample=T_Test01.wav key=44 lovel=70 hivel=104 volume=-0.9
+<region> sample=T_Test02.wav key=44 lovel=70 hivel=104 seq_position=2 volume=-2.0
+<region> sample=T_Test03.wav key=44 lovel=70 hivel=104 seq_position=3 volume=-0.6
+<region> sample=T_Test04.wav key=44 lovel=70 hivel=104 seq_position=4 volume=-1.4
+<region> sample=T_Test01.wav key=44 lovel=40 hivel=69 volume=-7.9
+<region> sample=T_Test02.wav key=44 lovel=40 hivel=69 seq_position=2 volume=-9.0
+<region> sample=T_Test03.wav key=44 lovel=40 hivel=69 seq_position=3 volume=-7.6
+<region> sample=T_Test04.wav key=44 lovel=40 hivel=69 seq_position=4 volume=-8.4
+<region> sample=T_Test01.wav key=44 lovel=1 hivel=39 volume=-14.9
+<region> sample=T_Test02.wav key=44 lovel=1 hivel=39 seq_position=2 volume=-16.0
+<region> sample=T_Test03.wav key=44 lovel=1 hivel=39 seq_position=3 volume=-14.6
+<region> sample=T_Test04.wav key=44 lovel=1 hivel=39 seq_position=4 volume=-15.4
+<region> sample=Tin_Test01.wav key=46 lovel=105 hivel=127 volume=-0.1 offset=660
+<region> sample=Tin_Test02.wav key=46 lovel=105 hivel=127 seq_position=2 volume=0.8
+<region> sample=Tin_Test03.wav key=46 lovel=105 hivel=127 seq_position=3 volume=0.7 offset=396
+<region> sample=Tin_Test04.wav key=46 lovel=105 hivel=127 seq_position=4 volume=1.2 offset=484
+<region> sample=Tin_Test01.wav key=46 lovel=70 hivel=104 volume=-4.1 offset=660
+<region> sample=Tin_Test02.wav key=46 lovel=70 hivel=104 seq_position=2 volume=-3.2
+<region> sample=Tin_Test03.wav key=46 lovel=70 hivel=104 seq_position=3 volume=-3.3 offset=396
+<region> sample=Tin_Test04.wav key=46 lovel=70 hivel=104 seq_position=4 volume=-2.8 offset=484
+<region> sample=Tin_Test01.wav key=46 lovel=40 hivel=69 volume=-11.1 offset=660
+<region> sample=Tin_Test02.wav key=46 lovel=40 hivel=69 seq_position=2 volume=-10.2
+<region> sample=Tin_Test03.wav key=46 lovel=40 hivel=69 seq_position=3 volume=-10.3 offset=396
+<region> sample=Tin_Test04.wav key=46 lovel=40 hivel=69 seq_position=4 volume=-9.8 offset=484
+<region> sample=Tin_Test01.wav key=46 lovel=1 hivel=39 volume=-18.1 offset=660
+<region> sample=Tin_Test02.wav key=46 lovel=1 hivel=39 seq_position=2 volume=-17.2
+<region> sample=Tin_Test03.wav key=46 lovel=1 hivel=39 seq_position=3 volume=-17.3 offset=396
+<region> sample=Tin_Test04.wav key=46 lovel=1 hivel=39 seq_position=4 volume=-16.8 offset=484
+<region> sample=Da_Test01.wav key=47 lovel=105 hivel=127
+<region> sample=Da_Test03.wav key=47 lovel=105 hivel=127 seq_position=2 volume=1.0
+<region> sample=Da_Test04.wav key=47 lovel=105 hivel=127 seq_position=3 volume=1.7
+<region> sample=Da_Test05.wav key=47 lovel=105 hivel=127 seq_position=4 volume=-0.2
+<region> sample=Da_Test01.wav key=47 lovel=70 hivel=104 volume=-3.9
+<region> sample=Da_Test03.wav key=47 lovel=70 hivel=104 seq_position=2 volume=-3.0
+<region> sample=Da_Test04.wav key=47 lovel=70 hivel=104 seq_position=3 volume=-2.3
+<region> sample=Da_Test05.wav key=47 lovel=70 hivel=104 seq_position=4 volume=-4.2
+<region> sample=Da_Test01.wav key=47 lovel=40 hivel=69 volume=-10.9
+<region> sample=Da_Test03.wav key=47 lovel=40 hivel=69 seq_position=2 volume=-10.0
+<region> sample=Da_Test04.wav key=47 lovel=40 hivel=69 seq_position=3 volume=-9.3
+<region> sample=Da_Test05.wav key=47 lovel=40 hivel=69 seq_position=4 volume=-11.2
+<region> sample=Da_Test01.wav key=47 lovel=1 hivel=39 volume=-17.9
+<region> sample=Da_Test03.wav key=47 lovel=1 hivel=39 seq_position=2 volume=-17.0
+<region> sample=Da_Test04.wav key=47 lovel=1 hivel=39 seq_position=3 volume=-16.3
+<region> sample=Da_Test05.wav key=47 lovel=1 hivel=39 seq_position=4 volume=-18.2
+<region> sample=Tu_Test05.wav key=49 lovel=105 hivel=127 volume=12.5
+<region> sample=Tu_Test06.wav key=49 lovel=105 hivel=127 seq_position=2 volume=12.5
+<region> sample=Tu_Test07.wav key=49 lovel=105 hivel=127 seq_position=3 volume=12.5
+<region> sample=Tu_Test08.wav key=49 lovel=105 hivel=127 seq_position=4 volume=12.2
+<region> sample=Tu_Test05.wav key=49 lovel=70 hivel=104 volume=8.5
+<region> sample=Tu_Test06.wav key=49 lovel=70 hivel=104 seq_position=2 volume=8.5
+<region> sample=Tu_Test07.wav key=49 lovel=70 hivel=104 seq_position=3 volume=8.5
+<region> sample=Tu_Test08.wav key=49 lovel=70 hivel=104 seq_position=4 volume=8.2
+<region> sample=Tu_Test05.wav key=49 lovel=40 hivel=69 volume=1.5
+<region> sample=Tu_Test06.wav key=49 lovel=40 hivel=69 seq_position=2 volume=1.5
+<region> sample=Tu_Test07.wav key=49 lovel=40 hivel=69 seq_position=3 volume=1.5
+<region> sample=Tu_Test08.wav key=49 lovel=40 hivel=69 seq_position=4 volume=1.2
+<region> sample=Tu_Test05.wav key=49 lovel=1 hivel=39 volume=-5.5
+<region> sample=Tu_Test06.wav key=49 lovel=1 hivel=39 seq_position=2 volume=-5.5
+<region> sample=Tu_Test07.wav key=49 lovel=1 hivel=39 seq_position=3 volume=-5.5
+<region> sample=Tu_Test08.wav key=49 lovel=1 hivel=39 seq_position=4 volume=-5.8
+<region> sample=Di_Test01.wav key=50 lovel=105 hivel=127 volume=5.2
+<region> sample=Di_Test02.wav key=50 lovel=105 hivel=127 seq_position=2 volume=5.3
+<region> sample=Di_Test04.wav key=50 lovel=105 hivel=127 seq_position=3 volume=7.6
+<region> sample=Di_Test05.wav key=50 lovel=105 hivel=127 seq_position=4 volume=6.6
+<region> sample=Di_Test01.wav key=50 lovel=70 hivel=104 volume=1.2
+<region> sample=Di_Test02.wav key=50 lovel=70 hivel=104 seq_position=2 volume=1.3
+<region> sample=Di_Test04.wav key=50 lovel=70 hivel=104 seq_position=3 volume=3.6
+<region> sample=Di_Test05.wav key=50 lovel=70 hivel=104 seq_position=4 volume=2.6
+<region> sample=Di_Test01.wav key=50 lovel=40 hivel=69 volume=-5.8
+<region> sample=Di_Test02.wav key=50 lovel=40 hivel=69 seq_position=2 volume=-5.7
+<region> sample=Di_Test04.wav key=50 lovel=40 hivel=69 seq_position=3 volume=-3.4
+<region> sample=Di_Test05.wav key=50 lovel=40 hivel=69 seq_position=4 volume=-4.4
+<region> sample=Di_Test01.wav key=50 lovel=1 hivel=39 volume=-12.8
+<region> sample=Di_Test02.wav key=50 lovel=1 hivel=39 seq_position=2 volume=-12.7
+<region> sample=Di_Test04.wav key=50 lovel=1 hivel=39 seq_position=3 volume=-10.4
+<region> sample=Di_Test05.wav key=50 lovel=1 hivel=39 seq_position=4 volume=-11.4
+<region> sample=N_Test02.wav key=51 lovel=105 hivel=127 volume=8.0
+<region> sample=N_Test03.wav key=51 lovel=105 hivel=127 seq_position=2 volume=8.1
+<region> sample=N_Test07.wav key=51 lovel=105 hivel=127 seq_position=3 volume=7.4
+<region> sample=N_Test08.wav key=51 lovel=105 hivel=127 seq_position=4 volume=9.7
+<region> sample=N_Test02.wav key=51 lovel=70 hivel=104 volume=4.0
+<region> sample=N_Test03.wav key=51 lovel=70 hivel=104 seq_position=2 volume=4.1
+<region> sample=N_Test07.wav key=51 lovel=70 hivel=104 seq_position=3 volume=3.4
+<region> sample=N_Test08.wav key=51 lovel=70 hivel=104 seq_position=4 volume=5.7
+<region> sample=N_Test02.wav key=51 lovel=40 hivel=69 volume=-3.0
+<region> sample=N_Test03.wav key=51 lovel=40 hivel=69 seq_position=2 volume=-2.9
+<region> sample=N_Test07.wav key=51 lovel=40 hivel=69 seq_position=3 volume=-3.6
+<region> sample=N_Test08.wav key=51 lovel=40 hivel=69 seq_position=4 volume=-1.3
+<region> sample=N_Test02.wav key=51 lovel=1 hivel=39 volume=-10.0
+<region> sample=N_Test03.wav key=51 lovel=1 hivel=39 seq_position=2 volume=-9.9
+<region> sample=N_Test07.wav key=51 lovel=1 hivel=39 seq_position=3 volume=-10.6
+<region> sample=N_Test08.wav key=51 lovel=1 hivel=39 seq_position=4 volume=-8.3
+<region> sample=Dh_Test08.wav key=52 lovel=105 hivel=127 volume=7.5
+<region> sample=Dh_Test09.wav key=52 lovel=105 hivel=127 seq_position=2 volume=8.2
+<region> sample=Dh_Test15.wav key=52 lovel=105 hivel=127 seq_position=3 volume=7.3
+<region> sample=Dh_Test16.wav key=52 lovel=105 hivel=127 seq_position=4 volume=8.9
+<region> sample=Dh_Test08.wav key=52 lovel=70 hivel=104 volume=3.5
+<region> sample=Dh_Test09.wav key=52 lovel=70 hivel=104 seq_position=2 volume=4.2
+<region> sample=Dh_Test15.wav key=52 lovel=70 hivel=104 seq_position=3 volume=3.3
+<region> sample=Dh_Test16.wav key=52 lovel=70 hivel=104 seq_position=4 volume=4.9
+<region> sample=Dh_Test08.wav key=52 lovel=40 hivel=69 volume=-3.5
+<region> sample=Dh_Test09.wav key=52 lovel=40 hivel=69 seq_position=2 volume=-2.8
+<region> sample=Dh_Test15.wav key=52 lovel=40 hivel=69 seq_position=3 volume=-3.7
+<region> sample=Dh_Test16.wav key=52 lovel=40 hivel=69 seq_position=4 volume=-2.1
+<region> sample=Dh_Test08.wav key=52 lovel=1 hivel=39 volume=-10.5
+<region> sample=Dh_Test09.wav key=52 lovel=1 hivel=39 seq_position=2 volume=-9.8
+<region> sample=Dh_Test15.wav key=52 lovel=1 hivel=39 seq_position=3 volume=-10.7
+<region> sample=Dh_Test16.wav key=52 lovel=1 hivel=39 seq_position=4 volume=-9.1
+<region> sample=Ge_Test06.wav key=53 lovel=105 hivel=127 volume=7.9
+<region> sample=Ge_Test07.wav key=53 lovel=105 hivel=127 seq_position=2 volume=7.6
+<region> sample=Ge_Test10.wav key=53 lovel=105 hivel=127 seq_position=3 volume=8.7
+<region> sample=Ge_Test15.wav key=53 lovel=105 hivel=127 seq_position=4 volume=8.2
+<region> sample=Ge_Test06.wav key=53 lovel=70 hivel=104 volume=3.9
+<region> sample=Ge_Test07.wav key=53 lovel=70 hivel=104 seq_position=2 volume=3.6
+<region> sample=Ge_Test10.wav key=53 lovel=70 hivel=104 seq_position=3 volume=4.7
+<region> sample=Ge_Test15.wav key=53 lovel=70 hivel=104 seq_position=4 volume=4.2
+<region> sample=Ge_Test06.wav key=53 lovel=40 hivel=69 volume=-3.1
+<region> sample=Ge_Test07.wav key=53 lovel=40 hivel=69 seq_position=2 volume=-3.4
+<region> sample=Ge_Test10.wav key=53 lovel=40 hivel=69 seq_position=3 volume=-2.3
+<region> sample=Ge_Test15.wav key=53 lovel=40 hivel=69 seq_position=4 volume=-2.8
+<region> sample=Ge_Test06.wav key=53 lovel=1 hivel=39 volume=-10.1
+<region> sample=Ge_Test07.wav key=53 lovel=1 hivel=39 seq_position=2 volume=-10.4
+<region> sample=Ge_Test10.wav key=53 lovel=1 hivel=39 seq_position=3 volume=-9.3
+<region> sample=Ge_Test15.wav key=53 lovel=1 hivel=39 seq_position=4 volume=-9.8
+<region> sample=Tr_Test02.wav key=54 lovel=105 hivel=127 volume=10.6
+<region> sample=Tr_Test04.wav key=54 lovel=105 hivel=127 seq_position=2 volume=11.3
+<region> sample=Tr_Test05.wav key=54 lovel=105 hivel=127 seq_position=3 volume=10.6
+<region> sample=Tr_Test06.wav key=54 lovel=105 hivel=127 seq_position=4 volume=11.0
+<region> sample=Tr_Test02.wav key=54 lovel=70 hivel=104 volume=6.6
+<region> sample=Tr_Test04.wav key=54 lovel=70 hivel=104 seq_position=2 volume=7.3
+<region> sample=Tr_Test05.wav key=54 lovel=70 hivel=104 seq_position=3 volume=6.6
+<region> sample=Tr_Test06.wav key=54 lovel=70 hivel=104 seq_position=4 volume=7.0
+<region> sample=Tr_Test02.wav key=54 lovel=40 hivel=69 volume=-0.4
+<region> sample=Tr_Test04.wav key=54 lovel=40 hivel=69 seq_position=2 volume=0.3
+<region> sample=Tr_Test05.wav key=54 lovel=40 hivel=69 seq_position=3 volume=-0.4
+<region> sample=Tr_Test06.wav key=54 lovel=40 hivel=69 seq_position=4
+<region> sample=Tr_Test02.wav key=54 lovel=1 hivel=39 volume=-7.4
+<region> sample=Tr_Test04.wav key=54 lovel=1 hivel=39 seq_position=2 volume=-6.7
+<region> sample=Tr_Test05.wav key=54 lovel=1 hivel=39 seq_position=3 volume=-7.4
+<region> sample=Tr_Test06.wav key=54 lovel=1 hivel=39 seq_position=4 volume=-7.0

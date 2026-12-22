@@ -1,0 +1,31 @@
+// name Psaltery Plucked
+// role leads
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 700
+// fetch 1295120 Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_A#3_Main_Pluck_rr1.wav
+// fetch 1310642 Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_A#4_Main_Pluck_rr1.wav
+// fetch 1558100 Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_C4_Main_Pluck_rr1.wav
+// fetch 1245590 Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_C5_Main_Pluck_rr1.wav
+// fetch 1189394 Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_D4_Main_Pluck_rr1.wav
+// fetch 954200 Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_D5_Main_Pluck_rr1.wav
+// fetch 1149704 Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_E4_Main_Pluck_rr2.wav
+// fetch 1218518 Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_E5_Main_Pluck_rr1.wav
+// fetch 1298180 Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_F#4_Main_Pluck_rr1.wav
+// fetch 956006 Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_F#5_Main_Pluck_rr3.wav
+// fetch 1157630 Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_G#4_Main_Pluck_rr3.wav
+
+<control> default_path=samples/
+
+<region> sample=BowedPsaltery_A#3_Main_Pluck_rr1.wav lokey=0 hikey=71 pitch_keycenter=70 volume=0.7 end=202859
+<region> sample=BowedPsaltery_C4_Main_Pluck_rr1.wav lokey=72 hikey=73 pitch_keycenter=72 tune=1 volume=-2.2 end=246959
+<region> sample=BowedPsaltery_D4_Main_Pluck_rr1.wav lokey=74 hikey=75 pitch_keycenter=74 volume=-4.5 end=174635
+<region> sample=BowedPsaltery_E4_Main_Pluck_rr2.wav lokey=76 hikey=77 pitch_keycenter=76 volume=5.1 end=163169
+<region> sample=BowedPsaltery_F#4_Main_Pluck_rr1.wav lokey=78 hikey=79 pitch_keycenter=78 volume=4.0 end=190511
+<region> sample=BowedPsaltery_G#4_Main_Pluck_rr3.wav lokey=80 hikey=81 pitch_keycenter=80 end=162287
+<region> sample=BowedPsaltery_A#4_Main_Pluck_rr1.wav lokey=82 hikey=83 pitch_keycenter=82 volume=0.5 end=202859
+<region> sample=BowedPsaltery_C5_Main_Pluck_rr1.wav lokey=84 hikey=85 pitch_keycenter=84 volume=-8.3 end=173753
+<region> sample=BowedPsaltery_D5_Main_Pluck_rr1.wav lokey=86 hikey=87 pitch_keycenter=86 end=149057
+<region> sample=BowedPsaltery_E5_Main_Pluck_rr1.wav lokey=88 hikey=89 pitch_keycenter=88 volume=-2.2 end=171107
+<region> sample=BowedPsaltery_F#5_Main_Pluck_rr3.wav lokey=90 hikey=127 pitch_keycenter=90 tune=1 volume=3.8 end=101429

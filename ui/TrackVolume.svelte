@@ -4,6 +4,8 @@
      the left end is silence. -->
 <script lang="ts">
   import DigitField from "./DigitField.svelte";
+  import Icon from "./Icon.svelte";
+  import type { IconName } from "./icons";
 
   interface Props {
     // Counted from 1.
@@ -19,6 +21,13 @@
 
   // Any sound at all lights the first dot.
   let lit = $derived(Math.ceil(volume / (100 / DOTS)));
+
+  let volumeIcon: IconName = $derived.by(() => {
+    if (volume === 0) {
+      return "mute";
+    }
+    return "volume";
+  });
 
   let row: HTMLElement;
   // True from pressing on the dots until letting go.
@@ -67,14 +76,13 @@
   }
 </script>
 
-<div class="track-volume">
-  <span class="track-volume-label">Volume</span>
+<div class="track-volume" data-tip="Track volume">
+  <span class="icon-label"><Icon name={volumeIcon} size="1.3em" /></span>
   <!-- The field next to it is the way in for keys and screen readers. -->
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div
     class="track-volume-dots"
     bind:this={row}
-    title={`Track ${track}'s volume: click or drag`}
     onpointerdown={startDrag}
     onpointermove={drag}
     onpointerup={stopDrag}
@@ -91,7 +99,6 @@
     label={`Track ${track}'s volume in percent`}
     onSet={onVolume}
   />
-  <span class="track-volume-unit">%</span>
 </div>
 
 <style>
@@ -100,13 +107,6 @@
     flex: none;
     align-items: center;
     gap: 0.62em;
-  }
-  .track-volume-label {
-    margin-right: 0.3em;
-    font-size: 0.81em;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--text-2);
   }
   /* Tall enough to hit easily, though the dots are small. */
   .track-volume-dots {
@@ -126,9 +126,5 @@
   .track-volume-dots i.is-lit {
     background: rgba(var(--ink), 0.9);
     box-shadow: 0 0 4px rgba(var(--ink), 0.5);
-  }
-  .track-volume-unit {
-    color: var(--text-3);
-    font-size: 0.92em;
   }
 </style>

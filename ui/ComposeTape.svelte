@@ -1,17 +1,20 @@
 <!-- Compose's tape (docs/adr/0022-compose-as-a-tape.md and docs/design.md,
      "Compose screen"): the song's key, the song as a row of blocks, each as
-     wide as its chord was held, and the chord tried last. Clicking a block
-     plays that chord, and the play button plays the whole song. Under the
-     progression come the sections, then the chords tried and why the best
-     next chord follows. The keys show the rest of the guidance. It sits
-     between the tabs and the keyboard, as wide as the keyboard's panel. -->
+     wide as its chord was held, and the chord tried last with the best to
+     play next. Clicking a block plays that chord, and the play button plays
+     the whole song. Under the progression come the sections, then the chords
+     tried. Every row is headed by an icon and ends in a dashed plus. The
+     keys show the rest of the guidance. It sits between the tabs and the
+     keyboard, as wide as the keyboard's panel. -->
 <script lang="ts">
   import {
     fitWords,
     lengthSince,
+    nextChordsOf,
     playingShare,
+    rootOf,
     secondsWords,
-    songWords,
+    shortWhy,
     type ChordGuide,
     type ChordInSong,
     type ComposeView,
@@ -19,7 +22,9 @@
     type SectionsView,
   } from "./compose";
   import SectionsLane from "./SectionsLane.svelte";
-  import { clickThenLetGo } from "./dom";
+  import { clickOnceThenLetGo, clickThenLetGo } from "./dom";
+  import { keyLabel } from "./keyboard";
+  import Icon from "./Icon.svelte";
   import ScalePicker from "./ScalePicker.svelte";
   import { colorForNote } from "./note-colors";
   import type { PathView, StageView } from "./path";
@@ -33,9 +38,6 @@
     answeredAt: number;
     // What guidance says about the chord tried last, or null.
     tried: ChordGuide | null;
-    // The root of the chord tried last, its lowest note, for its color. Null
-    // before a chord is tried.
-    triedRoot: number | null;
     // How many key widths wide the keyboard is, so the tape is as wide.
     keysAcross: number;
     onScalePick: (tonic: number, kind: string) => void;
@@ -46,6 +48,9 @@
     // The sections lane under the progression. A section's details show in
     // the left rail (Stage.svelte) while one is picked.
     sections: SectionsView | null;
+    // Whether there is a loop, and whether it can be saved as a section.
+    loopExists: boolean;
+    canSave: boolean;
     // The place in the sections' order picked, from 1, or null.
     pickedSection: number | null;
     // Left Cmd on a Mac, left Alt on Windows.
@@ -65,13 +70,14 @@
     view,
     answeredAt,
     tried,
-    triedRoot,
     keysAcross,
     onScalePick,
     onChordClick,
     onPlayClick,
     onEdit,
     sections,
+    loopExists,
+    canSave,
     pickedSection = $bindable(),
     modifierName,
     returnName,
@@ -123,21 +129,9 @@
   // How wide one second of a chord is drawn, in pixels.
   const PIXELS_PER_SECOND = 36;
   let selectedSong = $state<number | null>(null);
-  let nextChords = $derived(
-    Object.entries(view?.live_guide ?? {})
-      .filter(([, guide]) => guide.next !== null)
-      .sort((a, b) => a[1].next!.rank - b[1].next!.rank),
-  );
-  // The best next chord, numbered 1 on the keys: its key's place, like
-  // "KeyF", and its guide. Null before a chord is played.
-  let bestNext = $derived.by(() => {
-    const first = nextChords[0];
-    if (first === undefined) {
-      return null;
-    }
-    const [code, guide] = first;
-    return { code, guide };
-  });
+  // The chords to play next, the best first, numbered as on the keys, each
+  // with every key that plays it. None before a chord is played.
+  let nextChords = $derived(nextChordsOf(view?.live_guide ?? {}));
   // The chord picked in the song, or null.
   let selectedChord = $derived.by(() => {
     if (view === null || selectedSong === null) {
@@ -149,22 +143,6 @@
     }
     return chord;
   });
-  function keyLabel(code: string): string {
-    const punctuation: Record<string, string> = {
-      Quote: "'",
-      BracketLeft: "[",
-      BracketRight: "]",
-      Backslash: "\\",
-      Comma: ",",
-      Period: ".",
-      Slash: "/",
-      Semicolon: ";",
-      Backquote: "`",
-      ControlLeft: "Ctrl",
-      Space: "Space",
-    };
-    return punctuation[code] ?? code.replace("Key", "").replace("Digit", "");
-  }
   function selectSong(place: number) {
     selectedSong = place;
     onChordClick(place);
@@ -304,35 +282,29 @@
     onScalePick(tonic, kind);
   }
 
-  // With no chord in the song and none held, the lane says what it is for.
-  let songIsEmpty = $derived.by(() => {
-    if (view === null) {
-      return true;
+  // Adds the chord tried last to the end of the song, as Return does.
+  function addLastTried() {
+    if (view === null || view.history.length === 0) {
+      return;
     }
-    if (view.progression.length > 0) {
-      return false;
+    onEdit("add_history", view.history.length - 1);
+  }
+
+  // The song's length, for the progression's icon.
+  let songTip = $derived.by(() => {
+    if (songMs === 0) {
+      return "Progression";
     }
-    return view.holding === null;
+    return `Progression, ${secondsWords(songMs)}`;
   });
 
-  // What Trying says about the chord tried last: how it fits the key, and
-  // why. A best next chord says why it follows the song well instead.
-  let triedWords = $derived.by(() => {
-    if (tried === null) {
-      return "";
+  // What a tried chord does when clicked.
+  function triedTip(place: number): string {
+    if (view !== null && view.selected_history === place) {
+      return "Follow playing";
     }
-    if (tried.next === null) {
-      return `${fitWords(tried.fit)}. ${tried.why}`;
-    }
-    return `${fitWords(tried.fit)}, best next. ${tried.next.why}`;
-  });
-
-  let triedColor = $derived.by(() => {
-    if (triedRoot === null) {
-      return colorForNote(0).accent;
-    }
-    return colorForNote(triedRoot).accent;
-  });
+    return "Guide from here";
+  }
 
   // Keeps the end of a row in view: the song's, or the chords tried.
   // Whenever the row gets wider or narrower, as a chord is added, taken off
@@ -366,10 +338,10 @@
         type="button"
         class="tape-path"
         class:is-open={mapOpen}
-        title="The song's stages: click for the topic map"
+        aria-label="Topics"
         onclick={(event) => clickThenLetGo(event, switchMap)}
       >
-        <span class="tape-row-label">Path</span>
+        <span class="icon-label tape-row-label" data-tip="Topics"><Icon name="learn" /></span>
         <span class="tape-stages">
           {#each path.stages as stage (stage.id)}
             <span
@@ -377,7 +349,7 @@
               class:is-done={stage.state === "done"}
               class:is-current={stage.state === "current"}
               class:is-later={stage.state === "later"}
-              title={stageTitle(stage)}
+              data-tip={stageTitle(stage)}
             >
               <span class="tape-stage-name">{stage.name}</span>
             </span>
@@ -387,117 +359,162 @@
     {/if}
 
     {#if mapShown && path !== null}
-      <TopicMap {path} />
+      <TopicMap {path} onClose={switchMap} />
     {:else}
-      <div class="tape-top">
-        <div class="tape-field">
-          <p class="tape-label">Scale</p>
-          {#if view.scale === null}
-            <p class="tape-key is-unpicked">Pick a scale</p>
-          {:else}
-            <button
-              type="button"
-              class="tape-key"
-              style:--accent={colorForNote(view.scale.tonic).accent}
-              onclick={(event) => clickThenLetGo(event, openOrClosePicker)}
-            >
-              {view.scale.name} <span class="tape-key-arrow">v</span>
-            </button>
-          {/if}
-        </div>
+      {#if view.scale !== null}
+        <div class="tape-top">
+          <button
+            type="button"
+            class="tape-key"
+            class:is-open={pickerReopened}
+            style:--accent={colorForNote(view.scale.tonic).accent}
+            data-tip="Scale"
+            onclick={(event) => clickThenLetGo(event, openOrClosePicker)}
+          >
+            {view.scale.name}
+            <Icon name="down" size="14px" />
+          </button>
 
-        {#if view.key !== null}
-          <div class="tape-field">
-            <p class="tape-label">Song</p>
-            <p class="tape-value">{songWords(view.progression.length, songMs)}</p>
-          </div>
-          <div class="tape-field is-trying">
-            <p class="tape-label">Trying</p>
-            {#if tried === null}
-              <p class="tape-value is-quiet">Play a chord to see how it fits.</p>
-            {:else}
-              <p class="tape-value">
-                <span class="tape-trying-name" style:--accent={triedColor}
-                  >{tried.name}</span
-                >
-                {triedWords}
-              </p>
-            {/if}
-          </div>
-        {/if}
-      </div>
-
-      <div class="tape-row tape-slot">
-        {#if pickerShown}
-          <ScalePicker
-            tonic={view.scale?.tonic ?? null}
-            kind={view.scale?.kind ?? null}
-            onPick={pick}
-          />
-        {:else}
-          <span class="tape-row-label">Progression</span>
-          {#if songIsEmpty}
-            <p class="tape-empty">
-              Your final progression goes here. Try chords freely, then add
-              from the chords tried or press {returnName}.
-            </p>
-          {:else}
-            <div class="tape-lane">
-              {#if view.progression.length > 0}
-                <button
-                  type="button"
-                  class="tape-play"
-                  aria-label="Play the song"
-                  onclick={(event) => clickThenLetGo(event, onPlayClick)}
-                >
-                  &#9654;
-                </button>
+          <!-- The chord tried, outlined as its key is, then the best next. -->
+          {#if tried !== null}
+            <div class="tape-guide">
+              <span
+                class="tape-tried-chord"
+                data-fit={tried.fit}
+                style:--accent={colorForNote(rootOf(tried.name)).accent}
+                data-tip={`${fitWords(tried.fit)}: ${shortWhy(tried.why)}`}>{tried.name}</span
+              >
+              {#if nextChords.length > 0}
+                <span class="icon-label" data-tip="Next"><Icon name="right" /></span>
+                {#each nextChords as next (next.name)}
+                  <span
+                    class="tape-next-chord"
+                    style:--accent={colorForNote(rootOf(next.name)).accent}
+                    data-tip={shortWhy(next.why)}
+                  >
+                    <span class="tape-next-rank">{next.rank}</span>
+                    {next.name}
+                    {#each next.keys as code}
+                      <kbd>{keyLabel(code)}</kbd>
+                    {/each}
+                  </span>
+                {/each}
               {/if}
-              <div class="tape-scroller">
-                <div class="tape-track" use:keepEndInView>
-                  {#each view.progression as chord, place}
-                    {@const played = playedShare(place)}
-                    <button
-                      type="button"
-                      class="tape-block"
-                      class:is-playing={played !== null}
-                      class:is-selected={selectedSong === place}
-                      style:--accent={colorForNote(chord.root).accent}
-                      style:width={widthFor(lengthNow(chord))}
-                      onclick={(event) =>
-                        clickThenLetGo(event, () => selectSong(place))}
-                    >
-                      <span class="tape-block-name">{chord.name}</span>
-                      <span class="tape-block-length"
-                        >{secondsWords(lengthNow(chord))}</span
-                      >
-                      {#if played !== null}
-                        <span class="tape-playhead" style:--played={played}
-                        ></span>
-                      {/if}
-                    </button>
-                  {/each}
-                  {#if view.holding !== null}
-                    <div
-                      class="tape-block is-holding"
-                      style:--accent={colorForNote(view.holding.root).accent}
-                      style:width={widthFor(lengthNow(view.holding))}
-                    >
-                      <span class="tape-block-name">{view.holding.name}</span>
-                      <span class="tape-block-length"
-                        >{secondsWords(lengthNow(view.holding))}</span
-                      >
-                    </div>
-                  {/if}
-                </div>
-              </div>
             </div>
           {/if}
-        {/if}
-      </div>
+        </div>
+      {/if}
+
+      {#if pickerShown}
+        <ScalePicker
+          tonic={view.scale?.tonic ?? null}
+          kind={view.scale?.kind ?? null}
+          onPick={pick}
+        />
+      {:else}
+        <div class="tape-row">
+          <span class="icon-label tape-row-label" data-tip={songTip}><Icon name="chords" /></span>
+          <div class="tape-lane">
+            {#if view.progression.length > 0}
+              <button
+                type="button"
+                class="tape-play"
+                aria-label="Play the song"
+                data-tip="Play"
+                onclick={(event) => clickThenLetGo(event, onPlayClick)}
+              >
+                <Icon name="play" size="14px" />
+              </button>
+            {/if}
+            <div class="tape-scroller">
+              <div class="tape-track" use:keepEndInView>
+                {#each view.progression as chord, place}
+                  {@const played = playedShare(place)}
+                  <button
+                    type="button"
+                    class="tape-block"
+                    class:is-playing={played !== null}
+                    class:is-selected={selectedSong === place}
+                    style:--accent={colorForNote(chord.root).accent}
+                    style:width={widthFor(lengthNow(chord))}
+                    data-tip={secondsWords(lengthNow(chord))}
+                    onclick={(event) => clickThenLetGo(event, () => selectSong(place))}
+                  >
+                    <span class="tape-block-name">{chord.name}</span>
+                    {#if played !== null}
+                      <span class="tape-playhead" style:--played={played}></span>
+                    {/if}
+                  </button>
+                {/each}
+                {#if view.holding !== null}
+                  <div
+                    class="tape-block is-holding"
+                    style:--accent={colorForNote(view.holding.root).accent}
+                    style:width={widthFor(lengthNow(view.holding))}
+                  >
+                    <span class="tape-block-name">{view.holding.name}</span>
+                  </div>
+                {/if}
+              </div>
+            </div>
+            <button
+              type="button"
+              class="tape-add"
+              aria-label="Add chord"
+              data-tip="Add chord"
+              data-keys={returnName}
+              disabled={view.history.length === 0}
+              onclick={(event) => clickOnceThenLetGo(event, addLastTried)}
+            >
+              <Icon name="plus" size="14px" />
+            </button>
+          </div>
+          {#if selectedChord !== null && selectedSong !== null}
+            <!-- A chord picked in the song can be moved or taken off. -->
+            <div class="tape-tools">
+              <button
+                type="button"
+                class="icon-button"
+                aria-label="Move left"
+                data-tip="Move left"
+                disabled={selectedSong === 0}
+                onclick={(event) => clickThenLetGo(event, () => moveSong("left"))}
+                ><Icon name="left" /></button
+              >
+              <button
+                type="button"
+                class="icon-button"
+                aria-label="Move right"
+                data-tip="Move right"
+                disabled={selectedSong === view.progression.length - 1}
+                onclick={(event) => clickThenLetGo(event, () => moveSong("right"))}
+                ><Icon name="right" /></button
+              >
+              <button
+                type="button"
+                class="icon-button is-danger"
+                aria-label="Remove chord"
+                data-tip="Remove"
+                onclick={(event) => clickOnceThenLetGo(event, removeSelected)}
+                ><Icon name="trash" /></button
+              >
+              <button
+                type="button"
+                class="icon-button"
+                aria-label="Done"
+                data-tip="Done"
+                onclick={(event) => clickThenLetGo(event, () => (selectedSong = null))}
+                ><Icon name="close" /></button
+              >
+            </div>
+          {/if}
+        </div>
+      {/if}
 
       <SectionsLane
         {sections}
+        {loopExists}
+        {canSave}
         {modifierName}
         {returnName}
         picked={pickedSection}
@@ -505,91 +522,36 @@
         onEdit={onSectionEdit}
       />
 
-      {#if selectedChord !== null && selectedSong !== null}
-        <!-- A chord picked in the song can be moved or taken off. -->
+      {#if view.history.length > 0}
         <div class="tape-row tape-bottom">
-          <span class="tape-row-label">Selected</span>
-          <span
-            class="tape-chosen"
-            style:--accent={colorForNote(selectedChord.root).accent}
-            >{selectedChord.name}</span
-          >
-          <div class="tape-tools">
-            <button
-              type="button"
-              disabled={selectedSong === 0}
-              onclick={(event) => clickThenLetGo(event, () => moveSong("left"))}
-              >← Move</button
-            >
-            <button
-              type="button"
-              disabled={selectedSong === view.progression.length - 1}
-              onclick={(event) => clickThenLetGo(event, () => moveSong("right"))}
-              >Move →</button
-            >
-            <button
-              type="button"
-              onclick={(event) => clickThenLetGo(event, removeSelected)}
-              >Remove</button
-            >
-            <button
-              type="button"
-              onclick={(event) =>
-                clickThenLetGo(event, () => (selectedSong = null))}>Done</button
-            >
-          </div>
-        </div>
-      {:else}
-        <div class="tape-row tape-bottom">
-          <span class="tape-row-label">Tried</span>
-          {#if view.history.length === 0}
-            <p class="tape-quiet">Each chord you play stays here.</p>
-          {:else}
-            <div class="tape-tried">
-              <div class="tape-tried-track" use:keepEndInView>
-                {#each view.history as chord, place}
-                  <div
-                    class="tried-chord"
-                    class:is-selected={view.selected_history === place}
-                    style:--accent={colorForNote(chord.root).accent}
+          <span class="icon-label tape-row-label" data-tip="Tried"><Icon name="tried" /></span>
+          <div class="tape-tried">
+            <div class="tape-tried-track" use:keepEndInView>
+              {#each view.history as chord, place}
+                <div
+                  class="tried-chord"
+                  class:is-selected={view.selected_history === place}
+                  style:--accent={colorForNote(chord.root).accent}
+                >
+                  <button
+                    type="button"
+                    class="tried-pick"
+                    data-tip={triedTip(place)}
+                    onclick={(event) => clickThenLetGo(event, () => pickTried(place))}
+                    >{chord.name}</button
                   >
-                    <button
-                      type="button"
-                      class="tried-pick"
-                      title="Guide from this chord. Click again to follow what you play."
-                      onclick={(event) =>
-                        clickThenLetGo(event, () => pickTried(place))}
-                    >
-                      <strong>{chord.name}</strong>
-                      <span>{secondsWords(lengthNow(chord))}</span>
-                    </button>
-                    <button
-                      type="button"
-                      class="tried-add"
-                      aria-label={`Add ${chord.name} to the progression`}
-                      title={`Add ${chord.name} to the progression`}
-                      onclick={(event) =>
-                        clickThenLetGo(event, () => onEdit("add_history", place))}
-                      >+</button
-                    >
-                  </div>
-                {/each}
-              </div>
+                  <button
+                    type="button"
+                    class="tried-add"
+                    aria-label={`Add ${chord.name}`}
+                    data-tip="Add chord"
+                    onclick={(event) =>
+                      clickOnceThenLetGo(event, () => onEdit("add_history", place))}
+                    ><Icon name="plus" size="11px" /></button
+                  >
+                </div>
+              {/each}
             </div>
-          {/if}
-          <div class="tape-next">
-            <span class="tape-label">Next</span>
-            {#if bestNext === null}
-              <span class="tape-next-why">Play a chord to see what follows it.</span>
-            {:else}
-              {#if view.reference !== null}
-                <span class="tape-next-why">after {view.reference.name}</span>
-              {/if}
-              <span class="tape-next-rank">{bestNext.guide.next!.rank}</span>
-              <span class="tape-next-name">{bestNext.guide.name}</span>
-              <kbd>{keyLabel(bestNext.code)}</kbd>
-              <span class="tape-next-why">{bestNext.guide.next!.why}</span>
-            {/if}
           </div>
         </div>
       {/if}

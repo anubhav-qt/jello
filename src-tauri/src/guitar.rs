@@ -293,7 +293,7 @@ fn fits(strings: &[Option<u8>; STRING_COUNT], shift: i16) -> bool {
 }
 
 // Every note of `scale`'s core, lowest first.
-fn core_notes(scale: Scale) -> Vec<u8> {
+pub(crate) fn core_notes(scale: Scale) -> Vec<u8> {
     let mut pitches = Vec::new();
     for step in scale.kind.shape().core {
         pitches.push((i16::from(scale.tonic) + *step).rem_euclid(12) as u8);

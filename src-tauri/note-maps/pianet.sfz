@@ -1,0 +1,75 @@
+// name Pianet T
+// role keys
+// license CC BY 3.0
+// credit Greg Sullivan, mapped by kinwie
+// from https://raw.githubusercontent.com/sfzinstruments/GregSullivan.E-Pianos/8c3e581acda3594b553948ff0222d4f84a698376/
+// release 250
+// fetch 610186 Pianet T/Samples/29_F1_FF.flac
+// fetch 647177 Pianet T/Samples/29_F1_P.flac
+// fetch 505871 Pianet T/Samples/33_A1_FF.flac
+// fetch 466932 Pianet T/Samples/33_A1_P.flac
+// fetch 320302 Pianet T/Samples/37_C#2_FF.flac
+// fetch 365694 Pianet T/Samples/37_C#2_P.flac
+// fetch 280441 Pianet T/Samples/41_F2_FF.flac
+// fetch 294158 Pianet T/Samples/41_F2_P.flac
+// fetch 259508 Pianet T/Samples/45_A2_FF.flac
+// fetch 284619 Pianet T/Samples/45_A2_P.flac
+// fetch 307765 Pianet T/Samples/47_B2_FF.flac
+// fetch 239383 Pianet T/Samples/49_C#3_FF.flac
+// fetch 277358 Pianet T/Samples/49_C#3_P.flac
+// fetch 235799 Pianet T/Samples/52_E3_P.flac
+// fetch 148301 Pianet T/Samples/53_F3_FF.flac
+// fetch 280356 Pianet T/Samples/57_A3_FF.flac
+// fetch 265167 Pianet T/Samples/57_A3_P.flac
+// fetch 249248 Pianet T/Samples/61_C#4_FF.flac
+// fetch 212004 Pianet T/Samples/61_C#4_P.flac
+// fetch 179811 Pianet T/Samples/65_F4_FF.flac
+// fetch 157540 Pianet T/Samples/65_F4_P.flac
+// fetch 117369 Pianet T/Samples/69_A4_FF.flac
+// fetch 144325 Pianet T/Samples/69_A4_P.flac
+// fetch 148957 Pianet T/Samples/73_C#5_FF.flac
+// fetch 150197 Pianet T/Samples/73_C#5_P.flac
+// fetch 107843 Pianet T/Samples/77_F5_FF.flac
+// fetch 106330 Pianet T/Samples/77_F5_P.flac
+// fetch 82942 Pianet T/Samples/81_A5_FF.flac
+// fetch 123349 Pianet T/Samples/81_A5_P.flac
+// fetch 84145 Pianet T/Samples/85_C#6_FF.flac
+// fetch 95101 Pianet T/Samples/85_C#6_P.flac
+// fetch 42398 Pianet T/Samples/88_E6_FF.flac
+// fetch 64441 Pianet T/Samples/88_E6_P.flac
+
+<control> default_path=samples/
+
+<region> sample=29_F1_P.flac lokey=29 hikey=30 pitch_keycenter=29 tune=-3 lovel=1 hivel=82 end=529199
+<region> sample=29_F1_FF.flac lokey=29 hikey=30 pitch_keycenter=29 lovel=83 hivel=127 offset=176 end=529375
+<region> sample=33_A1_P.flac lokey=31 hikey=34 pitch_keycenter=33 tune=-7 lovel=1 hivel=82 end=529199
+<region> sample=33_A1_FF.flac lokey=31 hikey=34 pitch_keycenter=33 tune=-6 lovel=83 hivel=127 end=529199
+<region> sample=37_C#2_P.flac lokey=35 hikey=38 pitch_keycenter=37 tune=-1 lovel=1 hivel=82 end=529199
+<region> sample=37_C#2_FF.flac lokey=35 hikey=38 pitch_keycenter=37 lovel=83 hivel=127 end=529199
+<region> sample=41_F2_P.flac lokey=39 hikey=42 pitch_keycenter=41 lovel=1 hivel=82 offset=132 end=529331
+<region> sample=41_F2_FF.flac lokey=39 hikey=42 pitch_keycenter=41 tune=2 lovel=83 hivel=127 end=529199
+<region> sample=45_A2_P.flac lokey=43 hikey=46 pitch_keycenter=45 tune=2 lovel=1 hivel=82 end=529199
+<region> sample=45_A2_FF.flac lokey=43 hikey=46 pitch_keycenter=45 tune=4 lovel=83 hivel=127 offset=396 end=529595
+<region> sample=49_C#3_P.flac lokey=47 hikey=50 pitch_keycenter=49 tune=-1 lovel=1 hivel=82 end=529199
+<region> sample=47_B2_FF.flac lokey=47 hikey=48 pitch_keycenter=47 lovel=83 hivel=127 offset=308 end=529507
+<region> sample=49_C#3_FF.flac lokey=49 hikey=50 pitch_keycenter=49 lovel=83 hivel=127 end=529199
+<region> sample=52_E3_P.flac lokey=51 hikey=54 pitch_keycenter=52 lovel=1 hivel=82 end=455993
+<region> sample=53_F3_FF.flac lokey=51 hikey=54 pitch_keycenter=53 lovel=83 hivel=127 end=325457
+<region> sample=57_A3_P.flac lokey=55 hikey=58 pitch_keycenter=57 lovel=1 hivel=82 end=495683
+<region> sample=57_A3_FF.flac lokey=55 hikey=58 pitch_keycenter=57 tune=2 lovel=83 hivel=127 offset=484 end=518217
+<region> sample=61_C#4_P.flac lokey=59 hikey=62 pitch_keycenter=61 tune=-1 lovel=1 hivel=82 end=400427
+<region> sample=61_C#4_FF.flac lokey=59 hikey=62 pitch_keycenter=61 lovel=83 hivel=127 end=435707
+<region> sample=65_F4_P.flac lokey=63 hikey=66 pitch_keycenter=65 tune=-3 lovel=1 hivel=82 end=283121
+<region> sample=65_F4_FF.flac lokey=63 hikey=66 pitch_keycenter=65 tune=-2 lovel=83 hivel=127 end=305171
+<region> sample=69_A4_P.flac lokey=67 hikey=70 pitch_keycenter=69 tune=-1 lovel=1 hivel=82 end=239021
+<region> sample=69_A4_FF.flac lokey=67 hikey=70 pitch_keycenter=69 lovel=83 hivel=127 end=223145
+<region> sample=73_C#5_P.flac lokey=71 hikey=74 pitch_keycenter=73 lovel=1 hivel=82 end=250487
+<region> sample=73_C#5_FF.flac lokey=71 hikey=74 pitch_keycenter=73 lovel=83 hivel=127 end=284885
+<region> sample=77_F5_P.flac lokey=75 hikey=78 pitch_keycenter=77 tune=-2 lovel=1 hivel=82 end=163169
+<region> sample=77_F5_FF.flac lokey=75 hikey=78 pitch_keycenter=77 tune=-1 lovel=83 hivel=127 end=207269
+<region> sample=81_A5_P.flac lokey=79 hikey=82 pitch_keycenter=81 tune=-2 lovel=1 hivel=82 end=189629
+<region> sample=81_A5_FF.flac lokey=79 hikey=82 pitch_keycenter=81 lovel=83 hivel=127 end=169343
+<region> sample=85_C#6_P.flac lokey=83 hikey=86 pitch_keycenter=85 tune=-4 lovel=1 hivel=82 end=152585
+<region> sample=85_C#6_FF.flac lokey=83 hikey=86 pitch_keycenter=85 tune=-3 lovel=83 hivel=127 end=135827
+<region> sample=88_E6_P.flac lokey=87 hikey=88 pitch_keycenter=88 tune=-1 lovel=1 hivel=82 end=93491
+<region> sample=88_E6_FF.flac lokey=87 hikey=88 pitch_keycenter=88 lovel=83 hivel=127 end=72323

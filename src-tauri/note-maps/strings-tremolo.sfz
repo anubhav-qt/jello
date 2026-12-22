@@ -1,0 +1,63 @@
+// name Strings Tremolo
+// role pads
+// license CC0 1.0
+// credit Versilian Studios, VSCO 2 Community Edition, Sam Gossner
+// from https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/
+// release 350
+// fetch 2057552 Strings/Cello Section/trem/trem_B1_v1_1.wav
+// fetch 2770772 Strings/Cello Section/trem/trem_C1_v2_1.wav
+// fetch 1837130 Strings/Cello Section/trem/trem_D2_v1_1.wav
+// fetch 2194472 Strings/Cello Section/trem/trem_D2_v2_1.wav
+// fetch 2504834 Strings/Cello Section/trem/trem_E1_v1_1.wav
+// fetch 2206844 Strings/Cello Section/trem/trem_E1_v2_1.wav
+// fetch 1989578 Strings/Cello Section/trem/trem_G1_v1_1.wav
+// fetch 2959028 Strings/Cello Section/trem/trem_G1_v2_1.wav
+// fetch 2177152 Strings/Viola Section/trem/Violas_trem_B2_v1_rr1.wav
+// fetch 1893008 Strings/Viola Section/trem/Violas_trem_B2_v2_rr1.wav
+// fetch 2680800 Strings/Viola Section/trem/Violas_trem_D3_v1_rr1.wav
+// fetch 1895296 Strings/Viola Section/trem/Violas_trem_D3_v2_rr1.wav
+// fetch 1934756 Strings/Viola Section/trem/Violas_trem_G2_v1_rr1.wav
+// fetch 1603596 Strings/Viola Section/trem/Violas_trem_G2_v2_rr1.wav
+// fetch 1702732 Strings/Violin Section/Trem/VlnEns_Trem_A3_v1.wav
+// fetch 1469244 Strings/Violin Section/Trem/VlnEns_Trem_A3_v2.wav
+// fetch 1661532 Strings/Violin Section/Trem/VlnEns_Trem_B4_v1.wav
+// fetch 1334516 Strings/Violin Section/Trem/VlnEns_Trem_B4_v2.wav
+// fetch 1633776 Strings/Violin Section/Trem/VlnEns_Trem_C4_v1.wav
+// fetch 1432052 Strings/Violin Section/Trem/VlnEns_Trem_C4_v2.wav
+// fetch 1404632 Strings/Violin Section/Trem/VlnEns_Trem_D5_v1.wav
+// fetch 1650800 Strings/Violin Section/Trem/VlnEns_Trem_D5_v2.wav
+// fetch 1555896 Strings/Violin Section/Trem/VlnEns_Trem_E4_v1.wav
+// fetch 1400056 Strings/Violin Section/Trem/VlnEns_Trem_E4_v2.wav
+// fetch 1829444 Strings/Violin Section/Trem/VlnEns_Trem_F#3_v1.wav
+// fetch 1717532 Strings/Violin Section/Trem/VlnEns_Trem_G4_v1.wav
+// fetch 1487868 Strings/Violin Section/Trem/VlnEns_Trem_G4_v2.wav
+
+<control> default_path=samples/
+
+<region> sample=trem_C1_v2_1.wav lokey=0 hikey=38 pitch_keycenter=36 tune=4 volume=-7.7 loop_mode=loop_continuous loop_start=30618 loop_end=239525 loop_crossfade=0.250
+<region> sample=trem_E1_v1_1.wav lokey=39 hikey=41 pitch_keycenter=40 lovel=1 hivel=62 volume=24.0 loop_mode=loop_continuous loop_start=96721 loop_end=294194 loop_crossfade=0.250
+<region> sample=trem_E1_v2_1.wav lokey=39 hikey=41 pitch_keycenter=40 tune=-6 lovel=63 hivel=127 volume=-0.5 loop_mode=loop_continuous loop_start=22540 loop_end=277106 loop_crossfade=0.250
+<region> sample=trem_G1_v1_1.wav lokey=42 hikey=45 pitch_keycenter=43 tune=18 lovel=1 hivel=62 volume=21.4 offset=1364 loop_mode=loop_continuous loop_start=93508 loop_end=249278 loop_crossfade=0.250
+<region> sample=trem_G1_v2_1.wav lokey=42 hikey=45 pitch_keycenter=43 lovel=63 hivel=127 volume=-5.1 offset=352 loop_mode=loop_continuous loop_start=105270 loop_end=271196 loop_crossfade=0.250
+<region> sample=trem_B1_v1_1.wav lokey=46 hikey=48 pitch_keycenter=47 tune=9 volume=24.0 offset=660 loop_mode=loop_continuous loop_start=101524 loop_end=239051 loop_crossfade=0.250
+<region> sample=trem_D2_v1_1.wav lokey=49 hikey=52 pitch_keycenter=50 tune=8 lovel=1 hivel=62 volume=17.6 offset=1056 loop_mode=loop_continuous loop_start=68606 loop_end=241802 loop_crossfade=0.250
+<region> sample=trem_D2_v2_1.wav lokey=49 hikey=52 pitch_keycenter=50 tune=4 lovel=63 hivel=127 volume=-4.9 offset=660 loop_mode=loop_continuous loop_start=83689 loop_end=185039 loop_crossfade=0.250
+<region> sample=Violas_trem_G2_v1_rr1.wav lokey=53 hikey=57 pitch_keycenter=55 tune=-8 lovel=1 hivel=62 volume=24.0 loop_mode=loop_continuous loop_start=147758 loop_end=359126 loop_crossfade=0.250
+<region> sample=Violas_trem_G2_v2_rr1.wav lokey=53 hikey=57 pitch_keycenter=55 lovel=63 hivel=127 volume=1.4 loop_mode=loop_continuous loop_start=108439 loop_end=296042 loop_crossfade=0.250
+<region> sample=Violas_trem_B2_v1_rr1.wav lokey=58 hikey=60 pitch_keycenter=59 tune=13 lovel=1 hivel=62 volume=24.0 offset=264 loop_mode=loop_continuous loop_start=40524 loop_end=422519 loop_crossfade=0.250
+<region> sample=Violas_trem_B2_v2_rr1.wav lokey=58 hikey=60 pitch_keycenter=59 tune=4 lovel=63 hivel=127 volume=-0.9 offset=836 loop_mode=loop_continuous loop_start=143105 loop_end=361478 loop_crossfade=0.250
+<region> sample=Violas_trem_D3_v1_rr1.wav lokey=61 hikey=64 pitch_keycenter=62 tune=-3 lovel=1 hivel=62 volume=24.0 loop_mode=loop_continuous loop_start=192611 loop_end=533573 loop_crossfade=0.250
+<region> sample=Violas_trem_D3_v2_rr1.wav lokey=61 hikey=64 pitch_keycenter=62 lovel=63 hivel=127 volume=0.4 offset=528 loop_mode=loop_continuous loop_start=102179 loop_end=347480 loop_crossfade=0.250
+<region> sample=VlnEns_Trem_F#3_v1.wav lokey=65 hikey=67 pitch_keycenter=66 tune=-7 volume=20.9 offset=220 loop_mode=loop_continuous loop_start=98124 loop_end=409511 loop_crossfade=0.250
+<region> sample=VlnEns_Trem_A3_v1.wav lokey=68 hikey=70 pitch_keycenter=69 lovel=1 hivel=62 volume=11.6 offset=1452 loop_mode=loop_continuous loop_start=116799 loop_end=288629 loop_crossfade=0.250
+<region> sample=VlnEns_Trem_A3_v2.wav lokey=68 hikey=70 pitch_keycenter=69 tune=7 lovel=63 hivel=127 volume=0.3 offset=528 loop_mode=loop_continuous loop_start=90769 loop_end=250136 loop_crossfade=0.250
+<region> sample=VlnEns_Trem_C4_v1.wav lokey=71 hikey=74 pitch_keycenter=72 tune=-1 lovel=1 hivel=62 volume=9.7 offset=264 loop_mode=loop_continuous loop_start=111788 loop_end=312461 loop_crossfade=0.250
+<region> sample=VlnEns_Trem_C4_v2.wav lokey=71 hikey=74 pitch_keycenter=72 tune=-12 lovel=63 hivel=127 volume=0.9 offset=308 loop_mode=loop_continuous loop_start=120966 loop_end=315473 loop_crossfade=0.250
+<region> sample=VlnEns_Trem_E4_v1.wav lokey=75 hikey=77 pitch_keycenter=76 tune=5 lovel=1 hivel=62 volume=13.7 offset=1408 loop_mode=loop_continuous loop_start=104658 loop_end=320819 loop_crossfade=0.250
+<region> sample=VlnEns_Trem_E4_v2.wav lokey=75 hikey=77 pitch_keycenter=76 tune=7 lovel=63 hivel=127 volume=2.2 offset=572 loop_mode=loop_continuous loop_start=73655 loop_end=293699 loop_crossfade=0.250
+<region> sample=VlnEns_Trem_G4_v1.wav lokey=78 hikey=81 pitch_keycenter=79 lovel=1 hivel=62 volume=12.8 offset=1672 loop_mode=loop_continuous loop_start=108816 loop_end=355784 loop_crossfade=0.250
+<region> sample=VlnEns_Trem_G4_v2.wav lokey=78 hikey=81 pitch_keycenter=79 tune=9 lovel=63 hivel=127 offset=308 loop_mode=loop_continuous loop_start=122136 loop_end=261452 loop_crossfade=0.250
+<region> sample=VlnEns_Trem_B4_v1.wav lokey=82 hikey=84 pitch_keycenter=83 tune=1 lovel=1 hivel=62 volume=13.3 offset=1364 loop_mode=loop_continuous loop_start=103314 loop_end=334517 loop_crossfade=0.250
+<region> sample=VlnEns_Trem_B4_v2.wav lokey=82 hikey=84 pitch_keycenter=83 tune=5 lovel=63 hivel=127 volume=-1.1 loop_mode=loop_continuous loop_start=117173 loop_end=248219 loop_crossfade=0.250
+<region> sample=VlnEns_Trem_D5_v1.wav lokey=85 hikey=127 pitch_keycenter=86 tune=4 lovel=1 hivel=62 volume=8.2 offset=1364 loop_mode=loop_continuous loop_start=48929 loop_end=251369 loop_crossfade=0.250
+<region> sample=VlnEns_Trem_D5_v2.wav lokey=85 hikey=127 pitch_keycenter=86 lovel=63 hivel=127 volume=-0.3 offset=264 loop_mode=loop_continuous loop_start=61185 loop_end=290246 loop_crossfade=0.250

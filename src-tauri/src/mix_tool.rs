@@ -49,8 +49,8 @@ pub fn description() -> Value {
             come before its limiter. Places are \"track 2\", \"bus 1\" or \"master\"; tracks, \
             buses and slots count from 1. look: the whole mix. describe: kind's values, what each \
             takes and where a new one starts. effect: puts a new effect of kind (eq, filter, \
-            saturation, compressor, gate, volume-shaper, chorus, delay, reverb), at its starting \
-            values, in place's slot, or with kind \"none\" empties it. move: moves place's slot \
+            saturation, compressor, gate, volume-shaper, chorus, delay, reverb, phaser, \
+            flanger), at its starting values, in place's slot, or with kind \"none\" empties it. move: moves place's slot \
             to slot to, shifting the slots between. on: switches place's slot on or off. set: \
             sets values of place's slot by name, like {\"band_2_gain_db\": -3, \"band_2_on\": \
             true}; shares are in percent, choices are words, and listens_to (the sidechain) is \
@@ -444,7 +444,7 @@ fn describe(arguments: &Value) -> Result<ToolAnswer, String> {
     let state = json!({
         "kind": word,
         "values": values,
-        "note": "On a bus a chorus, delay or reverb starts at a mix of 100.",
+        "note": "On a bus a chorus, delay or reverb starts at a mix of 100. A phaser or flanger is deepest at 50.",
     });
     Ok(ToolAnswer::of(state, Vec::new()))
 }

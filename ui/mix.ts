@@ -2,6 +2,7 @@
 // what it sends back, and how each effect value sits on its row of dots
 // (docs/design.md#mix).
 
+import type { IconName } from "./icons";
 import type { Scale, Setting } from "./sound-scales";
 
 // How many slots each track, bus and the master has, and the most buses.
@@ -70,9 +71,12 @@ export interface MetersView {
 // One strip as the Mix panel's levels show it.
 export interface Strip {
   place: string;
-  // Its short name, like "6", "B1" or "M".
+  // Its number, like "6" or "B1", or "" for the master.
   label: string;
-  title: string;
+  icon: IconName;
+  // Its name, and the keys that pick it, for its hover label.
+  name: string;
+  keys: string;
   // In percent, or null for the master, which has none.
   volume: number | null;
   // From -100 to 100, or null for the master.
@@ -82,6 +86,17 @@ export interface Strip {
   // Where a dotted line goes before it: between the tracks and the
   // buses, and before the master.
   gap: boolean;
+}
+
+// One tile of a choice on an effect's page (ui/MixChoice.svelte): an icon,
+// or its name when it has none.
+export interface MixTile {
+  name: string;
+  icon?: IconName;
+  chosen: boolean;
+  // What it says on hover, when not its name.
+  tip?: string;
+  onClick: () => void;
 }
 
 // Where in the peaks the buses and the master are.
@@ -106,18 +121,20 @@ export interface MixSender {
   refresh(): void;
 }
 
-// The kinds the "+ Add effect" list offers, by their word, with names and
-// what each does.
-export const KINDS: { kind: string; name: string; words: string }[] = [
-  { kind: "eq", name: "EQ", words: "Lifts or cuts bands of frequencies" },
-  { kind: "compressor", name: "Compressor", words: "Turns loud parts down, evening it out" },
-  { kind: "gate", name: "Gate", words: "Closes on quiet parts" },
-  { kind: "saturation", name: "Saturation", words: "Drives it into warm or hard distortion" },
-  { kind: "filter", name: "Filter", words: "Cuts above or below a cutoff, can follow loudness" },
-  { kind: "chorus", name: "Chorus", words: "Copies that swing in time, wider and thicker" },
-  { kind: "delay", name: "Delay", words: "Echoes, left and right" },
-  { kind: "reverb", name: "Reverb", words: "A room, a hall or a plate" },
-  { kind: "volume-shaper", name: "Volume shaper", words: "Volume drawn over a cycle, the pump" },
+// The kinds of effect a slot can hold, by their word, with their icons and
+// the few words that say what each does.
+export const KINDS: { kind: string; name: string; tip: string }[] = [
+  { kind: "eq", name: "EQ", tip: "Shapes the tone" },
+  { kind: "compressor", name: "Compressor", tip: "Evens out loudness" },
+  { kind: "gate", name: "Gate", tip: "Silences quiet parts" },
+  { kind: "saturation", name: "Saturation", tip: "Warmth to distortion" },
+  { kind: "filter", name: "Filter", tip: "Cuts highs or lows" },
+  { kind: "chorus", name: "Chorus", tip: "Wider and thicker" },
+  { kind: "phaser", name: "Phaser", tip: "Slow swirl" },
+  { kind: "flanger", name: "Flanger", tip: "Jet plane sweep" },
+  { kind: "delay", name: "Delay", tip: "Echoes" },
+  { kind: "reverb", name: "Reverb", tip: "Adds a room" },
+  { kind: "volume-shaper", name: "Volume shaper", tip: "Pumps the volume" },
 ];
 
 export function kindName(kind: string): string {

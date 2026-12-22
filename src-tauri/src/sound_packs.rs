@@ -4,12 +4,16 @@
 // says, and built into the app. They are only places to start from: once
 // loaded, every value is the song's own to change (docs/adr/0037-presets.md).
 //
-// A preset holds one track's sound, so echoes and reverb stay in Mix.
+// A preset holds one track's sound, so echoes and reverb stay in Mix. A
+// sound playing a recorded instrument waits until that instrument has been
+// downloaded, so the Instruments page never lists one that can't play.
 
 use std::fs;
 use std::path::Path;
 
 use crate::presets;
+use crate::sound_file::sound_of;
+use crate::sound_profile::SoundProfile;
 
 // One sound of a pack: the preset's name and its file's text.
 struct PackSound {
@@ -27,28 +31,32 @@ macro_rules! pack_sound {
     };
 }
 
-const SOUNDS: [PackSound; 15] = [
+const SOUNDS: [PackSound; 5] = [
     pack_sound!("YOASOBI Keys"),
-    pack_sound!("YOASOBI Lead"),
-    pack_sound!("YOASOBI Pluck"),
-    pack_sound!("YOASOBI Bass"),
-    pack_sound!("YOASOBI Guitar"),
+    pack_sound!("YOASOBI Grand"),
+    pack_sound!("Tame Impala Keys"),
     pack_sound!("Pink Floyd Organ"),
-    pack_sound!("Pink Floyd Strings"),
-    pack_sound!("Pink Floyd Lead"),
     pack_sound!("Pink Floyd Bass"),
-    pack_sound!("Pink Floyd Guitar"),
-    pack_sound!("Arctic Monkeys Guitar"),
-    pack_sound!("Arctic Monkeys Riff"),
-    pack_sound!("Arctic Monkeys Bass"),
-    pack_sound!("Arctic Monkeys Organ"),
-    pack_sound!("Arctic Monkeys Keys"),
 ];
 
-// Saves every pack sound in `folder`, made if it is missing, unless the
-// player already has a preset called that, in upper or lower case: theirs
-// is never replaced.
-pub fn save_presets(folder: &Path) -> Result<(), String> {
+// Whether every instrument the pack sound in `text` plays is in the
+// Instruments folder `instruments`.
+fn can_play(text: &str, instruments: &Path) -> bool {
+    let Ok(sound) = sound_of(text, &SoundProfile::new()) else {
+        return false;
+    };
+    for name in sound.instruments.iter().flatten() {
+        if !instruments.join(name).is_dir() {
+            return false;
+        }
+    }
+    true
+}
+
+// Saves every pack sound the instruments in `instruments` can play in
+// `folder`, made if it is missing, unless the player already has a preset
+// called that, in upper or lower case: theirs is never replaced.
+pub fn save_presets(folder: &Path, instruments: &Path) -> Result<(), String> {
     if let Err(error) = fs::create_dir_all(folder) {
         return Err(error.to_string());
     }
@@ -58,6 +66,9 @@ pub fn save_presets(folder: &Path) -> Result<(), String> {
     }
     for sound in &SOUNDS {
         if taken.contains(&sound.name.to_lowercase()) {
+            continue;
+        }
+        if !can_play(sound.text, instruments) {
             continue;
         }
         let path = folder.join(format!("{}.sound", sound.name));
@@ -72,16 +83,23 @@ pub fn save_presets(folder: &Path) -> Result<(), String> {
 mod tests {
     use super::*;
 
-    use crate::engine::{Engine, Kind};
+    use crate::engine::Engine;
     use crate::modulation::Source;
     use crate::presets::test_folder;
-    use crate::sound_file::sound_of;
-    use crate::sound_profile::SoundProfile;
+    use crate::starters;
 
     #[test]
     fn every_pack_sound_has_a_name_a_preset_can_have() {
         for sound in &SOUNDS {
             assert_eq!(presets::name_problem(sound.name), None, "{}", sound.name);
+        }
+    }
+
+    #[test]
+    fn every_pack_sound_names_its_role() {
+        for sound in &SOUNDS {
+            let role = crate::roles::written_role(sound.text);
+            assert!(role.is_some(), "{} has no role line", sound.name);
         }
     }
 
@@ -144,23 +162,33 @@ mod tests {
         }
     }
 
-    #[test]
-    fn the_guitars_are_strings_through_an_amp() {
-        for sound in &SOUNDS {
-            let is_guitar = sound.name.ends_with("Guitar") || sound.name.ends_with("Riff");
-            if !is_guitar {
-                continue;
-            }
-            let read = sound_of(sound.text, &SoundProfile::new()).unwrap();
-            assert_eq!(read.oscillators[0].kind, Kind::String, "{}", sound.name);
-            assert!(read.amp.on, "{}", sound.name);
+    // An Instruments folder with every starter in it.
+    fn all_instruments(label: &str) -> std::path::PathBuf {
+        let folder = test_folder(label);
+        for starter in starters::all() {
+            fs::create_dir_all(folder.join(starter.name)).unwrap();
         }
+        folder
+    }
+
+    #[test]
+    fn a_pack_sound_waits_for_its_instrument() {
+        let folder = test_folder("packs-waiting");
+        let instruments = test_folder("packs-few");
+        save_presets(&folder, &instruments).unwrap();
+        assert!(folder.join("Pink Floyd Organ.sound").is_file());
+        assert!(!folder.join("Tame Impala Keys.sound").exists());
+
+        fs::create_dir_all(instruments.join("Rhodes Mark I")).unwrap();
+        save_presets(&folder, &instruments).unwrap();
+        assert!(folder.join("Tame Impala Keys.sound").is_file());
+        assert!(!folder.join("YOASOBI Grand.sound").exists());
     }
 
     #[test]
     fn saving_lists_every_pack_sound_as_readable() {
         let folder = test_folder("packs-saved");
-        save_presets(&folder).unwrap();
+        save_presets(&folder, &all_instruments("packs-saved-all")).unwrap();
         let listed = presets::list(&folder, None);
         assert_eq!(listed.len(), SOUNDS.len());
         for preset in listed {
@@ -177,7 +205,7 @@ mod tests {
         let theirs = folder.join("yoasobi keys.sound");
         fs::write(&theirs, "glide_ms = 77\n").unwrap();
 
-        save_presets(&folder).unwrap();
+        save_presets(&folder, &all_instruments("packs-kept-all")).unwrap();
         assert_eq!(fs::read_to_string(&theirs).unwrap(), "glide_ms = 77\n");
         assert_eq!(presets::list(&folder, None).len(), SOUNDS.len());
     }

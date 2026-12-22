@@ -18,7 +18,7 @@
 use serde_json::{Map, Value, json};
 
 use crate::engine::{
-    Amp, STRING_FURTHEST, STRING_LONGEST_DECAY_MS, STRING_NEAREST, STRING_SHORTEST_DECAY_MS,
+    Amp, FLUTE_FASTEST_VIBRATO_TENTHS, FLUTE_SLOWEST_VIBRATO_TENTHS, STRING_FURTHEST, STRING_LONGEST_DECAY_MS, STRING_NEAREST, STRING_SHORTEST_DECAY_MS,
     Engine, FILTER_LONGEST_MS, FILTER_LOWEST_HZ, FILTER_MOST_OCTAVES, FILTER_OPEN_HZ, FULL_PERCENT,
     FilterEnvelope, FilterType, GLIDE_LONGEST_MS, Kind, LOUDNESS_LONGEST_MS, LOUDNESS_SHORTEST_MS,
     LoudnessEnvelope, OSCILLATOR_COUNT, OSCILLATOR_MOST_CENTS, OSCILLATOR_MOST_HALF_STEPS,
@@ -57,6 +57,11 @@ pub fn json_of(sound: &Sound) -> Value {
             "string_pickup": oscillator.string.pickup,
             "string_pickup_tone": oscillator.string.pickup_tone,
             "string_body": oscillator.string.body,
+            "flute_breath": oscillator.flute.breath,
+            "flute_tone": oscillator.flute.tone,
+            "flute_chiff": oscillator.flute.chiff,
+            "flute_vibrato": oscillator.flute.vibrato,
+            "flute_vibrato_tenths_hz": oscillator.flute.vibrato_tenths_hz,
             "instrument": sound.instruments[index],
         }));
     }
@@ -223,9 +228,19 @@ fn change_oscillators(sound: &mut Sound, value: &Value) -> Result<(), String> {
                 "string_pickup" => oscillator.string.pickup = count_within(value, &named, 0, STRING_FURTHEST, "%")?,
                 "string_pickup_tone" => oscillator.string.pickup_tone = count_within(value, &named, 0, FULL_PERCENT, "%")?,
                 "string_body" => oscillator.string.body = count_within(value, &named, 0, FULL_PERCENT, "%")?,
+                "flute_breath" => oscillator.flute.breath = count_within(value, &named, 0, FULL_PERCENT, "%")?,
+                "flute_tone" => oscillator.flute.tone = count_within(value, &named, 0, FULL_PERCENT, "%")?,
+                "flute_chiff" => oscillator.flute.chiff = count_within(value, &named, 0, FULL_PERCENT, "%")?,
+                "flute_vibrato" => oscillator.flute.vibrato = count_within(value, &named, 0, FULL_PERCENT, "%")?,
+                "flute_vibrato_tenths_hz" => {
+                    let slowest = FLUTE_SLOWEST_VIBRATO_TENTHS;
+                    let fastest = FLUTE_FASTEST_VIBRATO_TENTHS;
+                    oscillator.flute.vibrato_tenths_hz = count_within(value, &named, slowest, fastest, "")?;
+                }
                 _ => {
                     let names = "kind, level, octaves, half_steps, cents, width, touch, instrument, string_decay_ms, \
-                                 string_tone, string_pick, string_pickup, string_pickup_tone and string_body";
+                                 string_tone, string_pick, string_pickup, string_pickup_tone, string_body, \
+                                 flute_breath, flute_tone, flute_chiff, flute_vibrato and flute_vibrato_tenths_hz";
                     return Err(no_such_value(&place, name, names));
                 }
             }
@@ -906,7 +921,7 @@ mod tests {
     fn unknown_names_and_words_are_refused_with_what_there_is() {
         let before = new_sound();
         let error = changed(&before, &json!({"oscillators": [{"number": 1, "kind": "banjo"}]})).unwrap_err();
-        assert_eq!(error, "oscillator 1 kind is one of sine, triangle, square, saw, noise, sample, string, not banjo");
+        assert_eq!(error, "oscillator 1 kind is one of sine, triangle, square, saw, noise, sample, string, flute, not banjo");
 
         let error = changed(&before, &json!({"reverb": {"size": 3}})).unwrap_err();
         assert!(error.starts_with("the sound has no part called reverb: it has tuning_hz"));

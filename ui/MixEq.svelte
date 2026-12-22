@@ -4,6 +4,7 @@
      width (a cut's slope), and the output. Picking "Off" switches the band
      off; picking a shape switches it on. -->
 <script lang="ts">
+  import type { IconName } from "./icons";
   import {
     effectSetting,
     hzScale,
@@ -11,6 +12,7 @@
     numberOf,
     stepsScale,
     type MixSender,
+    type MixTile,
     type SlotView,
   } from "./mix";
   import { curveHz, eqBandDb, EDGE, HEIGHT, hzOfX, pathOf, valueOfY, WIDTH, xOfHz, yOf } from "./mix-drawing";
@@ -34,13 +36,13 @@
   const BANDS = 8;
   // The drawing reads from -MOST_DB to MOST_DB.
   const MOST_DB = 24;
-  const SHAPES = [
-    { word: "low-cut", name: "Low cut" },
-    { word: "low-shelf", name: "Low shelf" },
-    { word: "bell", name: "Bell" },
-    { word: "high-shelf", name: "High shelf" },
-    { word: "high-cut", name: "High cut" },
-    { word: "notch", name: "Notch" },
+  const SHAPES: { word: string; name: string; icon: IconName }[] = [
+    { word: "low-cut", name: "Low cut", icon: "highPass" },
+    { word: "low-shelf", name: "Low shelf", icon: "lowShelf" },
+    { word: "bell", name: "Bell", icon: "bell" },
+    { word: "high-shelf", name: "High shelf", icon: "highShelf" },
+    { word: "high-cut", name: "High cut", icon: "lowPass" },
+    { word: "notch", name: "Notch", icon: "notch" },
   ];
 
   // The band picked, from 1.
@@ -86,16 +88,6 @@
       send,
     ),
   );
-
-  let bandsOn = $derived.by(() => {
-    let count = 0;
-    for (let of = 1; of <= BANDS; of += 1) {
-      if (isOn(of)) {
-        count += 1;
-      }
-    }
-    return count;
-  });
 
   function bandDb(of: number, hz: number): number {
     return eqBandDb(
@@ -174,9 +166,14 @@
   let shapeTiles = $derived.by(() => {
     const on = isOn(band);
     const shape = shapeOf(band);
-    const tiles = [{ name: "Off", chosen: !on, onClick: () => chooseShape(null) }];
+    const tiles: MixTile[] = [{ name: "Off", icon: "none", chosen: !on, onClick: () => chooseShape(null) }];
     for (const each of SHAPES) {
-      tiles.push({ name: each.name, chosen: on && shape === each.word, onClick: () => chooseShape(each.word) });
+      tiles.push({
+        name: each.name,
+        icon: each.icon,
+        chosen: on && shape === each.word,
+        onClick: () => chooseShape(each.word),
+      });
     }
     return tiles;
   });
@@ -203,6 +200,7 @@
             y={square.y}
             solid={square.band === band}
             ringed={square.band === band && isPicked(picked, frequency.id)}
+            tip={`Band ${square.band}`}
             onGrab={() => grabBand(square.band)}
             onMove={(x, y) => moveBand(square.band, x, y)}
           />
@@ -226,14 +224,18 @@
   </div>
   <div class="mix-fields">
     <div class="mix-wide">
-      <MixChoice tiles={shapeTiles} label={`Band ${band}, ${bandsOn} of 8 on`} />
+      <MixChoice tiles={shapeTiles} />
     </div>
-    <SoundValue setting={frequency} dots={9} {picked} {onPick} dim={!isOn(band)} />
-    {#if isCut(shapeOf(band))}
-      <SoundValue setting={slope} dots={9} {picked} {onPick} dim={!isOn(band)} />
-    {:else}
-      <SoundValue setting={gain} dots={9} {picked} {onPick} dim={!isOn(band) || !hasGain(shapeOf(band))} />
-      <SoundValue setting={width} dots={9} {picked} {onPick} dim={!isOn(band)} />
+    {#if isOn(band)}
+      <SoundValue setting={frequency} dots={9} {picked} {onPick} />
+      {#if isCut(shapeOf(band))}
+        <SoundValue setting={slope} dots={9} {picked} {onPick} />
+      {:else}
+        {#if hasGain(shapeOf(band))}
+          <SoundValue setting={gain} dots={9} {picked} {onPick} />
+        {/if}
+        <SoundValue setting={width} dots={9} {picked} {onPick} />
+      {/if}
     {/if}
     <SoundValue setting={output} dots={9} {picked} {onPick} />
   </div>

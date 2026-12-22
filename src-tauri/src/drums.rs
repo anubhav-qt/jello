@@ -4,6 +4,8 @@
 // kit plays and how each pad sounds. Drums belong to the song only, never
 // to a preset.
 
+use crate::engine::{START_TOUCH, TOUCH_HARDEST, TOUCH_SOFTEST};
+
 // The pads' notes start here (`JELLO_DRUM_FIRST_NOTE` in
 // engine/include/jello_engine.h), and there are this many.
 pub const DRUM_FIRST_NOTE: u8 = 130;
@@ -73,6 +75,9 @@ pub struct DrumPad {
     pub pan: i32,
     // Its choke group, from 0 (none) to DRUM_MOST_GROUP.
     pub group: u32,
+    // How hard it is hit, from TOUCH_SOFTEST to TOUCH_HARDEST: which of its
+    // recordings plays, in a kit recorded both soft and hard.
+    pub touch: u32,
 }
 
 impl DrumPad {
@@ -83,17 +88,19 @@ impl DrumPad {
             half_steps: self.half_steps.clamp(-DRUM_MOST_HALF_STEPS, DRUM_MOST_HALF_STEPS),
             pan: self.pan.clamp(-100, 100),
             group: self.group.min(DRUM_MOST_GROUP),
+            touch: self.touch.clamp(TOUCH_SOFTEST, TOUCH_HARDEST),
         }
     }
 }
 
-// A pad at full level, untuned, in the middle, in no group: where the C++
-// engine's pads start.
+// A pad at full level, untuned, in the middle, in no group, hit at a medium
+// touch: where the C++ engine's pads start.
 const PLAIN_PAD: DrumPad = DrumPad {
     level: 100,
     half_steps: 0,
     pan: 0,
     group: 0,
+    touch: START_TOUCH,
 };
 
 // The song's drums: which instrument the kit plays, by name, and how each
@@ -193,12 +200,14 @@ mod tests {
             half_steps: -40,
             pan: 250,
             group: 9,
+            touch: 400,
         };
         let tamed = DrumPad {
             level: 100,
             half_steps: -DRUM_MOST_HALF_STEPS,
             pan: 100,
             group: DRUM_MOST_GROUP,
+            touch: TOUCH_HARDEST,
         };
         assert_eq!(wild.within_ranges(), tamed);
     }

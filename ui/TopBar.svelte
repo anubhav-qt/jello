@@ -1,16 +1,17 @@
-<!-- The page's top bar, built like GitHub's repository header: a title row
-     with the open song's name on the left, which opens the Songs panel
-     (docs/adr/0038-song-files.md), and actions on the right, then a row of
-     tabs: Play and Compose. Messages for the player are typed out
-     after the title, wrapping onto a second line when long. The Keys, Sound,
-     Mix and Render WAV buttons sit on the right of the title row, an icon
-     each, and the rail's button, Jello AI, at the right end of the tabs: one agent with no
-     jobs (docs/adr/0050-ai-and-learning-rethought.md). While drum mode is on,
-     DRUMS is lit before them (docs/design.md#sampler), and Tab steps to the
-     song's next kit (docs/design.md#drum-families). -->
+<!-- The page's top bar, one row: the logo and the tabs, Play, Sketch and
+     Compose, on the left, the open song's name in the middle, which opens the
+     Songs panel (docs/adr/0038-song-files.md), and the panels' icons on the
+     right: Keys, Sound, Mix, Render WAV and Jello AI, one agent with no jobs
+     (docs/adr/0050-ai-and-learning-rethought.md). While Sketch is open the
+     middle is empty, and Open in Compose takes the panels' place
+     (docs/design.md#sketch). Messages for the player are typed out in the
+     song name's place, wrapping onto a second line when long. While drum mode
+     is on, a lit drum comes before the icons (docs/design.md#sampler). Every
+     icon says what it is on hover (ui/tip.ts). -->
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { clickThenLetGo } from "./dom";
+  import Icon from "./Icon.svelte";
   import type { Tab } from "./tabs";
 
   interface Props {
@@ -52,153 +53,80 @@
     drumModeKey,
   }: Props = $props();
 
+  const TABS: { tab: Tab; name: string }[] = [
+    { tab: "play", name: "Play" },
+    { tab: "sketch", name: "Sketch" },
+    { tab: "compose", name: "Compose" },
+  ];
 </script>
 
 <header class="topbar">
-  <div class="topbar-row">
-    <div class="crumbs">
-      <span class="logo"></span>
-      <span class="crumb">Jello</span>
-      <span class="crumb-divider">/</span>
+  <span class="logo"></span>
+
+  <nav class="tabs">
+    {#each TABS as each (each.tab)}
       <button
         type="button"
-        class="crumb is-current crumb-song"
+        class="tab"
+        class:is-active={tab === each.tab}
+        aria-current={tab === each.tab ? "page" : undefined}
+        onclick={(event) => clickThenLetGo(event, () => onTabClick(each.tab))}
+      >
+        {each.name}
+      </button>
+    {/each}
+  </nav>
+
+  <div class="topbar-middle">
+    {#if tab !== "sketch"}
+      <button
+        type="button"
+        class="topbar-song"
         class:is-open={songsOpen}
-        title="Songs: open, make or rename one"
+        class:is-hidden={messageShown}
+        data-tip="Songs"
         onclick={(event) => clickThenLetGo(event, onSongClick)}
       >
-        {songName}
+        <span class="topbar-song-name">{songName}</span>
+        <Icon name="down" size="12px" />
       </button>
-    </div>
+    {/if}
 
     <!-- The text and cursor sit on one line, so no space comes between them. -->
-    <p class="topbar-message" class:is-shown={messageShown}>
+    <p class="topbar-message" class:is-shown={messageShown} role="status">
       <span class="topbar-message-text">{message}</span><span
         class="topbar-message-cursor"
       ></span>
     </p>
+  </div>
 
-    <div class="actions">
-      {#if drumMode}
-        <span class="topbar-drums" title="The letters hit drums. Tab picks the next kit. {drumModeKey} switches them back to notes.">
-          <span class="action-name">Drums</span>
-          <span class="topbar-drums-key">{drumModeKey}</span>
-        </span>
-      {/if}
-      {@render endButtons()}
+  <div class="actions">
+    {#if drumMode}
+      <span class="topbar-drums" data-tip="Keys play drums" data-keys={drumModeKey}>
+        <Icon name="drum" size="18px" />
+      </span>
+    {/if}
+    {@render endButtons()}
+    {#if tab !== "sketch"}
       <button
         type="button"
         class="action top-button"
         aria-label="Render WAV"
-        title="Render WAV: save the song as a WAV file, its sections, or the loop when there are none"
+        data-tip="Save as WAV"
         onclick={(event) => clickThenLetGo(event, onRenderClick)}
       >
-        <!-- An arrow down onto a line. -->
-        <svg class="action-icon" viewBox="0 0 16 16" aria-hidden="true">
-          <path
-            d="M8 2.25v8M4.75 7.25L8 10.5l3.25-3.25M2.75 13.25h10.5"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
+        <Icon name="save" size="18px" />
       </button>
-    </div>
+    {/if}
+    <button
+      type="button"
+      class="action agent-button"
+      class:is-open={agentOpen}
+      aria-label="Jello AI"
+      data-tip="Jello AI"
+      onclick={(event) => clickThenLetGo(event, onAgentClick)}
+    >
+      <Icon name="spark" size="18px" />
+    </button>
   </div>
-
-  <nav class="tabs">
-    <button
-      type="button"
-      class="tab"
-      class:is-active={tab === "play"}
-      onclick={(event) => clickThenLetGo(event, () => onTabClick("play"))}
-    >
-      <!-- A small piano, drawn in the text's color. -->
-      <svg
-        class="tab-icon"
-        viewBox="0 0 16 16"
-        width="16"
-        height="16"
-        aria-hidden="true"
-      >
-        <rect
-          x="1.75"
-          y="2.75"
-          width="12.5"
-          height="10.5"
-          rx="1.5"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-        />
-        <path
-          d="M6 9v4.25M10 9v4.25"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-        />
-        <path
-          d="M4.75 2.75h2.5V9h-2.5zM8.75 2.75h2.5V9h-2.5z"
-          fill="currentColor"
-        />
-      </svg>
-      <span class="tab-label">Play</span>
-    </button>
-
-    <button
-      type="button"
-      class="tab"
-      class:is-active={tab === "compose"}
-      onclick={(event) => clickThenLetGo(event, () => onTabClick("compose"))}
-    >
-      <!-- A pencil. -->
-      <svg
-        class="tab-icon"
-        viewBox="0 0 16 16"
-        width="16"
-        height="16"
-        aria-hidden="true"
-      >
-        <path
-          d="M10.5 2.25l3.25 3.25-8 8H2.5v-3.25z"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linejoin="round"
-        />
-        <path
-          d="M8.75 4l3.25 3.25"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-        />
-      </svg>
-      <span class="tab-label">Compose</span>
-    </button>
-
-    <div class="tabs-end">
-      <button
-        type="button"
-        class="action agent-button"
-        class:is-open={agentOpen}
-        aria-label="Jello AI"
-        title="Jello AI: the agent's panel"
-        onclick={(event) => clickThenLetGo(event, onAgentClick)}
-      >
-        <!-- A four-point spark. -->
-        <svg class="action-icon" viewBox="0 0 16 16" aria-hidden="true">
-          <path
-            d="M8 1.75l1.6 4.65 4.65 1.6-4.65 1.6L8 14.25 6.4 9.6 1.75 8 6.4 6.4z"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-      </button>
-    </div>
-  </nav>
 </header>

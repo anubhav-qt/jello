@@ -52,6 +52,14 @@ int distance_to(const SampleZone& zone, int note) {
     return 0;
 }
 
+// Whether `a` and `b` are the same notes at the same touches.
+bool are_repeats(const SampleZone& a, const SampleZone& b) {
+    if (a.lowest_note != b.lowest_note || a.highest_note != b.highest_note) {
+        return false;
+    }
+    return a.lowest_touch == b.lowest_touch && a.highest_touch == b.highest_touch;
+}
+
 }  // namespace
 
 bool SampleZone::loops() const {
@@ -64,50 +72,47 @@ int SampleSet::id() const {
     return id_;
 }
 
-bool SampleSet::add_zone(const SampleZone& settings, const float* frames) {
-    if (settings.channels < 1) {
+bool SampleSet::add_zone(const SampleZone& zone) {
+    if (zone.channels < 1) {
         return false;
     }
-    if (settings.channels > 2) {
+    if (zone.channels > 2) {
         return false;
     }
-    if (settings.frame_count > most_frames) {
+    if (zone.frame_count > most_frames) {
         return false;
     }
-    if (settings.lowest_note > settings.highest_note) {
+    if (zone.lowest_note > zone.highest_note) {
         return false;
     }
-    if (settings.lowest_touch > settings.highest_touch) {
+    if (zone.lowest_touch > zone.highest_touch) {
         return false;
     }
-    if (settings.loop_end > settings.frame_count) {
+    if (zone.loop_end > zone.frame_count) {
         return false;
     }
-    if (std::isnan(settings.tune_cents)) {
+    if (std::isnan(zone.tune_cents)) {
         return false;
     }
-    if (settings.frame_count > 0) {
-        if (frames == nullptr) {
+    if (zone.frame_count > 0) {
+        if (zone.frames == nullptr) {
             return false;
         }
     }
 
-    SampleZone zone = settings;
-    std::uint64_t count = settings.frame_count * static_cast<std::uint64_t>(settings.channels);
-    zone.frames.assign(frames, frames + count);
-    if (settings.trigger == SampleTrigger::release) {
-        release_zones_.push_back(std::move(zone));
-    } else if (settings.trigger == SampleTrigger::pedal_down) {
-        pedal_down_zones_.push_back(std::move(zone));
-    } else if (settings.trigger == SampleTrigger::pedal_up) {
-        pedal_up_zones_.push_back(std::move(zone));
+    if (zone.trigger == SampleTrigger::release) {
+        release_zones_.push_back(zone);
+    } else if (zone.trigger == SampleTrigger::pedal_down) {
+        pedal_down_zones_.push_back(zone);
+    } else if (zone.trigger == SampleTrigger::pedal_up) {
+        pedal_up_zones_.push_back(zone);
     } else {
-        zones_.push_back(std::move(zone));
+        zones_.push_back(zone);
     }
     return true;
 }
 
-const SampleZone* SampleSet::zone_for(int note, int touch) const {
+const SampleZone* SampleSet::zone_for(int note, int touch, std::uint32_t turn) const {
     const SampleZone* nearest = nullptr;
     int nearest_distance = 0;
     for (const SampleZone& zone : zones_) {
@@ -115,24 +120,45 @@ const SampleZone* SampleSet::zone_for(int note, int touch) const {
         if (touch < zone.lowest_touch || touch > zone.highest_touch) {
             distance += wrong_touch_distance;
         }
-        if (distance == 0) {
-            return &zone;
-        }
         if (nearest == nullptr || distance < nearest_distance) {
             nearest = &zone;
             nearest_distance = distance;
         }
     }
-    return nearest;
+    if (nearest == nullptr) {
+        return nullptr;
+    }
+    return taking_turns(*nearest, turn);
 }
 
-const SampleZone* SampleSet::exact_zone_for(int note) const {
+const SampleZone* SampleSet::exact_zone_for(int note, int touch, std::uint32_t turn) const {
     for (const SampleZone& zone : zones_) {
-        if (distance_to(zone, note) == 0) {
-            return &zone;
+        if (plays(zone, note, touch)) {
+            return taking_turns(zone, turn);
         }
     }
     return nullptr;
+}
+
+const SampleZone* SampleSet::taking_turns(const SampleZone& first, std::uint32_t turn) const {
+    std::uint32_t repeats = 0;
+    for (const SampleZone& zone : zones_) {
+        if (are_repeats(zone, first)) {
+            repeats += 1;
+        }
+    }
+
+    std::uint32_t left = turn % repeats;
+    for (const SampleZone& zone : zones_) {
+        if (!are_repeats(zone, first)) {
+            continue;
+        }
+        if (left == 0) {
+            return &zone;
+        }
+        left -= 1;
+    }
+    return &first;
 }
 
 const std::vector<SampleZone>& SampleSet::release_zones() const {
@@ -167,12 +193,13 @@ Stereo read_zone(const SampleZone& zone, double place) {
 
     double left = hermite(frame_at(zone, index - 1, 0), frame_at(zone, index, 0), frame_at(zone, index + 1, 0),
                           frame_at(zone, index + 2, 0), share);
-    height.left = left;
-    height.right = left;
+    double right = left;
     if (zone.channels == 2) {
-        height.right = hermite(frame_at(zone, index - 1, 1), frame_at(zone, index, 1), frame_at(zone, index + 1, 1),
-                               frame_at(zone, index + 2, 1), share);
+        right = hermite(frame_at(zone, index - 1, 1), frame_at(zone, index, 1), frame_at(zone, index + 1, 1),
+                        frame_at(zone, index + 2, 1), share);
     }
+    height.left = left * zone.gain;
+    height.right = right * zone.gain;
     return height;
 }
 

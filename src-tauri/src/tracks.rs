@@ -37,8 +37,8 @@ pub struct Track {
     // loaded or saved.
     preset: Option<String>,
     // Its sound profile as it was right then, if known. While the track
-    // still sounds exactly like that, the Presets page lights the preset's
-    // tile.
+    // still sounds exactly like that, the Instruments page lights the
+    // preset's tile.
     preset_profile: Option<SoundProfile>,
 }
 

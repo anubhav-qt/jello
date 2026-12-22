@@ -16,7 +16,7 @@ use crate::engine::{Engine, FASTEST_TEMPO, SLOWEST_TEMPO, TRACK_COUNT};
 use crate::mix_automation::{forget_bus, is_song_wide, is_track_mix_value, mix_part_at};
 use crate::song_file::{
     Automation, MOST_ARRANGED, MOST_AUTOMATION, MOST_KEY_SHIFT, MOST_SECTIONS, SECTION_MOST_BARS, SectionLayer,
-    SongLoop, SongSection, TEMPO_WORD,
+    SongLoop, SongSection, TEMPO_WORD, words_within,
 };
 use crate::song_session::{loop_kept, loop_now, open_song_loop};
 
@@ -77,6 +77,20 @@ pub enum SectionEdit {
     // Plays the order from its start, or stops it.
     Play,
     Stop,
+    // Adds a section with no layers yet at the end of the order, as the
+    // Sketch tab's parts start (docs/design.md#sketch). A blank name takes
+    // the next "Section 3".
+    Add {
+        #[serde(default)]
+        name: String,
+        bars: u32,
+        #[serde(default)]
+        words: String,
+    },
+    // Says what the section is about.
+    Words { section: usize, words: String },
+    // Takes the section out, from every place in the order.
+    Remove { section: usize },
 }
 
 impl SectionEdit {
@@ -133,6 +147,16 @@ impl SectionEdit {
             SectionEdit::RemoveUse { place } => format!("Took place {place} out of the order"),
             SectionEdit::Play => String::from("Playing the sections"),
             SectionEdit::Stop => String::from("Sections stopped"),
+            SectionEdit::Add { name, bars, .. } => {
+                let name = name.trim();
+                if name.is_empty() {
+                    format!("Added a section of {bars} bars")
+                } else {
+                    format!("Added {name}, {bars} bars")
+                }
+            }
+            SectionEdit::Words { section, .. } => format!("Section {section} says what it is about"),
+            SectionEdit::Remove { section } => format!("Took section {section} out"),
         }
     }
 }
@@ -182,6 +206,7 @@ impl Sections {
         };
         let layers = playing_layers(looped)?;
         let section = SongSection {
+            words: String::new(),
             name: self.next_name(),
             bars: longest_bars(looped),
             tempo,
@@ -193,6 +218,57 @@ impl Sections {
         self.list.push(section);
         self.order.push(self.list.len() - 1);
         Ok(self.list.len())
+    }
+
+    // Adds a section called `name`, or the next "Section 3" for a blank
+    // one, lasting `bars` at `tempo`, about `words`, with no layers yet, at
+    // the end of the order. Returns its number.
+    pub fn add(&mut self, name: &str, bars: u32, tempo: u32, words: &str) -> Result<usize, String> {
+        if self.list.len() == MOST_SECTIONS {
+            return Err(format!("{MOST_SECTIONS} sections is the most"));
+        }
+        if self.order.len() == MOST_ARRANGED {
+            return Err(format!("a song plays at most {MOST_ARRANGED} sections"));
+        }
+        if bars < 1 || bars > SECTION_MOST_BARS {
+            return Err(format!("a section lasts 1 to {SECTION_MOST_BARS} bars, not {bars}"));
+        }
+        let mut name = String::from(name.trim());
+        if name.is_empty() {
+            name = self.next_name();
+        }
+        if name.chars().count() > NAME_LONGEST {
+            return Err(format!("a section's name has up to {NAME_LONGEST} letters"));
+        }
+        if self.has_name(&name) {
+            return Err(format!("another section is called {name}"));
+        }
+        self.list.push(SongSection {
+            words: words_within(words),
+            name,
+            bars,
+            tempo,
+            key_shift: 0,
+            layers: Vec::new(),
+            automation: Vec::new(),
+            keys: None,
+        });
+        self.order.push(self.list.len() - 1);
+        Ok(self.list.len())
+    }
+
+    // Says what section `number` is about, trimmed and cut to the longest.
+    pub fn set_words(&mut self, number: usize, words: &str) -> Result<(), String> {
+        self.section_mut(number)?.words = words_within(words);
+        Ok(())
+    }
+
+    // Takes section `number` out, from every place in the order.
+    pub fn remove(&mut self, number: usize) -> Result<(), String> {
+        let index = index_of(number, self.list.len(), "section")?;
+        self.order.retain(|place| *place != index);
+        self.forget_unused();
+        Ok(())
     }
 
     // "Section 1", or the next number no section's name has.
@@ -587,6 +663,18 @@ pub fn edit(composer: &mut Composer, engine: &mut Engine, edit: SectionEdit) -> 
         SectionEdit::Stop => {
             arrange::stop(composer, engine);
         }
+        SectionEdit::Add { name, bars, words } => {
+            arrange::stop(composer, engine);
+            let tempo = composer.tempo();
+            composer.sections_mut().add(&name, bars, tempo, &words)?;
+        }
+        SectionEdit::Words { section, words } => {
+            composer.sections_mut().set_words(section, &words)?;
+        }
+        SectionEdit::Remove { section } => {
+            arrange::stop(composer, engine);
+            composer.sections_mut().remove(section)?;
+        }
     }
     forget_takes_of_gone_sections(composer, engine);
     Ok(())
@@ -739,6 +827,8 @@ pub struct SectionView {
     // The layers it plays, as (track, layer) from 1.
     layers: Vec<(usize, usize)>,
     automation: Vec<AutomationView>,
+    // What it is about, or empty.
+    words: String,
 }
 
 #[derive(Debug, PartialEq, Serialize)]
@@ -783,6 +873,7 @@ pub fn view(composer: &mut Composer, engine: &mut Engine) -> SectionsView {
             key: shifted_key(composer.key(), section.key_shift),
             layers,
             automation,
+            words: section.words.clone(),
         });
     }
     let mut order = Vec::new();
@@ -872,6 +963,7 @@ mod tests {
             move_of(Some(0), "pan", 21.0, 22.0),
         ];
         let section = SongSection {
+            words: String::new(),
             keys: None,
             name: String::from("Verse"), bars: 1, tempo: 120, key_shift: 0,
             layers: Vec::new(), automation: original.clone(),
@@ -912,6 +1004,7 @@ mod tests {
         open_song_loop(&mut engine, 120, Some(&looped)).unwrap();
         engine.render(512);
         let section = SongSection {
+            words: String::new(),
             keys: None,
             name: String::from("Verse"), bars: 2, tempo: 120, key_shift: 0,
             layers: vec![used(0, 0)],
@@ -949,6 +1042,7 @@ mod tests {
         open_song_loop(&mut engine, 120, Some(&looped)).unwrap();
         engine.render(512);
         let section = SongSection {
+            words: String::new(),
             keys: None,
             name: String::from("Verse"), bars: 2, tempo: 120, key_shift: 0,
             layers: vec![used(1, 0)],
@@ -1339,5 +1433,53 @@ mod tests {
             to: 120.0,
         };
         assert_eq!(read, expected);
+        let text = r#"{"action": "add", "bars": 8}"#;
+        let read: SectionEdit = serde_json::from_str(text).unwrap();
+        let expected = SectionEdit::Add {
+            name: String::new(),
+            bars: 8,
+            words: String::new(),
+        };
+        assert_eq!(read, expected);
+    }
+
+    #[test]
+    fn parts_are_added_with_words_and_no_layers_and_removed_from_every_place() {
+        let mut sections = Sections::default();
+        assert_eq!(sections.add("Intro", 4, 90, "  soft rain  ").unwrap(), 1);
+        assert_eq!(sections.add("", 8, 90, "").unwrap(), 2);
+        assert_eq!(sections.add("Chorus", 8, 90, "loud").unwrap(), 3);
+        assert_eq!(sections.list()[0].words, "soft rain");
+        assert!(sections.list()[0].layers.is_empty());
+        assert_eq!(sections.list()[1].name, "Section 1");
+        assert_eq!(sections.order(), &[0, 1, 2]);
+
+        sections.use_again(3).unwrap();
+        sections.set_words(3, " louder ").unwrap();
+        assert_eq!(sections.list()[2].words, "louder");
+        sections.remove(2).unwrap();
+        let names: Vec<&str> = sections.list().iter().map(|section| section.name.as_str()).collect();
+        assert_eq!(names, vec!["Intro", "Chorus"]);
+        assert_eq!(sections.order(), &[0, 1, 1]);
+        sections.remove(2).unwrap();
+        assert_eq!(sections.order(), &[0]);
+    }
+
+    #[test]
+    fn a_part_needs_a_free_name_bars_in_range_and_room() {
+        let mut sections = Sections::default();
+        sections.add("Intro", 4, 90, "").unwrap();
+        assert!(sections.add(" Intro ", 4, 90, "").is_err());
+        assert!(sections.add("Verse", 0, 90, "").is_err());
+        assert!(sections.add("Verse", SECTION_MOST_BARS + 1, 90, "").is_err());
+        assert!(sections.add(&"x".repeat(NAME_LONGEST + 1), 4, 90, "").is_err());
+        assert!(sections.set_words(2, "none here").is_err());
+        assert!(sections.remove(0).is_err());
+        assert!(sections.remove(2).is_err());
+        assert_eq!(sections.list().len(), 1);
+        while sections.list().len() < MOST_SECTIONS {
+            sections.add("", 1, 90, "").unwrap();
+        }
+        assert!(sections.add("", 1, 90, "").is_err());
     }
 }

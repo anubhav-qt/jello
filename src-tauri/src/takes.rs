@@ -490,6 +490,7 @@ mod tests {
             sounds: test_folder(&format!("{label}-sounds")),
             settings: test_folder(&format!("{label}-settings")),
             renders: test_folder(&format!("{label}-renders")),
+            sketches: test_folder(&format!("{label}-sketches")),
         };
         let mut open = OpenSong::new(Some(folders));
         let mut composer = Composer::new();

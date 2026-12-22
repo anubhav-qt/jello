@@ -1,0 +1,458 @@
+// name Jazz Bass
+// family basses
+// role bass
+// license CC0 1.0
+// credit Karoryfer Samples, Growlybass
+// from https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/
+// release 120
+// fetch 796606 sustain/a2_f_rr1.wav
+// fetch 796606 sustain/a2_f_rr2.wav
+// fetch 796606 sustain/a2_f_rr3.wav
+// fetch 796606 sustain/a2_f_rr4.wav
+// fetch 796606 sustain/a2_ff_rr1.wav
+// fetch 796606 sustain/a2_ff_rr2.wav
+// fetch 796606 sustain/a2_ff_rr3.wav
+// fetch 796606 sustain/a2_ff_rr4.wav
+// fetch 796606 sustain/a2_p_rr1.wav
+// fetch 796606 sustain/a2_p_rr2.wav
+// fetch 796606 sustain/a2_p_rr3.wav
+// fetch 796606 sustain/a2_p_rr4.wav
+// fetch 796606 sustain/a2_pp_rr1.wav
+// fetch 796606 sustain/a2_pp_rr2.wav
+// fetch 796606 sustain/a2_pp_rr3.wav
+// fetch 796606 sustain/a2_pp_rr4.wav
+// fetch 796608 sustain/a3_f_rr1.wav
+// fetch 796608 sustain/a3_f_rr2.wav
+// fetch 796608 sustain/a3_f_rr3.wav
+// fetch 796608 sustain/a3_f_rr4.wav
+// fetch 796608 sustain/a3_ff_rr1.wav
+// fetch 796608 sustain/a3_ff_rr2.wav
+// fetch 796608 sustain/a3_ff_rr3.wav
+// fetch 796608 sustain/a3_ff_rr4.wav
+// fetch 796608 sustain/a3_p_rr1.wav
+// fetch 796608 sustain/a3_p_rr2.wav
+// fetch 796608 sustain/a3_p_rr3.wav
+// fetch 796608 sustain/a3_p_rr4.wav
+// fetch 796608 sustain/a3_pp_rr1.wav
+// fetch 796608 sustain/a3_pp_rr2.wav
+// fetch 796608 sustain/a3_pp_rr3.wav
+// fetch 796608 sustain/a3_pp_rr4.wav
+// fetch 796608 sustain/a4_f_rr1.wav
+// fetch 796608 sustain/a4_f_rr2.wav
+// fetch 796608 sustain/a4_f_rr3.wav
+// fetch 796608 sustain/a4_f_rr4.wav
+// fetch 796608 sustain/a4_ff_rr1.wav
+// fetch 796608 sustain/a4_ff_rr2.wav
+// fetch 796608 sustain/a4_ff_rr3.wav
+// fetch 796608 sustain/a4_ff_rr4.wav
+// fetch 796608 sustain/a4_p_rr1.wav
+// fetch 796608 sustain/a4_p_rr2.wav
+// fetch 796608 sustain/a4_p_rr3.wav
+// fetch 796608 sustain/a4_p_rr4.wav
+// fetch 796608 sustain/a4_pp_rr1.wav
+// fetch 796608 sustain/a4_pp_rr2.wav
+// fetch 796608 sustain/a4_pp_rr3.wav
+// fetch 796608 sustain/a4_pp_rr4.wav
+// fetch 796606 sustain/c3_f_rr1.wav
+// fetch 796606 sustain/c3_f_rr2.wav
+// fetch 796606 sustain/c3_f_rr3.wav
+// fetch 796606 sustain/c3_f_rr4.wav
+// fetch 796606 sustain/c3_ff_rr1.wav
+// fetch 796606 sustain/c3_ff_rr2.wav
+// fetch 796606 sustain/c3_ff_rr3.wav
+// fetch 796606 sustain/c3_ff_rr4.wav
+// fetch 796606 sustain/c3_p_rr1.wav
+// fetch 796606 sustain/c3_p_rr2.wav
+// fetch 796606 sustain/c3_p_rr3.wav
+// fetch 796606 sustain/c3_p_rr4.wav
+// fetch 796608 sustain/c3_pp_rr1.wav
+// fetch 796606 sustain/c3_pp_rr2.wav
+// fetch 796606 sustain/c3_pp_rr3.wav
+// fetch 796606 sustain/c3_pp_rr4.wav
+// fetch 796608 sustain/c4_f_rr1.wav
+// fetch 796608 sustain/c4_f_rr2.wav
+// fetch 796608 sustain/c4_f_rr3.wav
+// fetch 796608 sustain/c4_f_rr4.wav
+// fetch 796608 sustain/c4_ff_rr1.wav
+// fetch 796608 sustain/c4_ff_rr2.wav
+// fetch 796608 sustain/c4_ff_rr3.wav
+// fetch 796608 sustain/c4_ff_rr4.wav
+// fetch 796608 sustain/c4_p_rr1.wav
+// fetch 796608 sustain/c4_p_rr2.wav
+// fetch 796608 sustain/c4_p_rr3.wav
+// fetch 796608 sustain/c4_p_rr4.wav
+// fetch 796606 sustain/c4_pp_rr1.wav
+// fetch 796608 sustain/c4_pp_rr2.wav
+// fetch 796608 sustain/c4_pp_rr3.wav
+// fetch 796608 sustain/c4_pp_rr4.wav
+// fetch 796608 sustain/c5_f_rr1.wav
+// fetch 796608 sustain/c5_f_rr2.wav
+// fetch 796608 sustain/c5_f_rr3.wav
+// fetch 796608 sustain/c5_f_rr4.wav
+// fetch 796608 sustain/c5_ff_rr1.wav
+// fetch 796608 sustain/c5_ff_rr2.wav
+// fetch 796608 sustain/c5_ff_rr3.wav
+// fetch 796608 sustain/c5_ff_rr4.wav
+// fetch 796608 sustain/c5_p_rr1.wav
+// fetch 796608 sustain/c5_p_rr2.wav
+// fetch 796608 sustain/c5_p_rr3.wav
+// fetch 796608 sustain/c5_p_rr4.wav
+// fetch 796608 sustain/c5_pp_rr1.wav
+// fetch 796608 sustain/c5_pp_rr2.wav
+// fetch 796608 sustain/c5_pp_rr3.wav
+// fetch 796608 sustain/c5_pp_rr4.wav
+// fetch 796606 sustain/db2_f_rr1.wav
+// fetch 796606 sustain/db2_f_rr2.wav
+// fetch 796606 sustain/db2_f_rr3.wav
+// fetch 796606 sustain/db2_f_rr4.wav
+// fetch 796606 sustain/db2_ff_rr1.wav
+// fetch 796606 sustain/db2_ff_rr2.wav
+// fetch 796606 sustain/db2_ff_rr3.wav
+// fetch 796606 sustain/db2_ff_rr4.wav
+// fetch 796606 sustain/db2_p_rr1.wav
+// fetch 796606 sustain/db2_p_rr2.wav
+// fetch 796606 sustain/db2_p_rr3.wav
+// fetch 796606 sustain/db2_p_rr4.wav
+// fetch 796606 sustain/db2_pp_rr1.wav
+// fetch 796606 sustain/db2_pp_rr2.wav
+// fetch 796606 sustain/db2_pp_rr3.wav
+// fetch 796606 sustain/db2_pp_rr4.wav
+// fetch 796608 sustain/e2_f_rr1.wav
+// fetch 796608 sustain/e2_f_rr2.wav
+// fetch 796608 sustain/e2_f_rr3.wav
+// fetch 796608 sustain/e2_f_rr4.wav
+// fetch 796608 sustain/e2_ff_rr1.wav
+// fetch 796608 sustain/e2_ff_rr2.wav
+// fetch 796608 sustain/e2_ff_rr3.wav
+// fetch 796608 sustain/e2_ff_rr4.wav
+// fetch 796608 sustain/e2_p_rr1.wav
+// fetch 796608 sustain/e2_p_rr2.wav
+// fetch 796608 sustain/e2_p_rr3.wav
+// fetch 796608 sustain/e2_p_rr4.wav
+// fetch 796608 sustain/e2_pp_rr1.wav
+// fetch 796608 sustain/e2_pp_rr2.wav
+// fetch 796608 sustain/e2_pp_rr3.wav
+// fetch 796608 sustain/e2_pp_rr4.wav
+// fetch 796608 sustain/eb3_f_rr1.wav
+// fetch 796608 sustain/eb3_f_rr2.wav
+// fetch 796608 sustain/eb3_f_rr3.wav
+// fetch 796608 sustain/eb3_f_rr4.wav
+// fetch 796608 sustain/eb3_ff_rr1.wav
+// fetch 796608 sustain/eb3_ff_rr2.wav
+// fetch 796608 sustain/eb3_ff_rr3.wav
+// fetch 796608 sustain/eb3_ff_rr4.wav
+// fetch 796608 sustain/eb3_p_rr1.wav
+// fetch 796608 sustain/eb3_p_rr2.wav
+// fetch 796608 sustain/eb3_p_rr3.wav
+// fetch 796608 sustain/eb3_p_rr4.wav
+// fetch 796606 sustain/eb3_pp_rr1.wav
+// fetch 796608 sustain/eb3_pp_rr2.wav
+// fetch 796608 sustain/eb3_pp_rr3.wav
+// fetch 796608 sustain/eb3_pp_rr4.wav
+// fetch 796606 sustain/eb4_f_rr1.wav
+// fetch 796606 sustain/eb4_f_rr2.wav
+// fetch 796606 sustain/eb4_f_rr3.wav
+// fetch 796606 sustain/eb4_f_rr4.wav
+// fetch 796606 sustain/eb4_ff_rr1.wav
+// fetch 796606 sustain/eb4_ff_rr2.wav
+// fetch 796606 sustain/eb4_ff_rr3.wav
+// fetch 796606 sustain/eb4_ff_rr4.wav
+// fetch 796606 sustain/eb4_p_rr1.wav
+// fetch 796606 sustain/eb4_p_rr2.wav
+// fetch 796606 sustain/eb4_p_rr3.wav
+// fetch 796606 sustain/eb4_p_rr4.wav
+// fetch 796608 sustain/eb4_pp_rr1.wav
+// fetch 796606 sustain/eb4_pp_rr2.wav
+// fetch 796606 sustain/eb4_pp_rr3.wav
+// fetch 796606 sustain/eb4_pp_rr4.wav
+// fetch 796608 sustain/eb5_f_rr1.wav
+// fetch 796608 sustain/eb5_f_rr2.wav
+// fetch 796608 sustain/eb5_f_rr3.wav
+// fetch 796608 sustain/eb5_f_rr4.wav
+// fetch 796608 sustain/eb5_ff_rr1.wav
+// fetch 796608 sustain/eb5_ff_rr2.wav
+// fetch 796608 sustain/eb5_ff_rr3.wav
+// fetch 796608 sustain/eb5_ff_rr4.wav
+// fetch 796608 sustain/eb5_p_rr1.wav
+// fetch 796608 sustain/eb5_p_rr2.wav
+// fetch 796608 sustain/eb5_p_rr3.wav
+// fetch 796608 sustain/eb5_p_rr4.wav
+// fetch 796606 sustain/eb5_pp_rr1.wav
+// fetch 796608 sustain/eb5_pp_rr2.wav
+// fetch 796608 sustain/eb5_pp_rr3.wav
+// fetch 796608 sustain/eb5_pp_rr4.wav
+// fetch 796608 sustain/gb2_f_rr1.wav
+// fetch 796608 sustain/gb2_f_rr2.wav
+// fetch 796608 sustain/gb2_f_rr3.wav
+// fetch 796608 sustain/gb2_f_rr4.wav
+// fetch 796606 sustain/gb2_ff_rr1.wav
+// fetch 796608 sustain/gb2_ff_rr2.wav
+// fetch 796608 sustain/gb2_ff_rr3.wav
+// fetch 796608 sustain/gb2_ff_rr4.wav
+// fetch 796608 sustain/gb2_p_rr1.wav
+// fetch 796608 sustain/gb2_p_rr2.wav
+// fetch 796608 sustain/gb2_p_rr3.wav
+// fetch 796608 sustain/gb2_p_rr4.wav
+// fetch 796608 sustain/gb2_pp_rr1.wav
+// fetch 796606 sustain/gb2_pp_rr2.wav
+// fetch 796606 sustain/gb2_pp_rr3.wav
+// fetch 796608 sustain/gb2_pp_rr4.wav
+// fetch 796608 sustain/gb3_f_rr1.wav
+// fetch 796608 sustain/gb3_f_rr2.wav
+// fetch 796608 sustain/gb3_f_rr3.wav
+// fetch 796608 sustain/gb3_f_rr4.wav
+// fetch 796608 sustain/gb3_ff_rr1.wav
+// fetch 796608 sustain/gb3_ff_rr2.wav
+// fetch 796608 sustain/gb3_ff_rr3.wav
+// fetch 796608 sustain/gb3_ff_rr4.wav
+// fetch 796608 sustain/gb3_p_rr1.wav
+// fetch 796608 sustain/gb3_p_rr2.wav
+// fetch 796608 sustain/gb3_p_rr3.wav
+// fetch 796608 sustain/gb3_p_rr4.wav
+// fetch 796608 sustain/gb3_pp_rr1.wav
+// fetch 796608 sustain/gb3_pp_rr2.wav
+// fetch 796608 sustain/gb3_pp_rr3.wav
+// fetch 796608 sustain/gb3_pp_rr4.wav
+// fetch 796608 sustain/gb4_f_rr1.wav
+// fetch 796608 sustain/gb4_f_rr2.wav
+// fetch 796608 sustain/gb4_f_rr3.wav
+// fetch 796608 sustain/gb4_f_rr4.wav
+// fetch 796608 sustain/gb4_ff_rr1.wav
+// fetch 796608 sustain/gb4_ff_rr2.wav
+// fetch 796608 sustain/gb4_ff_rr3.wav
+// fetch 796608 sustain/gb4_ff_rr4.wav
+// fetch 796608 sustain/gb4_p_rr1.wav
+// fetch 796608 sustain/gb4_p_rr2.wav
+// fetch 796608 sustain/gb4_p_rr3.wav
+// fetch 796608 sustain/gb4_p_rr4.wav
+// fetch 796608 sustain/gb4_pp_rr1.wav
+// fetch 796608 sustain/gb4_pp_rr2.wav
+// fetch 796608 sustain/gb4_pp_rr3.wav
+// fetch 796608 sustain/gb4_pp_rr4.wav
+
+<control> default_path=samples/
+
+<region> sample=db2_pp_rr1.wav lokey=21 hikey=26 pitch_keycenter=25 tune=9 lovel=1 hivel=60 volume=2.0
+<region> sample=db2_pp_rr2.wav lokey=21 hikey=26 pitch_keycenter=25 tune=7 lovel=1 hivel=60 seq_position=2 volume=1.2
+<region> sample=db2_pp_rr3.wav lokey=21 hikey=26 pitch_keycenter=25 tune=9 lovel=1 hivel=60 seq_position=3 volume=1.4
+<region> sample=db2_pp_rr4.wav lokey=21 hikey=26 pitch_keycenter=25 tune=6 lovel=1 hivel=60 seq_position=4 volume=0.6
+<region> sample=db2_p_rr1.wav lokey=21 hikey=26 pitch_keycenter=25 lovel=61 hivel=95 volume=0.6
+<region> sample=db2_p_rr2.wav lokey=21 hikey=26 pitch_keycenter=25 lovel=61 hivel=95 seq_position=2 volume=0.4
+<region> sample=db2_p_rr3.wav lokey=21 hikey=26 pitch_keycenter=25 tune=1 lovel=61 hivel=95 seq_position=3 volume=0.6
+<region> sample=db2_p_rr4.wav lokey=21 hikey=26 pitch_keycenter=25 lovel=61 hivel=95 seq_position=4 volume=0.1
+<region> sample=db2_f_rr1.wav lokey=21 hikey=26 pitch_keycenter=25 tune=-4 lovel=96 hivel=120 volume=-0.3 end=264599
+<region> sample=db2_f_rr2.wav lokey=21 hikey=26 pitch_keycenter=25 tune=-6 lovel=96 hivel=120 seq_position=2 volume=-0.3 end=264599
+<region> sample=db2_f_rr3.wav lokey=21 hikey=26 pitch_keycenter=25 tune=-8 lovel=96 hivel=120 seq_position=3 volume=-0.6 end=264599
+<region> sample=db2_f_rr4.wav lokey=21 hikey=26 pitch_keycenter=25 tune=-4 lovel=96 hivel=120 seq_position=4 volume=0.2 end=264599
+<region> sample=db2_ff_rr1.wav lokey=21 hikey=26 pitch_keycenter=25 tune=-22 lovel=121 hivel=127 end=264599
+<region> sample=db2_ff_rr2.wav lokey=21 hikey=26 pitch_keycenter=25 tune=-25 lovel=121 hivel=127 seq_position=2 volume=0.4 end=263717
+<region> sample=db2_ff_rr3.wav lokey=21 hikey=26 pitch_keycenter=25 tune=-30 lovel=121 hivel=127 seq_position=3 volume=-0.8
+<region> sample=db2_ff_rr4.wav lokey=21 hikey=26 pitch_keycenter=25 tune=-28 lovel=121 hivel=127 seq_position=4 volume=-1.1 end=264599
+<region> sample=e2_pp_rr1.wav lokey=27 hikey=28 pitch_keycenter=28 tune=-14 lovel=1 hivel=60 volume=0.6
+<region> sample=e2_pp_rr2.wav lokey=27 hikey=28 pitch_keycenter=28 tune=-15 lovel=1 hivel=60 seq_position=2 volume=0.4
+<region> sample=e2_pp_rr3.wav lokey=27 hikey=28 pitch_keycenter=28 tune=-15 lovel=1 hivel=60 seq_position=3 volume=0.6
+<region> sample=e2_pp_rr4.wav lokey=27 hikey=28 pitch_keycenter=28 tune=-15 lovel=1 hivel=60 seq_position=4 volume=0.9
+<region> sample=e2_p_rr1.wav lokey=27 hikey=28 pitch_keycenter=28 tune=-22 lovel=61 hivel=95 volume=0.5
+<region> sample=e2_p_rr2.wav lokey=27 hikey=28 pitch_keycenter=28 tune=-21 lovel=61 hivel=95 seq_position=2 volume=0.6
+<region> sample=e2_p_rr3.wav lokey=27 hikey=28 pitch_keycenter=28 tune=-17 lovel=61 hivel=95 seq_position=3 volume=0.5
+<region> sample=e2_p_rr4.wav lokey=27 hikey=28 pitch_keycenter=28 tune=-17 lovel=61 hivel=95 seq_position=4 volume=0.2
+<region> sample=e2_f_rr1.wav lokey=27 hikey=28 pitch_keycenter=28 tune=-21 lovel=96 hivel=120 volume=-1.3
+<region> sample=e2_f_rr2.wav lokey=27 hikey=28 pitch_keycenter=28 tune=-20 lovel=96 hivel=120 seq_position=2 volume=-1.8
+<region> sample=e2_f_rr3.wav lokey=27 hikey=28 pitch_keycenter=28 tune=-21 lovel=96 hivel=120 seq_position=3 volume=-1.9
+<region> sample=e2_f_rr4.wav lokey=27 hikey=28 pitch_keycenter=28 tune=-22 lovel=96 hivel=120 seq_position=4 volume=-1.4
+<region> sample=e2_ff_rr1.wav lokey=27 hikey=28 pitch_keycenter=28 tune=-42 lovel=121 hivel=127 volume=-2.2
+<region> sample=e2_ff_rr2.wav lokey=27 hikey=28 pitch_keycenter=28 tune=-49 lovel=121 hivel=127 seq_position=2 volume=-2.5 end=264599
+<region> sample=e2_ff_rr3.wav lokey=27 hikey=28 pitch_keycenter=28 tune=-48 lovel=121 hivel=127 seq_position=3 volume=-1.8 end=264599
+<region> sample=e2_ff_rr4.wav lokey=27 hikey=28 pitch_keycenter=28 tune=-40 lovel=121 hivel=127 seq_position=4 volume=-1.4
+<region> sample=gb2_pp_rr1.wav lokey=29 hikey=31 pitch_keycenter=30 tune=-2 lovel=1 hivel=60 volume=1.1
+<region> sample=gb2_pp_rr2.wav lokey=29 hikey=31 pitch_keycenter=30 lovel=1 hivel=60 seq_position=2 volume=2.3
+<region> sample=gb2_pp_rr3.wav lokey=29 hikey=31 pitch_keycenter=30 lovel=1 hivel=60 seq_position=3 volume=1.7
+<region> sample=gb2_pp_rr4.wav lokey=29 hikey=31 pitch_keycenter=30 tune=-1 lovel=1 hivel=60 seq_position=4 volume=1.0
+<region> sample=gb2_p_rr1.wav lokey=29 hikey=31 pitch_keycenter=30 tune=4 lovel=61 hivel=95 volume=0.2
+<region> sample=gb2_p_rr2.wav lokey=29 hikey=31 pitch_keycenter=30 tune=5 lovel=61 hivel=95 seq_position=2 volume=0.3
+<region> sample=gb2_p_rr3.wav lokey=29 hikey=31 pitch_keycenter=30 tune=5 lovel=61 hivel=95 seq_position=3 volume=-0.4
+<region> sample=gb2_p_rr4.wav lokey=29 hikey=31 pitch_keycenter=30 tune=6 lovel=61 hivel=95 seq_position=4
+<region> sample=gb2_f_rr1.wav lokey=29 hikey=31 pitch_keycenter=30 tune=-3 lovel=96 hivel=120 volume=3.7 end=264599
+<region> sample=gb2_f_rr2.wav lokey=29 hikey=31 pitch_keycenter=30 tune=-4 lovel=96 hivel=120 seq_position=2 volume=3.3 end=264599
+<region> sample=gb2_f_rr3.wav lokey=29 hikey=31 pitch_keycenter=30 tune=-3 lovel=96 hivel=120 seq_position=3 volume=3.5 end=264599
+<region> sample=gb2_f_rr4.wav lokey=29 hikey=31 pitch_keycenter=30 tune=-3 lovel=96 hivel=120 seq_position=4 volume=4.4 end=264599
+<region> sample=gb2_ff_rr1.wav lokey=29 hikey=31 pitch_keycenter=30 tune=-6 lovel=121 hivel=127 volume=0.6 end=264599
+<region> sample=gb2_ff_rr2.wav lokey=29 hikey=31 pitch_keycenter=30 tune=-3 lovel=121 hivel=127 seq_position=2 volume=0.9 end=264599
+<region> sample=gb2_ff_rr3.wav lokey=29 hikey=31 pitch_keycenter=30 tune=-7 lovel=121 hivel=127 seq_position=3 volume=0.3 end=263717
+<region> sample=gb2_ff_rr4.wav lokey=29 hikey=31 pitch_keycenter=30 tune=-8 lovel=121 hivel=127 seq_position=4 volume=-0.3 end=263717
+<region> sample=a2_pp_rr1.wav lokey=32 hikey=34 pitch_keycenter=33 tune=1 lovel=1 hivel=60 volume=2.5 end=264599
+<region> sample=a2_pp_rr2.wav lokey=32 hikey=34 pitch_keycenter=33 tune=4 lovel=1 hivel=60 seq_position=2 volume=2.6 end=264599
+<region> sample=a2_pp_rr3.wav lokey=32 hikey=34 pitch_keycenter=33 tune=4 lovel=1 hivel=60 seq_position=3 volume=1.8 end=264599
+<region> sample=a2_pp_rr4.wav lokey=32 hikey=34 pitch_keycenter=33 tune=5 lovel=1 hivel=60 seq_position=4 volume=2.3 end=264599
+<region> sample=a2_p_rr1.wav lokey=32 hikey=34 pitch_keycenter=33 tune=3 lovel=61 hivel=95 volume=3.3 end=263717
+<region> sample=a2_p_rr2.wav lokey=32 hikey=34 pitch_keycenter=33 tune=5 lovel=61 hivel=95 seq_position=2 volume=2.9 end=263717
+<region> sample=a2_p_rr3.wav lokey=32 hikey=34 pitch_keycenter=33 tune=4 lovel=61 hivel=95 seq_position=3 volume=3.8 end=261953
+<region> sample=a2_p_rr4.wav lokey=32 hikey=34 pitch_keycenter=33 lovel=61 hivel=95 seq_position=4 volume=4.5 end=263717
+<region> sample=a2_f_rr1.wav lokey=32 hikey=34 pitch_keycenter=33 tune=3 lovel=96 hivel=120 volume=2.4 end=263717
+<region> sample=a2_f_rr2.wav lokey=32 hikey=34 pitch_keycenter=33 tune=6 lovel=96 hivel=120 seq_position=2 volume=3.1 end=263717
+<region> sample=a2_f_rr3.wav lokey=32 hikey=34 pitch_keycenter=33 tune=3 lovel=96 hivel=120 seq_position=3 volume=3.2 end=262835
+<region> sample=a2_f_rr4.wav lokey=32 hikey=34 pitch_keycenter=33 tune=4 lovel=96 hivel=120 seq_position=4 volume=3.4 end=263717
+<region> sample=a2_ff_rr1.wav lokey=32 hikey=34 pitch_keycenter=33 tune=2 lovel=121 hivel=127 volume=0.8 end=262835
+<region> sample=a2_ff_rr2.wav lokey=32 hikey=34 pitch_keycenter=33 tune=3 lovel=121 hivel=127 seq_position=2 volume=2.2 end=261953
+<region> sample=a2_ff_rr3.wav lokey=32 hikey=34 pitch_keycenter=33 tune=5 lovel=121 hivel=127 seq_position=3 volume=1.8 end=262835
+<region> sample=a2_ff_rr4.wav lokey=32 hikey=34 pitch_keycenter=33 tune=6 lovel=121 hivel=127 seq_position=4 volume=1.7 end=261953
+<region> sample=c3_pp_rr1.wav lokey=35 hikey=37 pitch_keycenter=36 tune=2 lovel=1 hivel=60 volume=0.2 end=264599
+<region> sample=c3_pp_rr2.wav lokey=35 hikey=37 pitch_keycenter=36 tune=4 lovel=1 hivel=60 seq_position=2 end=264599
+<region> sample=c3_pp_rr3.wav lokey=35 hikey=37 pitch_keycenter=36 tune=2 lovel=1 hivel=60 seq_position=3 volume=0.2 end=264599
+<region> sample=c3_pp_rr4.wav lokey=35 hikey=37 pitch_keycenter=36 tune=3 lovel=1 hivel=60 seq_position=4 volume=0.2 end=264599
+<region> sample=c3_p_rr1.wav lokey=35 hikey=37 pitch_keycenter=36 tune=1 lovel=61 hivel=95 volume=1.5 end=264599
+<region> sample=c3_p_rr2.wav lokey=35 hikey=37 pitch_keycenter=36 tune=1 lovel=61 hivel=95 seq_position=2 volume=1.8 end=263717
+<region> sample=c3_p_rr3.wav lokey=35 hikey=37 pitch_keycenter=36 tune=2 lovel=61 hivel=95 seq_position=3 volume=2.4 end=263717
+<region> sample=c3_p_rr4.wav lokey=35 hikey=37 pitch_keycenter=36 tune=4 lovel=61 hivel=95 seq_position=4 volume=2.8 end=263717
+<region> sample=c3_f_rr1.wav lokey=35 hikey=37 pitch_keycenter=36 tune=3 lovel=96 hivel=120 volume=2.6 end=262835
+<region> sample=c3_f_rr2.wav lokey=35 hikey=37 pitch_keycenter=36 tune=7 lovel=96 hivel=120 seq_position=2 volume=3.0 end=262835
+<region> sample=c3_f_rr3.wav lokey=35 hikey=37 pitch_keycenter=36 tune=5 lovel=96 hivel=120 seq_position=3 volume=3.0 end=262835
+<region> sample=c3_f_rr4.wav lokey=35 hikey=37 pitch_keycenter=36 tune=4 lovel=96 hivel=120 seq_position=4 volume=2.7 end=262835
+<region> sample=c3_ff_rr1.wav lokey=35 hikey=37 pitch_keycenter=36 tune=-1 lovel=121 hivel=127 volume=0.5 end=262835
+<region> sample=c3_ff_rr2.wav lokey=35 hikey=37 pitch_keycenter=36 tune=5 lovel=121 hivel=127 seq_position=2 volume=1.1 end=262835
+<region> sample=c3_ff_rr3.wav lokey=35 hikey=37 pitch_keycenter=36 tune=5 lovel=121 hivel=127 seq_position=3 volume=0.7 end=262835
+<region> sample=c3_ff_rr4.wav lokey=35 hikey=37 pitch_keycenter=36 lovel=121 hivel=127 seq_position=4 volume=1.3 end=262835
+<region> sample=eb3_pp_rr1.wav lokey=38 hikey=40 pitch_keycenter=39 tune=-1 lovel=1 hivel=60 volume=-0.3
+<region> sample=eb3_pp_rr2.wav lokey=38 hikey=40 pitch_keycenter=39 tune=-2 lovel=1 hivel=60 seq_position=2 volume=-0.6
+<region> sample=eb3_pp_rr3.wav lokey=38 hikey=40 pitch_keycenter=39 tune=-3 lovel=1 hivel=60 seq_position=3 volume=-0.3
+<region> sample=eb3_pp_rr4.wav lokey=38 hikey=40 pitch_keycenter=39 tune=-2 lovel=1 hivel=60 seq_position=4 volume=-0.4 end=264599
+<region> sample=eb3_p_rr1.wav lokey=38 hikey=40 pitch_keycenter=39 tune=-2 lovel=61 hivel=95 volume=-1.0 end=264599
+<region> sample=eb3_p_rr2.wav lokey=38 hikey=40 pitch_keycenter=39 tune=-5 lovel=61 hivel=95 seq_position=2 end=264599
+<region> sample=eb3_p_rr3.wav lokey=38 hikey=40 pitch_keycenter=39 tune=-8 lovel=61 hivel=95 seq_position=3 volume=-0.5 end=264599
+<region> sample=eb3_p_rr4.wav lokey=38 hikey=40 pitch_keycenter=39 lovel=61 hivel=95 seq_position=4 volume=-0.4 end=264599
+<region> sample=eb3_f_rr1.wav lokey=38 hikey=40 pitch_keycenter=39 tune=-3 lovel=96 hivel=120 volume=-0.6 end=263717
+<region> sample=eb3_f_rr2.wav lokey=38 hikey=40 pitch_keycenter=39 tune=-1 lovel=96 hivel=120 seq_position=2 volume=-0.2 end=263717
+<region> sample=eb3_f_rr3.wav lokey=38 hikey=40 pitch_keycenter=39 tune=-1 lovel=96 hivel=120 seq_position=3 volume=-0.9 end=262835
+<region> sample=eb3_f_rr4.wav lokey=38 hikey=40 pitch_keycenter=39 tune=-4 lovel=96 hivel=120 seq_position=4 end=263717
+<region> sample=eb3_ff_rr1.wav lokey=38 hikey=40 pitch_keycenter=39 tune=-7 lovel=121 hivel=127 volume=-0.4 end=264599
+<region> sample=eb3_ff_rr2.wav lokey=38 hikey=40 pitch_keycenter=39 tune=-3 lovel=121 hivel=127 seq_position=2 end=263717
+<region> sample=eb3_ff_rr3.wav lokey=38 hikey=40 pitch_keycenter=39 tune=-2 lovel=121 hivel=127 seq_position=3 end=263717
+<region> sample=eb3_ff_rr4.wav lokey=38 hikey=40 pitch_keycenter=39 tune=-6 lovel=121 hivel=127 seq_position=4 volume=0.6 end=262835
+<region> sample=gb3_pp_rr1.wav lokey=41 hikey=43 pitch_keycenter=42 tune=10 lovel=1 hivel=60 volume=1.2
+<region> sample=gb3_pp_rr2.wav lokey=41 hikey=43 pitch_keycenter=42 tune=8 lovel=1 hivel=60 seq_position=2 volume=0.9
+<region> sample=gb3_pp_rr3.wav lokey=41 hikey=43 pitch_keycenter=42 tune=7 lovel=1 hivel=60 seq_position=3 volume=1.2
+<region> sample=gb3_pp_rr4.wav lokey=41 hikey=43 pitch_keycenter=42 tune=6 lovel=1 hivel=60 seq_position=4 volume=1.1
+<region> sample=gb3_p_rr1.wav lokey=41 hikey=43 pitch_keycenter=42 tune=4 lovel=61 hivel=95 volume=2.6
+<region> sample=gb3_p_rr2.wav lokey=41 hikey=43 pitch_keycenter=42 tune=4 lovel=61 hivel=95 seq_position=2 volume=3.1
+<region> sample=gb3_p_rr3.wav lokey=41 hikey=43 pitch_keycenter=42 tune=7 lovel=61 hivel=95 seq_position=3 volume=2.2
+<region> sample=gb3_p_rr4.wav lokey=41 hikey=43 pitch_keycenter=42 tune=5 lovel=61 hivel=95 seq_position=4 volume=1.4
+<region> sample=gb3_f_rr1.wav lokey=41 hikey=43 pitch_keycenter=42 tune=1 lovel=96 hivel=120 volume=2.2 end=263717
+<region> sample=gb3_f_rr2.wav lokey=41 hikey=43 pitch_keycenter=42 tune=-4 lovel=96 hivel=120 seq_position=2 volume=1.8 end=264599
+<region> sample=gb3_f_rr3.wav lokey=41 hikey=43 pitch_keycenter=42 lovel=96 hivel=120 seq_position=3 volume=1.7 end=263717
+<region> sample=gb3_f_rr4.wav lokey=41 hikey=43 pitch_keycenter=42 lovel=96 hivel=120 seq_position=4 volume=2.1 end=264599
+<region> sample=gb3_ff_rr1.wav lokey=41 hikey=43 pitch_keycenter=42 tune=-2 lovel=121 hivel=127 volume=2.8 end=264599
+<region> sample=gb3_ff_rr2.wav lokey=41 hikey=43 pitch_keycenter=42 tune=-1 lovel=121 hivel=127 seq_position=2 volume=3.1 end=262835
+<region> sample=gb3_ff_rr3.wav lokey=41 hikey=43 pitch_keycenter=42 tune=-3 lovel=121 hivel=127 seq_position=3 volume=3.4 end=264599
+<region> sample=gb3_ff_rr4.wav lokey=41 hikey=43 pitch_keycenter=42 tune=4 lovel=121 hivel=127 seq_position=4 volume=3.9 end=263717
+<region> sample=a3_pp_rr1.wav lokey=44 hikey=46 pitch_keycenter=45 tune=6 lovel=1 hivel=60 volume=-0.3
+<region> sample=a3_pp_rr2.wav lokey=44 hikey=46 pitch_keycenter=45 tune=4 lovel=1 hivel=60 seq_position=2 volume=-0.2
+<region> sample=a3_pp_rr3.wav lokey=44 hikey=46 pitch_keycenter=45 tune=2 lovel=1 hivel=60 seq_position=3
+<region> sample=a3_pp_rr4.wav lokey=44 hikey=46 pitch_keycenter=45 tune=3 lovel=1 hivel=60 seq_position=4
+<region> sample=a3_p_rr1.wav lokey=44 hikey=46 pitch_keycenter=45 tune=-3 lovel=61 hivel=95
+<region> sample=a3_p_rr2.wav lokey=44 hikey=46 pitch_keycenter=45 tune=3 lovel=61 hivel=95 seq_position=2 volume=0.2
+<region> sample=a3_p_rr3.wav lokey=44 hikey=46 pitch_keycenter=45 tune=1 lovel=61 hivel=95 seq_position=3 volume=-0.2
+<region> sample=a3_p_rr4.wav lokey=44 hikey=46 pitch_keycenter=45 tune=2 lovel=61 hivel=95 seq_position=4 volume=-0.1
+<region> sample=a3_f_rr1.wav lokey=44 hikey=46 pitch_keycenter=45 tune=4 lovel=96 hivel=120 volume=-1.6 end=264599
+<region> sample=a3_f_rr2.wav lokey=44 hikey=46 pitch_keycenter=45 tune=3 lovel=96 hivel=120 seq_position=2 volume=-1.1 end=264599
+<region> sample=a3_f_rr3.wav lokey=44 hikey=46 pitch_keycenter=45 tune=2 lovel=96 hivel=120 seq_position=3 volume=-1.7 end=264599
+<region> sample=a3_f_rr4.wav lokey=44 hikey=46 pitch_keycenter=45 tune=2 lovel=96 hivel=120 seq_position=4 volume=-1.2 end=264599
+<region> sample=a3_ff_rr1.wav lokey=44 hikey=46 pitch_keycenter=45 tune=-10 lovel=121 hivel=127 end=262835
+<region> sample=a3_ff_rr2.wav lokey=44 hikey=46 pitch_keycenter=45 tune=-5 lovel=121 hivel=127 seq_position=2 volume=-0.2 end=263717
+<region> sample=a3_ff_rr3.wav lokey=44 hikey=46 pitch_keycenter=45 tune=2 lovel=121 hivel=127 seq_position=3 end=264599
+<region> sample=a3_ff_rr4.wav lokey=44 hikey=46 pitch_keycenter=45 tune=-5 lovel=121 hivel=127 seq_position=4 volume=-0.6 end=263717
+<region> sample=c4_pp_rr1.wav lokey=47 hikey=49 pitch_keycenter=48 tune=-4 lovel=1 hivel=60 volume=-1.3
+<region> sample=c4_pp_rr2.wav lokey=47 hikey=49 pitch_keycenter=48 tune=-5 lovel=1 hivel=60 seq_position=2 volume=-1.2
+<region> sample=c4_pp_rr3.wav lokey=47 hikey=49 pitch_keycenter=48 tune=-5 lovel=1 hivel=60 seq_position=3 volume=-1.6
+<region> sample=c4_pp_rr4.wav lokey=47 hikey=49 pitch_keycenter=48 tune=-4 lovel=1 hivel=60 seq_position=4 volume=-1.2
+<region> sample=c4_p_rr1.wav lokey=47 hikey=49 pitch_keycenter=48 tune=-5 lovel=61 hivel=95 volume=-1.3 end=264599
+<region> sample=c4_p_rr2.wav lokey=47 hikey=49 pitch_keycenter=48 tune=-5 lovel=61 hivel=95 seq_position=2 volume=-1.7 end=264599
+<region> sample=c4_p_rr3.wav lokey=47 hikey=49 pitch_keycenter=48 tune=-5 lovel=61 hivel=95 seq_position=3 volume=-1.9 end=264599
+<region> sample=c4_p_rr4.wav lokey=47 hikey=49 pitch_keycenter=48 tune=-6 lovel=61 hivel=95 seq_position=4 volume=-1.8 end=264599
+<region> sample=c4_f_rr1.wav lokey=47 hikey=49 pitch_keycenter=48 tune=-7 lovel=96 hivel=120 volume=-1.1 end=264599
+<region> sample=c4_f_rr2.wav lokey=47 hikey=49 pitch_keycenter=48 tune=-6 lovel=96 hivel=120 seq_position=2 volume=-1.3 end=264599
+<region> sample=c4_f_rr3.wav lokey=47 hikey=49 pitch_keycenter=48 tune=-6 lovel=96 hivel=120 seq_position=3 volume=-1.2 end=264599
+<region> sample=c4_f_rr4.wav lokey=47 hikey=49 pitch_keycenter=48 tune=-6 lovel=96 hivel=120 seq_position=4 volume=-1.3 end=264599
+<region> sample=c4_ff_rr1.wav lokey=47 hikey=49 pitch_keycenter=48 tune=-9 lovel=121 hivel=127 volume=0.4 end=263717
+<region> sample=c4_ff_rr2.wav lokey=47 hikey=49 pitch_keycenter=48 tune=-9 lovel=121 hivel=127 seq_position=2 volume=0.6 end=263717
+<region> sample=c4_ff_rr3.wav lokey=47 hikey=49 pitch_keycenter=48 tune=-7 lovel=121 hivel=127 seq_position=3 volume=0.5 end=263717
+<region> sample=c4_ff_rr4.wav lokey=47 hikey=49 pitch_keycenter=48 tune=-7 lovel=121 hivel=127 seq_position=4 volume=0.3 end=263717
+<region> sample=eb4_pp_rr1.wav lokey=50 hikey=52 pitch_keycenter=51 tune=-3 lovel=1 hivel=60 volume=-0.2
+<region> sample=eb4_pp_rr2.wav lokey=50 hikey=52 pitch_keycenter=51 tune=-3 lovel=1 hivel=60 seq_position=2 volume=-0.5
+<region> sample=eb4_pp_rr3.wav lokey=50 hikey=52 pitch_keycenter=51 tune=-3 lovel=1 hivel=60 seq_position=3 volume=-1.7
+<region> sample=eb4_pp_rr4.wav lokey=50 hikey=52 pitch_keycenter=51 tune=-1 lovel=1 hivel=60 seq_position=4 volume=-0.9
+<region> sample=eb4_p_rr1.wav lokey=50 hikey=52 pitch_keycenter=51 tune=-4 lovel=61 hivel=95
+<region> sample=eb4_p_rr2.wav lokey=50 hikey=52 pitch_keycenter=51 tune=-3 lovel=61 hivel=95 seq_position=2 volume=-0.2
+<region> sample=eb4_p_rr3.wav lokey=50 hikey=52 pitch_keycenter=51 tune=-1 lovel=61 hivel=95 seq_position=3 volume=1.0
+<region> sample=eb4_p_rr4.wav lokey=50 hikey=52 pitch_keycenter=51 tune=-4 lovel=61 hivel=95 seq_position=4
+<region> sample=eb4_f_rr1.wav lokey=50 hikey=52 pitch_keycenter=51 tune=-3 lovel=96 hivel=120
+<region> sample=eb4_f_rr2.wav lokey=50 hikey=52 pitch_keycenter=51 tune=-4 lovel=96 hivel=120 seq_position=2 volume=1.5
+<region> sample=eb4_f_rr3.wav lokey=50 hikey=52 pitch_keycenter=51 tune=-6 lovel=96 hivel=120 seq_position=3 volume=1.1
+<region> sample=eb4_f_rr4.wav lokey=50 hikey=52 pitch_keycenter=51 tune=-5 lovel=96 hivel=120 seq_position=4 volume=2.3
+<region> sample=eb4_ff_rr1.wav lokey=50 hikey=52 pitch_keycenter=51 tune=-6 lovel=121 hivel=127 volume=0.3 end=264599
+<region> sample=eb4_ff_rr2.wav lokey=50 hikey=52 pitch_keycenter=51 tune=-6 lovel=121 hivel=127 seq_position=2 volume=0.6 end=264599
+<region> sample=eb4_ff_rr3.wav lokey=50 hikey=52 pitch_keycenter=51 tune=-6 lovel=121 hivel=127 seq_position=3 volume=0.2 end=264599
+<region> sample=eb4_ff_rr4.wav lokey=50 hikey=52 pitch_keycenter=51 tune=-5 lovel=121 hivel=127 seq_position=4 volume=0.3 end=262835
+<region> sample=gb4_pp_rr1.wav lokey=53 hikey=55 pitch_keycenter=54 tune=8 lovel=1 hivel=60 volume=-1.7
+<region> sample=gb4_pp_rr2.wav lokey=53 hikey=55 pitch_keycenter=54 tune=8 lovel=1 hivel=60 seq_position=2 volume=-1.1
+<region> sample=gb4_pp_rr3.wav lokey=53 hikey=55 pitch_keycenter=54 tune=8 lovel=1 hivel=60 seq_position=3
+<region> sample=gb4_pp_rr4.wav lokey=53 hikey=55 pitch_keycenter=54 tune=8 lovel=1 hivel=60 seq_position=4 volume=-0.6
+<region> sample=gb4_p_rr1.wav lokey=53 hikey=55 pitch_keycenter=54 tune=7 lovel=61 hivel=95 volume=-0.9
+<region> sample=gb4_p_rr2.wav lokey=53 hikey=55 pitch_keycenter=54 tune=7 lovel=61 hivel=95 seq_position=2 volume=-0.4
+<region> sample=gb4_p_rr3.wav lokey=53 hikey=55 pitch_keycenter=54 tune=8 lovel=61 hivel=95 seq_position=3 volume=0.8
+<region> sample=gb4_p_rr4.wav lokey=53 hikey=55 pitch_keycenter=54 tune=7 lovel=61 hivel=95 seq_position=4 volume=0.2
+<region> sample=gb4_f_rr1.wav lokey=53 hikey=55 pitch_keycenter=54 tune=7 lovel=96 hivel=120 volume=0.9
+<region> sample=gb4_f_rr2.wav lokey=53 hikey=55 pitch_keycenter=54 tune=7 lovel=96 hivel=120 seq_position=2 volume=0.1 end=264599
+<region> sample=gb4_f_rr3.wav lokey=53 hikey=55 pitch_keycenter=54 tune=6 lovel=96 hivel=120 seq_position=3
+<region> sample=gb4_f_rr4.wav lokey=53 hikey=55 pitch_keycenter=54 tune=7 lovel=96 hivel=120 seq_position=4 volume=1.0 end=264599
+<region> sample=gb4_ff_rr1.wav lokey=53 hikey=55 pitch_keycenter=54 tune=10 lovel=121 hivel=127 volume=0.6 end=264599
+<region> sample=gb4_ff_rr2.wav lokey=53 hikey=55 pitch_keycenter=54 tune=7 lovel=121 hivel=127 seq_position=2 volume=0.3 end=264599
+<region> sample=gb4_ff_rr3.wav lokey=53 hikey=55 pitch_keycenter=54 tune=12 lovel=121 hivel=127 seq_position=3 volume=0.4 end=264599
+<region> sample=gb4_ff_rr4.wav lokey=53 hikey=55 pitch_keycenter=54 tune=10 lovel=121 hivel=127 seq_position=4 volume=0.4
+<region> sample=a4_pp_rr1.wav lokey=56 hikey=58 pitch_keycenter=57 lovel=1 hivel=60 volume=-3.1
+<region> sample=a4_pp_rr2.wav lokey=56 hikey=58 pitch_keycenter=57 lovel=1 hivel=60 seq_position=2 volume=-3.9
+<region> sample=a4_pp_rr3.wav lokey=56 hikey=58 pitch_keycenter=57 lovel=1 hivel=60 seq_position=3 volume=-4.0
+<region> sample=a4_pp_rr4.wav lokey=56 hikey=58 pitch_keycenter=57 lovel=1 hivel=60 seq_position=4 volume=-3.8
+<region> sample=a4_p_rr1.wav lokey=56 hikey=58 pitch_keycenter=57 tune=-5 lovel=61 hivel=95 volume=-3.1
+<region> sample=a4_p_rr2.wav lokey=56 hikey=58 pitch_keycenter=57 tune=-2 lovel=61 hivel=95 seq_position=2 volume=-3.1
+<region> sample=a4_p_rr3.wav lokey=56 hikey=58 pitch_keycenter=57 tune=-2 lovel=61 hivel=95 seq_position=3 volume=-3.0
+<region> sample=a4_p_rr4.wav lokey=56 hikey=58 pitch_keycenter=57 lovel=61 hivel=95 seq_position=4 volume=-2.4
+<region> sample=a4_f_rr1.wav lokey=56 hikey=58 pitch_keycenter=57 tune=-2 lovel=96 hivel=120 volume=-2.8
+<region> sample=a4_f_rr2.wav lokey=56 hikey=58 pitch_keycenter=57 tune=-5 lovel=96 hivel=120 seq_position=2 volume=-2.6
+<region> sample=a4_f_rr3.wav lokey=56 hikey=58 pitch_keycenter=57 tune=-2 lovel=96 hivel=120 seq_position=3 volume=-2.7
+<region> sample=a4_f_rr4.wav lokey=56 hikey=58 pitch_keycenter=57 lovel=96 hivel=120 seq_position=4 volume=-2.2 end=264599
+<region> sample=a4_ff_rr1.wav lokey=56 hikey=58 pitch_keycenter=57 tune=-3 lovel=121 hivel=127 volume=-3.7
+<region> sample=a4_ff_rr2.wav lokey=56 hikey=58 pitch_keycenter=57 tune=-4 lovel=121 hivel=127 seq_position=2 volume=-3.7
+<region> sample=a4_ff_rr3.wav lokey=56 hikey=58 pitch_keycenter=57 tune=1 lovel=121 hivel=127 seq_position=3 volume=-3.0 end=264599
+<region> sample=a4_ff_rr4.wav lokey=56 hikey=58 pitch_keycenter=57 tune=-2 lovel=121 hivel=127 seq_position=4 volume=-1.9 end=261953
+<region> sample=c5_pp_rr1.wav lokey=59 hikey=61 pitch_keycenter=60 tune=-3 lovel=1 hivel=60 volume=-3.2
+<region> sample=c5_pp_rr2.wav lokey=59 hikey=61 pitch_keycenter=60 tune=-5 lovel=1 hivel=60 seq_position=2 volume=-3.9
+<region> sample=c5_pp_rr3.wav lokey=59 hikey=61 pitch_keycenter=60 tune=-4 lovel=1 hivel=60 seq_position=3 volume=-3.4
+<region> sample=c5_pp_rr4.wav lokey=59 hikey=61 pitch_keycenter=60 tune=-4 lovel=1 hivel=60 seq_position=4 volume=-3.3
+<region> sample=c5_p_rr1.wav lokey=59 hikey=61 pitch_keycenter=60 tune=-4 lovel=61 hivel=95 volume=-4.6
+<region> sample=c5_p_rr2.wav lokey=59 hikey=61 pitch_keycenter=60 tune=-5 lovel=61 hivel=95 seq_position=2 volume=-4.1
+<region> sample=c5_p_rr3.wav lokey=59 hikey=61 pitch_keycenter=60 tune=-5 lovel=61 hivel=95 seq_position=3 volume=-4.5
+<region> sample=c5_p_rr4.wav lokey=59 hikey=61 pitch_keycenter=60 tune=-5 lovel=61 hivel=95 seq_position=4 volume=-4.2
+<region> sample=c5_f_rr1.wav lokey=59 hikey=61 pitch_keycenter=60 tune=-5 lovel=96 hivel=120 volume=-2.7 end=264599
+<region> sample=c5_f_rr2.wav lokey=59 hikey=61 pitch_keycenter=60 tune=-5 lovel=96 hivel=120 seq_position=2 volume=-2.5 end=264599
+<region> sample=c5_f_rr3.wav lokey=59 hikey=61 pitch_keycenter=60 tune=-6 lovel=96 hivel=120 seq_position=3 volume=-2.0 end=264599
+<region> sample=c5_f_rr4.wav lokey=59 hikey=61 pitch_keycenter=60 tune=-5 lovel=96 hivel=120 seq_position=4 volume=-2.2
+<region> sample=c5_ff_rr1.wav lokey=59 hikey=61 pitch_keycenter=60 tune=-4 lovel=121 hivel=127 volume=-2.2 end=264599
+<region> sample=c5_ff_rr2.wav lokey=59 hikey=61 pitch_keycenter=60 tune=-5 lovel=121 hivel=127 seq_position=2 volume=-2.5 end=264599
+<region> sample=c5_ff_rr3.wav lokey=59 hikey=61 pitch_keycenter=60 tune=-4 lovel=121 hivel=127 seq_position=3 volume=-3.0 end=264599
+<region> sample=c5_ff_rr4.wav lokey=59 hikey=61 pitch_keycenter=60 tune=-6 lovel=121 hivel=127 seq_position=4 volume=-2.2 end=264599
+<region> sample=eb5_pp_rr1.wav lokey=62 hikey=67 pitch_keycenter=63 tune=-6 lovel=1 hivel=60 volume=-2.8
+<region> sample=eb5_pp_rr2.wav lokey=62 hikey=67 pitch_keycenter=63 tune=-6 lovel=1 hivel=60 seq_position=2 volume=-3.2
+<region> sample=eb5_pp_rr3.wav lokey=62 hikey=67 pitch_keycenter=63 tune=-6 lovel=1 hivel=60 seq_position=3 volume=-2.4
+<region> sample=eb5_pp_rr4.wav lokey=62 hikey=67 pitch_keycenter=63 tune=-7 lovel=1 hivel=60 seq_position=4 volume=-3.0 end=264599
+<region> sample=eb5_p_rr1.wav lokey=62 hikey=67 pitch_keycenter=63 tune=-7 lovel=61 hivel=95 volume=-3.5 end=263717
+<region> sample=eb5_p_rr2.wav lokey=62 hikey=67 pitch_keycenter=63 tune=-7 lovel=61 hivel=95 seq_position=2 volume=-3.3 end=263717
+<region> sample=eb5_p_rr3.wav lokey=62 hikey=67 pitch_keycenter=63 tune=-7 lovel=61 hivel=95 seq_position=3 volume=-4.4 end=264599
+<region> sample=eb5_p_rr4.wav lokey=62 hikey=67 pitch_keycenter=63 tune=-7 lovel=61 hivel=95 seq_position=4 volume=-4.0 end=262835
+<region> sample=eb5_f_rr1.wav lokey=62 hikey=67 pitch_keycenter=63 tune=-8 lovel=96 hivel=120 volume=-3.7 end=263717
+<region> sample=eb5_f_rr2.wav lokey=62 hikey=67 pitch_keycenter=63 tune=-8 lovel=96 hivel=120 seq_position=2 volume=-2.8 end=262835
+<region> sample=eb5_f_rr3.wav lokey=62 hikey=67 pitch_keycenter=63 tune=-3 lovel=96 hivel=120 seq_position=3 volume=-1.1 end=261071
+<region> sample=eb5_f_rr4.wav lokey=62 hikey=67 pitch_keycenter=63 tune=-14 lovel=96 hivel=120 seq_position=4 volume=-2.0 end=254015
+<region> sample=eb5_ff_rr1.wav lokey=62 hikey=67 pitch_keycenter=63 tune=-5 lovel=121 hivel=127 volume=-5.6 end=262835
+<region> sample=eb5_ff_rr2.wav lokey=62 hikey=67 pitch_keycenter=63 tune=-4 lovel=121 hivel=127 seq_position=2 volume=-4.9 end=261071
+<region> sample=eb5_ff_rr3.wav lokey=62 hikey=67 pitch_keycenter=63 tune=-9 lovel=121 hivel=127 seq_position=3 volume=-4.7 end=257543
+<region> sample=eb5_ff_rr4.wav lokey=62 hikey=67 pitch_keycenter=63 tune=-4 lovel=121 hivel=127 seq_position=4 volume=-5.2 end=262835

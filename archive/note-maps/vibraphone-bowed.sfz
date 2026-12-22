@@ -1,0 +1,22 @@
+// name Vibraphone Bowed
+// family mallets and bells
+// role keys
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 900
+// fetch 2118720 Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_A2_rr1_Main.wav
+// fetch 2707792 Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_A4_rr1_Main.wav
+// fetch 2879664 Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_D4_rr1_Main.wav
+// fetch 3002168 Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_E3_rr1_Main.wav
+// fetch 1743188 Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_E5_rr1_Main.wav
+// fetch 2911628 Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_G3_rr1_Main.wav
+
+<control> default_path=samples/
+
+<region> sample=Vibes_bowed_A2_rr1_Main.wav lokey=0 hikey=60 pitch_keycenter=57 tune=2 volume=14.5 offset=6908 loop_mode=loop_continuous loop_start=89931 loop_end=195653 loop_crossfade=0.250
+<region> sample=Vibes_bowed_E3_rr1_Main.wav lokey=61 hikey=65 pitch_keycenter=64 tune=2 volume=0.4 offset=25872 loop_mode=loop_continuous loop_start=55854 loop_end=304538 loop_crossfade=0.250
+<region> sample=Vibes_bowed_G3_rr1_Main.wav lokey=66 hikey=70 pitch_keycenter=67 volume=4.1 offset=33484 loop_mode=loop_continuous loop_start=55533 loop_end=334280 loop_crossfade=0.250
+<region> sample=Vibes_bowed_D4_rr1_Main.wav lokey=71 hikey=77 pitch_keycenter=74 volume=-3.0 offset=27632 loop_mode=loop_continuous loop_start=61770 loop_end=297359 loop_crossfade=0.250
+<region> sample=Vibes_bowed_A4_rr1_Main.wav lokey=78 hikey=84 pitch_keycenter=81 volume=-0.4 offset=17908 loop_mode=loop_continuous loop_start=123003 loop_end=274919 loop_crossfade=0.250
+<region> sample=Vibes_bowed_E5_rr1_Main.wav lokey=85 hikey=127 pitch_keycenter=88 volume=-11.2 offset=6908 loop_mode=loop_continuous loop_start=30894 loop_end=168662 loop_crossfade=0.250

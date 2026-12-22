@@ -15,10 +15,12 @@ enum class EffectKind {
     chorus,
     delay,
     reverb,
+    phaser,
+    flanger,
 };
 
 // How many kinds there are, none included.
-constexpr int effect_kind_count = 10;
+constexpr int effect_kind_count = 12;
 
 // How long an effect's numbers take to glide to a new value, and how long a
 // choice or a switch takes to crossfade, in ms.

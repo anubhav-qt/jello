@@ -1,0 +1,41 @@
+// name Percussive Organ
+// role pads
+// license CC0 1.0
+// credit Strix SoundFont Team, FreePats project, recorded from the setBfree organ
+// archive 12423412 https://freepats.zenvoid.org/Organ/PercussiveOrganEmulation/PercussiveOrganEmulation-SFZ-20190715.tar.xz
+// release 90
+// fetch 564262 PercussiveOrganEmulation-SFZ-20190715/samples/C2L.wav
+// fetch 514882 PercussiveOrganEmulation-SFZ-20190715/samples/C3L.wav
+// fetch 388276 PercussiveOrganEmulation-SFZ-20190715/samples/C4L.wav
+// fetch 369742 PercussiveOrganEmulation-SFZ-20190715/samples/C5L.wav
+// fetch 547640 PercussiveOrganEmulation-SFZ-20190715/samples/C6L.wav
+// fetch 488220 PercussiveOrganEmulation-SFZ-20190715/samples/C7L.wav
+// fetch 343062 PercussiveOrganEmulation-SFZ-20190715/samples/E2L.wav
+// fetch 552078 PercussiveOrganEmulation-SFZ-20190715/samples/E3L.wav
+// fetch 476034 PercussiveOrganEmulation-SFZ-20190715/samples/E4L.wav
+// fetch 416862 PercussiveOrganEmulation-SFZ-20190715/samples/E5L.wav
+// fetch 430960 PercussiveOrganEmulation-SFZ-20190715/samples/E6L.wav
+// fetch 513030 PercussiveOrganEmulation-SFZ-20190715/samples/G#2L.wav
+// fetch 396170 PercussiveOrganEmulation-SFZ-20190715/samples/G#3L.wav
+// fetch 338874 PercussiveOrganEmulation-SFZ-20190715/samples/G#4L.wav
+// fetch 437304 PercussiveOrganEmulation-SFZ-20190715/samples/G#5L.wav
+// fetch 494478 PercussiveOrganEmulation-SFZ-20190715/samples/G#6L.wav
+
+<control> default_path=samples/
+
+<region> sample=C2L.wav lokey=31 hikey=37 pitch_keycenter=36 loop_mode=loop_continuous loop_start=64232 loop_end=282065
+<region> sample=E2L.wav lokey=38 hikey=41 pitch_keycenter=40 loop_mode=loop_continuous loop_start=36049 loop_end=171465
+<region> sample=G#2L.wav lokey=42 hikey=45 pitch_keycenter=44 loop_mode=loop_continuous loop_start=39285 loop_end=256449
+<region> sample=C3L.wav lokey=46 hikey=49 pitch_keycenter=48 loop_mode=loop_continuous loop_start=143393 loop_end=257375
+<region> sample=E3L.wav lokey=50 hikey=53 pitch_keycenter=52 loop_mode=loop_continuous loop_start=146394 loop_end=275973
+<region> sample=G#3L.wav lokey=54 hikey=57 pitch_keycenter=56 loop_mode=loop_continuous loop_start=16161 loop_end=198019
+<region> sample=C4L.wav lokey=58 hikey=61 pitch_keycenter=60 loop_mode=loop_continuous loop_start=120556 loop_end=194072
+<region> sample=E4L.wav lokey=62 hikey=65 pitch_keycenter=64 loop_mode=loop_continuous loop_start=164618 loop_end=237951
+<region> sample=G#4L.wav lokey=66 hikey=69 pitch_keycenter=68 loop_mode=loop_continuous loop_start=103515 loop_end=169371
+<region> sample=C5L.wav lokey=70 hikey=73 pitch_keycenter=72 loop_mode=loop_continuous loop_start=107750 loop_end=184805
+<region> sample=E5L.wav lokey=74 hikey=77 pitch_keycenter=76 loop_mode=loop_continuous loop_start=84042 loop_end=208365
+<region> sample=G#5L.wav lokey=78 hikey=81 pitch_keycenter=80 loop_mode=loop_continuous loop_start=138584 loop_end=218586
+<region> sample=C6L.wav lokey=82 hikey=85 pitch_keycenter=84 loop_mode=loop_continuous loop_start=91644 loop_end=273754
+<region> sample=E6L.wav lokey=86 hikey=89 pitch_keycenter=88 loop_mode=loop_continuous loop_start=129809 loop_end=215414
+<region> sample=G#6L.wav lokey=90 hikey=93 pitch_keycenter=92 loop_mode=loop_continuous loop_start=179559 loop_end=247173
+<region> sample=C7L.wav lokey=94 hikey=108 pitch_keycenter=96 loop_mode=loop_continuous loop_start=47690 loop_end=244044

@@ -4,8 +4,6 @@
 
 namespace {
 
-constexpr double pi = 3.14159265358979323846;
-
 // The most of the delay the swing reaches either way, so the lateness never
 // reaches 0.
 constexpr double most_swing = 0.9;
@@ -80,14 +78,12 @@ bool is_valid_chorus_value(int value, float number) {
 Chorus::Chorus(int sample_rate, bool on_bus)
     : Effect(EffectKind::chorus),
       sample_rate_(sample_rate),
+      swing_(sample_rate, 0.8, 1.0),
       mix_(start_mix(on_bus)),
-      heard_speed_hz_(samples_in_ms(effect_glide_ms, sample_rate)),
       heard_depth_(samples_in_ms(effect_glide_ms, sample_rate)),
       heard_delay_ms_(samples_in_ms(effect_glide_ms, sample_rate)),
       heard_feedback_(samples_in_ms(effect_glide_ms, sample_rate)),
       heard_mix_(samples_in_ms(effect_glide_ms, sample_rate)),
-      heard_on_beat_(samples_in_ms(effect_crossfade_ms, sample_rate)),
-      heard_cycle_(samples_in_ms(effect_crossfade_ms, sample_rate)),
       line_(static_cast<int>(chorus_longest_delay_ms * (1.0 + most_swing) * sample_rate / 1000.0) + 1) {
     int glide_samples = samples_in_ms(effect_glide_ms, sample_rate);
     int crossfade_samples = samples_in_ms(effect_crossfade_ms, sample_rate);
@@ -99,17 +95,11 @@ Chorus::Chorus(int sample_rate, bool on_bus)
 }
 
 void Chorus::settle() {
-    heard_speed_hz_.jump_to(speed_hz_);
+    swing_.settle();
     heard_depth_.jump_to(depth_);
     heard_delay_ms_.jump_to(delay_ms_);
     heard_feedback_.jump_to(feedback_);
     heard_mix_.jump_to(mix_);
-    if (on_beat_) {
-        heard_on_beat_.jump_to(1.0);
-    } else {
-        heard_on_beat_.jump_to(0.0);
-    }
-    heard_cycle_.jump_to(1.0);
 
     for (int i = 0; i < chorus_most_copies; i++) {
         Copy& copy = copy_[i];
@@ -131,15 +121,11 @@ void Chorus::set_value(int value, float number) {
     if (value == chorus_copies) {
         copies_ = static_cast<int>(number);
     } else if (value == chorus_speed) {
-        speed_hz_ = number;
+        swing_.set_speed(number);
     } else if (value == chorus_cycle) {
-        if (number != cycle_) {
-            leaving_cycle_ = cycle_;
-            cycle_ = number;
-            heard_cycle_.jump_to(0.0);
-        }
+        swing_.set_cycle(number);
     } else if (value == chorus_on_beat) {
-        on_beat_ = number == 1.0f;
+        swing_.set_on_beat(number == 1.0f);
     } else if (value == chorus_depth) {
         depth_ = number;
     } else if (value == chorus_delay) {
@@ -158,13 +144,13 @@ float Chorus::value(int value) const {
         return static_cast<float>(copies_);
     }
     if (value == chorus_speed) {
-        return static_cast<float>(speed_hz_);
+        return static_cast<float>(swing_.speed());
     }
     if (value == chorus_cycle) {
-        return static_cast<float>(cycle_);
+        return static_cast<float>(swing_.cycle());
     }
     if (value == chorus_on_beat) {
-        return switch_number(on_beat_);
+        return switch_number(swing_.is_on_beat());
     }
     if (value == chorus_depth) {
         return static_cast<float>(depth_);
@@ -184,28 +170,12 @@ float Chorus::value(int value) const {
     return 0.0f;
 }
 
-double Chorus::swing_at(double turn) {
-    return std::sin(2.0 * pi * turn);
-}
-
 void Chorus::process(float* stereo, int frames, const EffectContext& context) {
-    double on_beat_target = 0.0;
-    if (on_beat_) {
-        on_beat_target = 1.0;
-    }
-
     for (int i = 0; i < frames; i++) {
         double dry_left = stereo[2 * i];
         double dry_right = stereo[2 * i + 1];
 
-        // Where the swing is: at the speed, or on the beat, once a cycle.
-        turn_ += heard_speed_hz_.next(speed_hz_) / sample_rate_;
-        turn_ -= std::floor(turn_);
-        double beat = context.beat + i * context.beats_per_sample;
-        double beat_turn = std::fmod(beat, cycle_) / cycle_;
-        double leaving_turn = std::fmod(beat, leaving_cycle_) / leaving_cycle_;
-        double on_beat = heard_on_beat_.next(on_beat_target);
-        double cycle_share = heard_cycle_.next(1.0);
+        swing_.next(context.beat + i * context.beats_per_sample);
 
         double delay_samples = heard_delay_ms_.next(delay_ms_) * sample_rate_ / 1000.0;
         double swing_samples = heard_depth_.next(depth_) * most_swing * delay_samples;
@@ -230,13 +200,8 @@ void Chorus::process(float* stereo, int frames, const EffectContext& context) {
                 continue;
             }
 
-            double free_swing = swing_at(turn_ + offset);
-            double beat_swing = swing_at(beat_turn + offset);
-            double leaving_swing = swing_at(leaving_turn + offset);
-            beat_swing = leaving_swing + (beat_swing - leaving_swing) * cycle_share;
-            double swing = free_swing + (beat_swing - free_swing) * on_beat;
-
-            double heard = line_.read(delay_samples + swing * swing_samples) * level;
+            double lateness = delay_samples + swing_.at(offset) * swing_samples;
+            double heard = line_.read(lateness) * level;
             wet_left += heard * std::sqrt(1.0 - pan);
             wet_right += heard * std::sqrt(1.0 + pan);
             wet_middle += heard;

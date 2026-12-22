@@ -22,12 +22,11 @@
   });
 </script>
 
-<div class="mix-reduction" title="How far it turns the sound down now">
+<div class="mix-reduction" data-tip="dB turned down now">
   <div class="mix-reduction-bars">
     {#each { length: BARS } as _, bar}
       <i class:is-lit={bar < lit}></i>
     {/each}
   </div>
   <span class="mix-reduction-number">{words}</span>
-  <span class="mix-reduction-unit">dB</span>
 </div>

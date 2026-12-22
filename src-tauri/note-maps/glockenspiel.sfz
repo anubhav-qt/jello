@@ -1,0 +1,45 @@
+// name Glockenspiel
+// role keys
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 900
+// fetch 1323482 Idiophones/Struck Idiophones/Glockenspiel/glock_loud_C5_01.wav
+// fetch 1323482 Idiophones/Struck Idiophones/Glockenspiel/glock_loud_C6_01.wav
+// fetch 464710 Idiophones/Struck Idiophones/Glockenspiel/glock_loud_C7_01.wav
+// fetch 931630 Idiophones/Struck Idiophones/Glockenspiel/glock_loud_G#6_01.wav
+// fetch 1323482 Idiophones/Struck Idiophones/Glockenspiel/glock_loud_G4_01.wav
+// fetch 1323482 Idiophones/Struck Idiophones/Glockenspiel/glock_loud_G5_01.wav
+// fetch 1271310 Idiophones/Struck Idiophones/Glockenspiel/glock_medium_C5_01.wav
+// fetch 1271310 Idiophones/Struck Idiophones/Glockenspiel/glock_medium_C6_01.wav
+// fetch 492418 Idiophones/Struck Idiophones/Glockenspiel/glock_medium_C7_01.wav
+// fetch 1271310 Idiophones/Struck Idiophones/Glockenspiel/glock_medium_G4_01.wav
+// fetch 1226714 Idiophones/Struck Idiophones/Glockenspiel/glock_medium_G5_01.wav
+// fetch 843122 Idiophones/Struck Idiophones/Glockenspiel/glock_medium_G6_01.wav
+// fetch 709206 Idiophones/Struck Idiophones/Glockenspiel/glock_soft_C5_02.wav
+// fetch 706962 Idiophones/Struck Idiophones/Glockenspiel/glock_soft_C6_01.wav
+// fetch 706962 Idiophones/Struck Idiophones/Glockenspiel/glock_soft_C7_03.wav
+// fetch 706962 Idiophones/Struck Idiophones/Glockenspiel/glock_soft_G4_01.wav
+// fetch 706962 Idiophones/Struck Idiophones/Glockenspiel/glock_soft_G5_01.wav
+// fetch 585962 Idiophones/Struck Idiophones/Glockenspiel/glock_soft_G6_01.wav
+
+<control> default_path=samples/
+
+<region> sample=glock_soft_G4_01.wav lokey=0 hikey=69 pitch_keycenter=67 tune=-10 lovel=1 hivel=59 volume=2.2
+<region> sample=glock_medium_G4_01.wav lokey=0 hikey=69 pitch_keycenter=67 tune=-10 lovel=60 hivel=104 volume=1.3
+<region> sample=glock_loud_G4_01.wav lokey=0 hikey=69 pitch_keycenter=67 tune=-8 lovel=105 hivel=127 volume=3.8 end=328985
+<region> sample=glock_soft_C5_02.wav lokey=70 hikey=75 pitch_keycenter=72 tune=-12 lovel=1 hivel=59 volume=-0.5
+<region> sample=glock_medium_C5_01.wav lokey=70 hikey=75 pitch_keycenter=72 tune=-12 lovel=60 hivel=104 volume=-0.1 offset=132 end=306185
+<region> sample=glock_loud_C5_01.wav lokey=70 hikey=75 pitch_keycenter=72 tune=-11 lovel=105 hivel=127 volume=1.0 end=324575
+<region> sample=glock_soft_G5_01.wav lokey=76 hikey=81 pitch_keycenter=79 tune=-12 lovel=1 hivel=59
+<region> sample=glock_medium_G5_01.wav lokey=76 hikey=81 pitch_keycenter=79 tune=-12 lovel=60 hivel=104 volume=-0.4 offset=132 end=169475
+<region> sample=glock_loud_G5_01.wav lokey=76 hikey=81 pitch_keycenter=79 tune=-12 lovel=105 hivel=127 volume=-1.8 end=214325
+<region> sample=glock_soft_C6_01.wav lokey=82 hikey=87 pitch_keycenter=84 tune=-16 lovel=1 hivel=59 volume=-0.4
+<region> sample=glock_medium_C6_01.wav lokey=82 hikey=87 pitch_keycenter=84 tune=-15 lovel=60 hivel=104 volume=0.1 offset=132 end=174767
+<region> sample=glock_loud_C6_01.wav lokey=82 hikey=87 pitch_keycenter=84 tune=-15 lovel=105 hivel=127 volume=-0.8 end=164051
+<region> sample=glock_soft_G6_01.wav lokey=88 hikey=93 pitch_keycenter=91 tune=-16 lovel=1 hivel=59 volume=-2.4
+<region> sample=glock_medium_G6_01.wav lokey=88 hikey=93 pitch_keycenter=91 tune=-16 lovel=60 hivel=104 volume=-2.8 offset=132 end=151835
+<region> sample=glock_loud_G#6_01.wav lokey=88 hikey=93 pitch_keycenter=91 lovel=105 hivel=127 volume=-5.4 end=141119
+<region> sample=glock_soft_C7_03.wav lokey=94 hikey=127 pitch_keycenter=96 tune=-24 lovel=1 hivel=59 volume=-2.8
+<region> sample=glock_medium_C7_01.wav lokey=94 hikey=127 pitch_keycenter=96 tune=-16 lovel=60 hivel=104 volume=3.0 offset=132 end=56579
+<region> sample=glock_loud_C7_01.wav lokey=94 hikey=127 pitch_keycenter=96 tune=-24 lovel=105 hivel=127 volume=3.9 end=72323

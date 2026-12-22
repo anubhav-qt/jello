@@ -281,6 +281,14 @@ impl Scale {
         Some(Scale { tonic, kind })
     }
 
+    // Whether `note`, in any octave, is one of the scale's own notes, its
+    // core, leaving out its color.
+    pub fn holds_in_core(self, note: u8) -> bool {
+        let shape = self.kind.shape();
+        let step = (i16::from(note) - i16::from(self.tonic)).rem_euclid(12);
+        shape.core.contains(&step)
+    }
+
     // Whether `note`, in any octave, is one of the scale's notes, core or
     // color.
     pub fn holds(self, note: u8) -> bool {
@@ -388,5 +396,18 @@ mod tests {
         assert!(c_major.holds(63));
         assert!(!c_major.holds(61));
         assert!(!c_major.holds(68 + 12));
+    }
+
+    #[test]
+    fn the_core_leaves_out_the_color_notes() {
+        let c_major = Scale { tonic: 0, kind: ScaleKind::Major };
+        assert!(c_major.holds_in_core(60));
+        assert!(c_major.holds_in_core(71 + 12));
+        assert!(!c_major.holds_in_core(63));
+        assert!(!c_major.holds_in_core(61));
+        let a_minor = Scale { tonic: 9, kind: ScaleKind::Minor };
+        assert!(a_minor.holds_in_core(57));
+        assert!(a_minor.holds_in_core(60));
+        assert!(!a_minor.holds_in_core(61));
     }
 }

@@ -1,0 +1,60 @@
+// name Bassoon
+// family winds
+// role leads
+// license CC0 1.0
+// credit Versilian Studios, VSCO 2 Community Edition, Sam Gossner
+// from https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/
+// release 120
+// fetch 1604336 Woodwinds/Bassoon/sus/PSBassoon_A#0_v1_1.wav
+// fetch 1277208 Woodwinds/Bassoon/sus/PSBassoon_A#0_v2_1.wav
+// fetch 1305956 Woodwinds/Bassoon/sus/PSBassoon_A#1_v1_1.wav
+// fetch 1139172 Woodwinds/Bassoon/sus/PSBassoon_A#1_v2_1.wav
+// fetch 1590160 Woodwinds/Bassoon/sus/PSBassoon_A1_v1_1.wav
+// fetch 1272168 Woodwinds/Bassoon/sus/PSBassoon_A1_v2_1.wav
+// fetch 1713280 Woodwinds/Bassoon/sus/PSBassoon_A3_v1_1.wav
+// fetch 1711380 Woodwinds/Bassoon/sus/PSBassoon_A3_v2_1.wav
+// fetch 1090836 Woodwinds/Bassoon/sus/PSBassoon_C#1_v1_1.wav
+// fetch 1053324 Woodwinds/Bassoon/sus/PSBassoon_C#1_v2_1.wav
+// fetch 1121404 Woodwinds/Bassoon/sus/PSBassoon_C2_v1_1.wav
+// fetch 1118832 Woodwinds/Bassoon/sus/PSBassoon_C2_v2_1.wav
+// fetch 1540544 Woodwinds/Bassoon/sus/PSBassoon_C3_v1_1.wav
+// fetch 1394452 Woodwinds/Bassoon/sus/PSBassoon_C3_v2_1.wav
+// fetch 1969476 Woodwinds/Bassoon/sus/PSBassoon_C4_v1_1.wav
+// fetch 1737168 Woodwinds/Bassoon/sus/PSBassoon_C4_v2_1.wav
+// fetch 1524036 Woodwinds/Bassoon/sus/PSBassoon_D#3_v1_1.wav
+// fetch 1111204 Woodwinds/Bassoon/sus/PSBassoon_D#3_v2_1.wav
+// fetch 1304912 Woodwinds/Bassoon/sus/PSBassoon_D#4_v2_1.wav
+// fetch 1751604 Woodwinds/Bassoon/sus/PSBassoon_F1_v1_1.wav
+// fetch 1418740 Woodwinds/Bassoon/sus/PSBassoon_F1_v2_1.wav
+// fetch 1405324 Woodwinds/Bassoon/sus/PSBassoon_G#3_v1_1.wav
+// fetch 1271796 Woodwinds/Bassoon/sus/PSBassoon_G#3_v2_1.wav
+// fetch 1509644 Woodwinds/Bassoon/sus/PSBassoon_G2_v1_1.wav
+// fetch 1273248 Woodwinds/Bassoon/sus/PSBassoon_G2_v2_1.wav
+
+<control> default_path=samples/
+
+<region> sample=PSBassoon_A#0_v1_1.wav lokey=0 hikey=35 pitch_keycenter=34 lovel=1 hivel=62 volume=6.1 offset=132 loop_mode=loop_continuous loop_start=130500 loop_end=268259 loop_crossfade=0.250
+<region> sample=PSBassoon_A#0_v2_1.wav lokey=0 hikey=35 pitch_keycenter=34 lovel=63 hivel=127 volume=8.1 loop_mode=loop_continuous loop_start=46497 loop_end=270530 loop_crossfade=0.250
+<region> sample=PSBassoon_C#1_v1_1.wav lokey=36 hikey=39 pitch_keycenter=37 lovel=1 hivel=62 volume=0.4 offset=484 loop_mode=loop_continuous loop_start=90279 loop_end=174941 loop_crossfade=0.250
+<region> sample=PSBassoon_C#1_v2_1.wav lokey=36 hikey=39 pitch_keycenter=37 lovel=63 hivel=127 volume=-2.3 offset=396 loop_mode=loop_continuous loop_start=61257 loop_end=170090 loop_crossfade=0.250
+<region> sample=PSBassoon_F1_v1_1.wav lokey=40 hikey=43 pitch_keycenter=41 lovel=1 hivel=62 volume=-1.6 offset=440 loop_mode=loop_continuous loop_start=132213 loop_end=304478 loop_crossfade=0.250
+<region> sample=PSBassoon_F1_v2_1.wav lokey=40 hikey=43 pitch_keycenter=41 lovel=63 hivel=127 volume=0.4 loop_mode=loop_continuous loop_start=123738 loop_end=260618 loop_crossfade=0.250
+<region> sample=PSBassoon_A1_v1_1.wav lokey=44 hikey=45 pitch_keycenter=45 lovel=1 hivel=62 volume=2.4 offset=308 loop_mode=loop_continuous loop_start=138185 loop_end=262082 loop_crossfade=0.250
+<region> sample=PSBassoon_A1_v2_1.wav lokey=44 hikey=45 pitch_keycenter=45 lovel=63 hivel=127 volume=-1.4 offset=220 loop_mode=loop_continuous loop_start=85854 loop_end=250625 loop_crossfade=0.250
+<region> sample=PSBassoon_A#1_v1_1.wav lokey=46 hikey=47 pitch_keycenter=46 lovel=1 hivel=62 volume=0.4 offset=132 loop_mode=loop_continuous loop_start=112359 loop_end=237233 loop_crossfade=0.250
+<region> sample=PSBassoon_A#1_v2_1.wav lokey=46 hikey=47 pitch_keycenter=46 lovel=63 hivel=127 offset=176 loop_mode=loop_continuous loop_start=99270 loop_end=180983 loop_crossfade=0.250
+<region> sample=PSBassoon_C2_v1_1.wav lokey=48 hikey=51 pitch_keycenter=48 lovel=1 hivel=62 volume=-3.2 offset=176 loop_mode=loop_continuous loop_start=98289 loop_end=183590 loop_crossfade=0.250
+<region> sample=PSBassoon_C2_v2_1.wav lokey=48 hikey=51 pitch_keycenter=48 lovel=63 hivel=127 volume=0.7 offset=176 loop_mode=loop_continuous loop_start=47778 loop_end=176219 loop_crossfade=0.250
+<region> sample=PSBassoon_G2_v1_1.wav lokey=52 hikey=57 pitch_keycenter=55 lovel=1 hivel=62 volume=4.0 loop_mode=loop_continuous loop_start=114819 loop_end=260360 loop_crossfade=0.250
+<region> sample=PSBassoon_G2_v2_1.wav lokey=52 hikey=57 pitch_keycenter=55 lovel=63 hivel=127 volume=2.9 loop_mode=loop_continuous loop_start=79125 loop_end=226901 loop_crossfade=0.250
+<region> sample=PSBassoon_C3_v1_1.wav lokey=58 hikey=61 pitch_keycenter=60 lovel=1 hivel=62 volume=-3.7 offset=132 loop_mode=loop_continuous loop_start=122391 loop_end=258731 loop_crossfade=0.250
+<region> sample=PSBassoon_C3_v2_1.wav lokey=58 hikey=61 pitch_keycenter=60 lovel=63 hivel=127 volume=-4.1 offset=132 loop_mode=loop_continuous loop_start=114795 loop_end=228569 loop_crossfade=0.250
+<region> sample=PSBassoon_D#3_v1_1.wav lokey=62 hikey=65 pitch_keycenter=63 lovel=1 hivel=62 volume=-2.3 offset=748 loop_mode=loop_continuous loop_start=61617 loop_end=240296 loop_crossfade=0.250
+<region> sample=PSBassoon_D#3_v2_1.wav lokey=62 hikey=65 pitch_keycenter=63 lovel=63 hivel=127 volume=-3.0 offset=132 loop_mode=loop_continuous loop_start=95481 loop_end=179351 loop_crossfade=0.250
+<region> sample=PSBassoon_G#3_v1_1.wav lokey=66 hikey=68 pitch_keycenter=68 lovel=1 hivel=62 volume=-3.6 offset=264 loop_mode=loop_continuous loop_start=61734 loop_end=220763 loop_crossfade=0.250
+<region> sample=PSBassoon_G#3_v2_1.wav lokey=66 hikey=68 pitch_keycenter=68 lovel=63 hivel=127 volume=-2.0 loop_mode=loop_continuous loop_start=111369 loop_end=206297 loop_crossfade=0.250
+<region> sample=PSBassoon_A3_v1_1.wav lokey=69 hikey=70 pitch_keycenter=69 lovel=1 hivel=62 volume=3.3 loop_mode=loop_continuous loop_start=126981 loop_end=313700 loop_crossfade=0.250
+<region> sample=PSBassoon_A3_v2_1.wav lokey=69 hikey=70 pitch_keycenter=69 lovel=63 hivel=127 volume=3.7 loop_mode=loop_continuous loop_start=132105 loop_end=388556 loop_crossfade=0.250
+<region> sample=PSBassoon_C4_v1_1.wav lokey=71 hikey=73 pitch_keycenter=72 lovel=1 hivel=62 volume=0.7 loop_mode=loop_continuous loop_start=76548 loop_end=343673 loop_crossfade=0.250
+<region> sample=PSBassoon_C4_v2_1.wav lokey=71 hikey=73 pitch_keycenter=72 lovel=63 hivel=127 volume=2.0 offset=264 loop_mode=loop_continuous loop_start=36027 loop_end=328097 loop_crossfade=0.250
+<region> sample=PSBassoon_D#4_v2_1.wav lokey=74 hikey=127 pitch_keycenter=75 volume=-4.7 offset=1364 loop_mode=loop_continuous loop_start=53379 loop_end=215510 loop_crossfade=0.250

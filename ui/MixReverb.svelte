@@ -3,6 +3,7 @@
      decay; Room, Hall and Plate as starting points, and Freeze, which
      holds the tail. Then its values. -->
 <script lang="ts">
+  import type { IconName } from "./icons";
   import {
     curvedScale,
     effectSetting,
@@ -10,6 +11,7 @@
     numberOf,
     percentScale,
     type MixSender,
+    type MixTile,
     type SlotView,
     type Written,
   } from "./mix";
@@ -32,10 +34,10 @@
 
   // Starting points: each sets these values, and is lit while they all
   // are as it set them.
-  const ROOMS: { name: string; values: Record<string, Written> }[] = [
-    { name: "Room", values: { size: 30, decay_s: 0.8, pre_delay_ms: 5, damping_hz: 9000, diffusion: 60 } },
-    { name: "Hall", values: { size: 80, decay_s: 2.4, pre_delay_ms: 20, damping_hz: 8000, diffusion: 70 } },
-    { name: "Plate", values: { size: 50, decay_s: 1.6, pre_delay_ms: 0, damping_hz: 12000, diffusion: 90 } },
+  const ROOMS: { name: string; icon: IconName; values: Record<string, Written> }[] = [
+    { name: "Room", icon: "room", values: { size: 30, decay_s: 0.8, pre_delay_ms: 5, damping_hz: 9000, diffusion: 60 } },
+    { name: "Hall", icon: "hall", values: { size: 80, decay_s: 2.4, pre_delay_ms: 20, damping_hz: 8000, diffusion: 70 } },
+    { name: "Plate", icon: "plate", values: { size: 50, decay_s: 1.6, pre_delay_ms: 0, damping_hz: 12000, diffusion: 90 } },
   ];
   // The drawing shows the tail down to -60 dB.
   const QUIETEST_DB = -60;
@@ -81,15 +83,6 @@
 
   let gapX = $derived(xOf(value("pre_delay_ms") / 1000, 0, span));
 
-  // The gap's words sit right of its square, or left of it once the square
-  // is past the middle, so they stay inside the drawing.
-  let gapWords = $derived.by(() => {
-    if (gapX > WIDTH / 2) {
-      return { x: gapX - 8, anchor: "end" };
-    }
-    return { x: gapX + 8, anchor: "start" };
-  });
-
   let grabbedSpan: number | null = null;
 
   function grabGap() {
@@ -119,18 +112,17 @@
   }
 
   let roomTiles = $derived(
-    ROOMS.map((room) => ({ name: room.name, chosen: isRoom(room.values), onClick: () => startFrom(room.values) })),
+    ROOMS.map((room) => ({ name: room.name, icon: room.icon, chosen: isRoom(room.values), onClick: () => startFrom(room.values) })),
   );
-  let freezeTiles = $derived([
+  let freezeTiles: MixTile[] = $derived([
     {
       name: "Freeze",
+      icon: "freeze",
       chosen: frozen,
-      title: "Holds the tail",
       onClick: () => send.setEffectValue(place, slot, "freeze", !frozen),
     },
   ]);
 
-  let decayWords = $derived(`${decay.scale.words(value("decay_s"))} s to silence`);
 </script>
 
 <div class="mix-effect">
@@ -139,12 +131,11 @@
       <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none">
         <path class="sound-lit" d={pathOf([[EDGE, HEIGHT - EDGE], [EDGE, EDGE]])} />
         <path class="sound-lit is-fine" d={tail} />
-        <text class="sound-axis" text-anchor="end" x={WIDTH - EDGE} y={EDGE + 10}>{decayWords}</text>
-        <text class="sound-axis" text-anchor={gapWords.anchor} x={gapWords.x} y={HEIGHT - EDGE - 2}>{preDelay.scale.words(value("pre_delay_ms"))} ms gap</text>
         <SoundHandle
           x={gapX}
           y={HEIGHT - EDGE}
           ringed={isPicked(picked, preDelay.id)}
+          tip="Pre-delay"
           onGrab={grabGap}
           onMove={moveGap}
         />

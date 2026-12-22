@@ -1,0 +1,61 @@
+// name Sitar
+// role leads
+// license CC0 1.0
+// credit Dr. Narayan Bhagawan Raikar, Discord SFZ GM Bank
+// from https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/
+// release 900
+// fetch 522440 105-Sitar/Str01.flac
+// fetch 293947 105-Sitar/Str02.flac
+// fetch 266206 105-Sitar/Str03.flac
+// fetch 252927 105-Sitar/Str04.flac
+// fetch 278772 105-Sitar/Str05.flac
+// fetch 507397 105-Sitar/Str06.flac
+// fetch 448260 105-Sitar/Str07.flac
+// fetch 368671 105-Sitar/Str08.flac
+// fetch 316470 105-Sitar/Str09.flac
+// fetch 409489 105-Sitar/Str10.flac
+// fetch 342384 105-Sitar/Str11.flac
+// fetch 365668 105-Sitar/Str12.flac
+// fetch 318601 105-Sitar/Str13.flac
+// fetch 318885 105-Sitar/Str14.flac
+// fetch 302609 105-Sitar/Str15.flac
+// fetch 182870 105-Sitar/Str16.flac
+// fetch 160534 105-Sitar/Str17.flac
+// fetch 298597 105-Sitar/Str18.flac
+// fetch 266643 105-Sitar/Str19.flac
+// fetch 257697 105-Sitar/Str20.flac
+// fetch 218350 105-Sitar/Str21.flac
+// fetch 260985 105-Sitar/Str22.flac
+// fetch 219450 105-Sitar/Str23.flac
+// fetch 198580 105-Sitar/Str24.flac
+// fetch 193258 105-Sitar/Str25.flac
+// fetch 174431 105-Sitar/Str26.flac
+
+<control> default_path=samples/
+
+<region> sample=Str01.flac lokey=0 hikey=37 pitch_keycenter=36 tune=-11 volume=7.3 end=509795
+<region> sample=Str02.flac lokey=38 hikey=39 pitch_keycenter=38 tune=-19 volume=3.3
+<region> sample=Str03.flac lokey=40 hikey=40 pitch_keycenter=40 tune=-17 volume=3.3 end=268127
+<region> sample=Str04.flac lokey=41 hikey=42 pitch_keycenter=41 tune=-16 volume=3.2 end=253133
+<region> sample=Str05.flac lokey=43 hikey=44 pitch_keycenter=43 tune=4 volume=-0.1 end=281357
+<region> sample=Str06.flac lokey=45 hikey=46 pitch_keycenter=45 tune=-8 volume=1.6
+<region> sample=Str07.flac lokey=47 hikey=47 pitch_keycenter=47 tune=-19
+<region> sample=Str08.flac lokey=48 hikey=49 pitch_keycenter=48 tune=-7 volume=2.2
+<region> sample=Str09.flac lokey=50 hikey=51 pitch_keycenter=50 tune=-11
+<region> sample=Str10.flac lokey=52 hikey=52 pitch_keycenter=52 tune=-14 volume=0.3
+<region> sample=Str11.flac lokey=53 hikey=54 pitch_keycenter=53 tune=-9 volume=-0.9
+<region> sample=Str12.flac lokey=55 hikey=56 pitch_keycenter=55 tune=-17 volume=-1.7
+<region> sample=Str13.flac lokey=57 hikey=58 pitch_keycenter=57 tune=6 volume=2.1
+<region> sample=Str14.flac lokey=59 hikey=59 pitch_keycenter=59 tune=-5 volume=1.8
+<region> sample=Str15.flac lokey=60 hikey=61 pitch_keycenter=60 tune=-5 volume=1.9
+<region> sample=Str16.flac lokey=62 hikey=63 pitch_keycenter=62 tune=-6 volume=-2.1
+<region> sample=Str17.flac lokey=64 hikey=64 pitch_keycenter=64 tune=4 volume=-2.1 end=132299
+<region> sample=Str18.flac lokey=65 hikey=66 pitch_keycenter=65 tune=-2 volume=-1.4
+<region> sample=Str19.flac lokey=67 hikey=68 pitch_keycenter=67 tune=-10 volume=-2.8
+<region> sample=Str20.flac lokey=69 hikey=70 pitch_keycenter=69 tune=11 volume=-1.1
+<region> sample=Str21.flac lokey=71 hikey=71 pitch_keycenter=71 tune=-9 volume=-2.1
+<region> sample=Str22.flac lokey=72 hikey=73 pitch_keycenter=72 tune=-6 volume=-2.6
+<region> sample=Str23.flac lokey=74 hikey=75 pitch_keycenter=74 tune=-12 volume=-1.3
+<region> sample=Str24.flac lokey=76 hikey=76 pitch_keycenter=76 tune=-12 volume=-2.5
+<region> sample=Str25.flac lokey=77 hikey=78 pitch_keycenter=77 tune=-9 volume=1.1
+<region> sample=Str26.flac lokey=79 hikey=127 pitch_keycenter=79 tune=-9 volume=1.5

@@ -843,6 +843,7 @@ mod tests {
     fn a_sections_usage_is_only_its_own_layers() {
         let mut song = song_with_a_melody();
         song.sections.push(SongSection {
+            words: String::new(),
             name: String::from("Verse"),
             bars: 1,
             tempo: 120,
@@ -852,6 +853,7 @@ mod tests {
             keys: None,
         });
         song.sections.push(SongSection {
+            words: String::new(),
             name: String::from("Empty"),
             bars: 1,
             tempo: 120,

@@ -32,6 +32,7 @@
 use toml::{Table, Value};
 
 use crate::drums::{DrumPad, Drums, PAD_NAMES, pad_named, pad_of_note};
+use crate::flute::{FluteMapping, STEP_COUNT as FLUTE_STEP_COUNT};
 use crate::guitar::{GuitarMapping, STRING_COUNT};
 use crate::key_mapping::{KeyMapping, is_mappable};
 use crate::mix::Mix;
@@ -69,6 +70,9 @@ pub const MOST_KEY_SHIFT: i32 = 12;
 
 // The most values a section moves.
 pub const MOST_AUTOMATION: usize = 64;
+
+// The most letters a section's words keep.
+pub const WORDS_LONGEST: usize = 2000;
 
 // The word an automation entry with no track moves: the tempo.
 pub const TEMPO_WORD: &str = "tempo";
@@ -191,6 +195,9 @@ pub struct SongSection {
     pub automation: Vec<Automation>,
     // Its own mapping, or None to play the song's main one.
     pub keys: Option<KeyMapping>,
+    // What it is about, in the player's or the agent's words, as a Sketch
+    // part card shows them (docs/design.md#sketch). Empty for none.
+    pub words: String,
 }
 
 // A layer a section plays: layer `layer` of track `track`, both from 0.
@@ -454,6 +461,7 @@ fn write_mapping(text: &mut String, mapping: &KeyMapping, heading: &str) {
         text.push_str(&format!("  {{ key = {key}, notes = [{}] }},\n", quoted_notes(notes)));
     }
     text.push_str("]\n");
+    text.push_str(&format!("flute = [{}]\n", quoted_steps(&mapping.flute.steps)));
     text.push_str(&format!("guitar_open = [{}]\n", quoted_strings(&mapping.guitar.open)));
     text.push_str(&format!("guitar_strum_ms = {}\n", mapping.guitar.strum_ms));
     text.push_str("guitar = [\n");
@@ -470,8 +478,13 @@ fn write_mapping(text: &mut String, mapping: &KeyMapping, heading: &str) {
 
 // A guitar's strings by note name, with "" for one that plays nothing.
 fn quoted_strings(strings: &[Option<u8>; STRING_COUNT]) -> String {
+    quoted_steps(strings)
+}
+
+// Notes by name, with "" for one that plays nothing.
+fn quoted_steps(steps: &[Option<u8>]) -> String {
     let mut names = Vec::new();
-    for note in strings {
+    for note in steps {
         match note {
             Some(note) => names.push(quoted(&note_name(*note))),
             None => names.push(quoted("")),
@@ -491,6 +504,31 @@ fn read_strings(list: Option<&Value>) -> Option<[Option<u8>; STRING_COUNT]> {
         strings[string] = note_of_name(name.as_str()?);
     }
     Some(strings)
+}
+
+// The flute in `table`, or `scale`'s default if it has none or names the
+// wrong number of steps, so a song saved before flutes plays one. A step it
+// can't read plays nothing.
+fn read_flute(table: &Table, scale: Option<Scale>) -> FluteMapping {
+    let mut names = None;
+    if let Some(list) = table.get("flute").and_then(Value::as_array) {
+        if list.len() == FLUTE_STEP_COUNT {
+            names = Some(list);
+        }
+    }
+    let Some(names) = names else {
+        return match scale {
+            Some(scale) => FluteMapping::default_for(scale),
+            None => FluteMapping::default(),
+        };
+    };
+    let mut flute = FluteMapping::default();
+    for (step, name) in names.iter().enumerate() {
+        if let Some(name) = name.as_str() {
+            flute.steps[step] = note_of_name(name);
+        }
+    }
+    flute
 }
 
 // The guitar in `table`, or `scale`'s default if it has none, so a song saved
@@ -537,6 +575,7 @@ fn read_guitar_strings(table: &Table, scale: Option<Scale>) -> GuitarMapping {
 fn read_mapping(table: &Table, scale: Option<Scale>) -> KeyMapping {
     let mut mapping = KeyMapping::default();
     mapping.guitar = read_guitar(table, scale);
+    mapping.flute = read_flute(table, scale);
     for item in items(table, "map") {
         let Some(key) = read_word(item, "key") else {
             continue;
@@ -635,8 +674,8 @@ fn write_drums(text: &mut String, drums: &Drums) {
     for (pad, settings) in drums.pads.iter().enumerate() {
         let name = PAD_NAMES[pad];
         text.push_str(&format!(
-            "  {{ pad = \"{name}\", level = {}, half_steps = {}, pan = {}, group = {} }},\n",
-            settings.level, settings.half_steps, settings.pan, settings.group
+            "  {{ pad = \"{name}\", level = {}, half_steps = {}, pan = {}, group = {}, touch = {} }},\n",
+            settings.level, settings.half_steps, settings.pan, settings.group, settings.touch
         ));
     }
     text.push_str("]\n");
@@ -667,6 +706,9 @@ fn write_section(text: &mut String, section: &SongSection) {
     write_number(text, "bars", section.bars);
     write_number(text, "tempo", section.tempo);
     write_number(text, "key_shift", section.key_shift);
+    if !section.words.is_empty() {
+        write_name(text, "words", &section.words);
+    }
 
     if section.layers.is_empty() {
         text.push_str("layers = []\n");
@@ -875,6 +917,7 @@ fn read_drums(table: &Table) -> Drums {
             half_steps: read_signed(item, "half_steps", missing.half_steps),
             pan: read_signed(item, "pan", missing.pan),
             group: read_count(item, "group", missing.group),
+            touch: read_count(item, "touch", missing.touch),
         };
         drums.pads[pad] = settings.within_ranges();
     }
@@ -952,7 +995,13 @@ fn read_section(section_table: &Table, song: &Song) -> Option<SongSection> {
         keys = Some(read_mapping(keys_table, song.scale));
     }
 
+    let mut words = String::new();
+    if let Some(written) = read_word(section_table, "words") {
+        words = words_within(written);
+    }
+
     Some(SongSection {
+        words,
         keys,
         name: String::from(name),
         bars,
@@ -961,6 +1010,17 @@ fn read_section(section_table: &Table, song: &Song) -> Option<SongSection> {
         layers,
         automation,
     })
+}
+
+// A part's words without spaces at either end, cut to WORDS_LONGEST
+// letters.
+pub fn words_within(words: &str) -> String {
+    let trimmed = words.trim();
+    let mut kept = String::new();
+    for letter in trimmed.chars().take(WORDS_LONGEST) {
+        kept.push(letter);
+    }
+    String::from(kept.trim_end())
 }
 
 // A section's `{ track = 1, layer = 2 }`, or None if `song` has no such
@@ -1141,6 +1201,7 @@ mod tests {
     }
 
     use crate::drums::{DRUM_MOST_GROUP, DRUM_MOST_HALF_STEPS};
+    use crate::engine::TOUCH_SOFTEST;
     use crate::engine::{EffectKind, Kind, SLOWEST_TEMPO};
     use crate::mix::{Bus, Place, Slot};
     use crate::harmony::{Mode, Quality};
@@ -1189,6 +1250,7 @@ mod tests {
             half_steps: -2,
             pan: 30,
             group: 2,
+            touch: 40,
         };
 
         let first = SongLayer {
@@ -1226,6 +1288,7 @@ mod tests {
             drums: Some(drums),
         };
         let verse = SongSection {
+            words: String::new(),
             keys: None,
             name: String::from("Verse \"one\""),
             bars: 4,
@@ -1263,6 +1326,7 @@ mod tests {
             ],
         };
         let chorus = SongSection {
+            words: String::new(),
             keys: None,
             name: String::from("Chorus"),
             bars: 8,
@@ -1389,8 +1453,8 @@ mod tests {
         assert!(text.contains("[[track]]\nname = \"Black Pearl\"\nvolume = 60\npan = 0\nsends = [0]\n\n[track.drums]\nkit = \"Black Pearl\"\npads = [\n"));
         assert!(text.contains("  { note = \"kick\", start = 1, end = 1.1 },\n"));
         assert!(text.contains("  { note = \"closed hat\", start = 1.5, end = 1.6 },\n"));
-        assert!(text.contains("  { pad = \"snare\", level = 70, half_steps = -2, pan = 30, group = 2 },\n"));
-        assert!(text.contains("  { pad = \"open hat\", level = 100, half_steps = 0, pan = 0, group = 1 },\n"));
+        assert!(text.contains("  { pad = \"snare\", level = 70, half_steps = -2, pan = 30, group = 2, touch = 40 },\n"));
+        assert!(text.contains("  { pad = \"open hat\", level = 100, half_steps = 0, pan = 0, group = 1, touch = 80 },\n"));
         assert!(text.contains("[[section]]\nname = 'Verse \"one\"'\nbars = 4\ntempo = 90\nkey_shift = -3\n"));
         assert!(text.contains("layers = [\n  { track = 1, layer = 2 },\n  { track = 2, layer = 1 },\n]\n"));
         assert!(text.contains("  { track = 1, value = \"filter cutoff\", from = 200, to = 8000.5 },\n"));
@@ -1414,7 +1478,7 @@ kit = "Kit"
 pads = [
   { pad = "Closed_Hat", level = 50, group = 0 },
   { pad = "cowbell", level = 10 },
-  { pad = "ride", level = 900, half_steps = -40, pan = 300, group = 9 },
+  { pad = "ride", level = 900, half_steps = -40, pan = 300, group = 9, touch = 0 },
   { level = 20 },
 ]
 "#;
@@ -1428,6 +1492,7 @@ pads = [
             half_steps: -DRUM_MOST_HALF_STEPS,
             pan: 100,
             group: DRUM_MOST_GROUP,
+            touch: TOUCH_SOFTEST,
         };
         assert_eq!(song.tracks[0].drums, Some(expected));
 
@@ -1825,6 +1890,7 @@ name = "B"
         own.set_key("KeyL", &[72]).unwrap();
         for (name, keys) in [("Verse", Some(own)), ("Chorus", None)] {
             song.sections.push(SongSection {
+                words: String::new(),
                 keys,
                 name: String::from(name),
                 bars: 2,
@@ -1840,6 +1906,41 @@ name = "B"
     }
 
     #[test]
+    fn a_section_s_words_read_back_and_none_writes_no_line() {
+        let mut song = Song::new(&SoundProfile::new());
+        let words = ["A slow \"start\",\nthen rain \\ thunder", ""];
+        for (place, written) in words.iter().enumerate() {
+            song.sections.push(SongSection {
+                words: String::from(*written),
+                keys: None,
+                name: format!("Part {place}"),
+                bars: 4,
+                tempo: 120,
+                key_shift: 0,
+                layers: Vec::new(),
+                automation: Vec::new(),
+            });
+        }
+        let text = text_of(&song);
+        assert_eq!(text.matches("words = ").count(), 1);
+        let read = song_of(&text, &SoundProfile::new()).unwrap();
+        assert_eq!(read, song);
+    }
+
+    #[test]
+    fn written_words_are_trimmed_and_cut_to_the_longest() {
+        assert_eq!(words_within("  calm  "), "calm");
+        assert_eq!(words_within(""), "");
+        let long = "é".repeat(WORDS_LONGEST + 10);
+        assert_eq!(words_within(&long).chars().count(), WORDS_LONGEST);
+        let text = format!("[[section]]\nname = \"Intro\"\nbars = 4\nwords = \"  {long}\"\nlayers = []\n");
+        let read = song_of(&text, &SoundProfile::new()).unwrap();
+        assert_eq!(read.sections[0].words.chars().count(), WORDS_LONGEST);
+        let not_words = "[[section]]\nname = \"Intro\"\nbars = 4\nwords = 3\nlayers = []\n";
+        assert_eq!(song_of(not_words, &SoundProfile::new()).unwrap().sections[0].words, "");
+    }
+
+    #[test]
     fn a_chord_played_in_a_voicing_keeps_its_notes() {
         let mut song = Song::new(&SoundProfile::new());
         song.chords.push(HeldChord {
@@ -1849,6 +1950,38 @@ name = "B"
         });
         let read = song_of(&text_of(&song), &SoundProfile::new()).unwrap();
         assert_eq!(read.chords[0].notes, Some(vec![52, 55, 60]));
+    }
+
+    #[test]
+    fn a_flute_comes_back_as_it_was_or_from_the_scale() {
+        let scale = Scale::of_name("A minor").unwrap();
+        let mut keys = KeyMapping::default_for(scale);
+        keys.flute.steps[0] = Some(64);
+        keys.flute.steps[3] = None;
+
+        let mut text = String::new();
+        write_mapping(&mut text, &keys, "[keys]");
+        let table: Table = text.parse().unwrap();
+        let group = group(&table, "keys").unwrap();
+        assert_eq!(read_mapping(group, Some(scale)).flute, keys.flute);
+
+        // A song saved before flutes plays its scale's.
+        let older: Table = "map = []\n".parse().unwrap();
+        assert_eq!(read_mapping(&older, Some(scale)).flute, FluteMapping::default_for(scale));
+        assert!(read_mapping(&older, None).flute.is_empty());
+
+        // The wrong number of steps is the scale's; a step it can't read
+        // plays nothing.
+        let short: Table = "flute = [\"C4\"]\n".parse().unwrap();
+        assert_eq!(read_mapping(&short, Some(scale)).flute, FluteMapping::default_for(scale));
+        let odd = "flute = [\"C4\", \"x\", 3, \"\", \"E4\", \"F4\", \"G4\", \"A4\", \"B4\", \"C5\", \"D5\"]\n";
+        let odd: Table = odd.parse().unwrap();
+        let read = read_mapping(&odd, Some(scale)).flute;
+        assert_eq!(read.steps[0], Some(60));
+        assert_eq!(read.steps[1], None);
+        assert_eq!(read.steps[2], None);
+        assert_eq!(read.steps[3], None);
+        assert_eq!(read.steps[10], Some(74));
     }
 
     #[test]

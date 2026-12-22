@@ -1,0 +1,25 @@
+// name Saxello
+// role leads
+// license CC0 1.0
+// credit Versilian Community Sample Library, Sam Gossner and contributors
+// from https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/
+// release 120
+// fetch 1638530 Aerophones/Reed Aerophones/Saxello/Vibrato/BrettSaxello_SusVB_MainSpirit_A#2_vl2_rr1.wav
+// fetch 1846040 Aerophones/Reed Aerophones/Saxello/Vibrato/BrettSaxello_SusVB_MainSpirit_A#3_vl2_rr1.wav
+// fetch 1766846 Aerophones/Reed Aerophones/Saxello/Vibrato/BrettSaxello_SusVB_MainSpirit_A#4_vl2_rr1.wav
+// fetch 1592006 Aerophones/Reed Aerophones/Saxello/Vibrato/BrettSaxello_SusVB_MainSpirit_D#5_vl2_rr1.wav
+// fetch 1967714 Aerophones/Reed Aerophones/Saxello/Vibrato/BrettSaxello_SusVB_MainSpirit_D3_vl2_rr1.wav
+// fetch 1867550 Aerophones/Reed Aerophones/Saxello/Vibrato/BrettSaxello_SusVB_MainSpirit_D4_vl2_rr1.wav
+// fetch 1746596 Aerophones/Reed Aerophones/Saxello/Vibrato/BrettSaxello_SusVB_MainSpirit_F#3_vl2_rr1.wav
+// fetch 1955438 Aerophones/Reed Aerophones/Saxello/Vibrato/BrettSaxello_SusVB_MainSpirit_F#4_vl2_rr1.wav
+
+<control> default_path=samples/
+
+<region> sample=BrettSaxello_SusVB_MainSpirit_A#2_vl2_rr1.wav lokey=0 hikey=60 pitch_keycenter=58 tune=-2 volume=-0.5 loop_mode=loop_continuous loop_start=92916 loop_end=201203 loop_crossfade=0.250
+<region> sample=BrettSaxello_SusVB_MainSpirit_D3_vl2_rr1.wav lokey=61 hikey=64 pitch_keycenter=62 volume=1.4 loop_mode=loop_continuous loop_start=117720 loop_end=253463 loop_crossfade=0.250
+<region> sample=BrettSaxello_SusVB_MainSpirit_F#3_vl2_rr1.wav lokey=65 hikey=68 pitch_keycenter=66 volume=0.5 loop_mode=loop_continuous loop_start=100232 loop_end=212799 loop_crossfade=0.250
+<region> sample=BrettSaxello_SusVB_MainSpirit_A#3_vl2_rr1.wav lokey=69 hikey=72 pitch_keycenter=70 volume=5.0 loop_mode=loop_continuous loop_start=84764 loop_end=212863 loop_crossfade=0.250
+<region> sample=BrettSaxello_SusVB_MainSpirit_D4_vl2_rr1.wav lokey=73 hikey=76 pitch_keycenter=74 tune=3 volume=-3.4 loop_mode=loop_continuous loop_start=107572 loop_end=205439 loop_crossfade=0.250
+<region> sample=BrettSaxello_SusVB_MainSpirit_F#4_vl2_rr1.wav lokey=77 hikey=80 pitch_keycenter=78 volume=-2.5 loop_mode=loop_continuous loop_start=91440 loop_end=220339 loop_crossfade=0.250
+<region> sample=BrettSaxello_SusVB_MainSpirit_A#4_vl2_rr1.wav lokey=81 hikey=84 pitch_keycenter=82 tune=6 volume=0.8 loop_mode=loop_continuous loop_start=95636 loop_end=203495 loop_crossfade=0.250
+<region> sample=BrettSaxello_SusVB_MainSpirit_D#5_vl2_rr1.wav lokey=85 hikey=127 pitch_keycenter=87 volume=-1.0 loop_mode=loop_continuous loop_start=97040 loop_end=184611 loop_crossfade=0.250

@@ -1,13 +1,15 @@
 <!-- The Songs panel (docs/adr/0038-song-files.md): the songs in
-     Music/Jello/Songs, as tiles sorted by name, with the open song lit.
-     Clicking one opens it, after the open song is saved. "+ New song" makes
-     a new one. At the right, the open song is renamed. Every song saves
-     itself as it changes, so there is no save button. Songs are removed in
-     the folder. The panel opens from the top bar's song name, in every tab,
-     in the place of Compose's tape, as wide as the keyboard's panel. -->
+     Music/Jello/Songs, as tiles sorted by name, and the open song lit. Clicking one opens it,
+     after the open song is saved. The dashed tile makes a new one. The open
+     song's pencil renames it in place: Return or leaving the field keeps
+     the name, Escape puts it back. Every song saves itself as it changes,
+     so there is no save button. Songs are removed in the folder. The panel
+     opens from the top bar's song name, in every tab, in the place of
+     Compose's tape, as wide as the keyboard's panel. -->
 <script lang="ts">
   import { onMount } from "svelte";
-  import { clickThenLetGo } from "./dom";
+  import { clickOnceThenLetGo, clickThenLetGo } from "./dom";
+  import Icon from "./Icon.svelte";
   import type { SongSender, SongsView, SongView } from "./songs";
 
   interface Props {
@@ -21,16 +23,10 @@
 
   let { songs, keysAcross, send }: Props = $props();
 
-  // Whether the first list has come back, so "no songs yet" doesn't flash
-  // while it is on its way.
-  let listed = $state(false);
-
   // The panel lists the folder again each time it opens, so songs added,
   // renamed or removed there show up.
   onMount(() => {
-    send.listSongs().then(() => {
-      listed = true;
-    });
+    send.listSongs();
   });
 
   let songList: SongView[] = $derived.by(() => {
@@ -47,17 +43,17 @@
     return songs.open;
   });
 
-  // The name typed in the field, which starts as the open song's, and why
-  // Rust says the song can't be renamed that, or null if it can.
+  // Whether the open song is being renamed, the name typed, and why Rust
+  // says it can't be called that, or null if it can.
+  let renaming = $state(false);
   let name = $state("");
   let problem: string | null = $state(null);
 
-  // Each time another song opens or the song is renamed, the field starts
-  // again from its name.
-  $effect(() => {
+  function startRenaming() {
     name = openName;
     problem = null;
-  });
+    renaming = true;
+  }
 
   // Asks Rust about the name each time it changes. An answer about a name
   // typed since is left out.
@@ -71,39 +67,40 @@
 
   let typed = $derived(name.trim());
 
-  let canRename = $derived.by(() => {
-    if (typed === "") {
-      return false;
+  // Why the name typed can't be used, or "".
+  let shownProblem = $derived.by(() => {
+    if (typed === "" || typed === openName || problem === null) {
+      return "";
     }
-    if (typed === openName) {
-      return false;
-    }
-    return problem === null;
+    return problem;
   });
 
-  // The line under the button: why the name can't be used, or where songs
-  // are kept.
-  let renameHint = $derived.by(() => {
-    if (typed !== "" && problem !== null) {
-      return problem;
-    }
-    return "Kept in Music/Jello/Songs";
-  });
-
-  let showsProblem = $derived(typed !== "" && problem !== null);
-
-  async function rename() {
-    if (!canRename) {
+  // Keeps the name typed, if it can be used and is a new one.
+  function finishRenaming() {
+    if (!renaming) {
       return;
     }
-    await send.renameSong(typed);
+    renaming = false;
+    if (typed !== "" && typed !== openName && problem === null) {
+      send.renameSong(typed);
+    }
   }
 
-  // Return in the field renames, like the button.
-  function renameOnReturn(event: KeyboardEvent) {
-    if (event.code === "Enter" || event.code === "NumpadEnter") {
-      rename();
+  // Return keeps the name, but stays in the field while it can't be used.
+  // Escape must not reach the page, where it would close the panel.
+  function onNameKey(event: KeyboardEvent) {
+    if (event.key === "Enter" && shownProblem === "") {
+      finishRenaming();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      renaming = false;
     }
+  }
+
+  // Puts the caret in the field as it shows, with the whole name selected.
+  function selectName(field: HTMLInputElement) {
+    field.select();
   }
 
   // The open song is open already, so clicking its tile does nothing.
@@ -116,67 +113,62 @@
 </script>
 
 <section class="sound-panel songs-panel" style:--keys-across={keysAcross}>
-  <div class="sound-panel-top">
-    <span class="sound-panel-title">Songs</span>
-    <span class="sound-panel-note">Each song saves itself as it changes</span>
-  </div>
-
-  <div class="sound-modules" style:grid-template-columns="3fr 1fr">
-    <div class="sound-module">
-      <div class="sound-module-top">
-        <span class="sound-label">All songs</span>
-        <span class="sound-hint">click one to open it</span>
-      </div>
-      <div class="preset-tiles">
+  <div class="song-tiles">
+    <button
+      type="button"
+      class="sound-tile song-tile is-new"
+      aria-label="New song"
+      data-tip="New song"
+      onclick={(event) => clickOnceThenLetGo(event, () => send.newSong())}
+    >
+      <Icon name="plus" />
+    </button>
+    {#each songList as song (song.name)}
+      {#if song.name === openName}
+        <div class="sound-tile song-tile is-chosen" class:is-problem={renaming && shownProblem !== ""}>
+          {#if renaming}
+            <input
+              class="song-name-field"
+              type="text"
+              aria-label="Song name"
+              spellcheck="false"
+              autocomplete="off"
+              maxlength="40"
+              bind:value={name}
+              use:selectName
+              oninput={checkName}
+              onkeydown={onNameKey}
+              onblur={finishRenaming}
+            />
+            {#if shownProblem !== ""}
+              <span class="song-problem">{shownProblem}</span>
+            {/if}
+          {:else}
+            <button
+              type="button"
+              class="song-rename"
+              aria-label="Rename"
+              data-tip="Rename"
+              onclick={(event) => clickThenLetGo(event, startRenaming)}
+            >
+              <span class="song-tile-name">{song.name}</span>
+              <Icon name="edit" size="13px" />
+            </button>
+          {/if}
+        </div>
+      {:else}
         <button
           type="button"
-          class="sound-tile song-tile is-new"
-          onclick={(event) => clickThenLetGo(event, () => send.newSong())}
+          class="sound-tile song-tile"
+          class:is-dim={!song.readable}
+          disabled={!song.readable}
+          data-song={song.name}
+          data-tip={song.readable ? "" : "Can't be read"}
+          onclick={(event) => clickThenLetGo(event, () => open(song))}
         >
-          <span class="preset-name">+ New song</span>
+          <span class="song-tile-name">{song.name}</span>
         </button>
-        {#each songList as song (song.name)}
-          <button
-            type="button"
-            class="sound-tile song-tile"
-            class:is-chosen={song.name === openName}
-            class:is-dim={!song.readable}
-            disabled={!song.readable}
-            data-song={song.name}
-            onclick={(event) => clickThenLetGo(event, () => open(song))}
-          >
-            <span class="preset-name">{song.name}</span>
-            {#if !song.readable}
-              <span class="preset-unreadable">can't be read</span>
-            {/if}
-          </button>
-        {/each}
-      </div>
-      {#if listed && songList.length === 0}
-        <p class="sound-empty">No songs yet.</p>
       {/if}
-    </div>
-
-    <div class="sound-module">
-      <div class="sound-module-top">
-        <span class="sound-label">Name</span>
-        <span class="sound-hint">the open song</span>
-      </div>
-      <input
-        class="preset-name-field"
-        type="text"
-        placeholder="Name"
-        spellcheck="false"
-        autocomplete="off"
-        maxlength="60"
-        bind:value={name}
-        oninput={checkName}
-        onkeydown={renameOnReturn}
-      />
-      <div class="sound-choice is-second" class:is-dim={!canRename}>
-        <button type="button" disabled={!canRename} onclick={(event) => clickThenLetGo(event, rename)}>Rename</button>
-      </div>
-      <span class="preset-save-hint" class:is-problem={showsProblem}>{renameHint}</span>
-    </div>
+    {/each}
   </div>
 </section>

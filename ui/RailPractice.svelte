@@ -8,6 +8,7 @@
   import { invoke } from "@tauri-apps/api/core";
   import { listen } from "@tauri-apps/api/event";
   import type { MemoryView, SongSkillView } from "./agent";
+  import Icon from "./Icon.svelte";
   import { offsetWords, type PracticeTry, type PracticeView, type Tally } from "./practice";
 
   interface Props {
@@ -76,40 +77,23 @@
     }
   }
 
-  // Why the piece has fewer notes than the track plays.
-  function leftOutWords(count: number): string {
-    if (count === 1) {
-      return "1 note has no key in the song's keys now, so it is left out.";
+  // The share of a hand's notes hit, for its bar.
+  function hitShare(tally: Tally): number {
+    if (tally.notes === 0) {
+      return 0;
     }
-    return `${count} notes have no key in the song's keys now, so they are left out.`;
+    return (tally.hits / tally.notes) * 100;
   }
 
-  function handWords(name: string, tally: Tally | null | undefined): string {
-    if (tally === null || tally === undefined) {
-      return "";
+  function handsOf(attempt: PracticeTry): { hand: string; name: string; tally: Tally }[] {
+    const hands: { hand: string; name: string; tally: Tally }[] = [];
+    if (attempt.left !== null && attempt.left !== undefined) {
+      hands.push({ hand: "L", name: "Left", tally: attempt.left });
     }
-    return `${name} ${tally.hits}/${tally.notes}, ${offsetWords(tally.mean_offset_ms)}`;
-  }
-
-  // A try in one line, like "Try 3 · 84 bpm · Left 12/12, 8 ms late ·
-  // Right 10/12, on time · Bar 2".
-  function tryWords(attempt: PracticeTry): string {
-    const parts = [`Try ${attempt.try}`, `${attempt.tempo} bpm`];
-    const left = handWords("Left", attempt.left);
-    if (left !== "") {
-      parts.push(left);
+    if (attempt.right !== null && attempt.right !== undefined) {
+      hands.push({ hand: "R", name: "Right", tally: attempt.right });
     }
-    const right = handWords("Right", attempt.right);
-    if (right !== "") {
-      parts.push(right);
-    }
-    if (attempt.section !== null && attempt.section !== undefined) {
-      parts.push(attempt.section);
-    }
-    if (attempt.clean) {
-      parts.push("clean");
-    }
-    return parts.join(" · ");
+    return hands;
   }
 
   function skillOf(name: string): SongSkillView | null {
@@ -145,37 +129,52 @@
 {#if view !== null && view.set && song !== null}
   <div class="agent-jam">
     <div class="agent-jam-top">
-      <span class="agent-jam-title">Practice</span>
-      <span class="agent-quiet">{song.section} · {song.track}</span>
+      <span class="icon-label" data-tip="Practice"><Icon name="target" size="18px" /></span>
+      <span class="agent-jam-title">{song.section}</span>
+      <span class="agent-quiet">{song.track}</span>
+      <span class="agent-grow"></span>
+      {#if song.left_out > 0}
+        <span class="agent-count-chip" data-tip="Notes with no key"><Icon name="none" size="12px" /> {song.left_out}</span>
+      {/if}
+      {#if tries.length > 0}
+        {@const last = tries[tries.length - 1]}
+        <button
+          type="button"
+          class="icon-button is-framed"
+          aria-label={`Coach me on try ${last.try}`}
+          data-tip={`Coach me on try ${last.try}`}
+          disabled={working}
+          onclick={() => onCoach(last.try)}><Icon name="learn" /></button
+        >
+      {/if}
     </div>
-    {#if song.left_out > 0}
-      <p class="agent-quiet">{leftOutWords(song.left_out)}</p>
-    {/if}
     {#each shownTries as attempt (attempt.try)}
-      <p class="agent-practice-try">{tryWords(attempt)}</p>
-    {:else}
-      <p class="agent-quiet">Start plays the section; Jello plays the other tracks.</p>
+      <div class="agent-try">
+        <span class="agent-try-number" class:is-clean={attempt.clean} data-tip={attempt.clean ? "Clean try" : "Try"}
+          >{attempt.try}</span
+        >
+        <span class="agent-quiet" data-tip="Tempo">{attempt.tempo}</span>
+        {#each handsOf(attempt) as part (part.hand)}
+          <span
+            class="agent-try-hand"
+            data-tip={`${part.name} ${part.tally.hits}/${part.tally.notes}, ${offsetWords(part.tally.mean_offset_ms)}`}
+          >
+            {part.hand}
+            <span class="agent-try-bar"><i style:width={`${hitShare(part.tally)}%`}></i></span>
+          </span>
+        {/each}
+      </div>
     {/each}
-    {#if tries.length > 0}
-      {@const last = tries[tries.length - 1]}
-      <button
-        type="button"
-        class="agent-button-plain agent-practice-coach"
-        disabled={working}
-        onclick={() => onCoach(last.try)}>Coach me on try {last.try}</button
-      >
-    {/if}
     {#if loopBar !== null}
-      <span class="agent-quiet">Bar {loopBar} is the loop until it is clean twice.</span>
+      <span class="agent-count-chip" data-tip="Loops until clean twice"><Icon name="loop" size="12px" /> {loopBar}</span>
       {#each barSkills as name (name)}
-        <div class="agent-skill">
+        <div class="agent-skill" data-tip={skillWords(name)}>
           <span class="agent-skill-name">{name}</span>
           <span class="agent-skill-dots" aria-label="{levelOf(name)} of 10">
             {#each DOTS as dot (dot)}
               <span class:is-on={dot <= levelOf(name)}></span>
             {/each}
           </span>
-          <span class="agent-quiet agent-skill-words">{skillWords(name)}</span>
         </div>
       {/each}
     {/if}
