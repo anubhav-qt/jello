@@ -22,7 +22,7 @@ use crate::song_file::note_name;
 use crate::tool_server;
 
 // How many candidates are measured at most, for the AI to pick from.
-const MOST_CANDIDATES: usize = 8;
+pub const MOST_CANDIDATES: usize = 8;
 // The shortest and longest phrase looked for, in presses.
 const FEWEST_PRESSES: usize = 3;
 const MOST_PRESSES: usize = 8;
@@ -208,11 +208,11 @@ fn held_endings(presses: &[JamPress]) -> Vec<Candidate> {
 // The moments of the last jam, so its buttons can name one by place.
 #[derive(Default)]
 pub struct Jam {
-    moments: Vec<Moment>,
+    pub moments: Vec<Moment>,
 }
 
 impl Jam {
-    fn moment(&self, place: usize) -> Result<Moment, String> {
+    pub fn moment(&self, place: usize) -> Result<Moment, String> {
         match self.moments.get(place) {
             Some(moment) => Ok(moment.clone()),
             None => Err(format!("there is no moment {}", place + 1)),
@@ -276,7 +276,7 @@ pub fn pick_jam_moments(app: AppHandle, jam: State<'_, Mutex<Jam>>, next: u64) -
 }
 
 // The moment as a phrase to play on the keys.
-fn phrase_of_moment(moment: &Moment) -> Phrase {
+pub fn phrase_of_moment(moment: &Moment) -> Phrase {
     let mut events = Vec::new();
     let mut words = Vec::new();
     let mut length_ms = 0;
@@ -325,7 +325,7 @@ fn notes_in_beats(moment: &Moment, tempo: u32) -> Vec<WrittenNote> {
 
 // Loop or Section on a moment: a new loop layer on the picked track, and
 // for "section" a new section from the loop as it then plays.
-fn keep_moment(composer: &mut Composer, engine: &mut Engine, moment: &Moment, how: &str) -> Result<String, String> {
+pub fn keep_moment(composer: &mut Composer, engine: &mut Engine, moment: &Moment, how: &str) -> Result<String, String> {
     if how != "loop" && how != "section" {
         return Err(format!("a moment is kept as a loop or a section, not {how}"));
     }

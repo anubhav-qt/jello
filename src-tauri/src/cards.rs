@@ -478,9 +478,14 @@ fn press_label(notes: &[u8], key: Option<Key>) -> String {
 // beat by beat, and the silences.
 pub fn listen_card(measured: &Value) -> Value {
     let mut loudness = Vec::new();
-    if let Some(beats) = measured["beats"].as_array() {
-        for beat in beats {
-            loudness.push(beat["loudness_db"].clone());
+    // A short render is measured by beats, a long one by bars.
+    let mut measured_by = "beat";
+    if measured["bars"].is_array() {
+        measured_by = "bar";
+    }
+    for along in ["beats", "bars"] {
+        for stretch in measured[along].as_array().unwrap_or(&Vec::new()) {
+            loudness.push(stretch["loudness_db"].clone());
         }
     }
     json!({
@@ -490,6 +495,7 @@ pub fn listen_card(measured: &Value) -> Value {
         "seconds": measured["seconds"],
         "whole": measured["whole"],
         "loudness": loudness,
+        "measured_by": measured_by,
         "silences": measured["silences"],
     })
 }

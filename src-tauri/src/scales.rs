@@ -8,6 +8,9 @@
 
 use crate::harmony::{Key, Mode, Quality, key_name};
 
+// The seventh a minor key borrows: a half step under home.
+const RAISED_SEVENTH: i16 = 11;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ScaleKind {
     Major,
@@ -289,6 +292,17 @@ impl Scale {
         shape.core.contains(&step)
     }
 
+    // Whether `note`, in any octave, is a step of the scale: one of its core
+    // notes, with a single seventh. A minor key's keys have both sevenths,
+    // but counted as two steps they would make a third above F a G#.
+    pub fn is_step(self, note: u8) -> bool {
+        let step = (i16::from(note) - i16::from(self.tonic)).rem_euclid(12);
+        if self.kind == ScaleKind::Minor && step == RAISED_SEVENTH {
+            return false;
+        }
+        self.holds_in_core(note)
+    }
+
     // Whether `note`, in any octave, is one of the scale's notes, core or
     // color.
     pub fn holds(self, note: u8) -> bool {
@@ -313,6 +327,18 @@ impl Scale {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_minor_key_steps_on_one_seventh_and_every_other_scale_on_all_its_notes() {
+        for kind in SCALE_KINDS {
+            let scale = Scale { tonic: 9, kind };
+            for note in 60..72 {
+                // G# in A minor is a key to play, but no step.
+                let expected = scale.holds_in_core(note) && !(kind == ScaleKind::Minor && note == 68);
+                assert_eq!(scale.is_step(note), expected, "{} {note}", scale.name());
+            }
+        }
+    }
 
     #[test]
     fn a_scale_is_named_and_read_back_by_its_name() {

@@ -744,6 +744,18 @@
     openTab("compose");
   }
 
+  // The agent moved the player to another page.
+  export function openAgentTab(newTab: Tab) {
+    if (newTab !== tab) {
+      openTab(newTab);
+    }
+  }
+
+  // The agent switched the loop's keys, and kept it already.
+  export function lightLoopKeys(shown: boolean) {
+    showLoopKeys = shown;
+  }
+
   export function showSketch(view: SketchView) {
     sketchView = view;
   }

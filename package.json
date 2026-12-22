@@ -11,8 +11,10 @@
     "tauri": "tauri",
     "app": "node tools/bundle-agent.mjs && tauri build --config src-tauri/tauri.bundle.conf.json",
     "test:agent": "node --test tools/tests/agent-host.test.mjs tools/tests/bundle-agent.test.mjs",
+    "test:evals": "node --test tools/tests/evals.test.mjs && node evals/run.mjs --route nothing && node evals/run.mjs --route good",
+    "evals": "node evals/run.mjs",
     "test:ui": "node --test tools/tests/ui.test.mjs tools/tests/ui-icons.test.mjs",
-    "check": "npm run test:agent && npm run test:ui && npm run build && cd src-tauri && cargo test"
+    "check": "npm run test:agent && npm run test:ui && npm run test:evals && npm run build && cd src-tauri && cargo test"
   },
   "dependencies": {
     "@earendil-works/pi-ai": "1.4.0",

@@ -210,7 +210,8 @@ pub struct SectionLayer {
 // A value a section moves in a straight line from `from` at its start to
 // `to` at its end: one of track `track`'s values, named as jello_sound names
 // them or as its mix does (src/mix_automation.rs), or with no track, the
-// tempo or a value of the song's own mix, like "bus 1 volume".
+// tempo or a value of the song's own mix, like "bus 1 volume". With `points`
+// it goes through each of them on the way, in straight lines between them.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Automation {
     // From 0, or None for the tempo and the song's own mix.
@@ -218,7 +219,13 @@ pub struct Automation {
     pub value: String,
     pub from: f64,
     pub to: f64,
+    // Beats from the section's start, never going back, each with the value
+    // there. The tempo has none.
+    pub points: Vec<(f64, f64)>,
 }
+
+// The most points a move goes through.
+pub const MOST_POINTS: usize = 64;
 
 impl Song {
     // A new song's: no key, chords or loop, one instrument track on
@@ -732,8 +739,12 @@ fn write_section(text: &mut String, section: &SongSection) {
                 track = number + 1;
             }
             let value = quoted(&moved.value);
+            let mut points = String::new();
+            if !moved.points.is_empty() {
+                points = format!(", points = {}", points_text(&moved.points));
+            }
             text.push_str(&format!(
-                "  {{ track = {track}, value = {value}, from = {}, to = {} }},\n",
+                "  {{ track = {track}, value = {value}, from = {}, to = {}{points} }},\n",
                 moved.from, moved.to
             ));
         }
@@ -1040,6 +1051,51 @@ fn read_section_layer(item: &Table, song: &Song) -> Option<SectionLayer> {
     })
 }
 
+// A move's points, like [[4.0, 800.0], [6.0, 2000.0]].
+fn points_text(points: &[(f64, f64)]) -> String {
+    let mut written = Vec::new();
+    for (beat, value) in points {
+        written.push(format!("[{beat:?}, {value:?}]"));
+    }
+    format!("[{}]", written.join(", "))
+}
+
+// The points of a move in a file, or none if any of them can't be read.
+fn read_points(item: &Table) -> Vec<(f64, f64)> {
+    let mut points = Vec::new();
+    let Some(Value::Array(listed)) = item.get("points") else {
+        return points;
+    };
+    for pair in listed.iter().take(MOST_POINTS) {
+        let Value::Array(pair) = pair else {
+            return Vec::new();
+        };
+        let (Some(beat), Some(value)) = (pair.first().and_then(number_in), pair.get(1).and_then(number_in)) else {
+            return Vec::new();
+        };
+        points.push((beat, value));
+    }
+    match points_problem(&points) {
+        Some(_) => Vec::new(),
+        None => points,
+    }
+}
+
+// Why a move can't go through `points`, if it can't.
+pub fn points_problem(points: &[(f64, f64)]) -> Option<String> {
+    if points.len() > MOST_POINTS {
+        return Some(format!("a move goes through at most {MOST_POINTS} points"));
+    }
+    let mut last = 0.0;
+    for (beat, value) in points {
+        if beat.is_nan() || value.is_nan() || *beat < last {
+            return Some(String::from("points are [beat, value], beats from 0 at the section's start and never going back"));
+        }
+        last = *beat;
+    }
+    None
+}
+
 // A section's `{ track = 1, value = "filter cutoff", from = 200, to = 8000 }`,
 // or with track 0, the tempo's. None if `song` has no such track, or a
 // value or number is missing.
@@ -1054,14 +1110,17 @@ fn read_automation(item: &Table, song: &Song) -> Option<Automation> {
     // With no track: the tempo, or a value of the song's own mix.
     if track == 0 {
         let mut word = String::from(TEMPO_WORD);
+        let mut points = Vec::new();
         if is_song_wide(value) {
             word = String::from(value);
+            points = read_points(item);
         }
         return Some(Automation {
             track: None,
             value: word,
             from,
             to,
+            points,
         });
     }
     if track > song.tracks.len() {
@@ -1072,6 +1131,7 @@ fn read_automation(item: &Table, song: &Song) -> Option<Automation> {
         value: String::from(value),
         from,
         to,
+        points: read_points(item),
     })
 }
 
@@ -1304,24 +1364,28 @@ mod tests {
                     value: String::from("filter cutoff"),
                     from: 200.0,
                     to: 8000.5,
+                    points: Vec::new(),
                 },
                 Automation {
                     track: None,
                     value: String::from(TEMPO_WORD),
                     from: 90.0,
                     to: 100.0,
+                    points: Vec::new(),
                 },
                 Automation {
                     track: None,
                     value: String::from("bus 1 volume"),
                     from: 20.0,
                     to: 100.0,
+                    points: vec![(4.0, 25.5), (4.0, 60.0)],
                 },
                 Automation {
                     track: Some(0),
                     value: String::from("effect 1 band_1_gain_db"),
                     from: -6.0,
                     to: 0.0,
+                    points: Vec::new(),
                 },
             ],
         };
@@ -1458,6 +1522,7 @@ mod tests {
         assert!(text.contains("[[section]]\nname = 'Verse \"one\"'\nbars = 4\ntempo = 90\nkey_shift = -3\n"));
         assert!(text.contains("layers = [\n  { track = 1, layer = 2 },\n  { track = 2, layer = 1 },\n]\n"));
         assert!(text.contains("  { track = 1, value = \"filter cutoff\", from = 200, to = 8000.5 },\n"));
+        assert!(text.contains("from = 20, to = 100, points = [[4.0, 25.5], [4.0, 60.0]] },\n"));
         assert!(text.contains("  { track = 0, value = \"tempo\", from = 90, to = 100 },\n"));
         assert!(text.contains("[[section]]\nname = \"Chorus\"\nbars = 8\ntempo = 96\nkey_shift = 0\nlayers = []\nautomation = []\n"));
 
@@ -1809,12 +1874,14 @@ name = "B"
                 value: String::from("volume"),
                 from: 0.0,
                 to: 100.0,
+                points: Vec::new(),
             },
             Automation {
                 track: None,
                 value: String::from(TEMPO_WORD),
                 from: 90.0,
                 to: 120.0,
+                points: Vec::new(),
             },
         ];
         assert_eq!(a.automation, expected);

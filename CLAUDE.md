@@ -9,7 +9,7 @@ Desktop synthesizer and music studio, computer keyboards only, no MIDI (0027).
 - **C++ engine**: all sound, sequencer, instruments, effects, mixer and WAV.
 - macOS and Windows. GPL-3.0, public: only GPL-3.0-compatible dependencies (0007).
 - Run: `nvm use`, `npm install`, `npm run tauri dev` (restart it after
-  `engine/` edits). Tests: `npm run check` (agent and UI tests, UI build,
+  `engine/` edits). Tests: `npm run check` (agent, UI and golden set tests, UI build,
   `cargo test`; needs cmake for whisper.cpp). Build the app: `npm run app`
   (carries its own Node and agent host, `tools/bundle-agent.mjs`).
 
@@ -24,11 +24,11 @@ Desktop synthesizer and music studio, computer keyboards only, no MIDI (0027).
   pedal; F12 steps the wave in Sound. Left Cmd+1..9 picks or makes a track, +Return saves a
   section, +Delete removes the last; right Option jumps to the drums track (Caps Lock Windows).
 - Agent (0041, 0050): one agent in the rail (`ui/AgentPanel.svelte`, host
-  `src-tauri/agent-host/host.mjs`); MCP tools in Rust (`tool_server.rs`,
-  `tools.rs`, `listening.rs`); takes (`takes.rs`, `talk_key.rs`), jam
-  (`jam.rs`, `jam_partner.rs`), the path (`path.rs`, `TopicMap.svelte`), section
-  practice (`practice_song.rs`), `song_skills.rs`, `drills.rs`.
-  [Decisions](docs/design.md#ai-and-learning-rethought-2026-11-03), [tasks](docs/tasks.md).
+  `src-tauri/agent-host/host.mjs`); 23 MCP tools in Rust (`tool_server.rs`, `tools.rs`, `*_tool.rs`,
+  `listening.rs`), told to every agent by `tool_guide.md`; a new command needs a line in `tool_coverage.rs`.
+  Golden set in `evals/` ([how](docs/evals.md)): add a case for every agent bug. Takes (`takes.rs`, `talk_key.rs`), jam
+  (`jam.rs`, `jam_partner.rs`), the path (`path.rs`, `TopicMap.svelte`), section practice (`practice_song.rs`),
+  `song_skills.rs`, `drills.rs`. [Decisions](docs/design.md#ai-and-learning-rethought-2026-11-03), [tasks](docs/tasks.md).
 - Sampler (0044, 0048): `instruments.rs`, `drums.rs`, `starters.rs` (download on click), `note_maps.rs`
   + `src-tauri/note-maps/*.sfz` ([53 instruments](docs/design.md#note-maps), the unpicked in `archive/`), `kit_file.rs`; engine `sample_set.*`, `drum_kit.*`, `release_sounds.*`.
   [Drum families](docs/design.md#drum-families): one drums track each, Tab steps between them.

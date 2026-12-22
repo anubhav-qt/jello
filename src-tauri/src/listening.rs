@@ -4,20 +4,28 @@
 // touched: the second engine gets a copy of the song's sound, chords and
 // loop, and of the keys' layout at the current octave.
 //
-// It renders one of three things:
+// It renders one of five things:
 //   - "loop": the loop once through, from its start.
+//   - "section": one section, as the song plays it.
+//   - "song": every section, in the order they play.
 //   - "chords": the song's chords, each for as long as it was held.
 //   - "phrase": a phrase the agent is thinking of playing, written as for
 //     jello_play.
 // The chords and a phrase can play over the loop, with "with_loop": true.
 // After that the loop pauses, everything lets go, and the render goes on
-// until the sound has died away, to measure how long notes ring on.
+// until the sound has died away, to measure how long notes ring on. A
+// section and the song are rendered by arrange.rs, as Render WAV does.
+//
+// The loop, a section and the song can be heard with only some tracks, or
+// measured track by track, to find what is too loud, too dark or missing.
 
 use std::fs;
+use std::path::Path;
 use std::time::Instant;
 
 use serde_json::{Value, json};
 
+use crate::arrange;
 use crate::compose::Composer;
 use crate::engine::{BEATS_PER_BAR, CHANNELS, Engine, SONG_MAX_CHORDS};
 use crate::key_map::{KeyAction, KeyMap, LAPTOP_VELOCITY};
@@ -56,32 +64,257 @@ struct Render {
     // died away after RING_LONGEST_MS.
     rings_on_ms: u64,
     still_ringing: bool,
+    // Where each section starts and how long it lasts, in frames. Empty for
+    // the loop, the chords and a phrase.
+    places: Vec<(u64, u64)>,
+}
+
+// What jello_listen can render.
+pub const WHATS: [&str; 5] = ["loop", "section", "song", "chords", "phrase"];
+
+// How a render is measured along the way.
+pub const MEASURED_BY: [&str; 3] = ["beat", "bar", "whole"];
+
+// A render longer than this is measured bar by bar unless asked otherwise,
+// so the answer stays short enough to read.
+const MOST_BEATS_MEASURED: usize = 32;
+
+// The most bars measured one by one.
+const MOST_BARS_MEASURED: usize = 128;
+
+// The tool as MCP's tools/list describes it.
+pub fn description(presses: Value) -> Value {
+    json!({
+        "name": "jello_listen",
+        "description": "Renders silently on a second engine and measures the render, without \
+            touching what plays live. This is how you hear: listen after making or mixing something, \
+            and fix what the numbers show. what: loop (the layers playing, once through), section \
+            (number section, as the song plays it), song (every section in order, up to 10 minutes), \
+            chords (the song's chords, each as long as it was held) or phrase (presses and unit as for \
+            jello_play, one you are thinking of playing; the wave and looper keys do nothing here). \
+            with_loop: true plays the loop under the chords or the phrase. tracks: only these tracks, \
+            like [1, 3], for loop, section and song. by_track: true measures each track alone as well, \
+            to balance them: a track with null lufs is silent. measure_by: beat, bar or whole; by \
+            default beats, or bars when it is long. Answers with loudness_db (RMS), peak_db, \
+            limiter_reached (a peak at the song's master limiter ceiling, where it holds the sound \
+            down), brightness_hz (the spectral centroid), lows, mids and highs percent of the power \
+            (below 250 Hz, to 4000 Hz, above), width_percent (0 the same on both sides, 50 one side \
+            only, 100 opposite) and balance_db (positive when the left is louder), for the whole render \
+            and along it, and for each section of a song; silences of 0.2 s or more, in beats from 1; \
+            lufs, the integrated loudness as streaming services measure it (about -14 for a released \
+            song); true_peak_db, the loudest point between samples too (keep it under -1); and \
+            rings_on_ms, how long sound goes on after the end. It plays the song's mix. The loop, chords \
+            and a phrase are cut at 60 s. save_as also saves it, ringing included, as a WAV in \
+            Music/Jello/Renders under a new name: with what song, that is the finished song.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "what": {"type": "string", "enum": WHATS},
+                "section": {"type": "integer"},
+                "tracks": {"type": "array", "items": {"type": "integer"}},
+                "by_track": {"type": "boolean"},
+                "measure_by": {"type": "string", "enum": MEASURED_BY},
+                "with_loop": {"type": "boolean"},
+                "unit": {"type": "string", "enum": ["beats", "ms"]},
+                "presses": presses,
+                "save_as": {"type": "string"},
+            },
+            "required": ["what"],
+        },
+        "annotations": {"readOnlyHint": true},
+    })
 }
 
 // jello_listen with `arguments`: renders, measures, and saves the WAV if
 // asked. Answers with the measures.
 pub fn listen(studio: &Studio, arguments: &Value) -> Result<Value, String> {
     let what = text_argument(arguments, "what")?;
-    if what != "loop" && what != "chords" && what != "phrase" {
-        return Err(format!("jello_listen renders the loop, the chords or a phrase, not {what}"));
+    if !WHATS.contains(&what.as_str()) {
+        return Err(format!("jello_listen renders {}, not {what}", WHATS.join(", ")));
+    }
+    let measure_by = optional_text_argument(arguments, "measure_by")?;
+    if let Some(asked) = &measure_by {
+        if !MEASURED_BY.contains(&asked.as_str()) {
+            return Err(format!("measure_by is one of {}, not {asked}", MEASURED_BY.join(", ")));
+        }
     }
     let with_loop = optional_flag_argument(arguments, "with_loop")?;
+    let by_track = optional_flag_argument(arguments, "by_track")?;
     let mut wav_path = None;
     if let Some(name) = optional_text_argument(arguments, "save_as")? {
         wav_path = Some(wav_path_for(studio, &name)?);
     }
 
-    let (song, key_map, phrase) = copies_of(studio, &what, arguments)?;
-    let render = render(&song, key_map, &what, with_loop, phrase.as_ref())?;
+    let (mut song, key_map, phrase) = copies_of(studio, &what, arguments)?;
+    let takes_folder = studio.open_song.lock().unwrap().vocals_folder();
+    let plays_layers = what == "loop" || what == "section" || what == "song";
+    if by_track && !plays_layers {
+        return Err(format!("by_track measures the loop, a section or the song, not {what}"));
+    }
+    let tracks = tracks_argument(arguments, &song)?;
+    if let Some(tracks) = &tracks {
+        if !plays_layers {
+            return Err(format!("tracks picks what the loop, a section or the song plays, not {what}"));
+        }
+        song = with_only(&song, tracks);
+    }
+    if what == "section" {
+        song.arrangement = vec![section_argument(arguments, &song)?];
+    }
 
-    let mut answer = answer_of(&render, song.tempo, song.mix.limiter.ceiling_db);
+    let render_of = |song: &Song| {
+        if what == "section" || what == "song" {
+            return render_sections(song, takes_folder.as_deref());
+        }
+        render(song, key_map.clone(), &what, with_loop, phrase.as_ref())
+    };
+    let render = render_of(&song)?;
+    let mut answer = answer_of(&render, tempo_of(&song, &what), song.mix.limiter.ceiling_db, measure_by.as_deref());
     answer["rendered"] = json!(what);
-    answer["with_loop"] = json!(with_loop);
+    if what == "chords" || what == "phrase" {
+        answer["with_loop"] = json!(with_loop);
+    }
+    if what == "song" {
+        answer["sections"] = json!(sections_measured(&render, &song));
+    }
+    if by_track {
+        let mut measured = Vec::new();
+        for track in tracks.unwrap_or_else(|| (0..song.tracks.len()).collect()) {
+            let alone = render_of(&with_only(&song, &[track]))?;
+            measured.push(track_measured(&alone, &song, track));
+        }
+        answer["tracks"] = json!(measured);
+    }
     if let Some(path) = wav_path {
         write_wav(&path, &render.samples, render.sample_rate)?;
         answer["saved"] = json!(path.display().to_string());
     }
     Ok(answer)
+}
+
+// The tracks `arguments` name, from 0, or None for all of them.
+fn tracks_argument(arguments: &Value, song: &Song) -> Result<Option<Vec<usize>>, String> {
+    if arguments["tracks"].is_null() {
+        return Ok(None);
+    }
+    let count = song.tracks.len();
+    let wrong = format!("tracks is a list of tracks from 1 to {count}, like [1]");
+    let Some(listed) = arguments["tracks"].as_array() else {
+        return Err(wrong);
+    };
+    let mut tracks = Vec::new();
+    for number in listed {
+        match number.as_u64() {
+            Some(number) if number >= 1 && number <= count as u64 => tracks.push(number as usize - 1),
+            _ => return Err(wrong),
+        }
+    }
+    if tracks.is_empty() {
+        return Err(wrong);
+    }
+    Ok(Some(tracks))
+}
+
+// The place, from 0, of the section `arguments` number from 1.
+fn section_argument(arguments: &Value, song: &Song) -> Result<usize, String> {
+    let count = song.sections.len();
+    if count == 0 {
+        return Err(String::from("the song has no sections yet: jello_arrange makes them"));
+    }
+    match arguments["section"].as_u64() {
+        Some(number) if number >= 1 && number <= count as u64 => Ok(number as usize - 1),
+        _ => Err(format!("section is needed, from 1 to {count}")),
+    }
+}
+
+// `song` with every track but `tracks` silent, so its layers, sections and
+// mix keep their numbers.
+fn with_only(song: &Song, tracks: &[usize]) -> Song {
+    let mut copy = song.clone();
+    if let Some(looped) = &mut copy.looped {
+        for layer in &mut looped.layers {
+            if !tracks.contains(&layer.track) {
+                layer.playing = false;
+            }
+        }
+    }
+    for section in &mut copy.sections {
+        section.layers.retain(|used| tracks.contains(&used.track));
+    }
+    if let Some(vocal) = &copy.vocal {
+        if !tracks.contains(&vocal.track) {
+            copy.vocal = None;
+        }
+    }
+    copy
+}
+
+// The tempo a render's beats are counted at: its first section's, or the
+// song's.
+fn tempo_of(song: &Song, what: &str) -> u32 {
+    if what == "section" || what == "song" {
+        if let Some(place) = song.arrangement.first() {
+            return song.sections[*place].tempo;
+        }
+    }
+    song.tempo
+}
+
+// Renders `song`'s sections in order.
+fn render_sections(song: &Song, takes_folder: Option<&Path>) -> Result<Render, String> {
+    let rendered = arrange::render_places(song, takes_folder)?;
+    let mut played_frames = 0;
+    for (start, length) in &rendered.places {
+        played_frames = (start + length) as usize;
+    }
+    let total = rendered.samples.len() / CHANNELS;
+    let tail = &rendered.samples[played_frames.min(total) * CHANNELS..];
+    // How far into the tail the last sound is.
+    let mut last_sound = 0;
+    for (index, sample) in tail.iter().enumerate() {
+        if sample.abs() >= SILENCE_LEVEL {
+            last_sound = index / CHANNELS + 1;
+        }
+    }
+    let rings_on_ms = last_sound as u64 * 1000 / u64::from(rendered.sample_rate);
+    let still_ringing = last_sound == tail.len() / CHANNELS && last_sound > 0;
+    Ok(Render {
+        samples: rendered.samples,
+        sample_rate: rendered.sample_rate,
+        played_frames,
+        cut_from_ms: None,
+        rings_on_ms,
+        still_ringing,
+        places: rendered.places,
+    })
+}
+
+// Each place of a song's render, by its section, with its measures.
+fn sections_measured(render: &Render, song: &Song) -> Vec<Value> {
+    let mut measured = Vec::new();
+    for (place, (start, length)) in render.places.iter().enumerate() {
+        let section = song.arrangement[place];
+        let from = *start as usize * CHANNELS;
+        let to = (start + length) as usize * CHANNELS;
+        let samples = &render.samples[from..to];
+        let mut row = json_of(&measure_under(samples, render.sample_rate, song.mix.limiter.ceiling_db));
+        row["place"] = json!(place + 1);
+        row["section"] = json!(section + 1);
+        row["name"] = json!(song.sections[section].name);
+        row["starts_at_s"] = json!(tenths_of(*start as f64 / f64::from(render.sample_rate)));
+        row["lufs"] = rounded_lufs(integrated_lufs(samples, render.sample_rate));
+        measured.push(row);
+    }
+    measured
+}
+
+// Track `track`, from 0, measured alone.
+fn track_measured(render: &Render, song: &Song, track: usize) -> Value {
+    let played = &render.samples[..render.played_frames * CHANNELS];
+    let mut row = json_of(&measure_under(played, render.sample_rate, song.mix.limiter.ceiling_db));
+    row["track"] = json!(track + 1);
+    row["lufs"] = rounded_lufs(integrated_lufs(played, render.sample_rate));
+    row
 }
 
 // Where the render saved as `name` goes, after checking the name. Refuses
@@ -189,6 +422,7 @@ fn render(song: &Song, mut keys: KeyMap, what: &str, with_loop: bool, phrase: Op
         cut_from_ms,
         rings_on_ms,
         still_ringing,
+        places: Vec::new(),
     })
 }
 
@@ -307,28 +541,27 @@ fn release(keys: &mut KeyMap, engine: &mut Engine, key: &str) {
     }
 }
 
-// The measures of `render`, for the whole of it and beat by beat at
-// `tempo`, with its silences and how long it rang on.
-fn answer_of(render: &Render, tempo: u32, ceiling_db: f32) -> Value {
+// The measures of `render`, for the whole of it and along it at `tempo`:
+// `measure_by` beats, bars or neither, by default beats, or bars when there
+// are too many. With its silences and how long it rang on.
+fn answer_of(render: &Render, tempo: u32, ceiling_db: f32, measure_by: Option<&str>) -> Value {
     let played = &render.samples[..render.played_frames * CHANNELS];
     let beat_frames = f64::from(render.sample_rate) * 60.0 / f64::from(tempo);
+    let beat_count = (render.played_frames as f64 / beat_frames).ceil() as usize;
 
-    let mut beats = Vec::new();
-    let mut beat = 0;
-    loop {
-        let start = (beat as f64 * beat_frames).round() as usize;
-        if start >= render.played_frames {
-            break;
-        }
-        let mut end = ((beat + 1) as f64 * beat_frames).round() as usize;
-        if end > render.played_frames {
-            end = render.played_frames;
-        }
-        let beat_samples = &played[start * CHANNELS..end * CHANNELS];
-        let mut measured = json_of(&measure_under(beat_samples, render.sample_rate, ceiling_db));
-        measured["beat"] = json!(beat + 1);
-        beats.push(measured);
-        beat += 1;
+    let mut step = "beat";
+    if beat_count > MOST_BEATS_MEASURED {
+        step = "bar";
+    }
+    if let Some(asked) = measure_by {
+        step = asked;
+    }
+    let bar_frames = beat_frames * f64::from(BEATS_PER_BAR);
+    let mut along = Vec::new();
+    if step == "beat" {
+        along = measured_along(render, beat_frames, "beat", ceiling_db);
+    } else if step == "bar" && (render.played_frames as f64 / bar_frames) as usize <= MOST_BARS_MEASURED {
+        along = measured_along(render, bar_frames, "bar", ceiling_db);
     }
 
     let mut silent = Vec::new();
@@ -341,16 +574,18 @@ fn answer_of(render: &Render, tempo: u32, ceiling_db: f32) -> Value {
 
     let seconds = render.played_frames as f64 / f64::from(render.sample_rate);
     let mut answer = json!({
-        "seconds": (seconds * 10.0).round() / 10.0,
+        "seconds": tenths_of(seconds),
         "tempo": tempo,
         "whole": json_of(&measure_under(played, render.sample_rate, ceiling_db)),
         "lufs": rounded_lufs(integrated_lufs(played, render.sample_rate)),
         "true_peak_db": rounded_lufs(true_peak_db(played)),
-        "beats": beats,
         "silences": silent,
         "rings_on_ms": render.rings_on_ms,
         "still_ringing": render.still_ringing,
     });
+    if !along.is_empty() {
+        answer[format!("{step}s")] = json!(along);
+    }
     if let Some(full_ms) = render.cut_from_ms {
         let full = full_ms as f64 / 1000.0;
         answer["cut"] = json!(format!("it lasts {full:.1} s, so only the first 60 s were rendered"));
@@ -358,10 +593,31 @@ fn answer_of(render: &Render, tempo: u32, ceiling_db: f32) -> Value {
     answer
 }
 
+// The measures of each stretch of `render` lasting `frames`, numbered from 1
+// under `name`.
+fn measured_along(render: &Render, frames: f64, name: &str, ceiling_db: f32) -> Vec<Value> {
+    let mut rows = Vec::new();
+    loop {
+        let start = (rows.len() as f64 * frames).round() as usize;
+        if start >= render.played_frames {
+            return rows;
+        }
+        let end = (((rows.len() + 1) as f64 * frames).round() as usize).min(render.played_frames);
+        let samples = &render.samples[start * CHANNELS..end * CHANNELS];
+        let mut row = json_of(&measure_under(samples, render.sample_rate, ceiling_db));
+        row[name] = json!(rows.len() + 1);
+        rows.push(row);
+    }
+}
+
+fn tenths_of(number: f64) -> f64 {
+    (number * 10.0).round() / 10.0
+}
+
 // A loudness to a tenth, or null for None.
 fn rounded_lufs(number: Option<f64>) -> Value {
     match number {
-        Some(number) => json!((number * 10.0).round() / 10.0),
+        Some(number) => json!(tenths_of(number)),
         None => Value::Null,
     }
 }
@@ -382,6 +638,7 @@ mod tests {
     use crate::mix::{Bus, Place, Slot};
     use crate::song_file::{BeatNote, HeldChord, SongLayer, SongLoop, SongTrack};
     use crate::sound_profile::SoundProfile;
+    use crate::tools::testing::{TestStudio, json_text};
 
     // A song at 120 beats a minute, so a beat is half a second, with two
     // chords and a one-bar loop playing A4 on beats 1 and 3.
@@ -423,7 +680,7 @@ mod tests {
 
     fn answer(what: &str, with_loop: bool, phrase: Option<&Phrase>) -> Value {
         let render = render(&song(), KeyMap::with_test_layout(), what, with_loop, phrase).unwrap();
-        let mut answer = answer_of(&render, 120, START_LIMITER.ceiling_db);
+        let mut answer = answer_of(&render, 120, START_LIMITER.ceiling_db, None);
         answer["frames"] = json!(render.samples.len() / CHANNELS);
         answer
     }
@@ -449,6 +706,107 @@ mod tests {
         assert_eq!(last["to_beat"], json!(5.0));
     }
 
+    // A studio with a low note on track 1 and a high one on track 2, a
+    // one-bar section with both and a two-bar one with only the high one.
+    fn with_sections() -> TestStudio {
+        let test = TestStudio::new();
+        for (name, arguments) in [
+            ("jello_notes", json!({"notes": [["A2", 0, 4]]})),
+            ("jello_tracks", json!({"action": "make"})),
+            ("jello_notes", json!({"notes": [["A5", 0, 4]]})),
+            ("jello_arrange", json!({"action": "add", "name": "Both", "bars": 1, "layers": [[1, 1], [2, 1]]})),
+            ("jello_arrange", json!({"action": "add", "name": "High", "bars": 2, "layers": [[2, 1]]})),
+        ] {
+            let answer = test.call(name, arguments);
+            assert!(!answer.failed, "{}", answer.text);
+        }
+        test
+    }
+
+    fn heard(test: &TestStudio, arguments: Value) -> Value {
+        let answer = test.call("jello_listen", arguments);
+        assert!(!answer.failed, "{}", answer.text);
+        json_text(&answer)
+    }
+
+    #[test]
+    fn the_song_is_heard_whole_and_section_by_section() {
+        let test = with_sections();
+        let song = heard(&test, json!({"what": "song"}));
+        // Three bars at 120 beats a minute.
+        assert_eq!(song["seconds"], 6.0);
+        assert_eq!(song["beats"].as_array().unwrap().len(), 12);
+        let sections = song["sections"].as_array().unwrap();
+        assert_eq!(sections.len(), 2);
+        assert_eq!(sections[1]["name"], "High");
+        assert_eq!(sections[1]["starts_at_s"], 2.0);
+        assert!(sections[0]["lows_percent"].as_f64().unwrap() > 20.0);
+        assert!(sections[1]["lows_percent"].as_f64().unwrap() < 5.0);
+
+        let high = heard(&test, json!({"what": "section", "section": 2}));
+        assert_eq!(high["seconds"], 4.0);
+        assert!(high["whole"]["lows_percent"].as_f64().unwrap() < 5.0);
+        assert!(high["sections"].is_null());
+    }
+
+    #[test]
+    fn tracks_are_heard_alone_and_measured_one_by_one() {
+        let test = with_sections();
+        let low = heard(&test, json!({"what": "section", "section": 1, "tracks": [1]}));
+        let high = heard(&test, json!({"what": "section", "section": 1, "tracks": [2]}));
+        let low_hz = low["whole"]["brightness_hz"].as_f64().unwrap();
+        let high_hz = high["whole"]["brightness_hz"].as_f64().unwrap();
+        assert!(high_hz > low_hz * 2.0, "{low_hz} and {high_hz}");
+
+        let each = heard(&test, json!({"what": "loop", "by_track": true}));
+        let rows = each["tracks"].as_array().unwrap();
+        assert_eq!(rows.len(), 2);
+        assert_eq!(rows[1]["track"], 2);
+        assert!(rows[0]["lows_percent"].as_f64().unwrap() > rows[1]["lows_percent"].as_f64().unwrap());
+        // Track 1 has no layer in the second section, so it is silent there.
+        let silent = heard(&test, json!({"what": "section", "section": 2, "by_track": true}));
+        assert_eq!(silent["tracks"][0]["lufs"], Value::Null);
+        // Listening changes nothing.
+        assert_eq!(test.engine.lock().unwrap().loop_to_keep().unwrap().1.len(), 2);
+    }
+
+    #[test]
+    fn a_long_render_is_measured_by_bars_and_any_by_what_is_asked() {
+        let test = with_sections();
+        test.call("jello_arrange", json!({"action": "bars", "section": 2, "bars": 9}));
+        let long = heard(&test, json!({"what": "section", "section": 2}));
+        assert_eq!(long["bars"].as_array().unwrap().len(), 9);
+        assert!(long["beats"].is_null());
+        let beats = heard(&test, json!({"what": "section", "section": 2, "measure_by": "beat"}));
+        assert_eq!(beats["beats"].as_array().unwrap().len(), 36);
+        let whole = heard(&test, json!({"what": "section", "section": 2, "measure_by": "whole"}));
+        assert!(whole["bars"].is_null());
+        assert!(whole["beats"].is_null());
+    }
+
+    #[test]
+    fn what_can_t_be_heard_is_refused_with_why() {
+        let test = TestStudio::new();
+        let none = test.call("jello_listen", json!({"what": "section", "section": 1}));
+        assert!(none.text.starts_with("the song has no sections yet"), "{}", none.text);
+        let test = with_sections();
+        for (arguments, why) in [
+            (json!({"what": "section"}), "section is needed, from 1 to 2"),
+            (json!({"what": "section", "section": 3}), "section is needed, from 1 to 2"),
+            (json!({"what": "loop", "tracks": [3]}), "tracks is a list of tracks from 1 to 2, like [1]"),
+            (json!({"what": "loop", "tracks": []}), "tracks is a list of tracks from 1 to 2, like [1]"),
+            (json!({"what": "chords", "tracks": [1]}), "tracks picks what the loop, a section or the song plays, not chords"),
+            (json!({"what": "phrase", "by_track": true, "presses": []}), "a phrase has no presses"),
+            (json!({"what": "loop", "measure_by": "hour"}), "measure_by is one of beat, bar, whole, not hour"),
+        ] {
+            let answer = test.call("jello_listen", arguments);
+            assert!(answer.failed);
+            if why != "a phrase has no presses" {
+                assert_eq!(answer.text, why);
+            }
+        }
+    }
+
     // How loud the loop's second beat is with a note late in that beat.
     fn second_beat_with_a_late_note() -> Option<f64> {
         let mut song = song();
@@ -460,7 +818,7 @@ mod tests {
         }];
         song.looped = Some(looped);
         let render = render(&song, KeyMap::with_test_layout(), "loop", false, None).unwrap();
-        let answer = answer_of(&render, 120, START_LIMITER.ceiling_db);
+        let answer = answer_of(&render, 120, START_LIMITER.ceiling_db, None);
         loudness(&answer["beats"][1])
     }
 
@@ -556,7 +914,7 @@ mod tests {
         long.chords[0].held_ms = 61_000;
         long.looped = None;
         let render = render(&long, KeyMap::with_test_layout(), "chords", false, None).unwrap();
-        let answer = answer_of(&render, 120, START_LIMITER.ceiling_db);
+        let answer = answer_of(&render, 120, START_LIMITER.ceiling_db, None);
         assert_eq!(answer["seconds"], json!(60.0));
         assert_eq!(answer["cut"], json!("it lasts 61.5 s, so only the first 60 s were rendered"));
     }
@@ -568,12 +926,12 @@ mod tests {
         two_tracks.looped.as_mut().unwrap().layers[0].track = 1;
 
         let at_full = render(&two_tracks, KeyMap::with_test_layout(), "loop", false, None).unwrap();
-        let loud = answer_of(&at_full, 120, START_LIMITER.ceiling_db);
+        let loud = answer_of(&at_full, 120, START_LIMITER.ceiling_db, None);
         assert!(loudness(&loud["beats"][0]).unwrap() > -30.0);
 
         two_tracks.tracks[1].volume = 0;
         let at_zero = render(&two_tracks, KeyMap::with_test_layout(), "loop", false, None).unwrap();
-        let silent = answer_of(&at_zero, 120, START_LIMITER.ceiling_db);
+        let silent = answer_of(&at_zero, 120, START_LIMITER.ceiling_db, None);
         assert_eq!(loudness(&silent["beats"][0]), None);
     }
 
@@ -592,7 +950,7 @@ mod tests {
         eq.values[output] = -12.0;
         quieter.mix.master[0] = Some(eq);
         let rendered = render(&quieter, KeyMap::with_test_layout(), "loop", false, None).unwrap();
-        let answer = answer_of(&rendered, 120, quieter.mix.limiter.ceiling_db);
+        let answer = answer_of(&rendered, 120, quieter.mix.limiter.ceiling_db, None);
         let lufs = answer["lufs"].as_f64().unwrap();
         assert!((plain_lufs - lufs - 12.0).abs() < 0.3, "{plain_lufs} then {lufs}");
     }
@@ -602,10 +960,10 @@ mod tests {
         let mut sending = song();
         sending.mix.buses.push(Bus::new(None));
         let rendered = render(&sending, KeyMap::with_test_layout(), "loop", false, None).unwrap();
-        let alone = answer_of(&rendered, 120, START_LIMITER.ceiling_db)["lufs"].as_f64().unwrap();
+        let alone = answer_of(&rendered, 120, START_LIMITER.ceiling_db, None)["lufs"].as_f64().unwrap();
         sending.mix.tracks[0].sends[0] = 100;
         let rendered = render(&sending, KeyMap::with_test_layout(), "loop", false, None).unwrap();
-        let doubled = answer_of(&rendered, 120, START_LIMITER.ceiling_db)["lufs"].as_f64().unwrap();
+        let doubled = answer_of(&rendered, 120, START_LIMITER.ceiling_db, None)["lufs"].as_f64().unwrap();
         // The same sound twice is 6 dB louder.
         assert!((doubled - alone - 6.0).abs() < 0.5, "{alone} then {doubled}");
     }
@@ -616,7 +974,7 @@ mod tests {
         held_down.mix.limiter.boost_db = 24.0;
         held_down.mix.limiter.ceiling_db = -6.0;
         let rendered = render(&held_down, KeyMap::with_test_layout(), "loop", false, None).unwrap();
-        let answer = answer_of(&rendered, 120, held_down.mix.limiter.ceiling_db);
+        let answer = answer_of(&rendered, 120, held_down.mix.limiter.ceiling_db, None);
         assert_eq!(answer["whole"]["limiter_reached"], true);
         assert_eq!(answer["beats"][0]["limiter_reached"], true);
     }
@@ -626,7 +984,7 @@ mod tests {
         let mut silent = song();
         silent.tracks[0].volume = 0;
         let rendered = render(&silent, KeyMap::with_test_layout(), "loop", false, None).unwrap();
-        let answer = answer_of(&rendered, 120, START_LIMITER.ceiling_db);
+        let answer = answer_of(&rendered, 120, START_LIMITER.ceiling_db, None);
         assert_eq!(answer["lufs"], Value::Null);
         assert_eq!(answer["true_peak_db"], Value::Null);
     }

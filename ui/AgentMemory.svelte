@@ -7,7 +7,7 @@
   import { listen } from "@tauri-apps/api/event";
   import { onMount } from "svelte";
   import Icon from "./Icon.svelte";
-  import { NOTE_KINDS, type MemoryNote, type MemoryView, type SkillView, type SongSkillView } from "./agent";
+  import { mayChangeMemory, NOTE_KINDS, type MemoryNote, type MemoryView, type SkillView, type SongSkillView } from "./agent";
 
   let view: MemoryView | null = $state(null);
   let problem = $state("");
@@ -107,7 +107,7 @@
     const stops = [
       listen("memory-changed", () => load()),
       listen<{ tool: string }>("agent-acted", (event) => {
-        if (event.payload.tool === "jello_memory") {
+        if (mayChangeMemory(event.payload.tool)) {
           load();
         }
       }),

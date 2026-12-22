@@ -58,16 +58,20 @@ pub fn open_sketch(
     engine: State<'_, Mutex<Engine>>,
     takes: State<'_, Mutex<Takes>>,
 ) -> Result<(), String> {
-    let now = Instant::now();
     let mut open = open.lock().unwrap();
     let mut composer = composer.lock().unwrap();
     let mut engine = engine.lock().unwrap();
     engine.start_audio()?;
+    open_on(&mut open, &mut composer, &mut engine, &mut takes.lock().unwrap())
+}
+
+// The same, for the agent's jello_screen too (src/screen_tool.rs).
+pub fn open_on(open: &mut OpenSong, composer: &mut Composer, engine: &mut Engine, takes: &mut Takes) -> Result<(), String> {
     let was_in_sketch = open.in_sketch();
-    song_session::open_sketch(&mut open, &mut composer, &mut engine, now)?;
+    song_session::open_sketch(open, composer, engine, Instant::now())?;
     if !was_in_sketch {
         // A take open on the song stays with the song.
-        takes.lock().unwrap().song_left(NO_SONG);
+        takes.song_left(NO_SONG);
     }
     Ok(())
 }
@@ -81,7 +85,6 @@ pub fn close_sketch(
     engine: State<'_, Mutex<Engine>>,
     takes: State<'_, Mutex<Takes>>,
 ) -> Result<(), String> {
-    let now = Instant::now();
     let mut open = open.lock().unwrap();
     let mut composer = composer.lock().unwrap();
     let mut engine = engine.lock().unwrap();
@@ -89,9 +92,18 @@ pub fn close_sketch(
         return Ok(());
     }
     engine.start_audio()?;
-    song_session::close_sketch(&mut open, &mut composer, &mut engine, now)?;
+    close_on(&mut open, &mut composer, &mut engine, &mut takes.lock().unwrap())
+}
+
+// The same, for the agent's jello_screen too. With no sketch open, nothing
+// happens.
+pub fn close_on(open: &mut OpenSong, composer: &mut Composer, engine: &mut Engine, takes: &mut Takes) -> Result<(), String> {
+    if !open.in_sketch() {
+        return Ok(());
+    }
+    song_session::close_sketch(open, composer, engine, Instant::now())?;
     // A take open on the sketch stays with the sketch.
-    takes.lock().unwrap().song_left(open.name());
+    takes.song_left(open.name());
     Ok(())
 }
 

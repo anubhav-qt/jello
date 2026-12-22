@@ -18,7 +18,7 @@ import {
   attachedBlock,
   attachedFiles,
   Host,
-  jelloTools,
+  connectTo,
   picksFrom,
   toolServer,
   withoutJelloLines,
@@ -30,9 +30,13 @@ const PASSWORD = "secret";
 const RED_JPEG =
   "/9j/4AAQSkZJRgABAgAAAQABAAD//gAPTGF2YzYzLjEuMTAyAP/bAEMACAQEBAQEBQUFBQUFBgYGBgYGBgYGBgYGBgcHBwgICAcHBwYGBwcICAgICQkJCAgICAkJCgoKDAwLCw4ODhERFP/EAEwAAQEAAAAAAAAAAAAAAAAAAAAGAQEBAAAAAAAAAAAAAAAAAAAGBxABAAAAAAAAAAAAAAAAAAAAABEBAAAAAAAAAAAAAAAAAAAAAP/AABEIAAgACAMBIgACEQADEQD/2gAMAwEAAhEDEQA/AIsATX9//9k=";
 
-// A tool server like Jello's with one tool, jello_sound. It keeps every
-// call it was asked, and every request's headers.
-async function fakeToolServer() {
+// What the fake tool server tells every agent that connects.
+const GUIDE = "Picture the whole result, then build it in one jello_batch.";
+
+// A tool server like Jello's with two tools: jello_look, which only reads,
+// and jello_sound. It keeps every call it was asked, and every request's
+// headers. Each call takes `callMs`.
+async function fakeToolServer(callMs = 0) {
   const calls = [];
   const headers = [];
   const server = createServer((request, response) => {
@@ -49,9 +53,17 @@ async function fakeToolServer() {
       }
       const message = JSON.parse(body);
       let result = {};
-      if (message.method === "tools/list") {
+      if (message.method === "initialize") {
+        result = { instructions: GUIDE };
+      } else if (message.method === "tools/list") {
         result = {
           tools: [
+            {
+              name: "jello_look",
+              description: "Reads Jello.",
+              inputSchema: { type: "object", properties: {} },
+              annotations: { readOnlyHint: true },
+            },
             {
               name: "jello_sound",
               description: "Changes sound values.",
@@ -64,7 +76,7 @@ async function fakeToolServer() {
           ],
         };
       } else if (message.method === "tools/call") {
-        calls.push(message.params);
+        calls.push({ ...message.params, at: performance.now() });
         result = {
           content: [{ type: "text", text: "{\"filter\":{\"cutoff_hz\":800}}" }],
           isError: false,
@@ -74,8 +86,15 @@ async function fakeToolServer() {
           },
         };
       }
-      response.writeHead(200, { "Content-Type": "application/json" });
-      response.end(JSON.stringify({ jsonrpc: "2.0", id: message.id, result }));
+      const answer = () => {
+        response.writeHead(200, { "Content-Type": "application/json" });
+        response.end(JSON.stringify({ jsonrpc: "2.0", id: message.id, result }));
+      };
+      if (message.method === "tools/call" && callMs > 0) {
+        setTimeout(answer, callMs);
+      } else {
+        answer();
+      }
     });
   });
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
@@ -85,7 +104,7 @@ async function fakeToolServer() {
 
 // A host on the fake model, with the fake model picked, and every event it
 // told kept in `events`.
-async function fakeHost(tools) {
+async function fakeHost(tools, guide = "") {
   const agentDir = mkdtempSync(join(tmpdir(), "jello-agent-host-"));
   const runtime = await ModelRuntime.create({
     authPath: join(agentDir, "auth.json"),
@@ -108,10 +127,24 @@ async function fakeHost(tools) {
     chatsDir: join(agentDir, "Chats"),
     runtime,
     tools,
+    guide,
     openUrl: (url) => opened.push(url),
   });
   await host.refresh();
   return { host, faux, model, events, opened, agentDir };
+}
+
+// A host connected to the tool server `server`, as Jello connects it.
+async function connectedHost(server) {
+  const { tools, guide } = await connectTo(toolServer(server.url, PASSWORD));
+  return fakeHost(tools, guide);
+}
+
+// Waits until `reached` says so.
+async function until(reached) {
+  while (!reached()) {
+    await new Promise((done) => setTimeout(done, 5));
+  }
 }
 
 // The player's messages in what the model was sent.
@@ -135,7 +168,7 @@ function typesOf(events) {
 
 test("a message runs live: thinking, the tool call with its changes, text, the end", async () => {
   const tools = await fakeToolServer();
-  const made = await fakeHost(await jelloTools(toolServer(tools.url, PASSWORD)));
+  const made = await connectedHost(tools);
   const seen = [];
   try {
     made.faux.setResponses([
@@ -170,10 +203,8 @@ test("a message runs live: thinking, the tool call with its changes, text, the e
     assert.equal(ended.failed, false);
     assert.deepEqual(ended.changes, ["Filter cutoff 1200 -> 800 Hz"]);
     assert.deepEqual(ended.card, { kind: "sound", title: "" });
-    assert.deepEqual(tools.calls[0], {
-      name: "jello_sound",
-      arguments: { changes: { filter: { cutoff_hz: 800 } } },
-    });
+    assert.equal(tools.calls[0].name, "jello_sound");
+    assert.deepEqual(tools.calls[0].arguments, { changes: { filter: { cutoff_hz: 800 } } });
 
     let text = "";
     for (const event of made.events) {
@@ -183,10 +214,11 @@ test("a message runs live: thinking, the tool call with its changes, text, the e
     }
     assert.equal(text, "Darker now.");
 
-    // The model gets Jello's instructions, only Jello's tools, and what is
-    // open.
+    // The model gets Jello's instructions, the guide every agent gets, only
+    // Jello's tools, and what is open.
+    assert.ok(JSON.stringify(seen[0]).includes(GUIDE));
     assert.ok(JSON.stringify(seen[0]).includes(JSON.stringify(INSTRUCTIONS).slice(1, -1)));
-    assert.deepEqual(made.host.session.getActiveToolNames(), ["jello_sound"]);
+    assert.deepEqual(made.host.session.getActiveToolNames(), ["jello_look", "jello_sound"]);
     const first = JSON.stringify(playerMessages(seen[0])[0]);
     assert.ok(first.includes("Open now: Compose tab."));
     assert.ok(first.includes("Make it darker"));
@@ -202,6 +234,143 @@ test("a message runs live: thinking, the tool call with its changes, text, the e
     for (const header of tools.headers) {
       assert.equal(header.origin, undefined);
     }
+  } finally {
+    tools.server.close();
+    rmSync(made.agentDir, { recursive: true, force: true });
+  }
+});
+
+// Runs one message whose model answer calls `names` all at once, and
+// returns when each call reached the tool server, in ms after the first.
+async function callTimes(names) {
+  const tools = await fakeToolServer(60);
+  const made = await connectedHost(tools);
+  try {
+    const calls = names.map((name) => fauxToolCall(name, { changes: {} }));
+    made.faux.setResponses([
+      fauxAssistantMessage(calls, { stopReason: "toolUse" }),
+      fauxAssistantMessage([fauxText("Done.")]),
+    ]);
+    await made.host.send("Go", "Compose tab");
+    const first = tools.calls[0].at;
+    return tools.calls.map((call) => ({ name: call.name, after: call.at - first }));
+  } finally {
+    tools.server.close();
+    rmSync(made.agentDir, { recursive: true, force: true });
+  }
+}
+
+test("calls that change something run one after another, in order", async () => {
+  const calls = await callTimes(["jello_look", "jello_sound", "jello_sound"]);
+  assert.deepEqual(calls.map((call) => call.name), ["jello_look", "jello_sound", "jello_sound"]);
+  assert.ok(calls[1].after >= 55, `the second call came ${calls[1].after} ms after the first`);
+  assert.ok(calls[2].after >= 110, `the third call came ${calls[2].after} ms after the first`);
+});
+
+test("calls that only read run together", async () => {
+  const calls = await callTimes(["jello_look", "jello_look", "jello_look"]);
+  assert.ok(calls[2].after < 55, `the third call came ${calls[2].after} ms after the first`);
+});
+
+test("what the player adds while it works reaches the model before its next step", async () => {
+  const tools = await fakeToolServer(120);
+  const made = await connectedHost(tools);
+  const seen = [];
+  try {
+    made.faux.setResponses([
+      fauxAssistantMessage([fauxToolCall("jello_sound", { changes: {} })], { stopReason: "toolUse" }),
+      (context) => {
+        seen.push(context);
+        return fauxAssistantMessage([fauxText("Slower too.")]);
+      },
+    ]);
+    const running = made.host.send("Make it darker", "Compose tab");
+    await until(() => tools.calls.length === 1);
+    await made.host.handle({ type: "send", adding: true, text: "And slower", place: "Compose tab" });
+    await running;
+    const said = playerMessages(seen[0]);
+    assert.equal(said.length, 2);
+    assert.ok(JSON.stringify(said[1]).includes("And slower"));
+    assert.equal(typesOf(made.events).filter((type) => type === "run_start").length, 1);
+  } finally {
+    tools.server.close();
+    rmSync(made.agentDir, { recursive: true, force: true });
+  }
+});
+
+test("what the player adds as the last words come still gets an answer", async () => {
+  const tools = await fakeToolServer();
+  const made = await connectedHost(tools);
+  const seen = [];
+  try {
+    made.faux.setResponses([
+      fauxAssistantMessage([fauxText("Darker now.")]),
+      (context) => {
+        seen.push(context);
+        return fauxAssistantMessage([fauxText("Slower too.")]);
+      },
+    ]);
+    // The words come just after pi has looked for more to read the last time.
+    const startChat = made.host.startChat.bind(made.host);
+    made.host.startChat = async (...given) => {
+      await startChat(...given);
+      const { session } = made.host;
+      const prompt = session.prompt.bind(session);
+      session.prompt = async (...asked) => {
+        await prompt(...asked);
+        if (seen.length === 0) {
+          await made.host.handle({ type: "send", adding: true, text: "And slower", place: "Compose tab" });
+        }
+      };
+    };
+    await made.host.send("Make it darker", "Compose tab");
+    assert.equal(seen.length, 1);
+    assert.match(JSON.stringify(playerMessages(seen[0]).at(-1)), /And slower/);
+    assert.deepEqual(made.events.filter((event) => event.type === "not_added"), []);
+  } finally {
+    tools.server.close();
+    rmSync(made.agentDir, { recursive: true, force: true });
+  }
+});
+
+test("an addition that comes after the answer ended is handed back", async () => {
+  const made = await fakeHost([]);
+  try {
+    made.faux.setResponses([fauxAssistantMessage([fauxText("Done.")])]);
+    await made.host.send("Hi", "Play tab");
+    made.events.length = 0;
+    await made.host.handle({ type: "send", adding: true, text: "One more thing" });
+    assert.deepEqual(made.events, [{ type: "not_added", text: "One more thing" }]);
+  } finally {
+    rmSync(made.agentDir, { recursive: true, force: true });
+  }
+});
+
+test("Stop hands back what the player added and the model hasn't read", async () => {
+  const tools = await fakeToolServer(120);
+  const made = await connectedHost(tools);
+  const seen = [];
+  try {
+    made.faux.setResponses([
+      fauxAssistantMessage([fauxToolCall("jello_sound", { changes: {} })], { stopReason: "toolUse" }),
+      (context) => {
+        seen.push(context);
+        return fauxAssistantMessage([fauxText("Hello.")]);
+      },
+    ]);
+    const running = made.host.send("Make it darker", "Compose tab");
+    await until(() => tools.calls.length === 1);
+    await made.host.handle({ type: "send", adding: true, text: "And slower", place: "Compose tab" });
+    await made.host.stop();
+    await running;
+    assert.equal(made.events.at(-1).stopped, true);
+    assert.deepEqual(
+      made.events.filter((event) => event.type === "not_added"),
+      [{ type: "not_added", text: "And slower" }],
+    );
+    await made.host.send("Hi", "Compose tab");
+    const last = seen.at(-1);
+    assert.ok(!JSON.stringify(last.messages).includes("And slower"));
   } finally {
     tools.server.close();
     rmSync(made.agentDir, { recursive: true, force: true });
@@ -389,7 +558,7 @@ test("signing in asks through the panel and opens only web pages", async () => {
 
 test("chats are saved with their song, places and memory, listed, and carried on once opened", async () => {
   const tools = await fakeToolServer();
-  const made = await fakeHost(await jelloTools(toolServer(tools.url, PASSWORD)));
+  const made = await connectedHost(tools);
   const seen = [];
   try {
     made.faux.setResponses([
@@ -539,7 +708,7 @@ test("only chat files in the chats folder can be opened", async () => {
 
 test("the Learn line comes when the switch changes, and is left out of what the player said", async () => {
   const tools = await fakeToolServer();
-  const made = await fakeHost(await jelloTools(toolServer(tools.url, PASSWORD)));
+  const made = await connectedHost(tools);
   const seen = [];
   try {
     const answer = (context) => {
@@ -574,7 +743,7 @@ test("the Learn line comes when the switch changes, and is left out of what the 
 
 test("a jam's moments are picked and named outside the chat", async () => {
   const tools = await fakeToolServer();
-  const made = await fakeHost(await jelloTools(toolServer(tools.url, PASSWORD)));
+  const made = await connectedHost(tools);
   const seen = [];
   try {
     made.faux.setResponses([
@@ -616,7 +785,7 @@ test("a jam's moments are picked and named outside the chat", async () => {
 
 test("the jam partner answers a call outside the chat", async () => {
   const tools = await fakeToolServer();
-  const made = await fakeHost(await jelloTools(toolServer(tools.url, PASSWORD)));
+  const made = await connectedHost(tools);
   const seen = [];
   try {
     made.faux.setResponses([

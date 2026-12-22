@@ -8,8 +8,9 @@ import test from "node:test";
 import { keysByNotes, keysOfPresses, keysPressedNow, layerPresses } from "../../ui/loop-keys.ts";
 import { beatWords } from "../../ui/mix.ts";
 import { flangerDb, phaserDb } from "../../ui/mix-drawing.ts";
-import { canThink, shortThinkingWord, thinkingWord } from "../../ui/agent.ts";
+import { canThink, mayChangeMemory, shortThinkingWord, thinkingWord, toolDetail, toolTitle } from "../../ui/agent.ts";
 import { isPlaying, problemWith, stateOf } from "../../ui/sound-picks.ts";
+import { rampPath } from "../../ui/compose.ts";
 import { FLAVORS, groupByRole, octaveWords, partSounds, ROLE_GROUPS, splitMessage } from "../../ui/sketch.ts";
 
 // A layout with a melody key, two keys for one chord and a drum key.
@@ -309,4 +310,58 @@ test("a lit tile says when its recordings load or can't be read", () => {
 
   const kit = { name: "Rock Kit", kind: "kit" };
   assert.equal(stateOf(kit, soundPlaying({ drums: { kit: { name: "Rock Kit", state: "loading" } } })), "loading");
+});
+
+// Every tool the agent has (src-tauri/src/*.rs), by name.
+function toolNames() {
+  const names = new Set();
+  for (const file of readdirSync("src-tauri/src")) {
+    if (!file.endsWith(".rs")) {
+      continue;
+    }
+    const code = readFileSync(`src-tauri/src/${file}`, "utf8");
+    for (const found of code.matchAll(/"name": "(jello_[a-z]+)"/g)) {
+      names.add(found[1]);
+    }
+  }
+  return names;
+}
+
+test("every tool's step has a title of its own", () => {
+  const names = toolNames();
+  assert.ok(names.size >= 23, `only ${names.size} tools were found`);
+  for (const name of names) {
+    const title = toolTitle({ tool: name, args: {}, done: true, changes: [] });
+    assert.notEqual(title, name.replace("jello_", ""), `${name} has no title`);
+  }
+});
+
+test("a step says what it is doing, how many and to what", () => {
+  const step = (tool, args, done = true) => ({ tool, args, done, changes: [] });
+  assert.equal(toolTitle(step("jello_batch", {}, false)), "Making changes");
+  assert.equal(toolTitle(step("jello_batch", {})), "Made changes");
+  assert.equal(toolDetail(step("jello_batch", { steps: [{}, {}] })), "2 steps");
+  assert.equal(toolDetail(step("jello_batch", { steps: [{}] })), "1 step");
+  assert.equal(toolDetail(step("jello_play", { presses: [{}, {}] })), "2 presses");
+  assert.equal(toolDetail(step("jello_notes", { notes: [["C4", 0, 1]] })), "1 note");
+  assert.equal(toolDetail(step("jello_notes", { action: "change" })), "change");
+  assert.equal(toolDetail(step("jello_listen", { what: "section" })), "section");
+  assert.equal(toolDetail(step("jello_sounds", { action: "use", name: "Upright Bass" })), "Upright Bass");
+  assert.equal(toolDetail(step("jello_sounds", { action: "list" })), "list");
+});
+
+test("a batch may hold a memory step, so the notes are read again", () => {
+  assert.equal(mayChangeMemory("jello_memory"), true);
+  assert.equal(mayChangeMemory("jello_batch"), true);
+  assert.equal(mayChangeMemory("jello_sound"), false);
+});
+
+test("a section's move draws its line through its points", () => {
+  const move = (from, to, points = []) => ({ track: 1, value: "pan", from, to, points });
+  assert.equal(rampPath(move(0, 100), 16), "M1 11 L27 1");
+  assert.equal(rampPath(move(100, 0), 16), "M1 1 L27 11");
+  assert.equal(rampPath(move(50, 50), 16), "M1 6 L27 6");
+  // Up by the middle, then a jump back down on beat 12.
+  const curve = move(0, 0, [[8, 100], [12, 100], [12, 0]]);
+  assert.equal(rampPath(curve, 16), "M1 11 L14 1 L20.5 1 L20.5 11 L27 11");
 });

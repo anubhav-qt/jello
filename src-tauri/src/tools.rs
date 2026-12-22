@@ -12,34 +12,40 @@ use std::time::Instant;
 
 use serde_json::{Value, json};
 
+use crate::batch_tool;
 use crate::cards::{self, Offers};
-use crate::commands::{add_drums_track_on, follow_picked_track, pick_track_on, remove_track_on, sound_view_of};
+use crate::commands::{
+    add_drums_track_on, follow_picked_track, pick_track_on, remove_track_on, render_song_now, sound_view_of,
+};
 use crate::compose::Composer;
 use crate::drum_changes;
 use crate::engine::{Engine, FASTEST_TEMPO, FULL_VOLUME, SLOWEST_TEMPO, TRACK_COUNT};
 use crate::sections::{self, SectionEdit};
 use crate::harmony::{key_name, key_of_name};
-use crate::instruments;
+use crate::jam::Jam;
+use crate::jam_tool;
 use crate::key_map::KeyMap;
 use crate::key_stats::KeyStats;
-use crate::kit_file;
 use crate::keys_tool::{self, KeyOffers};
 use crate::path_tool;
-use crate::layer_notes;
+use crate::layer_notes::LAYER_MOST_BARS;
 use crate::listening;
 use crate::memory::{self, Memory};
 use crate::mix_tool;
+use crate::note_tool;
 use crate::phrases::{self, Phrase, Phrases};
 use crate::practice::{self, Practice};
-use crate::presets;
+use crate::screen_tool;
 use crate::skills;
 use crate::song_file;
 use crate::song_session::{self, OpenSong, song_now, songs_view_of};
 use crate::sound_changes;
-use crate::sound_profile::SoundProfile;
+use crate::sounds_tool;
+use crate::starters::StarterView;
 use crate::takes::Takes;
 use crate::theory;
 use crate::tracks::Track;
+use crate::vocal_tool;
 
 // Everything the tools reach: what the app keeps for its commands, the
 // phrase playing, the agent's offers, and the screen.
@@ -56,6 +62,8 @@ pub struct Studio<'a> {
     pub key_offers: &'a Mutex<KeyOffers>,
     // Locked last, after the open song, Compose and the engine.
     pub takes: &'a Mutex<Takes>,
+    // The jam's moments found last, locked alone.
+    pub jam: &'a Mutex<Jam>,
     pub screen: &'a dyn Screen,
 }
 
@@ -81,6 +89,33 @@ pub trait Screen {
     // Starts a try of the piece set (practice_run.rs).
     fn start_practice(&self) -> Result<(), String> {
         Err(String::from("practice can't start here"))
+    }
+
+    // Starts an ear drill of `kind` in the rail (drills.rs), and answers with
+    // what the player sees of it.
+    fn start_drill(&self, _kind: &str) -> Result<Value, String> {
+        Err(String::from("a drill can't start here"))
+    }
+
+    // Opens the page at tab `tab` (screen_tool.rs).
+    fn open_tab(&self, _tab: &str) {}
+
+    // Lights the keys the loop presses, or stops.
+    fn show_loop_keys(&self, _shown: bool) {}
+
+    // Every free instrument the player can download, and which are here.
+    fn starters(&self) -> Vec<StarterView> {
+        Vec::new()
+    }
+
+    // Starts downloading `names`. Only ever after the player's Yes.
+    fn download(&self, _names: &[&str]) -> Result<(), String> {
+        Err(String::from("nothing can be downloaded here"))
+    }
+
+    // Starts or stops the jam partner.
+    fn set_partner(&self, _on: bool) -> Result<(), String> {
+        Err(String::from("the partner can't play here"))
     }
 }
 
@@ -121,10 +156,13 @@ impl ToolAnswer {
     }
 }
 
+// The longest song file jello_look shows, in letters.
+const LONGEST_FILE: usize = 12_000;
+
 // The parts jello_look can read.
-const LOOK_PARTS: [&str; 16] = [
-    "sound", "keys", "song", "looper", "compose", "presses", "presets", "songs", "skills", "song_skills", "memory", "drums",
-    "instruments", "tracks", "sections", "mix",
+const LOOK_PARTS: [&str; 15] = [
+    "sound", "keys", "song", "looper", "compose", "presses", "songs", "skills", "song_skills", "memory", "drums", "tracks",
+    "sections", "mix", "vocals",
 ];
 
 // Every tool, as MCP's tools/list names and describes them.
@@ -134,21 +172,21 @@ pub fn list() -> Value {
             "name": "jello_look",
             "description": "Reads any parts of what Jello is doing now. sound: every sound value, as \
                 jello_sound takes them, and the preset it sounds exactly like. keys: what each laptop \
-                key plays at the current octave. song: the open song's name and its whole song file. \
+                key plays at the current octave. song: the open song's name and its song file, unless it is long. \
                 looper: what the looper is doing, its layers and their notes in beats, and the tempo. \
                 compose: Compose's key, chords, guidance and history. presses: the player's \
-                recent presses. presets: every preset and the starting sound. songs: every song and \
+                recent presses. songs: every song and \
                 the one open. skills: each skill area's level out of 10 (the median of its last 5 \
                 tries), trend and recent points, measured from every practice try. song_skills: \
                 what bars of the player's own songs needed (like \"run of sixteenths\"), each \
                 skill's area, level, trend and the song, section and bar it was last met in. memory: your \
                 notes about the player, and whether you ask before saving one. drums: the drum \
                 kit's instrument, whether it is ready, and every pad with its label, what the kit \
-                calls that drum. instruments: the instruments \
-                in Music/Jello/Instruments, by name. tracks: the song's tracks, which is picked, \
+                calls that drum. tracks: the song's tracks, which is picked, \
                 and each one's layers. sections: the song's sections, the order it plays them \
                 in, and the place playing now. mix: each track's pan, sends and effects, the \
-                buses and the master, as jello_mix answers. Sound and drums are the picked \
+                buses and the master, as jello_mix answers. vocals: the vocal track and its takes, as \
+                jello_vocals answers. Every preset, instrument and kit is in jello_sounds. Sound and drums are the picked \
                 track's. With no parts it reads them all.",
             "inputSchema": {
                 "type": "object",
@@ -167,8 +205,8 @@ pub fn list() -> Value {
                 changes, with the names jello_look's sound uses. Example: {\"changes\": {\"filter\": \
                 {\"cutoff_hz\": 800}, \"oscillators\": [{\"number\": 2, \"kind\": \"saw\"}]}}. \
                 Oscillators (1 to 3), LFOs (1 to 8) and connections (1 to 64) are named by their \
-                number. An oscillator of kind \"sample\" plays its instrument, named as jello_look's \
-                instruments lists them, or null for none, with its touch, 1 to 127, saying how hard \
+                number. An oscillator of kind \"sample\" plays its instrument, named as jello_sounds \
+                lists them, or null for none, with its touch, 1 to 127, saying how hard \
                 its keys are struck: which of its recordings play. A connection with source \"none\" is \
                 removed; an empty one needs a source and a target. A value outside its range, or a name Jello doesn't know, is refused \
                 with what is allowed, and then nothing changes. track: the track whose sound \
@@ -186,7 +224,7 @@ pub fn list() -> Value {
         {
             "name": "jello_drums",
             "description": "Changes the song's drums, naming only what changes. kit: the \
-                instrument the drums play, as jello_look's instruments lists them, or null for none. \
+                instrument the drums play, as jello_sounds lists them, or null for none. \
                 pads: [{pad, level, half_steps, pan, group, touch}] by pad name (kick, snare, rim, clap, \
                 closed hat, pedal hat, open hat, low tom, mid tom, high tom, crash, crash 2, ride, \
                 ride bell, china, tambourine) or by the pad's label, what the kit calls that \
@@ -250,9 +288,11 @@ pub fn list() -> Value {
                 when idle it counts in a bar and records; while recording it closes the loop at the \
                 nearest bar line; while looping it records a new layer over it, and pressed again \
                 that layer starts playing; it records on the picked track. pause and play: the whole \
-                loop; play starts it from beat 1. tempo: the song's beats per minute, 40 to 240, not while the looper is \
-                busy. layer_volume: a layer's volume in percent (layer, volume). layer_playing: \
-                pauses or plays a layer (layer, playing). remove_layer: removes a layer, or with no \
+                loop; play starts it from beat 1. tempo: the song's beats per minute, 40 to 240, not while the looper \
+                records; the notes stay on their beats, and sections keep a tempo of their own. layer_volume: a layer's volume in percent (layer, volume). layer_playing: \
+                pauses or plays a layer (layer, playing). layer_bars: gives a layer a length of its own \
+                (layer, bars 1 to 64): it repeats over the longer ones, or plays only its first bars. \
+                remove_layer: removes a layer, or with no \
                 layer the newest. Each track's layers count from 1, oldest first; track names the \
                 track, from 1, by default the picked one. Answers with what the looper is doing.",
             "inputSchema": {
@@ -260,12 +300,13 @@ pub fn list() -> Value {
                 "properties": {
                     "action": {
                         "type": "string",
-                        "enum": ["press", "pause", "play", "tempo", "layer_volume", "layer_playing", "remove_layer"],
+                        "enum": ["press", "pause", "play", "tempo", "layer_volume", "layer_playing", "layer_bars", "remove_layer"],
                     },
                     "tempo": {"type": "integer"},
                     "track": {"type": "integer"},
                     "layer": {"type": "integer"},
                     "volume": {"type": "integer"},
+                    "bars": {"type": "integer"},
                     "playing": {"type": "boolean"},
                 },
                 "required": ["action"],
@@ -281,13 +322,16 @@ pub fn list() -> Value {
                 left or right). play: plays the song from its first chord. play_chord: plays chord \
                 number chord. stop: stops the song. open: opens the song called name, after saving \
                 the one open. new: makes a new song on the starting sound. rename: renames the \
-                open song to name. Chords count from 1. Answers with the song's name and Compose.",
+                open song to name. sketch_to_song: makes the open sketch a new song, open from then on, \
+                as Open in Compose does; only when the player asks. export: renders the whole song (its \
+                sections in order, or one round of the loop) to a WAV file in Music/Jello/Renders, \
+                and answers with its path. Chords count from 1. Answers with the song's name and Compose.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
                     "action": {
                         "type": "string",
-                        "enum": ["key", "add_last", "add_tried", "remove", "move", "play", "play_chord", "stop", "open", "new", "rename"],
+                        "enum": ["key", "add_last", "add_tried", "remove", "move", "play", "play_chord", "stop", "open", "new", "rename", "sketch_to_song", "export"],
                     },
                     "key": {"type": "string"},
                     "chord": {"type": "integer"},
@@ -295,53 +339,6 @@ pub fn list() -> Value {
                     "name": {"type": "string"},
                 },
                 "required": ["action"],
-            },
-        },
-        {
-            "name": "jello_presets",
-            "description": "Works with presets, the sounds kept in Music/Jello/Sounds. list: every \
-                preset and the starting sound. load: makes preset name the song's sound. save: \
-                saves the song's sound as preset name; saving over one that exists asks the player \
-                first. starting: marks preset name as the sound new songs start on, or with no name \
-                unmarks it; this always asks the player first. A player's No changes nothing. \
-                Answers with every preset and the one the song sounds like.",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "action": {"type": "string", "enum": ["list", "load", "save", "starting"]},
-                    "name": {"type": "string"},
-                },
-                "required": ["action"],
-            },
-        },
-        {
-            "name": "jello_listen",
-            "description": "Renders silently on a second engine and measures the render, without \
-                touching what plays live. what: loop (once through, from its start), chords (the \
-                song's chords, each as long as it was held) or phrase (presses and unit as for \
-                jello_play, one you are thinking of playing; the wave and looper keys do nothing \
-                here). with_loop: true plays the loop under the chords or the phrase. Answers for \
-                the whole render and beat by beat: loudness_db (RMS), peak_db, limiter_reached \
-                (a peak at the song's master limiter ceiling, where it holds the sound down), brightness_hz (the spectral \
-                centroid), lows, mids and highs percent of the power (below 250 Hz, to 4000 Hz, \
-                above), width_percent (0 the same on both sides, 50 one side only, 100 opposite) \
-                and balance_db (positive when the left is louder); silences of 0.2 s or more, in \
-                beats from 1; lufs, the whole render's integrated loudness as streaming services \
-                measure it (about -14 for a released song); true_peak_db, its loudest point \
-                between samples too (keep it under -1); and rings_on_ms, how long sound goes on \
-                after the end. It plays the song's mix. A render \
-                lasts at most 60 s. save_as also saves it, ringing included, as a WAV in \
-                Music/Jello/Renders under a new name.",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "what": {"type": "string", "enum": ["loop", "chords", "phrase"]},
-                    "with_loop": {"type": "boolean"},
-                    "unit": {"type": "string", "enum": ["beats", "ms"]},
-                    "presses": presses_schema(),
-                    "save_as": {"type": "string"},
-                },
-                "required": ["what"],
             },
         },
         {
@@ -439,41 +436,6 @@ pub fn list() -> Value {
             "annotations": {"readOnlyHint": true},
         },
         {
-            "name": "jello_notes",
-            "description": "Writes a loop layer's notes directly, at exact times and any pitch, \
-                not only what the keys reach. notes: [{note|chord, start, hold}] in beats from \
-                the layer's start, a chord giving its three notes, at most 2048. A note can be a \
-                drum pad's name or label, like \"kick\" or \"closed hat\", which hits that drum. track: the \
-                track the layer is on, from 1, by default the picked one. layer: that track's layer \
-                to replace, from 1; without it a new layer goes on top (8 at most). bars: how \
-                long the layer lasts, 1 to 64, by default what its notes need, or a replaced \
-                layer's own. volume: percent. With no loop yet, the layer becomes the loop. \
-                Refused while the looper records. Answers with the loop as written.",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "track": {"type": "integer"},
-                    "layer": {"type": "integer"},
-                    "bars": {"type": "integer"},
-                    "volume": {"type": "integer"},
-                    "notes": {
-                        "type": "array",
-                        "items": {
-                            "type": "object",
-                            "properties": {
-                                "note": {"type": "string"},
-                                "chord": {"type": "string"},
-                                "start": {"type": "number"},
-                                "hold": {"type": "number"},
-                            },
-                            "required": ["start", "hold"],
-                        },
-                    },
-                },
-                "required": ["notes"],
-            },
-        },
-        {
             "name": "jello_practice",
             "description": "Sets a piece for the player to practice on the Play tab, with its lane \
                 and the next keys marked on the keyboard, and scores every try in Jello. action \
@@ -500,16 +462,20 @@ pub fn list() -> Value {
                 listen, then the lane hides. action section: a section of the \
                 player's own song as the piece, section and track numbers from 1: they play \
                 that track's presses, scored per hand, while Jello plays the other tracks, \
-                with a tempo ladder and the hardest bar looped. action start, stop: a try. action results: every try. \
+                with a tempo ladder and the hardest bar looped. action drill: an ear drill from their \
+                own song, drill chord (name or play back one of its chords), interval (one of its \
+                steps) or sound (match a preset in the Sound panel): Jello plays the question and \
+                the rail checks the answer, so never tell it. action start, stop: a try. action results: every try. \
                 action close: ends practice. Results come back in the player's next message as \
                 (Jello: practice try N ended: ...).",
             "inputSchema": {
                 "type": "object",
                 "properties": {
-                    "action": {"type": "string", "enum": ["set", "section", "settings", "start", "stop", "results", "close"]},
+                    "action": {"type": "string", "enum": ["set", "section", "settings", "drill", "start", "stop", "results", "close"]},
                     "section": {"type": "integer"},
                     "track": {"type": "integer"},
                     "piece": {"type": "object"},
+                    "drill": {"type": "string", "enum": ["chord", "interval", "sound"]},
                     "settings": {"type": "object"},
                 },
                 "required": ["action"],
@@ -540,8 +506,8 @@ pub fn list() -> Value {
             "description": "Works with the song's tracks, 1 to 9 instruments, each with its own \
                 sound or drum kit, volume and loop layers. One is picked: the keys, jello_play and \
                 the looper's recording play it. Tracks count from 1. make: makes a track after the \
-                last, on the starting sound, or with drums: true a drums track, or with kit (an \
-                instrument, as jello_look's instruments lists them) a drums track playing that kit \
+                last, on the starting sound, or with drums: true a drums track, or with kit (a \
+                kit, as jello_sounds lists them) a drums track playing that kit \
                 in its own groups, and picks it. Each drum family (rock, electronic, big drums, \
                 taiko, hand drums) is its own kit on its own drums track; in drum mode Tab steps \
                 the player to the next drums track. pick: picks track. name: names track name, or with a blank name lets its name \
@@ -568,11 +534,16 @@ pub fn list() -> Value {
                 track's own) and places in the order count from 1. save: saves the layers playing \
                 now as a new section at the end of the order. save_again: section's layers become \
                 the ones playing now. open: turns section's layers on in the looper, the rest off, \
-                at its tempo, and plays the loop. rename: section, name. bars: section, bars 1 to \
+                at its tempo, and plays the loop. set: changes everything named about section in one go \
+                (name, bars, tempo, key_shift, words, layers: [[track, layer], ...], the whole list \
+                that plays), or nothing if one is refused; use it over the single changes that follow. \
+                order: the whole order the song plays, as section numbers (order: [1, 2, 1, 3]); \
+                every section must stay in it. rename: section, name. bars: section, bars 1 to \
                 64. tempo: section, tempo 40 to 240. key_shift: section, key_shift -12 to 12 half \
                 steps. layer: section, track, layer, on. automate: section moves value of track \
-                from from to to across its bars (value named as jello_sound's, like \"filter \
-                cutoff_hz\", or the track's mix: \"pan\", \"send 1\", \"effect 2 mix\"), or with \
+                from from to to across its bars, or through points ([[beat, value], ...], beats from \
+                the section's start; two on one beat jump) for any other curve (value named as jello_sound's, like \"filter \
+                cutoff_hz\", or the track's mix: \"volume\", \"pan\", \"send 1\", \"effect 2 mix\"), or with \
                 no track the tempo or the song's own mix (\"bus 1 volume\", \"bus 1 effect 1 \
                 mix\", \"master effect 1 mix\", \"limiter boost_db\"); effect values move in \
                 jello_mix's units. stop_automating: section, track, value. \
@@ -580,8 +551,8 @@ pub fn list() -> Value {
                 just after it. remove_use: takes place out of the order. remove_last: takes the \
                 last place out. play: plays the order from the start, putting the loop away until \
                 it stops. stop: stops it. add: a section with no layers yet at the end of the \
-                order, with name (blank takes the next \"Section 3\"), bars and words (what it \
-                is about); a Sketch part card is one. words: section, words. remove: takes \
+                order, with name (blank takes the next \"Section 3\"), bars, words (what it is about), \
+                and tempo, key_shift and layers as set takes them; a Sketch part card is one. words: section, words. remove: takes \
                 section out of every place. A section no place uses is forgotten. Answers with \
                 the sections.",
             "inputSchema": {
@@ -589,7 +560,7 @@ pub fn list() -> Value {
                 "properties": {
                     "action": {
                         "type": "string",
-                        "enum": ["save", "save_again", "open", "rename", "bars", "tempo", "key_shift", "layer", "automate", "stop_automating", "move", "use_again", "remove_use", "remove_last", "play", "stop", "add", "words", "remove"],
+                        "enum": ["save", "save_again", "open", "set", "order", "rename", "bars", "tempo", "key_shift", "layer", "automate", "stop_automating", "move", "use_again", "remove_use", "remove_last", "play", "stop", "add", "words", "remove"],
                     },
                     "section": {"type": "integer"},
                     "name": {"type": "string"},
@@ -602,6 +573,9 @@ pub fn list() -> Value {
                     "value": {"type": "string"},
                     "from": {"type": "number"},
                     "to": {"type": "number"},
+                    "points": {"type": "array", "items": {"type": "array", "items": {"type": "number"}}},
+                    "layers": {"type": "array", "items": {"type": "array", "items": {"type": "integer"}}},
+                    "order": {"type": "array", "items": {"type": "integer"}},
                     "place": {"type": "integer"},
                     "words": {"type": "string"},
                 },
@@ -610,7 +584,14 @@ pub fn list() -> Value {
         },
     ]);
     if let Some(list) = tools.as_array_mut() {
+        list.insert(1, batch_tool::description());
+        list.push(note_tool::description());
+        list.push(listening::description(presses_schema()));
+        list.insert(3, sounds_tool::description());
         list.push(mix_tool::description());
+        list.push(vocal_tool::description());
+        list.push(jam_tool::description());
+        list.push(screen_tool::description());
         list.push(keys_tool::description());
         list.push(path_tool::description());
     }
@@ -635,6 +616,15 @@ fn presses_schema() -> Value {
     })
 }
 
+// Every tool's name.
+pub fn names() -> Vec<String> {
+    let mut names = Vec::new();
+    for tool in list().as_array().unwrap_or(&Vec::new()) {
+        names.push(text_of_json(&tool["name"]));
+    }
+    names
+}
+
 // True for the tools that can change something, so the UI redraws after
 // them. jello_listen renders on an engine of its own, and cards and options
 // change nothing until the player picks Use.
@@ -651,11 +641,15 @@ pub fn call(studio: &Studio, name: &str, arguments: &Value) -> ToolAnswer {
         "jello_play" => play_phrase(studio, arguments),
         "jello_looper" => run_looper(studio, arguments),
         "jello_song" => change_song(studio, arguments),
-        "jello_presets" => use_presets(studio, arguments),
+        "jello_sounds" => sounds_tool::answer(studio, arguments),
+        "jello_vocals" => vocal_tool::answer(studio, arguments),
+        "jello_jam" => jam_tool::answer(studio, arguments),
+        "jello_screen" => screen_tool::answer(studio, arguments),
         "jello_listen" => listen(studio, arguments),
         "jello_show" => cards::show(studio, arguments),
         "jello_options" => cards::offer(studio, arguments),
-        "jello_notes" => write_notes(studio, arguments),
+        "jello_notes" => note_tool::answer(studio, arguments),
+        "jello_batch" => batch_tool::answer(studio, arguments),
         "jello_drums" => change_drums(studio, arguments),
         "jello_theory" => theory::answer(studio, arguments),
         "jello_practice" => practice::answer(studio, arguments),
@@ -667,6 +661,11 @@ pub fn call(studio: &Studio, name: &str, arguments: &Value) -> ToolAnswer {
         "jello_path" => path_tool::answer(studio, arguments),
         _ => Err(format!("Jello has no tool called {name}")),
     };
+    if changes_something(name) {
+        // The next call may come at once. Its settings need room in the
+        // engine's mailbox, and a looper done with this call's.
+        studio.engine.lock().unwrap().settle();
+    }
     match answer {
         Ok(answer) => answer,
         Err(why) => ToolAnswer::failed(why),
@@ -692,11 +691,8 @@ fn look(studio: &Studio, arguments: &Value) -> Result<ToolAnswer, String> {
             }),
             "keys" => to_json(&key_map.layout_for_ui()),
             "song" => {
-                let song = song_now(&composer, &mut engine);
-                json!({
-                    "name": open_song.name(),
-                    "file": song_file::text_of(&song),
-                })
+                let file = song_file::text_of(&song_now(&composer, &mut engine));
+                song_json(open_song.name(), file)
             }
             "looper" => looper_json(&mut engine, &composer, now),
             // The recent presses are their own part.
@@ -707,13 +703,6 @@ fn look(studio: &Studio, arguments: &Value) -> Result<ToolAnswer, String> {
                 card = Some(cards::presses_card(&view["performance"], composer.key()));
                 view["performance"].clone()
             }
-            "presets" => match open_song.folders() {
-                Ok(folders) => {
-                    let starting = presets::starting_name(&folders.settings);
-                    to_json(&presets::list(&folders.sounds, starting.as_deref()))
-                }
-                Err(why) => json!(why),
-            },
             "songs" => to_json(&songs_view_of(&open_song)),
             // The memory is locked alone, after the rest.
             "skills" => {
@@ -726,10 +715,10 @@ fn look(studio: &Studio, arguments: &Value) -> Result<ToolAnswer, String> {
             }
             "memory" => studio.memory.lock().unwrap().view(),
             "drums" => drum_changes::json_of(composer.drums(), &engine),
-            "instruments" => json!({ "names": instruments::list() }),
             "tracks" => tracks_json(&composer, &mut engine),
             "sections" => to_json(&sections::view(&mut composer, &mut engine)),
             "mix" => mix_tool::mix_json(&composer),
+            "vocals" => vocal_tool::look(&mut composer),
             _ => Value::Null,
         };
         state.insert(part, value);
@@ -739,6 +728,28 @@ fn look(studio: &Studio, arguments: &Value) -> Result<ToolAnswer, String> {
         Some(card) => Ok(answer.with_card(card)),
         None => Ok(answer),
     }
+}
+
+// The open song's name and file. A long file is mostly its notes, which
+// would fill the agent's memory, so it says where to read them instead.
+fn song_json(name: &str, file: String) -> Value {
+    if file.len() > LONGEST_FILE {
+        let why = format!(
+            "its file is {} letters, too long to show: read its parts sound, tracks, sections and mix here, and its notes \
+             with jello_notes read",
+            file.len()
+        );
+        return json!({"name": name, "file": Value::Null, "why": why});
+    }
+    json!({"name": name, "file": file})
+}
+
+// How many bars, in words.
+fn bars_words(bars: i64) -> String {
+    if bars == 1 {
+        return String::from("1 bar");
+    }
+    format!("{bars} bars")
 }
 
 // The parts jello_look's `arguments` ask for, or every part.
@@ -910,11 +921,8 @@ fn run_looper_on(
             if tempo < i64::from(SLOWEST_TEMPO) || tempo > i64::from(FASTEST_TEMPO) {
                 return Err(format!("tempo is {SLOWEST_TEMPO} to {FASTEST_TEMPO} beats per minute, not {tempo}"));
             }
-            if engine.is_looper_busy() {
-                return Err(String::from("the tempo can't change while the looper is busy"));
-            }
             let was = composer.tempo();
-            composer.set_tempo(engine, tempo as u32);
+            song_session::change_tempo(composer, engine, tempo as u32)?;
             lines.push(format!("Tempo {was} -> {} bpm", composer.tempo()));
         }
         "layer_volume" => {
@@ -936,6 +944,15 @@ fn run_looper_on(
                 lines.push(format!("Layer {layer} paused"));
             }
         }
+        "layer_bars" => {
+            let layer = layer_argument(arguments)?;
+            let bars = whole_argument(arguments, "bars")?;
+            if !(1..=i64::from(LAYER_MOST_BARS)).contains(&bars) {
+                return Err(format!("bars is 1 to {LAYER_MOST_BARS}, not {bars}"));
+            }
+            engine.set_layer_bars(layer, bars as u32)?;
+            lines.push(format!("Layer {layer} is {}", bars_words(bars)));
+        }
         "remove_layer" => {
             let count = engine.track_layer_count() as u32;
             if count == 0 {
@@ -954,64 +971,15 @@ fn run_looper_on(
             }
         }
         _ => {
-            let actions = "press, pause, play, tempo, layer_volume, layer_playing and remove_layer";
+            let actions = "press, pause, play, tempo, layer_volume, layer_playing, layer_bars and remove_layer";
             return Err(format!("jello_looper has no action {action}: it has {actions}"));
         }
     }
     Ok(lines)
 }
 
-// jello_notes: writes a loop layer's notes, as `arguments` give them.
-fn write_notes(studio: &Studio, arguments: &Value) -> Result<ToolAnswer, String> {
-    let layer = optional_count_argument(arguments, "layer")?;
-    let bars = optional_count_argument(arguments, "bars")?;
-    let volume = optional_count_argument(arguments, "volume")?;
-    let mut composer = studio.composer.lock().unwrap();
-    let mut engine = studio.engine.lock().unwrap();
-    let picked = pick_named_track(&mut composer, &mut engine, arguments)?;
-    let track = engine.track();
-    // Drums are named by the track's own kit's labels too.
-    let kit = kit_file::of_kit(composer.drums().kit.as_deref());
-    let written = match layer_notes::notes_on_kit(arguments, &kit) {
-        Ok(notes) => layer_notes::write_layer(&mut engine, layer, bars, volume, &notes),
-        Err(error) => Err(error),
-    };
-    pick_again(&mut composer, &mut engine, picked);
-    let written = written?;
-    // The loop as written, which the engine's audio thread takes in a moment.
-    let mut layers = Vec::new();
-    let mut loop_bars = 0;
-    if let Some((bars, kept)) = engine.loop_to_keep() {
-        loop_bars = bars;
-        // Each track's layers count from 1.
-        let mut counts = [0; TRACK_COUNT];
-        for kept_layer in &kept {
-            let mut layer_bars = kept_layer.bars;
-            if layer_bars == 0 {
-                layer_bars = bars;
-            }
-            counts[kept_layer.track] += 1;
-            layers.push(json!({
-                "track": kept_layer.track + 1,
-                "layer": counts[kept_layer.track],
-                "bars": layer_bars,
-                "notes": kept_layer.notes.len(),
-                "volume": kept_layer.volume,
-                "playing": kept_layer.playing,
-            }));
-        }
-    }
-    let state = json!({
-        "written": written.line,
-        "track": track + 1,
-        "loop": {"bars": loop_bars, "layers": layers},
-        "tempo": engine.tempo(),
-    });
-    Ok(ToolAnswer::of(state, vec![written.line]))
-}
-
 // Argument `name` as a whole number from 0, or None if it is left out.
-fn optional_count_argument(arguments: &Value, name: &str) -> Result<Option<u32>, String> {
+pub(crate) fn optional_count_argument(arguments: &Value, name: &str) -> Result<Option<u32>, String> {
     if arguments[name].is_null() {
         return Ok(None);
     }
@@ -1127,8 +1095,27 @@ fn change_song(studio: &Studio, arguments: &Value) -> Result<ToolAnswer, String>
             studio.takes.lock().unwrap().song_renamed(&was, open_song.name());
             lines.push(format!("Renamed {was} to {}", open_song.name()));
         }
+        "sketch_to_song" => {
+            let name = song_session::sketch_to_song(&mut open_song, &composer, &mut engine)?;
+            lines.push(format!("The sketch is now {name}"));
+            // Sketch has no song left to show.
+            studio.screen.open_tab("compose");
+        }
+        "export" => {
+            let folders = open_song.folders()?;
+            let vocals = open_song.vocals_folder();
+            let song = song_now(&composer, &mut engine);
+            // The keys and the loop go on while it renders.
+            drop(engine);
+            drop(composer);
+            drop(key_map);
+            drop(open_song);
+            let path = render_song_now(&song, vocals.as_deref(), &folders.renders)?;
+            let state = json!({"file": path.display().to_string()});
+            return Ok(ToolAnswer::of(state, vec![String::from("Exported a WAV")]));
+        }
         _ => {
-            let actions = "key, add_last, add_tried, remove, move, play, play_chord, stop, open, new and rename";
+            let actions = "key, add_last, add_tried, remove, move, play, play_chord, stop, open, new, rename, sketch_to_song and export";
             return Err(format!("jello_song has no action {action}: it has {actions}"));
         }
     }
@@ -1190,77 +1177,6 @@ fn moved_place(place: usize, direction: &str, count: usize) -> Result<usize, Str
         return Ok(place + 1);
     }
     Err(format!("direction is left or right, not {direction}"))
-}
-
-// jello_presets: the action in `arguments`. Asking the player happens with
-// nothing locked, so Jello keeps playing while the question waits.
-fn use_presets(studio: &Studio, arguments: &Value) -> Result<ToolAnswer, String> {
-    let action = text_argument(arguments, "action")?;
-    let folders = studio.open_song.lock().unwrap().folders()?;
-
-    let mut lines = Vec::new();
-    match action.as_str() {
-        "list" => {}
-        "load" => {
-            let name = text_argument(arguments, "name")?;
-            let sound = presets::read(&folders.sounds, &name, &SoundProfile::new())?;
-            let mut composer = studio.composer.lock().unwrap();
-            let mut engine = studio.engine.lock().unwrap();
-            let before = composer.sound_profile().sound();
-            composer.take_preset(&mut engine, &name, &sound)?;
-            let after = composer.sound_profile().sound();
-            lines.push(format!("Loaded preset {name}"));
-            lines.extend(sound_changes::change_lines(&before, &after));
-        }
-        "save" => {
-            let name = text_argument(arguments, "name")?;
-            if let Some(problem) = presets::name_problem(&name) {
-                return Err(problem);
-            }
-            let starting = presets::starting_name(&folders.settings);
-            let existing = presets::list(&folders.sounds, starting.as_deref());
-            let mut taken = None;
-            for preset in &existing {
-                if preset.name.to_lowercase() == name.to_lowercase() {
-                    taken = Some(preset.name.clone());
-                }
-            }
-            if let Some(taken) = taken {
-                if !studio.screen.ask(&format!("Save the song's sound over preset {taken}?")) {
-                    return Err(format!("the player said no, so preset {taken} stays as it was"));
-                }
-            }
-            let mut composer = studio.composer.lock().unwrap();
-            let sound = composer.sound_profile().sound();
-            let saved = presets::save(&folders.sounds, &name, &sound)?;
-            composer.saved_as_preset(&saved);
-            lines.push(format!("Saved preset {saved}"));
-        }
-        "starting" => {
-            let name = optional_text_argument(arguments, "name")?;
-            let question = match &name {
-                Some(name) => format!("Make preset {name} the sound every new song starts on?"),
-                None => String::from("Let new songs start on Jello's own sound again?"),
-            };
-            if !studio.screen.ask(&question) {
-                return Err(String::from("the player said no, so the starting sound stays"));
-            }
-            presets::mark_starting(&folders.settings, name.as_deref())?;
-            match &name {
-                Some(name) => lines.push(format!("Starting sound {name}")),
-                None => lines.push(String::from("No starting sound")),
-            }
-        }
-        _ => return Err(format!("jello_presets has no action {action}: it has list, load, save and starting")),
-    }
-
-    let starting = presets::starting_name(&folders.settings);
-    let composer = studio.composer.lock().unwrap();
-    let state = json!({
-        "presets": to_json(&presets::list(&folders.sounds, starting.as_deref())),
-        "sounds_like": composer.lit_preset(),
-    });
-    Ok(ToolAnswer::of(state, lines))
 }
 
 // jello_tracks: the action in `arguments`, done to the song's tracks.
@@ -1378,7 +1294,11 @@ fn track_number(composer: &Composer, arguments: &Value) -> Result<usize, String>
 // Picks the track `arguments` name for the while, so a tool can work on a
 // track that isn't picked. Returns the track picked before, from 0, for
 // pick_again, or None with no track named, picking nothing.
-fn pick_named_track(composer: &mut Composer, engine: &mut Engine, arguments: &Value) -> Result<Option<usize>, String> {
+pub(crate) fn pick_named_track(
+    composer: &mut Composer,
+    engine: &mut Engine,
+    arguments: &Value,
+) -> Result<Option<usize>, String> {
     if arguments["track"].is_null() {
         return Ok(None);
     }
@@ -1389,7 +1309,7 @@ fn pick_named_track(composer: &mut Composer, engine: &mut Engine, arguments: &Va
 }
 
 // Picks the track picked before pick_named_track again.
-fn pick_again(composer: &mut Composer, engine: &mut Engine, before: Option<usize>) {
+pub(crate) fn pick_again(composer: &mut Composer, engine: &mut Engine, before: Option<usize>) {
     if let Some(before) = before {
         composer.tracks_mut().pick_for_a_while(engine, before);
     }
@@ -1434,7 +1354,7 @@ pub(crate) fn optional_text_argument(arguments: &Value, name: &str) -> Result<Op
 }
 
 // Argument `name` as a whole number.
-fn whole_argument(arguments: &Value, name: &str) -> Result<i64, String> {
+pub(crate) fn whole_argument(arguments: &Value, name: &str) -> Result<i64, String> {
     let Some(number) = arguments[name].as_f64() else {
         return Err(format!("{name} is needed, as a whole number"));
     };
@@ -1445,7 +1365,7 @@ fn whole_argument(arguments: &Value, name: &str) -> Result<i64, String> {
 }
 
 // Argument `name` as true or false.
-fn flag_argument(arguments: &Value, name: &str) -> Result<bool, String> {
+pub(crate) fn flag_argument(arguments: &Value, name: &str) -> Result<bool, String> {
     match arguments[name].as_bool() {
         Some(flag) => Ok(flag),
         None => Err(format!("{name} is needed, as true or false")),
@@ -1468,46 +1388,48 @@ fn text_of_json(value: &Value) -> String {
     }
 }
 
-fn to_json(value: &impl serde::Serialize) -> Value {
+pub(crate) fn to_json(value: &impl serde::Serialize) -> Value {
     match serde_json::to_value(value) {
         Ok(json) => json,
         Err(error) => json!(error.to_string()),
     }
 }
 
+// A studio for tests, here and in the tools' own files.
 #[cfg(test)]
-mod tests {
+pub(crate) mod testing {
     use super::*;
 
-    use std::thread;
-    use std::time::Duration;
-
     use crate::commands::{key_down, key_up};
-    use crate::drums::pad_named;
-    use crate::engine::drum_note;
-    use crate::instruments::testing::{FAMILY, use_test_folder};
     use crate::presets::test_folder;
     use crate::song_session::Folders;
+    use crate::starters::{Starters, starter_views};
 
     // A studio on its own, like the app's but with no speakers. With no
     // folders nothing is saved. As its own screen, it answers every
     // question with `says_yes`, and keeps the questions in `asked` and the
     // keys lit and let go in `shown`.
-    struct TestStudio {
-        open_song: Mutex<OpenSong>,
-        key_map: Mutex<KeyMap>,
-        composer: Mutex<Composer>,
-        engine: Mutex<Engine>,
-        phrases: Phrases,
-        offers: Mutex<Offers>,
-        practice: Mutex<Practice>,
-        memory: Mutex<Memory>,
-        key_stats: Mutex<KeyStats>,
-        key_offers: Mutex<KeyOffers>,
-        takes: Mutex<Takes>,
-        says_yes: bool,
-        asked: Mutex<Vec<String>>,
-        shown: Mutex<Vec<(String, bool)>>,
+    pub(crate) struct TestStudio {
+        pub(crate) open_song: Mutex<OpenSong>,
+        pub(crate) key_map: Mutex<KeyMap>,
+        pub(crate) composer: Mutex<Composer>,
+        pub(crate) engine: Mutex<Engine>,
+        pub(crate) phrases: Phrases,
+        pub(crate) offers: Mutex<Offers>,
+        pub(crate) practice: Mutex<Practice>,
+        pub(crate) memory: Mutex<Memory>,
+        pub(crate) key_stats: Mutex<KeyStats>,
+        pub(crate) key_offers: Mutex<KeyOffers>,
+        pub(crate) takes: Mutex<Takes>,
+        pub(crate) says_yes: bool,
+        pub(crate) asked: Mutex<Vec<String>>,
+        pub(crate) shown: Mutex<Vec<(String, bool)>>,
+        pub(crate) jam: Mutex<Jam>,
+        // What the screen was told: the tabs opened, the instruments to
+        // download, and the partner started or stopped.
+        pub(crate) tabs: Mutex<Vec<String>>,
+        pub(crate) downloads: Mutex<Vec<String>>,
+        pub(crate) partner: Mutex<Vec<bool>>,
     }
 
     impl Screen for TestStudio {
@@ -1519,14 +1441,39 @@ mod tests {
         fn show_key(&self, key: &str, down: bool) {
             self.shown.lock().unwrap().push((String::from(key), down));
         }
+
+        fn start_drill(&self, kind: &str) -> Result<Value, String> {
+            Ok(json!({"kind": kind, "state": "asking"}))
+        }
+
+        fn open_tab(&self, tab: &str) {
+            self.tabs.lock().unwrap().push(String::from(tab));
+        }
+
+        // Every starter there is, none of them downloaded.
+        fn starters(&self) -> Vec<StarterView> {
+            starter_views(None, &Starters::default())
+        }
+
+        fn download(&self, names: &[&str]) -> Result<(), String> {
+            for name in names {
+                self.downloads.lock().unwrap().push(String::from(*name));
+            }
+            Ok(())
+        }
+
+        fn set_partner(&self, on: bool) -> Result<(), String> {
+            self.partner.lock().unwrap().push(on);
+            Ok(())
+        }
     }
 
     impl TestStudio {
-        fn new() -> TestStudio {
+        pub(crate) fn new() -> TestStudio {
             TestStudio::with_folders(None)
         }
 
-        fn with_folders(folders: Option<Folders>) -> TestStudio {
+        pub(crate) fn with_folders(folders: Option<Folders>) -> TestStudio {
             let mut engine = Engine::new().unwrap();
             let composer = Composer::new();
             composer.send_all(&mut engine);
@@ -1545,10 +1492,14 @@ mod tests {
                 says_yes: true,
                 asked: Mutex::new(Vec::new()),
                 shown: Mutex::new(Vec::new()),
+                jam: Mutex::new(Jam::default()),
+                tabs: Mutex::new(Vec::new()),
+                downloads: Mutex::new(Vec::new()),
+                partner: Mutex::new(Vec::new()),
             }
         }
 
-        fn call(&self, name: &str, arguments: Value) -> ToolAnswer {
+        pub(crate) fn call(&self, name: &str, arguments: Value) -> ToolAnswer {
             let studio = Studio {
                 open_song: &self.open_song,
                 key_map: &self.key_map,
@@ -1561,6 +1512,7 @@ mod tests {
                 key_stats: &self.key_stats,
                 key_offers: &self.key_offers,
                 takes: &self.takes,
+                jam: &self.jam,
                 screen: self,
             };
             call(&studio, name, &arguments)
@@ -1568,16 +1520,28 @@ mod tests {
 
         // Taps laptop key `key`, as the player would, through the same
         // steps as press_key and release_key.
-        fn tap(&self, key: &str) {
+        pub(crate) fn tap(&self, key: &str) {
             let now = Instant::now();
             let mut key_map = self.key_map.lock().unwrap();
             let mut composer = self.composer.lock().unwrap();
             key_down(&mut key_map, &mut composer, key, now);
             key_up(&mut key_map, &mut composer, key, now);
         }
+
+        // Holds laptop key `key` for `ms`.
+        pub(crate) fn hold(&self, key: &str, ms: u64) {
+            let down = Instant::now();
+            {
+                let mut key_map = self.key_map.lock().unwrap();
+                key_down(&mut key_map, &mut self.composer.lock().unwrap(), key, down);
+            }
+            std::thread::sleep(std::time::Duration::from_millis(ms));
+            let mut key_map = self.key_map.lock().unwrap();
+            key_up(&mut key_map, &mut self.composer.lock().unwrap(), key, Instant::now());
+        }
     }
 
-    fn folders_for(label: &str) -> Folders {
+    pub(crate) fn folders_for(label: &str) -> Folders {
         Folders {
             songs: test_folder(&format!("{label}-songs")),
             sounds: test_folder(&format!("{label}-sounds")),
@@ -1587,9 +1551,23 @@ mod tests {
         }
     }
 
-    fn json_text(answer: &ToolAnswer) -> Value {
+    pub(crate) fn json_text(answer: &ToolAnswer) -> Value {
         serde_json::from_str(&answer.text).unwrap()
     }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    use std::thread;
+    use std::time::Duration;
+
+    use super::testing::{TestStudio, folders_for, json_text};
+    use crate::drums::pad_named;
+    use crate::engine::{LooperState, drum_note};
+    use crate::instruments::testing::{FAMILY, use_test_folder};
+    use crate::presets::test_folder;
 
     #[test]
     fn every_tool_listed_is_one_jello_has() {
@@ -1622,8 +1600,15 @@ mod tests {
         for part in LOOK_PARTS {
             assert!(state.get(part).is_some(), "{part} is missing");
         }
-        // With no Songs folder, the presets say why there are none.
-        assert_eq!(state["presets"], "the Songs folder couldn't be found");
+    }
+
+    #[test]
+    fn a_long_song_s_file_is_left_out_with_where_to_read_it() {
+        let short = song_json("Mine", String::from("tempo = 90"));
+        assert_eq!(short["file"], "tempo = 90");
+        let long = song_json("Mine", "a".repeat(LONGEST_FILE + 1));
+        assert_eq!(long["file"], Value::Null);
+        assert!(long["why"].as_str().unwrap().contains("jello_notes read"));
     }
 
     #[test]
@@ -1761,6 +1746,76 @@ mod tests {
     }
 
     #[test]
+    fn a_new_tempo_leaves_the_loop_playing_or_paused_and_waits_for_a_recording() {
+        let test = TestStudio::new();
+        let state_now = || {
+            let mut engine = test.engine.lock().unwrap();
+            engine.render(256);
+            engine.looper_status().state
+        };
+        let tempo = |tempo: u32| test.call("jello_looper", json!({"action": "tempo", "tempo": tempo}));
+        test.call("jello_notes", json!({"notes": [["C4", 0, 4]]}));
+        assert!(!tempo(90).failed);
+        assert_eq!(state_now(), LooperState::Paused);
+        test.call("jello_looper", json!({"action": "play"}));
+        assert_eq!(state_now(), LooperState::Looping);
+        assert!(!tempo(100).failed);
+        assert_eq!(state_now(), LooperState::Looping);
+
+        // Recording a layer over it, then counting in with no loop.
+        test.call("jello_looper", json!({"action": "press"}));
+        assert_eq!(state_now(), LooperState::Layering);
+        assert_eq!(tempo(110).text, "the tempo can't change while the looper records");
+        assert_eq!(test.composer.lock().unwrap().tempo(), 100);
+        let empty = TestStudio::new();
+        empty.call("jello_looper", json!({"action": "press"}));
+        empty.engine.lock().unwrap().render(256);
+        assert!(empty.call("jello_looper", json!({"action": "tempo", "tempo": 90})).failed);
+    }
+
+    // Two calls a few ms apart: the second said there was no such layer,
+    // since the looper hadn't taken the first one's loop in yet.
+    #[test]
+    fn a_layer_just_written_can_be_changed_at_once() {
+        let test = TestStudio::new();
+        for (tool, arguments) in [
+            ("jello_notes", json!({"notes": [["C4", 0, 4]]})),
+            ("jello_looper", json!({"action": "layer_bars", "layer": 1, "bars": 3})),
+            ("jello_looper", json!({"action": "layer_volume", "layer": 1, "volume": 40})),
+        ] {
+            let answer = test.call(tool, arguments);
+            assert!(!answer.failed, "{}", answer.text);
+        }
+        let looped = song_session::loop_now(&mut test.engine.lock().unwrap()).unwrap();
+        assert_eq!((looped.layers[0].bars, looped.layers[0].volume), (3, 40));
+    }
+
+    #[test]
+    fn a_new_tempo_keeps_the_loop_s_notes_on_their_beats() {
+        let test = TestStudio::new();
+        test.call("jello_notes", json!({"notes": [["C4", 0, 1], ["E4", 2.5, 1.5]], "bars": 2}));
+        test.call("jello_notes", json!({"notes": [["C2", 0, 4]], "bars": 1, "volume": 60}));
+        let looped = || song_session::loop_now(&mut test.engine.lock().unwrap()).unwrap();
+        let before = looped();
+        for tempo in [83, 240, 40, 120] {
+            let answer = test.call("jello_looper", json!({"action": "tempo", "tempo": tempo}));
+            assert!(!answer.failed, "{}", answer.text);
+            assert_eq!(test.composer.lock().unwrap().tempo(), tempo);
+            assert_eq!(test.engine.lock().unwrap().tempo(), tempo);
+            let now = looped();
+            assert_eq!((now.bars, now.layers.len()), (before.bars, 2));
+            assert_eq!(now.layers[1].volume, 60);
+            for (layer, was) in now.layers.iter().zip(&before.layers) {
+                assert_eq!(layer.bars, was.bars);
+                for (note, was) in layer.notes.iter().zip(&was.notes) {
+                    assert!((note.start - was.start).abs() < 0.001, "{} at {tempo}", note.start);
+                    assert!((note.end - was.end).abs() < 0.001, "{} at {tempo}", note.end);
+                }
+            }
+        }
+    }
+
+    #[test]
     fn the_looper_refuses_layers_and_actions_it_has_not() {
         let test = TestStudio::new();
         let answer = test.call("jello_looper", json!({"action": "snap", "on": false}));
@@ -1819,7 +1874,7 @@ mod tests {
     #[test]
     fn a_new_preset_is_saved_without_asking() {
         let test = TestStudio::with_folders(Some(folders_for("tools-save")));
-        let answer = test.call("jello_presets", json!({"action": "save", "name": "Warm"}));
+        let answer = test.call("jello_sounds", json!({"action": "save", "name": "Warm"}));
         assert!(!answer.failed, "{}", answer.text);
         assert_eq!(answer.changes, vec![String::from("Saved preset Warm")]);
         assert!(test.asked.lock().unwrap().is_empty());
@@ -1829,17 +1884,17 @@ mod tests {
     #[test]
     fn saving_over_a_preset_asks_and_a_no_keeps_it() {
         let mut test = TestStudio::with_folders(Some(folders_for("tools-over")));
-        test.call("jello_presets", json!({"action": "save", "name": "Warm"}));
+        test.call("jello_sounds", json!({"action": "save", "name": "Warm"}));
         test.call("jello_sound", json!({"changes": {"filter": {"cutoff_hz": 500}}}));
 
         test.says_yes = false;
-        let answer = test.call("jello_presets", json!({"action": "save", "name": "warm"}));
+        let answer = test.call("jello_sounds", json!({"action": "save", "name": "warm"}));
         assert_eq!(answer.text, "the player said no, so preset Warm stays as it was");
         let asked = test.asked.lock().unwrap().clone();
         assert_eq!(asked, vec![String::from("Save the song's sound over preset Warm?")]);
 
         // Loading it back brings the old cutoff back.
-        let answer = test.call("jello_presets", json!({"action": "load", "name": "Warm"}));
+        let answer = test.call("jello_sounds", json!({"action": "use", "name": "Warm"}));
         assert_eq!(answer.changes[0], "Loaded preset Warm");
         assert_eq!(answer.changes[1], "Filter cutoff 500 -> 20000 Hz");
     }
@@ -1847,18 +1902,18 @@ mod tests {
     #[test]
     fn the_starting_sound_changes_only_on_a_yes() {
         let mut test = TestStudio::with_folders(Some(folders_for("tools-starting")));
-        test.call("jello_presets", json!({"action": "save", "name": "Warm"}));
+        test.call("jello_sounds", json!({"action": "save", "name": "Warm"}));
 
         test.says_yes = false;
-        let answer = test.call("jello_presets", json!({"action": "starting", "name": "Warm"}));
+        let answer = test.call("jello_sounds", json!({"action": "starting", "name": "Warm"}));
         assert!(answer.failed);
-        let state = json_text(&test.call("jello_presets", json!({"action": "list"})));
-        assert_eq!(state["presets"][0]["starting"], false);
+        let state = json_text(&test.call("jello_sounds", json!({"action": "list"})));
+        assert_eq!(state["starting"], Value::Null);
 
         test.says_yes = true;
-        let answer = test.call("jello_presets", json!({"action": "starting", "name": "Warm"}));
+        let answer = test.call("jello_sounds", json!({"action": "starting", "name": "Warm"}));
         assert_eq!(answer.changes, vec![String::from("Starting sound Warm")]);
-        assert_eq!(json_text(&answer)["presets"][0]["starting"], true);
+        assert_eq!(json_text(&answer)["starting"], "Warm");
         assert_eq!(test.asked.lock().unwrap().len(), 2);
     }
 
@@ -1945,7 +2000,7 @@ mod tests {
         let nothing = test.call("jello_listen", json!({"what": "chords"}));
         assert_eq!(nothing.text, "the song has no chords yet");
         let wrong = test.call("jello_listen", json!({"what": "mix"}));
-        assert_eq!(wrong.text, "jello_listen renders the loop, the chords or a phrase, not mix");
+        assert_eq!(wrong.text, "jello_listen renders loop, section, song, chords, phrase, not mix");
     }
 
     #[test]

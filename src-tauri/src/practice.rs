@@ -25,7 +25,7 @@ use crate::scoring::{Expected, Hand};
 use crate::practice_song;
 use crate::skills;
 use crate::song_file::{note_name, pitch_of_note_name};
-use crate::tools::{Studio, ToolAnswer};
+use crate::tools::{Studio, ToolAnswer, text_argument};
 
 pub const BEATS_PER_BAR: f64 = 4.0;
 const MOST_PARTS: usize = 4;
@@ -949,12 +949,17 @@ pub fn climb(practice: &mut Practice, clean: bool) -> bool {
 // try, reads the results, or closes practice.
 pub fn answer(studio: &Studio, arguments: &Value) -> Result<ToolAnswer, String> {
     let Some(action) = arguments["action"].as_str() else {
-        return Err(String::from("action is needed: set, section, settings, start, stop, results or close"));
+        return Err(String::from("action is needed: set, section, settings, drill, start, stop, results or close"));
     };
     match action {
         "set" => set(studio, arguments),
         "section" => set_song_section(studio, arguments),
         "settings" => change_settings(studio, arguments),
+        "drill" => {
+            let kind = text_argument(arguments, "drill")?;
+            let view = studio.screen.start_drill(&kind)?;
+            Ok(ToolAnswer::of(json!({"drill": view}), vec![format!("Started a {kind} drill")]))
+        }
         "start" => {
             studio.screen.start_practice()?;
             let view = studio.practice.lock().unwrap().view();
@@ -982,7 +987,7 @@ pub fn answer(studio: &Studio, arguments: &Value) -> Result<ToolAnswer, String> 
             studio.screen.show_practice(&view);
             Ok(ToolAnswer::of(json!({"closed": true}), vec![String::from("Closed practice")]))
         }
-        _ => Err(format!("practice has no action called {action}: set, section, settings, start, stop, results or close")),
+        _ => Err(format!("practice has no action called {action}: set, section, settings, drill, start, stop, results or close")),
     }
 }
 

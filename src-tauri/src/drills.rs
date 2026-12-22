@@ -454,16 +454,18 @@ fn sound_notes(app: &AppHandle, groups: Vec<Vec<u8>>, ms: u64) {
 
 // Starts a drill of `kind`, one of KINDS, and plays its question.
 #[tauri::command]
-pub fn start_drill(
-    app: AppHandle,
-    composer: State<'_, Mutex<Composer>>,
-    engine: State<'_, Mutex<Engine>>,
-    drills: State<'_, Mutex<Drills>>,
-    kind: String,
-) -> Result<DrillView, String> {
+pub fn start_drill(app: AppHandle, kind: String) -> Result<DrillView, String> {
+    begin(&app, kind)
+}
+
+// The same, for the agent's jello_practice too.
+pub fn begin(app: &AppHandle, kind: String) -> Result<DrillView, String> {
     if !KINDS.contains(&kind.as_str()) {
         return Err(format!("there is no {kind} drill: chord, interval or sound"));
     }
+    let composer = app.state::<Mutex<Composer>>();
+    let engine = app.state::<Mutex<Engine>>();
+    let drills = app.state::<Mutex<Drills>>();
     let mut drills = drills.lock().unwrap();
     let composer_now = composer.lock().unwrap();
     let first_press = composer_now.next_press_id();
@@ -490,7 +492,7 @@ pub fn start_drill(
         }
         _ => {
             let lit = composer_now.lit_preset().map(str::to_string);
-            sound_drill(&app, &mut drills, lit.as_deref())
+            sound_drill(app, &mut drills, lit.as_deref())
         }
     };
     drop(composer_now);
@@ -509,7 +511,7 @@ pub fn start_drill(
     let view = view_of(&drill);
     drills.drill = Some(drill);
     drop(drills);
-    hear(&app)?;
+    hear(app)?;
     Ok(view)
 }
 

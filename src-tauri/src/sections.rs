@@ -16,7 +16,7 @@ use crate::engine::{Engine, FASTEST_TEMPO, SLOWEST_TEMPO, TRACK_COUNT};
 use crate::mix_automation::{forget_bus, is_song_wide, is_track_mix_value, mix_part_at};
 use crate::song_file::{
     Automation, MOST_ARRANGED, MOST_AUTOMATION, MOST_KEY_SHIFT, MOST_SECTIONS, SECTION_MOST_BARS, SectionLayer,
-    SongLoop, SongSection, TEMPO_WORD, words_within,
+    SongLoop, SongSection, TEMPO_WORD, points_problem, words_within,
 };
 use crate::song_session::{loop_kept, loop_now, open_song_loop};
 
@@ -62,6 +62,9 @@ pub enum SectionEdit {
         value: String,
         from: f64,
         to: f64,
+        // [beat, value] pairs it goes through on the way, not for the tempo.
+        #[serde(default)]
+        points: Vec<(f64, f64)>,
     },
     StopAutomating {
         section: usize,
@@ -86,7 +89,34 @@ pub enum SectionEdit {
         bars: u32,
         #[serde(default)]
         words: String,
+        #[serde(default)]
+        tempo: Option<u32>,
+        #[serde(default)]
+        key_shift: Option<i32>,
+        // The layers it plays, each [track, layer].
+        #[serde(default)]
+        layers: Vec<(usize, usize)>,
     },
+    // Changes several things about the section at once, or none of them.
+    // `layers` are all it plays from now on.
+    Set {
+        section: usize,
+        #[serde(default)]
+        name: Option<String>,
+        #[serde(default)]
+        bars: Option<u32>,
+        #[serde(default)]
+        tempo: Option<u32>,
+        #[serde(default)]
+        key_shift: Option<i32>,
+        #[serde(default)]
+        words: Option<String>,
+        #[serde(default)]
+        layers: Option<Vec<(usize, usize)>>,
+    },
+    // The whole order at once, as section numbers. Every section must have a
+    // place, since one without is forgotten.
+    Order { order: Vec<usize> },
     // Says what the section is about.
     Words { section: usize, words: String },
     // Takes the section out, from every place in the order.
@@ -134,6 +164,7 @@ impl SectionEdit {
                 value,
                 from,
                 to,
+                ..
             } => match track {
                 Some(track) => format!("Section {section} moves track {track}'s {value} from {from} to {to}"),
                 None => format!("Section {section} moves the tempo from {from} to {to}"),
@@ -154,6 +185,14 @@ impl SectionEdit {
                 } else {
                     format!("Added {name}, {bars} bars")
                 }
+            }
+            SectionEdit::Set { section, .. } => format!("Changed section {section}"),
+            SectionEdit::Order { order } => {
+                let mut numbers = Vec::new();
+                for section in order {
+                    numbers.push(section.to_string());
+                }
+                format!("Sections play in the order {}", numbers.join(", "))
             }
             SectionEdit::Words { section, .. } => format!("Section {section} says what it is about"),
             SectionEdit::Remove { section } => format!("Took section {section} out"),
@@ -376,6 +415,48 @@ impl Sections {
             section.layers.push(wanted);
             section.layers.sort_by_key(|used| (used.track, used.layer));
         }
+        Ok(())
+    }
+
+    // Makes `layers`, each (track, layer) from 1, all that section `number`
+    // plays. Changes nothing if the loop lacks one of them.
+    pub fn set_layers(
+        &mut self,
+        number: usize,
+        layers: &[(usize, usize)],
+        looped: Option<&SongLoop>,
+    ) -> Result<(), String> {
+        let before = self.section_mut(number)?.layers.clone();
+        self.section_mut(number)?.layers.clear();
+        for (track, layer) in layers {
+            if let Err(problem) = self.set_layer(number, *track, *layer, true, looped) {
+                self.section_mut(number)?.layers = before;
+                return Err(problem);
+            }
+        }
+        Ok(())
+    }
+
+    // Plays the sections in `order`, their numbers from 1. Refuses one that
+    // leaves a section out, since a section with no place is forgotten.
+    pub fn set_order(&mut self, order: &[usize]) -> Result<(), String> {
+        if order.len() > MOST_ARRANGED {
+            return Err(format!("a song plays at most {MOST_ARRANGED} sections"));
+        }
+        let mut places = Vec::new();
+        for number in order {
+            places.push(index_of(*number, self.list.len(), "section")?);
+        }
+        for (index, section) in self.list.iter().enumerate() {
+            if !places.contains(&index) {
+                return Err(format!(
+                    "the order leaves out section {} ({}): give it a place, or remove it first",
+                    index + 1,
+                    section.name
+                ));
+            }
+        }
+        self.order = places;
         Ok(())
     }
 
@@ -636,8 +717,9 @@ pub fn edit(composer: &mut Composer, engine: &mut Engine, edit: SectionEdit) -> 
             value,
             from,
             to,
+            points,
         } => {
-            let moved = automation_of(composer, track, &value, from, to)?;
+            let moved = automation_of(composer, track, &value, from, to, points)?;
             composer.sections_mut().automate(section, moved)?;
         }
         SectionEdit::StopAutomating { section, track, value } => {
@@ -663,10 +745,70 @@ pub fn edit(composer: &mut Composer, engine: &mut Engine, edit: SectionEdit) -> 
         SectionEdit::Stop => {
             arrange::stop(composer, engine);
         }
-        SectionEdit::Add { name, bars, words } => {
+        SectionEdit::Add {
+            name,
+            bars,
+            words,
+            tempo,
+            key_shift,
+            layers,
+        } => {
             arrange::stop(composer, engine);
-            let tempo = composer.tempo();
-            composer.sections_mut().add(&name, bars, tempo, &words)?;
+            let looped = loop_kept(composer, engine);
+            let song_tempo = composer.tempo();
+            // Made on a copy, so a refusal adds nothing.
+            let mut sections = composer.sections_mut().clone();
+            let section = sections.add(&name, bars, song_tempo, &words)?;
+            if let Some(tempo) = tempo {
+                sections.set_tempo(section, tempo)?;
+            }
+            if let Some(key_shift) = key_shift {
+                sections.set_key_shift(section, key_shift)?;
+            }
+            sections.set_layers(section, &layers, looped.as_ref())?;
+            *composer.sections_mut() = sections;
+        }
+        SectionEdit::Set {
+            section,
+            name,
+            bars,
+            tempo,
+            key_shift,
+            words,
+            layers,
+        } => {
+            let index = index_of(section, composer.sections().len(), "section")?;
+            let before = composer.sections()[index].name.clone();
+            let looped = loop_kept(composer, engine);
+            // Made on a copy, so a refusal changes nothing.
+            let mut sections = composer.sections_mut().clone();
+            if let Some(name) = &name {
+                sections.rename(section, name)?;
+            }
+            if let Some(bars) = bars {
+                sections.set_bars(section, bars)?;
+            }
+            if let Some(tempo) = tempo {
+                sections.set_tempo(section, tempo)?;
+            }
+            if let Some(key_shift) = key_shift {
+                sections.set_key_shift(section, key_shift)?;
+            }
+            if let Some(words) = &words {
+                sections.set_words(section, words)?;
+            }
+            if let Some(layers) = &layers {
+                sections.set_layers(section, layers, looped.as_ref())?;
+            }
+            *composer.sections_mut() = sections;
+            let after = composer.sections()[index].name.clone();
+            if let Some(vocal) = composer.vocal_mut() {
+                vocal.rename_section(&before, &after);
+            }
+        }
+        SectionEdit::Order { order } => {
+            arrange::stop(composer, engine);
+            composer.sections_mut().set_order(&order)?;
         }
         SectionEdit::Words { section, words } => {
             composer.sections_mut().set_words(section, &words)?;
@@ -756,6 +898,7 @@ fn automation_of(
     value: &str,
     from: f64,
     to: f64,
+    points: Vec<(f64, f64)>,
 ) -> Result<Automation, String> {
     if from.is_nan() || to.is_nan() {
         return Err(String::from("a move goes from a number to a number"));
@@ -766,19 +909,28 @@ fn automation_of(
     if track_index.is_none() {
         moves_mix = word != TEMPO_WORD;
     }
+    if let Some(problem) = points_problem(&points) {
+        return Err(problem);
+    }
+    let moved = Automation {
+        track: track_index,
+        value: word,
+        from,
+        to,
+        points,
+    };
     if moves_mix {
         let mix = composer.mix_now();
-        mix_part_at(track_index, &word, from, &mix)?;
-        mix_part_at(track_index, &word, to, &mix)?;
-        return Ok(Automation {
-            track: track_index,
-            value: word,
-            from,
-            to,
-        });
+        for value in arrange::values_of(&moved) {
+            mix_part_at(track_index, &moved.value, value, &mix)?;
+        }
+        return Ok(moved);
     }
     match track_index {
         None => {
+            if !moved.points.is_empty() {
+                return Err(String::from("the tempo moves in one straight line: split the section for more"));
+            }
             let slowest = SLOWEST_TEMPO as f64;
             let fastest = FASTEST_TEMPO as f64;
             for tempo in [from, to] {
@@ -789,16 +941,12 @@ fn automation_of(
         }
         Some(index) => {
             let sound = composer.tracks().list()[index].sound_profile().sound();
-            part_at(&word, from, &sound)?;
-            part_at(&word, to, &sound)?;
+            for value in arrange::values_of(&moved) {
+                part_at(&moved.value, value, &sound)?;
+            }
         }
     }
-    Ok(Automation {
-        track: track_index,
-        value: word,
-        from,
-        to,
-    })
+    Ok(moved)
 }
 
 // What the sections lane and details show.
@@ -838,6 +986,8 @@ pub struct AutomationView {
     value: String,
     from: f64,
     to: f64,
+    // The [beat, value] pairs it goes through on the way.
+    points: Vec<(f64, f64)>,
 }
 
 #[derive(Debug, PartialEq, Serialize)]
@@ -863,6 +1013,7 @@ pub fn view(composer: &mut Composer, engine: &mut Engine) -> SectionsView {
                 value: moved.value.clone(),
                 from: moved.from,
                 to: moved.to,
+                points: moved.points.clone(),
             });
         }
         sections.push(SectionView {
@@ -914,6 +1065,8 @@ fn shifted_key(key: Option<Key>, key_shift: i32) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    use serde_json::json;
     use crate::song_file::{BeatNote, SongLayer};
 
     fn layer(track: usize, bars: u32, playing: bool) -> SongLayer {
@@ -944,7 +1097,7 @@ mod tests {
     }
 
     fn move_of(track: Option<usize>, value: &str, from: f64, to: f64) -> Automation {
-        Automation { track, value: value.to_string(), from, to }
+        Automation { track, value: value.to_string(), from, to, points: Vec::new() }
     }
 
     #[test]
@@ -1212,6 +1365,7 @@ mod tests {
             value: String::from("filter cutoff_hz"),
             from,
             to: 8000.0,
+            points: Vec::new(),
         };
         sections.automate(1, moved(200.0)).unwrap();
         sections.automate(1, moved(400.0)).unwrap();
@@ -1341,6 +1495,7 @@ mod tests {
             value: String::from(value),
             from: 0.0,
             to: 50.0,
+            points: Vec::new(),
         };
         let refused = edit(&mut composer, &mut engine, automate(None, "bus 1 volume"));
         assert_eq!(refused.unwrap_err(), "the song has no bus 1");
@@ -1366,6 +1521,7 @@ mod tests {
             value: String::from(" filter cutoff_hz "),
             from: 200.0,
             to: 8000.0,
+            points: Vec::new(),
         };
         edit(&mut composer, &mut engine, cutoff).unwrap();
         let tempo = SectionEdit::Automate {
@@ -1374,6 +1530,7 @@ mod tests {
             value: String::new(),
             from: 100.0,
             to: 140.0,
+            points: Vec::new(),
         };
         edit(&mut composer, &mut engine, tempo).unwrap();
         let shown = view(&mut composer, &mut engine);
@@ -1386,6 +1543,7 @@ mod tests {
             value: String::new(),
             from: 100.0,
             to: 300.0,
+            points: Vec::new(),
         };
         assert!(edit(&mut composer, &mut engine, too_fast).is_err());
         let unknown = SectionEdit::Automate {
@@ -1394,6 +1552,7 @@ mod tests {
             value: String::from("filter warmth"),
             from: 1.0,
             to: 2.0,
+            points: Vec::new(),
         };
         assert!(edit(&mut composer, &mut engine, unknown).is_err());
         let no_track = SectionEdit::Automate {
@@ -1402,6 +1561,7 @@ mod tests {
             value: String::from("volume"),
             from: 1.0,
             to: 2.0,
+            points: Vec::new(),
         };
         assert_eq!(edit(&mut composer, &mut engine, no_track), Err(String::from("there is no track 2")));
     }
@@ -1431,6 +1591,7 @@ mod tests {
             value: String::from("tempo"),
             from: 90.0,
             to: 120.0,
+            points: Vec::new(),
         };
         assert_eq!(read, expected);
         let text = r#"{"action": "add", "bars": 8}"#;
@@ -1439,8 +1600,75 @@ mod tests {
             name: String::new(),
             bars: 8,
             words: String::new(),
+            tempo: None,
+            key_shift: None,
+            layers: Vec::new(),
         };
         assert_eq!(read, expected);
+    }
+
+    // The edit `sent` describes, as the agent sends it.
+    fn sent(sent: serde_json::Value) -> SectionEdit {
+        serde_json::from_value(sent).unwrap()
+    }
+
+    #[test]
+    fn a_section_is_made_and_changed_whole_or_not_at_all() {
+        let (mut composer, mut engine) = playing();
+        let add = sent(json!({"action": "add", "name": "Verse", "bars": 4, "tempo": 90, "key_shift": 2, "layers": [[1, 1]]}));
+        edit(&mut composer, &mut engine, add).unwrap();
+        let made = composer.sections()[0].clone();
+        assert_eq!((made.tempo, made.key_shift, made.layers.len()), (90, 2, 1));
+
+        // A layer the loop lacks adds no section.
+        let wrong = sent(json!({"action": "add", "bars": 4, "layers": [[1, 1], [1, 7]]}));
+        assert!(edit(&mut composer, &mut engine, wrong).is_err());
+        assert_eq!(composer.sections().len(), 1);
+
+        let set = sent(json!({"action": "set", "section": 1, "name": "Chorus", "bars": 8, "words": "loud", "layers": []}));
+        edit(&mut composer, &mut engine, set).unwrap();
+        let changed = composer.sections()[0].clone();
+        assert_eq!((changed.name.as_str(), changed.bars, changed.words.as_str()), ("Chorus", 8, "loud"));
+        assert!(changed.layers.is_empty());
+        // What was left out stays.
+        assert_eq!((changed.tempo, changed.key_shift), (90, 2));
+
+        // The name is fine and the tempo isn't, so neither changes.
+        let wrong = sent(json!({"action": "set", "section": 1, "name": "Bridge", "tempo": 900}));
+        assert!(edit(&mut composer, &mut engine, wrong).is_err());
+        assert_eq!(composer.sections()[0], changed);
+    }
+
+    #[test]
+    fn the_whole_order_is_set_at_once_and_never_drops_a_section() {
+        let mut sections = Sections::default();
+        for name in ["Intro", "Verse", "Chorus"] {
+            sections.add(name, 4, 90, "").unwrap();
+        }
+        sections.set_order(&[1, 2, 3, 2, 3]).unwrap();
+        assert_eq!(sections.order(), &[0, 1, 2, 1, 2]);
+        let dropped = sections.set_order(&[1, 3]).unwrap_err();
+        assert_eq!(dropped, "the order leaves out section 2 (Verse): give it a place, or remove it first");
+        assert_eq!(sections.set_order(&[1, 2, 3, 4]).unwrap_err(), "there is no section 4");
+        assert_eq!(sections.order(), &[0, 1, 2, 1, 2]);
+    }
+
+    #[test]
+    fn a_move_goes_through_its_points_and_each_must_be_in_range() {
+        let (mut composer, mut engine) = playing();
+        edit(&mut composer, &mut engine, SectionEdit::Save).unwrap();
+        let curve = |points: serde_json::Value| {
+            sent(json!({"action": "automate", "section": 1, "track": 1, "value": "filter cutoff_hz",
+                "from": 200, "to": 8000, "points": points}))
+        };
+        edit(&mut composer, &mut engine, curve(json!([[2, 400], [3, 1000]]))).unwrap();
+        assert_eq!(composer.sections()[0].automation[0].points, vec![(2.0, 400.0), (3.0, 1000.0)]);
+        for wrong in [json!([[2, 5]]), json!([[3, 400], [2, 400]]), json!([[-1, 400]])] {
+            assert!(edit(&mut composer, &mut engine, curve(wrong)).is_err());
+        }
+        assert_eq!(composer.sections()[0].automation[0].points.len(), 2);
+        let tempo = sent(json!({"action": "automate", "section": 1, "from": 90, "to": 120, "points": [[1, 100]]}));
+        assert!(edit(&mut composer, &mut engine, tempo).unwrap_err().starts_with("the tempo moves in one"));
     }
 
     #[test]

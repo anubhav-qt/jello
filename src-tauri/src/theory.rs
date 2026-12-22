@@ -225,7 +225,8 @@ fn parsed_chord(name: &str) -> Option<(u8, &'static ChordKind)> {
             root_length = 2;
         }
     }
-    if name.len() < root_length {
+    // A letter that isn't plain, like "é", is no chord's.
+    if !name.is_char_boundary(root_length) {
         return None;
     }
     let root = pitch_of_name(&name[..root_length])?;
@@ -236,6 +237,46 @@ fn parsed_chord(name: &str) -> Option<(u8, &'static ChordKind)> {
         }
     }
     None
+}
+
+// The notes of chord `name`, lowest first, its root in octave `octave` (3
+// puts "Am" on A3) with its lowest `inversion` notes moved up an octave. A
+// name like "C/E" puts that bass note under the chord.
+pub(crate) fn voiced_chord(name: &str, octave: u8, inversion: u8) -> Result<Vec<u8>, String> {
+    let (chord_name, bass_name) = match name.split_once('/') {
+        Some((chord, bass)) => (chord, Some(bass)),
+        None => (name, None),
+    };
+    let Some((root, kind)) = parsed_chord(chord_name) else {
+        return Err(unknown_chord(name));
+    };
+    if usize::from(inversion) >= kind.steps.len() {
+        return Err(format!("{name} has inversions 0 to {}, not {inversion}", kind.steps.len() - 1));
+    }
+    let lowest = (octave + 1) * 12 + root;
+    let mut notes = Vec::new();
+    for (index, step) in kind.steps.iter().enumerate() {
+        let mut note = lowest + step;
+        if index < usize::from(inversion) {
+            note += 12;
+        }
+        notes.push(note);
+    }
+    notes.sort();
+    if let Some(bass_name) = bass_name {
+        let Some(bass) = pitch_of_name(bass_name.trim()) else {
+            return Err(format!("{name}: {bass_name} is not a bass note, like the E in \"C/E\""));
+        };
+        // The highest one below the chord.
+        let below = (notes[0] + 11 - bass) % 12 + 1;
+        if notes[0] >= below {
+            notes.insert(0, notes[0] - below);
+        }
+    }
+    if notes.iter().any(|note| *note > 127) {
+        return Err(format!("{name} is too high in octave {octave}"));
+    }
+    Ok(notes)
 }
 
 // The chords `arguments` list under `name`, parsed.
@@ -774,6 +815,7 @@ mod tests {
         let key_stats = Mutex::new(crate::key_stats::KeyStats::default());
         let key_offers = Mutex::new(crate::keys_tool::KeyOffers::default());
         let takes = Mutex::new(crate::takes::Takes::default());
+        let jam = Mutex::new(crate::jam::Jam::default());
         let studio = Studio {
             open_song: &open_song,
             key_map: &key_map,
@@ -786,6 +828,7 @@ mod tests {
             key_stats: &key_stats,
             key_offers: &key_offers,
             takes: &takes,
+            jam: &jam,
             screen: &NoScreen,
         };
         let answer = keys_for(&studio, &json!({"notes": ["C4", "G5", "A5", "C2"]})).unwrap();

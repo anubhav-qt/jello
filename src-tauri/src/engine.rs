@@ -1351,6 +1351,10 @@ pub struct SongPlace {
 // The room one batch of settings needs in the mailbox: more than a chain with
 // every value of all 8 effects changed, its LFOs and its connections.
 const BATCH_ROOM: i32 = 700;
+
+// The chunk a silent engine makes to act on what it was sent, in frames.
+const SETTLE_FRAMES: usize = 64;
+
 // How long make_room waits for the audio thread before going on. A message
 // lost after that shows in dropped_messages.
 const LONGEST_ROOM_WAIT: std::time::Duration = std::time::Duration::from_millis(500);
@@ -1509,6 +1513,25 @@ impl Engine {
                 self.audio_stalled = true;
                 return;
             }
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+    }
+
+    // The same, and lets the looper act on what it was just sent, like a
+    // song opening, so the next change isn't refused as sent while it is
+    // busy. With audio running it waits for the next chunk of sound; with
+    // none, it makes one short chunk here, for nobody to hear.
+    pub fn settle(&mut self) {
+        self.make_room();
+        if !self.looper_status().waiting {
+            return;
+        }
+        if !self.audio_running {
+            self.render(SETTLE_FRAMES);
+            return;
+        }
+        let waited_since = std::time::Instant::now();
+        while self.looper_status().waiting && waited_since.elapsed() < LONGEST_ROOM_WAIT {
             std::thread::sleep(std::time::Duration::from_millis(1));
         }
     }
@@ -2258,6 +2281,11 @@ impl Engine {
             for layer in &mut originals {
                 layer.recording = false;
                 layer.volume = layer.volume.min(FULL_VOLUME);
+                // A layer that inherited the loop's length keeps that
+                // length when the cycle comes out longer.
+                if layer.bars == 0 && cycle_bars != bars {
+                    layer.bars = bars;
+                }
             }
             self.loading = Some((cycle_bars, originals));
         }

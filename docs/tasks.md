@@ -105,8 +105,8 @@ the mockups only. The shipping UI is unchanged.
    not heard yet. Next: the pitch waver, approved first.
 7. **UI with icons, not words (2026-12-22).** Built and checked on every
    screen: icons with short hover labels, no helper text
-   ([design](design.md#icons-not-words-2026-12-22)). Not committed yet.
-8. **Real instruments (2026-12-22).** Built, not committed: 53 instruments as
+   ([design](design.md#icons-not-words-2026-12-22)).
+8. **Real instruments (2026-12-22).** Built: 53 instruments as
    [note maps](design.md#note-maps) that download on click, round robin and
    microphones in the sampler, touch and repeats on drum pads, phaser and
    flanger in Mix, and five artist sounds. Each was fetched from its real
@@ -115,7 +115,13 @@ the mockups only. The shipping UI is unchanged.
    the rest are in [the archive](../archive/README.md). Picking them is one
    page, by feel ([design](design.md#instruments-page)). Next: play them in
    Jello.
-9. **Later:** Produce (after everything else is final), Windows checks, and the
+9. **One agent inside and out (2026-12-22).** Built and tested:
+   `jello_batch`, notes read and edited, every sound by name, the
+   whole of Jello by tool, one guide for every agent, adding to an answer
+   while it works ([design](design.md#the-same-agent-inside-and-out-2026-12-22)),
+   and a [golden set](evals.md). Next: the first paid round, Jello's own agent
+   against Claude Code, then fix what it shows.
+10. **Later:** Produce (after everything else is final), Windows checks, and the
    finish line song.
 
 Heard and approved by ear: guitar presets (electrics too), guitar strums,

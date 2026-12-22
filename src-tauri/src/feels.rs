@@ -22,6 +22,24 @@ pub enum Feel {
     Yours,
 }
 
+impl Feel {
+    // Its word, as the page and the agent have it.
+    pub fn word(self) -> &'static str {
+        match self {
+            Feel::Deep => "deep",
+            Feel::Warm => "warm",
+            Feel::Dreamy => "dreamy",
+            Feel::Breathy => "breathy",
+            Feel::Bold => "bold",
+            Feel::Bright => "bright",
+            Feel::Plucky => "plucky",
+            Feel::Sparkly => "sparkly",
+            Feel::Punchy => "punchy",
+            Feel::Yours => "yours",
+        }
+    }
+}
+
 // Every feel, in the order the page shows them: from dark to bright, then
 // the drums, then the player's own.
 pub const ORDER: [Feel; 10] = [

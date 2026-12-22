@@ -323,15 +323,15 @@ impl Starters {
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct StarterView {
     pub name: &'static str,
-    megabytes: u64,
+    pub megabytes: u64,
     pub drums: bool,
     license: &'static str,
     credit: &'static str,
     // True once its folder is in Instruments.
     pub fetched: bool,
-    downloading: bool,
+    pub downloading: bool,
     // True while it waits for another one to finish downloading.
-    waiting: bool,
+    pub waiting: bool,
 }
 
 pub fn starter_views(folder: Option<&Path>, starters: &Starters) -> Vec<StarterView> {
@@ -382,7 +382,8 @@ struct StarterDone {
 // Downloads starter `name` into the Instruments folder, telling the screen
 // how far it has got ("starter-download") and how it went ("starter-done"),
 // then unpacks it there. Asked for while another one is downloading, it
-// waits its turn. Only the player's own click on the starter sends this.
+// waits its turn. Only the player starts this: with a click on the starter,
+// or with a Yes to the agent asking for it (src/sounds_tool.rs).
 #[tauri::command(async)]
 pub fn download_starter(app: AppHandle, name: String) -> Result<(), String> {
     let Some(starter) = starter_named(&name) else {
